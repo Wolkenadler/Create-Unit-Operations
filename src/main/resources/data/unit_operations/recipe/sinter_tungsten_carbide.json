@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:tungsten_powder",
+        "count": 2
+      },
+      {
+        "item": "unit_operations:graphite_powder",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:tungsten_carbide",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 200,
+  "fe": 24000,
+  "stress": 48,
+  "heat": "高温"
+}

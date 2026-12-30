@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "roasting_kiln",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:titanium_dioxide",
+        "count": 1
+      },
+      {
+        "item": "minecraft:coal",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:titanium_sponge",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 200,
+  "fe": 9000,
+  "stress": 32,
+  "heat": "高温"
+}

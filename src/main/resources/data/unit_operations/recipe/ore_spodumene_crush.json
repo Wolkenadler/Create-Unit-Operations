@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:spodumene"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "unit_operations:crushed_spodumene",
+      "count": 2
+    }
+  ]
+}

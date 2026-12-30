@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:monazite"
+    }
+  ],
+  "processing_time": 220,
+  "results": [
+    {
+      "id": "unit_operations:crushed_monazite"
+    },
+    {
+      "id": "unit_operations:crushed_monazite",
+      "chance": 0.75
+    }
+  ]
+}

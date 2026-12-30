@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    }
+  },
+  "pattern": [
+    "SWS",
+    "SES",
+    "SCS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_power_cab"
+  },
+  "show_notification": false
+}

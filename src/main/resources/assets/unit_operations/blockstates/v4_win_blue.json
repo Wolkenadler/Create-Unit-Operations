@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c00"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c01"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c02"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c03"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c04"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c05"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c06"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c07"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c08"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c09"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c10"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c11"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c12"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c13"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c14"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c15"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c16"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c17"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c18"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c19"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c20"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c21"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c22"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c23"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c24"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c25"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c26"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c27"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c28"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c29"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c30"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c31"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c32"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c33"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c34"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c35"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c36"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c37"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c38"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c39"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c40"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c41"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c42"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c43"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c44"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c45"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c46"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c47"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c48"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c49"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c50"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c51"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c52"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c53"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c54"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_win_blue_c55"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c56"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c57"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c58"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c59"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c60"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c61"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c62"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_win_blue_c63"
+    }
+  }
+}

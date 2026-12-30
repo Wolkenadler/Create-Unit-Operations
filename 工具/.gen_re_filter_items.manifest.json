@@ -1,0 +1,9 @@
+{
+  "generator": "gen_re_filter_items.py",
+  "files": [
+    "src/main/resources/assets/unit_operations/models/item/filter_cake.json",
+    "src/main/resources/assets/unit_operations/models/item/filter_cloth.json",
+    "src/main/resources/assets/unit_operations/textures/item/filter_cake.png",
+    "src/main/resources/assets/unit_operations/textures/item/filter_cloth.png"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_mr_heat_sink",
+      "count": 2
+    }
+  ]
+}

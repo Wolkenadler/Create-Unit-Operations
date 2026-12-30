@@ -1,0 +1,565 @@
+{
+ "direction": "B",
+ "name": "1970s 搪瓷",
+ "generated": "2026-12-24",
+ "materials": [
+  {
+   "key": "enamel_cream",
+   "zh": "搪瓷奶油白",
+   "cat": "外壳",
+   "desc": "主面板/柜体（暖奶油 + 炭边）",
+   "draw": "painted",
+   "palette": {
+    "edge": "#5c5240",
+    "dark": "#93896f",
+    "mid": "#d3c8aa",
+    "light": "#e7dcbd",
+    "hi": "#eee7c9"
+   },
+   "metrics": {
+    "uniq": 7,
+    "std": 50.0,
+    "range": 137.0,
+    "dark": 0.0,
+    "bright": 59.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_enamel_cream.png"
+  },
+  {
+   "key": "enamel_olive",
+   "zh": "军绿搪瓷",
+   "cat": "外壳",
+   "desc": "1970s 机器灰绿（炉体/重型机身）",
+   "draw": "painted",
+   "palette": {
+    "edge": "#2a2d27",
+    "dark": "#4c5149",
+    "mid": "#6e7366",
+    "light": "#939787",
+    "hi": "#b9bca8"
+   },
+   "metrics": {
+    "uniq": 7,
+    "std": 33.1,
+    "range": 105.0,
+    "dark": 23.4,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_enamel_olive.png"
+  },
+  {
+   "key": "steel",
+   "zh": "拉丝钢",
+   "cat": "金属",
+   "desc": "立柱/框架/机架",
+   "draw": "metal",
+   "palette": {
+    "edge": "#2e312b",
+    "dark": "#4f544b",
+    "mid": "#7b8076",
+    "light": "#a3a89b",
+    "hi": "#c9cdbd"
+   },
+   "metrics": {
+    "uniq": 12,
+    "std": 42.2,
+    "range": 144.0,
+    "dark": 0.0,
+    "bright": 1.6
+   },
+   "file": "assets/unit_operations/textures/block/v4_steel.png"
+  },
+  {
+   "key": "steel_dark",
+   "zh": "发黑钢",
+   "cat": "金属",
+   "desc": "炉壳/腔体/重型件",
+   "draw": "metal",
+   "palette": {
+    "edge": "#17181a",
+    "dark": "#34363a",
+    "mid": "#4c5054",
+    "light": "#6d7278",
+    "hi": "#949aa2"
+   },
+   "metrics": {
+    "uniq": 13,
+    "std": 30.2,
+    "range": 117.0,
+    "dark": 23.4,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_steel_dark.png"
+  },
+  {
+   "key": "stainless",
+   "zh": "不锈钢",
+   "cat": "金属",
+   "desc": "洁净台面/湿台",
+   "draw": "metal",
+   "palette": {
+    "edge": "#555652",
+    "dark": "#8f9088",
+    "mid": "#bcbdb2",
+    "light": "#dcdccf",
+    "hi": "#eeeee2"
+   },
+   "metrics": {
+    "uniq": 13,
+    "std": 47.5,
+    "range": 146.0,
+    "dark": 0.0,
+    "bright": 23.8
+   },
+   "file": "assets/unit_operations/textures/block/v4_stainless.png"
+  },
+  {
+   "key": "cast_iron",
+   "zh": "铸铁",
+   "cat": "金属",
+   "desc": "基座/炉排/重型承重",
+   "draw": "cast_iron",
+   "palette": {
+    "edge": "#1c1a17",
+    "dark": "#3a3631",
+    "mid": "#55504a",
+    "light": "#736d64",
+    "hi": "#928b80"
+   },
+   "metrics": {
+    "uniq": 34,
+    "std": 28.2,
+    "range": 114.0,
+    "dark": 23.8,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_cast_iron.png"
+  },
+  {
+   "key": "brass",
+   "zh": "黄铜",
+   "cat": "金属",
+   "desc": "阀门/表圈/细线",
+   "draw": "metal",
+   "palette": {
+    "edge": "#3a2910",
+    "dark": "#75511e",
+    "mid": "#ad7c32",
+    "light": "#d6a75c",
+    "hi": "#ecc883"
+   },
+   "metrics": {
+    "uniq": 12,
+    "std": 44.9,
+    "range": 150.0,
+    "dark": 23.4,
+    "bright": 1.6
+   },
+   "file": "assets/unit_operations/textures/block/v4_brass.png"
+  },
+  {
+   "key": "copper",
+   "zh": "铜",
+   "cat": "金属",
+   "desc": "母线/电极/管路",
+   "draw": "copper",
+   "palette": {
+    "edge": "#3e1f0d",
+    "dark": "#733d1e",
+    "mid": "#a75f38",
+    "light": "#cf8353",
+    "hi": "#e6a87a"
+   },
+   "metrics": {
+    "uniq": 24,
+    "std": 39.0,
+    "range": 121.0,
+    "dark": 23.4,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_copper.png"
+  },
+  {
+   "key": "alu",
+   "zh": "铝",
+   "cat": "金属",
+   "desc": "后道/轻质机架",
+   "draw": "metal",
+   "palette": {
+    "edge": "#45433b",
+    "dark": "#77746a",
+    "mid": "#a7a497",
+    "light": "#cbc7b8",
+    "hi": "#e6e2d2"
+   },
+   "metrics": {
+    "uniq": 12,
+    "std": 47.7,
+    "range": 151.0,
+    "dark": 0.0,
+    "bright": 14.5
+   },
+   "file": "assets/unit_operations/textures/block/v4_alu.png"
+  },
+  {
+   "key": "brick",
+   "zh": "耐火砖",
+   "cat": "炉窑",
+   "desc": "熔炉/池壁",
+   "draw": "brick",
+   "palette": {
+    "edge": "#2a1812",
+    "dark": "#633a26",
+    "mid": "#8f5236",
+    "light": "#b06d4a",
+    "hi": "#c98a62"
+   },
+   "metrics": {
+    "uniq": 60,
+    "std": 36.2,
+    "range": 91.0,
+    "dark": 36.7,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_brick.png"
+  },
+  {
+   "key": "graphite",
+   "zh": "石墨",
+   "cat": "炉窑",
+   "desc": "坩埚/电极/炉膛",
+   "draw": "graphite",
+   "palette": {
+    "edge": "#16140f",
+    "dark": "#28251f",
+    "mid": "#403c35",
+    "light": "#665f52",
+    "hi": "#928a78"
+   },
+   "metrics": {
+    "uniq": 33,
+    "std": 23.5,
+    "range": 101.0,
+    "dark": 44.9,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_graphite.png"
+  },
+  {
+   "key": "ceramic",
+   "zh": "陶瓷绝缘",
+   "cat": "炉窑",
+   "desc": "绝缘子/耐热衬",
+   "draw": "ceramic",
+   "palette": {
+    "edge": "#5c5442",
+    "dark": "#a79e82",
+    "mid": "#d6ccb0",
+    "light": "#ebe2c8",
+    "hi": "#eeecd6"
+   },
+   "metrics": {
+    "uniq": 28,
+    "std": 53.1,
+    "range": 150.0,
+    "dark": 0.0,
+    "bright": 64.8
+   },
+   "file": "assets/unit_operations/textures/block/v4_ceramic.png"
+  },
+  {
+   "key": "glass_blue",
+   "zh": "蓝玻璃",
+   "cat": "玻璃",
+   "desc": "观察窗",
+   "draw": "glass",
+   "palette": {
+    "edge": "#3a4048",
+    "dark": "#4f687a",
+    "mid": "#7190a4",
+    "light": "#a2c0ce",
+    "hi": "#cfe0e4"
+   },
+   "metrics": {
+    "uniq": 25,
+    "std": 42.3,
+    "range": 156.0,
+    "dark": 0.0,
+    "bright": 2.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_glass_blue.png"
+  },
+  {
+   "key": "glass_amber",
+   "zh": "琥珀/黄光玻璃",
+   "cat": "玻璃",
+   "desc": "黄光窗/高温窗",
+   "draw": "glass_amber",
+   "palette": {
+    "edge": "#3a2e14",
+    "dark": "#6e5420",
+    "mid": "#a8853a",
+    "light": "#d2b062",
+    "hi": "#eed692"
+   },
+   "metrics": {
+    "uniq": 28,
+    "std": 46.7,
+    "range": 167.0,
+    "dark": 0.0,
+    "bright": 2.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_glass_amber.png"
+  },
+  {
+   "key": "quartz",
+   "zh": "石英",
+   "cat": "玻璃",
+   "desc": "炉窗/石英管",
+   "draw": "quartz",
+   "palette": {
+    "edge": "#5a5340",
+    "dark": "#9c9478",
+    "mid": "#c9c1a2",
+    "light": "#e5dcc0",
+    "hi": "#eeebd4"
+   },
+   "metrics": {
+    "uniq": 13,
+    "std": 51.0,
+    "range": 150.0,
+    "dark": 0.0,
+    "bright": 58.6
+   },
+   "file": "assets/unit_operations/textures/block/v4_quartz.png"
+  },
+  {
+   "key": "liquid_chem",
+   "zh": "药液（橄榄绿）",
+   "cat": "液体",
+   "desc": "化学池反应液",
+   "draw": "liquid",
+   "palette": {
+    "edge": "#3a3d1c",
+    "dark": "#5b5f2c",
+    "mid": "#7d833c",
+    "light": "#a8ae5c",
+    "hi": "#cfd486"
+   },
+   "metrics": {
+    "uniq": 69,
+    "std": 20.3,
+    "range": 101.0,
+    "dark": 0.0,
+    "bright": 2.7
+   },
+   "file": "assets/unit_operations/textures/block/v4_liquid_chem.png"
+  },
+  {
+   "key": "liquid_electro",
+   "zh": "电解液（青）",
+   "cat": "液体",
+   "desc": "电解槽电解液",
+   "draw": "liquid",
+   "palette": {
+    "edge": "#1b3d40",
+    "dark": "#2e6468",
+    "mid": "#43898c",
+    "light": "#7ab8b6",
+    "hi": "#b4dcd8"
+   },
+   "metrics": {
+    "uniq": 88,
+    "std": 22.3,
+    "range": 110.0,
+    "dark": 0.0,
+    "bright": 2.7
+   },
+   "file": "assets/unit_operations/textures/block/v4_liquid_electro.png"
+  },
+  {
+   "key": "liquid_water",
+   "zh": "水（冷蓝）",
+   "cat": "液体",
+   "desc": "湿台/水槽",
+   "draw": "liquid",
+   "palette": {
+    "edge": "#1c3648",
+    "dark": "#2f5a76",
+    "mid": "#447f9f",
+    "light": "#7ab0c6",
+    "hi": "#b4d8e2"
+   },
+   "metrics": {
+    "uniq": 80,
+    "std": 22.7,
+    "range": 113.0,
+    "dark": 0.0,
+    "bright": 2.7
+   },
+   "file": "assets/unit_operations/textures/block/v4_liquid_water.png"
+  },
+  {
+   "key": "screen",
+   "zh": "CRT 屏",
+   "cat": "功能",
+   "desc": "中控/终端屏幕（深底+琥珀字）",
+   "draw": "screen",
+   "palette": {
+    "edge": "#0d0f10",
+    "dark": "#1c2326",
+    "mid": "#2c383c",
+    "light": "#556a6e",
+    "hi": "#a9c4c0",
+    "amber": "#d9a441",
+    "cyan": "#5fb3b8"
+   },
+   "metrics": {
+    "uniq": 7,
+    "std": 46.6,
+    "range": 154.0,
+    "dark": 50.4,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_screen.png"
+  },
+  {
+   "key": "dial",
+   "zh": "表盘",
+   "cat": "功能",
+   "desc": "压力/温度/电压表",
+   "draw": "dial",
+   "palette": {
+    "edge": "#1a1713",
+    "dark": "#3a342b",
+    "mid": "#d6ccb0",
+    "light": "#e7dcbd",
+    "hi": "#eee8cc",
+    "red": "#b5432a",
+    "brass": "#b8863a"
+   },
+   "metrics": {
+    "uniq": 20,
+    "std": 87.4,
+    "range": 207.0,
+    "dark": 41.8,
+    "bright": 41.8
+   },
+   "file": "assets/unit_operations/textures/block/v4_dial.png"
+  },
+  {
+   "key": "vent",
+   "zh": "通风栅",
+   "cat": "功能",
+   "desc": "排风/百叶",
+   "draw": "vent",
+   "palette": {
+    "edge": "#2a2823",
+    "dark": "#4a463f",
+    "mid": "#6d6a60",
+    "light": "#9a978a",
+    "hi": "#c9c6b8"
+   },
+   "metrics": {
+    "uniq": 4,
+    "std": 35.4,
+    "range": 86.0,
+    "dark": 39.8,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_vent.png"
+  },
+  {
+   "key": "indicator",
+   "zh": "指示灯条",
+   "cat": "功能",
+   "desc": "绿/琥珀/红三灯",
+   "draw": "indicator",
+   "palette": {
+    "edge": "#141210",
+    "dark": "#2a2723",
+    "mid": "#4a463f",
+    "light": "#6d6a60",
+    "hi": "#eee7c9",
+    "body": "#3a3631",
+    "green": "#4e9a5a",
+    "amber": "#d9a441",
+    "red": "#c04a2c"
+   },
+   "metrics": {
+    "uniq": 10,
+    "std": 46.0,
+    "range": 184.0,
+    "dark": 62.1,
+    "bright": 0.8
+   },
+   "file": "assets/unit_operations/textures/block/v4_indicator.png"
+  },
+  {
+   "key": "gasket",
+   "zh": "密封条/橡胶",
+   "cat": "功能",
+   "desc": "垫圈/密封/护边",
+   "draw": "gasket",
+   "palette": {
+    "edge": "#0f0e0d",
+    "dark": "#25221f",
+    "mid": "#3a3631",
+    "light": "#6b665c",
+    "hi": "#a39d8f"
+   },
+   "metrics": {
+    "uniq": 6,
+    "std": 25.9,
+    "range": 88.0,
+    "dark": 48.0,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_gasket.png"
+  },
+  {
+   "key": "belt",
+   "zh": "皮带",
+   "cat": "功能",
+   "desc": "传送带/皮带面",
+   "draw": "belt",
+   "palette": {
+    "edge": "#161513",
+    "dark": "#26231f",
+    "mid": "#3e3a34",
+    "light": "#6d6a60",
+    "hi": "#9a968a"
+   },
+   "metrics": {
+    "uniq": 6,
+    "std": 25.7,
+    "range": 85.0,
+    "dark": 34.0,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_belt.png"
+  },
+  {
+   "key": "stripe",
+   "zh": "危险条纹",
+   "cat": "功能",
+   "desc": "黄黑斜条警示",
+   "draw": "stripe",
+   "palette": {
+    "edge": "#2a2410",
+    "dark": "#4a3d14",
+    "mid": "#b8862a",
+    "light": "#d6a23a",
+    "hi": "#ecc665"
+   },
+   "metrics": {
+    "uniq": 4,
+    "std": 52.3,
+    "range": 130.0,
+    "dark": 51.6,
+    "bright": 0.0
+   },
+   "file": "assets/unit_operations/textures/block/v4_stripe.png"
+  }
+ ]
+}

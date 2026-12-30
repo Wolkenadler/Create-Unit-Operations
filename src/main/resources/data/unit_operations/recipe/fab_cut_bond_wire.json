@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "unit_operations:bond_wire",
+      "count": 8
+    }
+  ]
+}

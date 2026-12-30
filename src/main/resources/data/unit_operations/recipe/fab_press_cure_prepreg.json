@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:carbon_fiber_prepreg"
+    },
+    {
+      "item": "unit_operations:carbon_fiber_prepreg"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:cured_prepreg",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

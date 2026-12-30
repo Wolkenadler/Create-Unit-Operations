@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "X": {
+      "item": "unit_operations:silicon_ingot"
+    },
+    "C": {
+      "item": "unit_operations:electrolytic_copper"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "RXR",
+    "SCS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:minicomputer_memory"
+  },
+  "show_notification": false
+}

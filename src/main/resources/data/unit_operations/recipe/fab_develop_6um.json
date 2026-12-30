@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "develop",
+  "ingredients": [
+    {
+      "item": "unit_operations:exposed_wafer_6um"
+    }
+  ],
+  "fluid": "unit_operations:sodium_hydroxide_solution",
+  "result": "unit_operations:developed_wafer_6um",
+  "tier_op": "COPY",
+  "layer_op": "COPY"
+}

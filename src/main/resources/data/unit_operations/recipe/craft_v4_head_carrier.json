@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "R": {
+      "item": "createaddition:copper_rod"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "CRC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v4_head_carrier"
+  },
+  "show_notification": false
+}

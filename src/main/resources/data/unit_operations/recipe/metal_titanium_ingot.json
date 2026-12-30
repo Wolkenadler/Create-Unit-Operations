@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "vacuum_arc_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:titanium_sponge",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:titanium_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 200,
+  "fe": 24000,
+  "stress": 64,
+  "heat": "高温"
+}

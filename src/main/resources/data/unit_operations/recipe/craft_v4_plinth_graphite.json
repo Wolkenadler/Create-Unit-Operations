@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v4_plinth_graphite",
+      "count": 4
+    }
+  ]
+}

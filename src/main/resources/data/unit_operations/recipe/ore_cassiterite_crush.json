@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:cassiterite"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "unit_operations:crushed_cassiterite"
+    },
+    {
+      "id": "unit_operations:crushed_cassiterite",
+      "chance": 1.0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "battery_cell_line",
+ "zh": "电芯装配线",
+ "en": "Battery Cell Assembly Line",
+ "pitch": "7×3×4 卧式电芯装配流水线（正面朝南）：自西向东 涂布烘道（暖瓷长罩 + 排气筒）→ 辊压机（双钢辊 + 铜轴心）→ 卷绕头（铜色卷盘）→ 注液头（蓝青滴嘴 + 单只 8,000 mB 通用电解液罐 + 计量泵 + 注液阀）→ 化成柜（暖瓷柜体 + 蓝玻璃仪表窗），把正极材料 / 负极材料 / 集流体 / 隔膜 / 电解液 / 固态电解质做成电芯（钠离子 / 钴酸锂 18650 / 刀片 LFP / 4680 / 固态 / 锂硫 / 超容七条配方）。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FLUID_IN",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "7×3×4（x0..6 / y0..2 / z0..3，正面 z=3 朝南）。y=0 分区基座：6 端口 / 中控嵌外圈朝外（FE (0,0,0) 朝西、FLUID_IN (4,0,0) 朝北、STRESS (6,0,0) 朝东、ITEM_IN (0,0,3) / K (3,0,3) / ITEM_OUT (6,0,3) 朝南）；前 / 后裙板按工位交替 暖瓷 dz:porcelain 与钢灰 dz:steel，背墙 / 前角用框架立柱 kj:porcelain，西端母线入口 mp、东端驱动电机 dy、两端导轨段 hl，机底 z=1 为贯通母线 / 双驱动电机（mp×2 / dy×2 / dz:steel）。y=1 工艺层自西向东：x0..1 涂布烘道罩 oh（正面 2×2 烘道口面 + 后段，4 格）；x2 辊压机 cl（z1 驱动 dy，z2..3 双辊机身）；x3 卷绕头 wn（z2..3 正面铜色卷盘）；x4 注液头 fh（z2..3 蓝青滴嘴）；x5..6 化成柜（dz:porcelain / dz:steel 柜体 + 前脸 yb 蓝玻璃仪表 + 前角 kj 立柱）；背墙 z=0 = kj · dz:porcelain · dz:steel · dy（卷绕驱动）· dz:steel · dz:porcelain · kj。y=2 屋面：北侧 z=0 服务脊（rg×2 排风管 → zf 风阀 → rg×2 排风 / 进液管 → mp×2 化成充电母线）；x0..1 烘道顶 oh 排气罩 ×2 + dg:porcelain 折板顶 2×2；x2 辊压机 cl 顶梁手轮 + dz:steel 顶板 + 前沿 yb 压力表；x3 卷绕顶 wn + 前沿桁架 jl:porcelain + dz:steel；x4 注液：单只立式储液罐 lq（z1，8,000 mB 通用电解液）+ 计量泵 bp（z2）+ 前沿注液阀 zf（z3）；x5..6 化成柜顶 kj 排气柱 + yb 表 + dz:porcelain / dz:steel 顶板 + 前沿 dg:porcelain 折板檐 2 格。",
+ "palette": "主色：暖瓷白（porcelain：涂布烘道罩、卷绕背板、化成柜体与柜顶板、部分地台 / 裙板与折板顶 dg，占外露面最大比例）；辅色：钢灰（steel：设备基座与屋面检修板 dz:steel、辊压机、注液歧管、仪表 yb、桁架 jl、框架立柱 kj、管段 rg、风阀 / 注液阀 zf、计量泵 bp、母线 mp、电机 dy、导轨 hl、单只储液罐 lq）；点缀：铜色（copper：烘道热风管、辊压机铜轴心、卷绕盘、注液弯头、化成充电母线 / 母排）与蓝青识别带（teal：烘道加热丝、注液滴嘴、极片舌带），蓝玻璃仪表窗（yb）。",
+ "notes": "唯一新机器 battery_cell_line（电芯装配线，P2，由 sodium_ion_storage 节点解锁）：只生产电芯（钠离子 / 钴酸锂 18650 / 刀片 / 4680 / 固态 / 锂硫 / 超容 7 条 machine_recipe），电池方块本身仍是单块随放随用。端口（6）：CONTROLLER 中控台 K:S (3,0,3) 朝南 · ITEM_IN (0,0,3) 朝南 · ITEM_OUT (6,0,3) 朝南 · FLUID_IN (4,0,0) 朝北（通用电解液，1 个 8,000 mB 液罐，不区分钠 / 锂；只进不出）· FE (0,0,0) 朝西（machine_fe_port，纯受电 maxExtract=0）· STRESS (6,0,0) 朝东；无 GAS、无 FLUID_OUT。BE：6 物品入槽 + 1 个 8,000 mB 通用电解液罐 + 1 出槽；FE 缓冲 32,000 / 最大受电 1,024 FE/t；配方应力 32 / 40 / 48 / 64 SU；6 条配方需电解液 1,000 mB，cell_solid_state 免注液；蓝图「电芯装配线蓝图.nbt」；手册第 24 页。布局（2026-12-29 去重复改版）：y=0 端口基座按工位分 暖瓷 / 钢灰 两色 + 机底 mp 母线 / dy 驱动 / hl 导轨 / kj 立柱；y=1 五工位前脸（oh×2 · cl · wn · fh · yb + 前角 kj）与功能背墙（kj · 瓷 · 钢 · dy · 钢 · 瓷 · kj）；y=2 北侧服务脊（rg / zf / rg / mp）+ 工位顶部设备（oh 排气罩 ×2、cl 顶梁手轮、wn、单只 lq 储液罐 + 计量泵 bp + 注液阀 zf、kj 排气柱、yb 表）+ 局部折板顶 dg 6 格（烘道顶 2×2 + 化成柜前檐 2 格）。",
+ "layout": "y=0\nFE:W dz:porcelain dz:steel kj:porcelain FLUID_IN:N kj:porcelain STRESS:E\nmp dz:steel dy dz:steel dz:steel mp dy\nhl dz:porcelain dz:steel kj:porcelain dz:steel dz:porcelain hl\nIN:S dz:porcelain dz:steel K:S dz:steel dz:porcelain OUT:S\ny=1\nkj:porcelain dz:porcelain dz:steel dy dz:steel dz:porcelain kj:porcelain\ndz:porcelain dz:steel dy dz:steel dz:steel dz:porcelain dz:steel\noh:S oh:S cl:S wn:S fh:S dz:porcelain dz:porcelain\noh:S oh:S cl:S wn:S fh:S yb:S kj:porcelain\ny=2\nrg rg zf rg rg mp mp\noh:S oh:S cl:S wn:S lq:S kj:porcelain dz:porcelain\ndg:S dg:S dz:steel wn:S bp yb:S dz:steel\ndg:S dg:S yb:S jl:porcelain:S zf dg:S dg:S"
+}

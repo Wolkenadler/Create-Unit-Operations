@@ -1,0 +1,19 @@
+{
+ "id": "filter_press",
+ "zh": "板框压滤机",
+ "en": "Plate-and-Frame Filter Press",
+ "pitch": "瓷白搪瓷机座上的紧凑 3×2×3 板框压滤机：中排沿东西串成压滤主轴——西端固定头板（fh 进料座）· 中段板框组（pk 滤板叠片）· 东端活动压紧板与液压缸（rm 圆形缸帽），后右角 dy 电机；稀土浸出矿浆自西侧底座 FLUID_IN 进头板，滤液后侧底座 FLUID_OUT 出，滤布与滤饼分别在第一层中控台 K 的左侧 ITEM_IN 投入、右侧 ITEM_OUT 卸出（朝左右两侧）。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FLUID_IN",
+  "FLUID_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "3×2×3 低矮方正：y=0 整片瓷白地台（dz:porcelain ×3 + FLUID_IN/FLUID_OUT/FE/K + 两个物品口）；y=1 中排 (0,1,1)-(2,1,1) 沿东西串成压滤主轴——西端瓷白固定头板 fh（西面方形进料法兰 + 中心进料孔，东西拉杆耳座横梁）、中段板框组 pk（瓷白滤板 + 石墨压缝的竖直叠片，南北两面露出叠片条纹，顶面压紧横梁 + 两侧板顶棱，东/西面 conn 连纹）、东端活动压紧板 + 石墨液压缸 rm（东面方形法兰 + 圆形缸帽四角螺栓）；中列前后两格 (1,1,0)/(1,1,2) 留空，前角 (0,1,2)/(2,1,2) 也为空，形成后检修口与前上整排开槽（露出叠片条纹与 K 顶面）；后右角 dy 电机（出轴朝东），后左角 STRESS；第一层中控台 K(1,0,2):S 两侧 (0,0,2):W / (2,0,2):E 为 ITEM_IN/ITEM_OUT（方向朝左右两侧）；FLUID_IN 在西侧底座（头板正下方），FLUID_OUT 在后侧底座（板框组正下方），FE 在东侧底座（驱动端下方）。",
+ "palette": "主色：porcelain 搪瓷米白（dz:porcelain 地台 ×3 + 物品口底座、fh 头板外壳、pk 滤板面、rm 压紧板与缸后法兰，占外露面 60% 以上）；辅色：graphite 石墨蓝灰（板框组叠片压缝与端板、液压缸筒与圆形缸帽、顶面压紧横梁）与 steel 钢灰（dy 电机）；无砖红、无橄榄灰、无铜/热橙，黄铜只出现在通用件 dz/dy 原有细节里。",
+ "notes": "稀土湿法线的浸出液压滤工序（正式多方块，替代已退役的 Create 机械压机 compacting 过渡做法）：输入 rare_earth_leachate 1000 mB + filter_cloth ×1（滤布），输出 rare_earth_filtrate 800 mB + filter_cake ×1（滤饼），160 刻 · 4800 FE · 32 SU · 常温不加热。矿浆从西侧底座 FLUID_IN:W(0,0,1) 进入，向上经西端头板 fh 的进料法兰压入板框组 pk；滤布从第一层终端左侧 ITEM_IN:W(0,0,2) 投入板框之间，东端压紧板 rm 在液压缸推动下向西把滤板组压紧（后右角 dy 电机作液压泵驱动），滤液沿滤板底部汇流后自后侧底座 FLUID_OUT:N(1,0,0) 排出，滤饼由第一层终端右侧 ITEM_OUT:E(2,0,2) 卸出；FE:E(2,0,1) 供东侧驱动，STRESS:W(0,1,0) 从后西角输入压紧传动。注：按 2026-12-29 用户口径，两个物品口由旧的上层前两角 (0,1,2)/(2,1,2) 迁到终端 K 两侧的第一层并朝左右（ITEM_IN 与 K、FLUID_IN 相邻，ITEM_OUT 与 K、FE 相邻）——此为本机对 2026-12-27「接口两两曼哈顿 ≥ 2」旧口径的明确例外；原物品口所在 (0,1,2)/(2,1,2) 改为空气；物品口朝外一格、外侧 2 格及外侧格正上方仍为空气且在占地外。",
+ "layout": "y=0\ndz:porcelain FLUID_OUT:N dz:porcelain\nFLUID_IN:W dz:porcelain FE:E\nIN:W K:S OUT:E\ny=1\nSTRESS:W . dy:S\nfh:W pk:W rm:W\n. . ."
+}

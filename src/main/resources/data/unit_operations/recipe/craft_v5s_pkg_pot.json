@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    " B ",
+    "SCS",
+    "SSS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_pkg_pot"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=north,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body"
+    },
+    "axis_along_first=false,facing=north,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev"
+    },
+    "axis_along_first=false,facing=north,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_lit"
+    },
+    "axis_along_first=false,facing=north,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_lit"
+    },
+    "axis_along_first=true,facing=north,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert"
+    },
+    "axis_along_first=true,facing=north,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert"
+    },
+    "axis_along_first=true,facing=north,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert_lit"
+    },
+    "axis_along_first=true,facing=north,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert_lit"
+    },
+    "axis_along_first=false,facing=east,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body",
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev",
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_lit",
+      "y": 90
+    },
+    "axis_along_first=false,facing=east,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_lit",
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert",
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert",
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert_lit",
+      "y": 90
+    },
+    "axis_along_first=true,facing=east,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert_lit",
+      "y": 90
+    },
+    "axis_along_first=false,facing=south,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body",
+      "y": 180
+    },
+    "axis_along_first=false,facing=south,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev",
+      "y": 180
+    },
+    "axis_along_first=false,facing=south,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_lit",
+      "y": 180
+    },
+    "axis_along_first=false,facing=south,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_lit",
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert",
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert",
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert_lit",
+      "y": 180
+    },
+    "axis_along_first=true,facing=south,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert_lit",
+      "y": 180
+    },
+    "axis_along_first=false,facing=west,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body",
+      "y": 270
+    },
+    "axis_along_first=false,facing=west,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev",
+      "y": 270
+    },
+    "axis_along_first=false,facing=west,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_lit",
+      "y": 270
+    },
+    "axis_along_first=false,facing=west,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_lit",
+      "y": 270
+    },
+    "axis_along_first=true,facing=west,lit=false,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert",
+      "y": 270
+    },
+    "axis_along_first=true,facing=west,lit=false,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert",
+      "y": 270
+    },
+    "axis_along_first=true,facing=west,lit=true,reversed=false": {
+      "model": "unit_operations:block/gas_pump_body_vert_lit",
+      "y": 270
+    },
+    "axis_along_first=true,facing=west,lit=true,reversed=true": {
+      "model": "unit_operations:block/gas_pump_body_rev_vert_lit",
+      "y": 270
+    }
+  }
+}

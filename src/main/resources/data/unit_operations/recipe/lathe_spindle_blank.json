@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "lathe",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:coolant",
+        "amount": 250
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:spindle_blank",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 80,
+  "fe": 2400,
+  "stress": 32,
+  "heat": "—"
+}

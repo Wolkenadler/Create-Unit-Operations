@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "unit_operations:graphite_electrode"
+    },
+    "e": {
+      "item": "unit_operations:carbon_carbon"
+    },
+    "w": {
+      "item": "unit_operations:tungsten_carbide"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SwS",
+    "XeX"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_as_emitter"
+  },
+  "show_notification": false
+}

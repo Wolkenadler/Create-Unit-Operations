@@ -1,0 +1,82 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "unit_operations:block/v4c_vent_north_m01",
+    "north": "unit_operations:block/v4c_vent_north_m01",
+    "south": "unit_operations:block/v4c_vent_south_m01",
+    "east": "unit_operations:block/v4c_vent_east_m05",
+    "west": "unit_operations:block/v4c_vent_west_m09",
+    "up": "unit_operations:block/v4_vent_up",
+    "down": "unit_operations:block/v4_vent_down"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

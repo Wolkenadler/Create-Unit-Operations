@@ -1,0 +1,2392 @@
+{
+ "version": 1,
+ "root": "basic_computing",
+ "nodes": [
+  {
+   "id": "basic_computing",
+   "title": "基础计算",
+   "sub": "晶体管主机开机",
+   "desc": "起点节点：计算终端网络就绪并接入 FE（旧版晶体管主机 32×5×15 固定多方块成型接入 FE 同样可用），终端开机即自动记完成（不耗卡 / FE / 时间）。研究界面、程序卡流程与 ResearchGate 上线；本模组 P0 配方（P0 设计配方 + 原版 / Create / 创想附加）不设门禁，保证「零工法机器 → 起步机（化学池 / 电解池 / 电弧炉 / 浸出槽 / 车床）→ 主机 → 第一条研究」闭合。",
+   "stage": "P0",
+   "branch": "root",
+   "rank": 0,
+   "root": true,
+   "prereq": [],
+   "cost": {
+    "cards": 0,
+    "fe": 0,
+    "seconds": 0,
+    "item": null
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": []
+   },
+   "gate": "",
+   "pos": {
+    "col": 0,
+    "row": 0
+   }
+  },
+  {
+   "id": "chemical_engineering",
+   "title": "化学工程",
+   "sub": "化学反应池工艺",
+   "desc": "化学池现含 75 条（2026-12-30 配方绕路审计：rock_salt_solution / fab_chem_photoresist / fab_chem_e_beam_resist / chem_pool_coolant 4 条迁回 Create 搅拌 create:mixing，冷却液为加热搅拌；历史沿革）：原 4 条（硫粉 + 氧气 → 二氧化硫；三氧化硫 + 水 → 硫酸；硼砂 + 硫酸 → 硼酸；滤饼 → 石膏）+ 第 1 批迁 12 条 + 第 5 批迁 22 条（稀土湿法 / 萃取 11 条：re_* 9 条 + p507 2 条；芯片化工 9 条；旧酸线 2 条）+ 机床冷却液 1 条 + 本批 L14 迁 3 条（molten_salt / rock_salt_solution / rock_alumina）+ 2-乙基己醇 1 条（O-06：P507 真实烷基化原料，乙醇 + 甲醛 + 氢气近似合成；P507 改吃 2-乙基己醇、苯作稀释剂近似煤油）。2026-12-28 稀土前端按矿种重做：氟碳铈矿粗矿经焙烧回转窑（roasting_kiln）氧化焙烧后硫酸酸浸 → 稀土浸出液 + 125 mB 氢氟酸；独居石粗矿 NaOH 碱分解 → 稀土氢氧化物碱饼 + 50% 磷矿石 → 硫酸溶解 → 稀土浸出液；两线汇合后经板框压滤机（filter_press，滤布）压滤 → 滤液 800 + 滤饼 → NaOH 净化除铁（铁渣）→ 净化液 → 硫酸沉析 → 稀土硫酸盐 → 两级 P507 萃取。已退役笼统的稀土精矿 / 浆料（rare_earth_concentrate / rare_earth_slurry）。已知简化：压滤 1000→800 mB 的 200 mB 差额计入滤饼、滤布每批消耗（O-10）；滤饼回收只出石膏（磷随独居石碱分解副产）；钨精矿 + NaOH 一步 WO₃（O-12）；黄铁矿主线铁全丢（O-13）；Create 借用加工配方沿用 Create 默认时长（O-14）；钛碳热还原（O-02）、NdFeB 用硼砂作硼源（O-04）、焊料 Sn/Pb 1:1 为 Sn36Pb64 近似、镍基高温合金 W 占比 45 wt% 且 5 锭进 2 锭出（O-08）。O-09：方铅矿渣回收加 15% 银粒；La₂O₃ / 稀土荧光粉已接下游。2026-12-28 前期生存 P0：岩盐溶水 / 二氧化硫 / 三氧化硫 / 硫酸 / 煤焦油 5 条已零门禁放行（节点仍解锁 38 条）。",
+   "stage": "P1",
+   "branch": "chem",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "basic_computing",
+    "electrolysis",
+    "leaching_vat"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "unit_operations:borosilicate_glass"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:chem_co2_calcite",
+     "unit_operations:chem_hydrofluoric_acid",
+     "unit_operations:chem_phosphoric_acid",
+     "unit_operations:chem_pool_2_ethylhexanol",
+     "unit_operations:chem_pool_boric_acid",
+     "unit_operations:chem_pool_coolant",
+     "unit_operations:chem_pool_filter_cake_recover",
+     "unit_operations:fab_chem_benzene",
+     "unit_operations:fab_chem_chromium",
+     "unit_operations:fab_chem_chromium_oxide",
+     "unit_operations:fab_chem_e_beam_resist",
+     "unit_operations:fab_chem_ethanol",
+     "unit_operations:fab_chem_formaldehyde",
+     "unit_operations:fab_chem_methanol",
+     "unit_operations:fab_chem_naphthoquinone",
+     "unit_operations:fab_chem_novolak",
+     "unit_operations:fab_chem_phenol",
+     "unit_operations:fab_chem_photoresist",
+     "unit_operations:make_re_grain_refiner",
+     "unit_operations:metal_molybdenum_oxide",
+     "unit_operations:metal_molybdenum_powder",
+     "unit_operations:metal_tungsten_powder",
+     "unit_operations:molten_salt",
+     "unit_operations:p507_regen",
+     "unit_operations:p507_synthesis",
+     "unit_operations:pcl3_synthesis",
+     "unit_operations:precious_concentrate",
+     "unit_operations:precious_reduce",
+     "unit_operations:purify_zinc_oxide",
+     "unit_operations:re_bastnasite_acid",
+     "unit_operations:re_extract_load",
+     "unit_operations:re_extract_load_phosphor",
+     "unit_operations:re_extract_strip",
+     "unit_operations:re_extract_strip_phosphor",
+     "unit_operations:re_monazite_caustic",
+     "unit_operations:re_monazite_dissolve",
+     "unit_operations:re_purify_filtrate",
+     "unit_operations:re_sulfate_purified",
+     "unit_operations:rock_alumina"
+    ]
+   },
+   "gate": "石膏 / 硼酸 / 磷酸 / 氢氟酸（硫酸线 P1 钥匙）；硫氧化、钼 / 锌 / 贵金属、稀土湿法 / 萃取（P507）与芯片化工前驱体；机床冷却液（车床 / 卧式铣床的冷却液入口）",
+   "pos": {
+    "col": 2,
+    "row": 0
+   }
+  },
+  {
+   "id": "electrolysis",
+   "title": "电解",
+   "sub": "电解池工艺",
+   "desc": "电解池四条产线：氯碱（氯气 + 氢气 + 氢氧化钠溶液）、电解水（氧气 + 氢气）、铜电解精炼（精炼铜 + 残极 + 阳极泥；精炼铜再在熔铸炉精炼为高纯铜锭）、熔盐电解（氧化钕 + 熔盐 → 钕锭）。P1 的纯气、碱、高纯铜与稀土金属全部由此起步。2026-12-28 前期生存 P0：电解水 / 氯碱 2 条已零门禁放行（节点仍解锁精炼铜 / 电解钕 2 条）。",
+   "stage": "P0",
+   "branch": "chem",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "basic_computing"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "unit_operations:graphite_electrode"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:electrolytic_copper",
+     "unit_operations:electrolytic_neodymium"
+    ]
+   },
+   "gate": "纯氧气 / 氢气 / 氯气、氢氧化钠溶液、高纯铜、钕锭",
+   "pos": {
+    "col": 1,
+    "row": 0
+   }
+  },
+  {
+   "id": "arc_smelting",
+   "title": "电弧冶金",
+   "sub": "电弧炉工艺",
+   "desc": "电弧炉的硅热还原与石墨化：石英 ×2 + 煤 → 冶金硅锭（整条硅链的起点）；煤 ×4 → 石墨粉。2026-12-28 前期生存 P0：石墨粉（煤×4）已零门禁放行（节点仍解锁冶金硅锭 1 条）。",
+   "stage": "P0",
+   "branch": "metal",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "basic_computing"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "unit_operations:graphite_electrode"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:fab_arc_silicon"
+    ]
+   },
+   "gate": "冶金硅锭、石墨粉（硅链起点）",
+   "pos": {
+    "col": 1,
+    "row": 1
+   }
+  },
+  {
+   "id": "zone_refiner",
+   "title": "区域熔炼炉",
+   "sub": "区域熔炼 · 高纯多晶硅",
+   "desc": "冶金硅锭在区域熔炼炉里提纯为高纯多晶硅锭（失败返料）。中控台特征料 = 高纯铜锭（熔铸炉电解精炼母线），中心料 = 坩埚。",
+   "stage": "P2",
+   "branch": "metal",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "arc_smelting",
+    "electrolysis",
+    "organic_chemicals",
+    "melting_furnace"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:high_purity_copper_ingot"
+   },
+   "unlock": {
+    "machine": "zone_refiner",
+    "console": "unit_operations:craft_machine_console_zone_refiner",
+    "recipes": [
+     "unit_operations:craft_machine_console_zone_refiner",
+     "unit_operations:fab_zone_purify"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 高纯铜母线（电解精炼）",
+   "pos": {
+    "col": 6,
+    "row": 2
+   }
+  },
+  {
+   "id": "magnetic_press",
+   "title": "磁场取向压机",
+   "sub": "钕铁硼取向成型",
+   "desc": "磁场取向压机（当前 0 条配方，待后续功能）：原「钕铁硼粉 → 钕铁硼生坯（随后烧结为磁体）」已于 2026-12-30 迁回 Create 工作盆压实（create:compacting，magnetic_press_ndfeb），机器方块 / 中控台 / 研究节点保留。稀土 / 贵金属线全程只吃 P0 的化学池 / 电解池（压滤用板框压滤机 filter_press 节点，3×2×3 正式多方块）；中控台走钢灰柜体（高纯锌）。",
+   "stage": "P1",
+   "branch": "metal",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "electrolysis",
+    "chemical_engineering",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:neodymium_metal"
+   },
+   "unlock": {
+    "machine": "magnetic_press",
+    "console": "unit_operations:craft_machine_console_magnetic_press",
+    "recipes": [
+     "unit_operations:craft_machine_console_magnetic_press",
+     "unit_operations:magnetic_press_ndfeb"
+    ]
+   },
+   "gate": "稀土萃取前段 + 电解钕",
+   "pos": {
+    "col": 4,
+    "row": 0
+   }
+  },
+  {
+   "id": "sorting_table",
+   "title": "分选摇床",
+   "sub": "尾矿分选 · 低品位矿",
+   "desc": "石屑进摇床：尾矿 + 12 种低品位矿（各约 0.10% 概率），低品位矿再经鼓风机洗涤富集。中控台特征料 = 高纯铜锭，中心料 = 焊锡锭（2026-12-30 起焊锡由 Create 加热搅拌 ore_solder_alloy 产出；节点仍前置 melting_furnace）。",
+   "stage": "P2",
+   "branch": "chem",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "electrolysis",
+    "organic_chemicals",
+    "melting_furnace"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:solder_ingot"
+   },
+   "unlock": {
+    "machine": "sorting_table",
+    "console": "unit_operations:craft_machine_console_sorting_table",
+    "recipes": [
+     "unit_operations:craft_machine_console_sorting_table",
+     "unit_operations:sort_stone_grit"
+    ]
+   },
+   "gate": "高纯铜 + 焊锡锭",
+   "pos": {
+    "col": 6,
+    "row": 4
+   }
+  },
+  {
+   "id": "wafer_saw",
+   "title": "切片 / 划片机",
+   "sub": "单晶硅锭切片 · 划片",
+   "desc": "钝化晶圆按 10 / 6 / 3 / 1μm 档划成 4 / 6 / 8 / 12 颗裸片（4 条机器配方 fab_dice_*）；原「单晶硅锭 → 硅片 ×8（籽晶副产）」已于 2026-12-30 迁回 Create 动力锯（create:cutting，fab_saw_ingot）。",
+   "stage": "P2",
+   "branch": "fab",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "electrolysis",
+    "organic_chemicals",
+    "melting_furnace"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:high_purity_iron_ingot"
+   },
+   "unlock": {
+    "machine": "wafer_saw",
+    "console": "unit_operations:craft_machine_console_wafer_saw",
+    "recipes": [
+     "unit_operations:craft_machine_console_wafer_saw",
+     "unit_operations:fab_dice_10um",
+     "unit_operations:fab_dice_6um",
+     "unit_operations:fab_dice_3um",
+     "unit_operations:fab_dice_1um",
+     "unit_operations:fab_saw_ingot"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 高纯铁锭（锯架）",
+   "pos": {
+    "col": 6,
+    "row": 5
+   }
+  },
+  {
+   "id": "polisher",
+   "title": "抛光机",
+   "sub": "晶圆 / 基板抛光（CMP）",
+   "desc": "硅片 + 石英粉 + 水 → 抛光硅片；熔融石英 → 抛光基板（掩模线起点）；另有氧化铝 / 氧化铈 / 氧化镧浆料三条替代路线（氧化镧来自稀土反萃）。氧化铝来自铝土 + 氢氧化钠（氯碱副产）。",
+   "stage": "P1",
+   "branch": "chem",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:alumina"
+   },
+   "unlock": {
+    "machine": "polisher",
+    "console": "unit_operations:craft_machine_console_polisher",
+    "recipes": [
+     "unit_operations:craft_machine_console_polisher",
+     "unit_operations:fab_polish_substrate",
+     "unit_operations:fab_polish_wafer",
+     "unit_operations:rock_polish_wafer_alumina",
+     "unit_operations:rock_polish_wafer_ceria",
+     "unit_operations:rock_polish_wafer_lanthana"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 氧化铝（铝土 + NaOH）",
+   "pos": {
+    "col": 4,
+    "row": 4
+   }
+  },
+  {
+   "id": "clean_station",
+   "title": "清洗站",
+   "sub": "晶圆 / 基板清洗",
+   "desc": "抛光硅片 → 洁净硅片、抛光基板 → 清洗后基板；另有氢氟酸清洗工艺（抛光硅片 + 氢氟酸 → 洁净硅片）。硼酸来自化学池硫酸线。",
+   "stage": "P1",
+   "branch": "chem",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "chemical_engineering",
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:boric_acid"
+   },
+   "unlock": {
+    "machine": "clean_station",
+    "console": "unit_operations:craft_machine_console_clean_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_clean_station",
+     "unit_operations:fab_clean_substrate",
+     "unit_operations:fab_clean_wafer",
+     "unit_operations:use_hf_clean"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 硼酸（硫酸线）",
+   "pos": {
+    "col": 4,
+    "row": 1
+   }
+  },
+  {
+   "id": "spin_coater",
+   "title": "涂胶站",
+   "sub": "旋涂光刻胶 / 电子束胶",
+   "desc": "首层涂胶（10μm 起步：氧化硅片 + 光刻胶 → 涂胶晶圆）、6 / 3 / 1μm 多层涂胶（层 1–3），以及掩模基板涂电子束胶。光刻胶 / 电子束胶链吃苯酚–甲醛–氯气（化学池 + 氯碱）。",
+   "stage": "P1",
+   "branch": "fab",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "chemical_engineering",
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:v4_platter"
+   },
+   "unlock": {
+    "machine": "spin_coater",
+    "console": "unit_operations:craft_machine_console_spin_coater",
+    "recipes": [
+     "unit_operations:craft_machine_console_spin_coater",
+     "unit_operations:fab_spin_coat_6um_layer1",
+     "unit_operations:fab_spin_coat_3um_layer1",
+     "unit_operations:fab_spin_coat_3um_layer2",
+     "unit_operations:fab_spin_coat_1um_layer1",
+     "unit_operations:fab_spin_coat_1um_layer2",
+     "unit_operations:fab_spin_coat_1um_layer3",
+     "unit_operations:fab_spin_coat_first",
+     "unit_operations:fab_spin_mask_blank"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 压盘（v4_platter）",
+   "pos": {
+    "col": 4,
+    "row": 2
+   }
+  },
+  {
+   "id": "develop_station",
+   "title": "显影站",
+   "sub": "晶圆 / 掩模显影",
+   "desc": "四档晶圆显影（10 / 6 / 3 / 1μm，吃氢氧化钠溶液）与掩模显影（直写后掩模 → 显影后掩模，档位随件携带）。",
+   "stage": "P1",
+   "branch": "fab",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "spin_coater",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:borosilicate_glass"
+   },
+   "unlock": {
+    "machine": "develop_station",
+    "console": "unit_operations:craft_machine_console_develop_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_develop_station",
+     "unit_operations:fab_develop_10um",
+     "unit_operations:fab_develop_6um",
+     "unit_operations:fab_develop_3um",
+     "unit_operations:fab_develop_1um",
+     "unit_operations:fab_mask_develop"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 硼硅玻璃（耐碱显影槽）",
+   "pos": {
+    "col": 5,
+    "row": 1
+   }
+  },
+  {
+   "id": "inspect_station",
+   "title": "检测站",
+   "sub": "掩模缺陷检测",
+   "desc": "掩模四档缺陷检测：良品率 0.98 / 0.96 / 0.94 / 0.92，失败出坏掩模（可粉碎回收石英粉）。光学镜片用 Create 磨制玫瑰石英。（E2/C-03：v5s_spec_stage 已去 clean_wafer，改铜板。）",
+   "stage": "P1",
+   "branch": "fab",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "develop_station",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "create:polished_rose_quartz"
+   },
+   "unlock": {
+    "machine": "inspect_station",
+    "console": "unit_operations:craft_machine_console_inspect_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_inspect_station",
+     "unit_operations:fab_mask_inspect_10um",
+     "unit_operations:fab_mask_inspect_6um",
+     "unit_operations:fab_mask_inspect_3um",
+     "unit_operations:fab_mask_inspect_1um"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 磨制玫瑰石英（光学镜片）",
+   "pos": {
+    "col": 6,
+    "row": 1
+   }
+  },
+  {
+   "id": "mask_writer",
+   "title": "电子束直写站",
+   "sub": "掩模直写 · 档位上限",
+   "desc": "电子束直写四档掩模（10 / 6 / 3 / 1μm）。芯片插槽里放的芯片档位决定可写上限：空槽 → 10μm；10μm 芯片 → 10 / 6μm；6μm 芯片 → 10 / 6 / 3μm；3μm 或 1μm → 全档。首块 10μm 掩模版仍走纯手搓 4 步，直写机中控台的中心料就是它（手工名与贴膜站量产同名 reticle_10um，按设计保留双路径 C-14）。中控台特征料 = 钨 / 钼（熔铸炉纯氢还原）+ 首块 10μm 掩模版（手搓 4 步）。（E2/C-03：v5s_eb_stage 去 mask_blank，改石英。）",
+   "stage": "P2",
+   "branch": "mask",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "arc_smelting",
+    "electrolysis",
+    "organic_chemicals",
+    "melting_furnace"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:tungsten_ingot"
+   },
+   "unlock": {
+    "machine": "mask_writer",
+    "console": "unit_operations:craft_machine_console_mask_writer",
+    "recipes": [
+     "unit_operations:craft_machine_console_mask_writer",
+     "unit_operations:fab_ebeam_10um",
+     "unit_operations:fab_ebeam_6um",
+     "unit_operations:fab_ebeam_3um",
+     "unit_operations:fab_ebeam_1um"
+    ]
+   },
+   "gate": "钨 / 钼（纯氢还原）+ 首块 10μm 掩模版（手搓 4 步）",
+   "pos": {
+    "col": 6,
+    "row": 3
+   }
+  },
+  {
+   "id": "pellicle_station",
+   "title": "贴膜站",
+   "sub": "掩模贴防护膜",
+   "desc": "检测后掩模 + 防护膜 → 四档掩模版（reticle_10 / 6 / 3 / 1μm），贴膜后回到曝光与直写，闭环。（E2/C-03：v5s_maskstage 去 mask_blank，改石英。）",
+   "stage": "P1",
+   "branch": "mask",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "inspect_station",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:pellicle"
+   },
+   "unlock": {
+    "machine": "pellicle_station",
+    "console": "unit_operations:craft_machine_console_pellicle_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_pellicle_station",
+     "unit_operations:fab_mask_pellicle_10um",
+     "unit_operations:fab_mask_pellicle_6um",
+     "unit_operations:fab_mask_pellicle_3um",
+     "unit_operations:fab_mask_pellicle_1um"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 防护膜",
+   "pos": {
+    "col": 7,
+    "row": 0
+   }
+  },
+  {
+   "id": "die_attacher",
+   "title": "贴片机",
+   "sub": "划片裸片贴装",
+   "desc": "划片后的裸片 + 贴片胶 + 引线框架 → 贴装裸片。中控台走暖瓷柜体，特征料 = 精密构件，中心料 = 热台（v4_hotplate）。",
+   "stage": "P2",
+   "branch": "back",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "wafer_saw",
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:v4_hotplate"
+   },
+   "unlock": {
+    "machine": "die_attacher",
+    "console": "unit_operations:craft_machine_console_die_attacher",
+    "recipes": [
+     "unit_operations:craft_machine_console_die_attacher",
+     "unit_operations:fab_die_attach"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 热台（v4_hotplate）",
+   "pos": {
+    "col": 7,
+    "row": 4
+   }
+  },
+  {
+   "id": "wire_bonder",
+   "title": "键合机",
+   "sub": "金线键合",
+   "desc": "贴装裸片 + 键合丝（金锭动力锯切出，Create 配方不设门禁）→ 键合裸片。",
+   "stage": "P2",
+   "branch": "back",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "die_attacher",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:bond_wire"
+   },
+   "unlock": {
+    "machine": "wire_bonder",
+    "console": "unit_operations:craft_machine_console_wire_bonder",
+    "recipes": [
+     "unit_operations:craft_machine_console_wire_bonder",
+     "unit_operations:fab_wire_bond"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 键合线（bond_wire）",
+   "pos": {
+    "col": 8,
+    "row": 2
+   }
+  },
+  {
+   "id": "package_station",
+   "title": "塑封机",
+   "sub": "环氧塑封（MOLD）",
+   "desc": "键合裸片 + 塑封料 → 塑封芯片。塑封料走苯酚–甲醛–氯碱湿法线；特征料 = 塑封料，中心料 = 压机头 / 上模。",
+   "stage": "P2",
+   "branch": "back",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "wire_bonder",
+    "chemical_engineering",
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:molding_compound"
+   },
+   "unlock": {
+    "machine": "package_station",
+    "console": "unit_operations:craft_machine_console_package_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_package_station",
+     "unit_operations:fab_mold"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 塑封料（酚醛 / 甲醛 / 氯碱线）",
+   "pos": {
+    "col": 9,
+    "row": 0
+   }
+  },
+  {
+   "id": "tester",
+   "title": "测试机",
+   "sub": "成品测试 · 良品率",
+   "desc": "塑封件四档测试（10 / 6 / 3 / 1μm）：良品率 0.98 / 0.95 / 0.90 / 0.85，失败出坏芯片（粉碎回收金粒）；产出 chip_10 / 6 / 3 / 1μm，即档位门里的准入证。（E2/C-03：v5s_wafer_stage 去 clean_wafer / control_pcb，改铜板 + 电子管。）",
+   "stage": "P2",
+   "branch": "back",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "package_station",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "createaddition:gold_wire"
+   },
+   "unlock": {
+    "machine": "tester",
+    "console": "unit_operations:craft_machine_console_tester",
+    "recipes": [
+     "unit_operations:craft_machine_console_tester",
+     "unit_operations:fab_test_10um",
+     "unit_operations:fab_test_6um",
+     "unit_operations:fab_test_3um",
+     "unit_operations:fab_test_1um"
+    ]
+   },
+   "gate": "暖瓷搪瓷 + 金线（高频探针）",
+   "pos": {
+    "col": 10,
+    "row": 0
+   }
+  },
+  {
+   "id": "crystal_puller",
+   "title": "直拉单晶炉",
+   "sub": "直拉单晶 · 籽晶",
+   "desc": "高纯多晶硅锭 + 籽晶 → 单晶硅锭（籽晶副产，失败返高纯多晶硅）。中控台特征料 = 镍基高温合金锭（绞盘 / 提拉机构），中心料 = 首炉高纯多晶硅锭。",
+   "stage": "P2",
+   "branch": "metal",
+   "rank": 4,
+   "root": false,
+   "prereq": [
+    "zone_refiner",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 10,
+    "fe": 12000,
+    "seconds": 90,
+    "item": "unit_operations:purified_silicon_ingot"
+   },
+   "unlock": {
+    "machine": "crystal_puller",
+    "console": "unit_operations:craft_machine_console_crystal_puller",
+    "recipes": [
+     "unit_operations:craft_machine_console_crystal_puller",
+     "unit_operations:fab_crystal_pull",
+     "unit_operations:pull_nd_laser_rod"
+    ]
+   },
+   "gate": "高纯多晶硅（区域熔炼炉）+ 镍基高温合金",
+   "pos": {
+    "col": 7,
+    "row": 2
+   }
+  },
+  {
+   "id": "furnace_station",
+   "title": "高温炉",
+   "sub": "氧化 / 钝化 / 熔融石英",
+   "desc": "洁净硅片 + 氧气 → 氧化硅片；四档钝化（层 1–4，完成一层才能进下一档）（5 条工位配方）；原「石英块 → 熔融石英」已于 2026-12-30 迁回原版高炉烧炼（minecraft:blasting，fab_fused_silica）。",
+   "stage": "P3",
+   "branch": "metal",
+   "rank": 5,
+   "root": false,
+   "prereq": [
+    "crystal_puller",
+    "wafer_saw",
+    "clean_station",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 12,
+    "fe": 16000,
+    "seconds": 120,
+    "item": "unit_operations:clean_wafer"
+   },
+   "unlock": {
+    "machine": "furnace_station",
+    "console": "unit_operations:craft_machine_console_furnace_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_furnace_station",
+     "unit_operations:fab_fused_silica",
+     "unit_operations:fab_oxidize_wafer",
+     "unit_operations:fab_passivate_10um",
+     "unit_operations:fab_passivate_6um",
+     "unit_operations:fab_passivate_3um",
+     "unit_operations:fab_passivate_1um"
+    ]
+   },
+   "gate": "洁净硅片（清洗站）+ 镍基高温合金",
+   "pos": {
+    "col": 8,
+    "row": 1
+   }
+  },
+  {
+   "id": "etch_station",
+   "title": "刻蚀站",
+   "sub": "晶圆 / 掩模刻蚀",
+   "desc": "四档晶圆刻蚀（10 / 6 / 3 / 1μm，吃氢氟酸湿法刻蚀）与掩模刻蚀（显影后掩模，吃氯气）；中心料 = 硅片（切片机）。",
+   "stage": "P3",
+   "branch": "fab",
+   "rank": 5,
+   "root": false,
+   "prereq": [
+    "furnace_station",
+    "develop_station",
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 12,
+    "fe": 16000,
+    "seconds": 120,
+    "item": "unit_operations:silicon_wafer"
+   },
+   "unlock": {
+    "machine": "etch_station",
+    "console": "unit_operations:craft_machine_console_etch_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_etch_station",
+     "unit_operations:fab_etch_10um",
+     "unit_operations:fab_etch_6um",
+     "unit_operations:fab_etch_3um",
+     "unit_operations:fab_etch_1um",
+     "unit_operations:fab_mask_etch",
+     "unit_operations:gas_ar_clean_substrate"
+    ]
+   },
+   "gate": "硅片（切片机）+ 氢氟酸（氟石 + 硫酸）",
+   "pos": {
+    "col": 9,
+    "row": 1
+   }
+  },
+  {
+   "id": "strip_station",
+   "title": "去胶站",
+   "sub": "去胶 · 晶圆检测",
+   "desc": "四档去胶（10 / 6 / 3 / 1μm，吃氧气）与掩模去胶；晶圆检测良品率 0.98 / 0.96 / 0.94 / 0.92，失败出坏片。中心料 = 抛光硅片。",
+   "stage": "P3",
+   "branch": "fab",
+   "rank": 5,
+   "root": false,
+   "prereq": [
+    "etch_station",
+    "polisher",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 12,
+    "fe": 16000,
+    "seconds": 120,
+    "item": "unit_operations:polished_wafer"
+   },
+   "unlock": {
+    "machine": "strip_station",
+    "console": "unit_operations:craft_machine_console_strip_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_strip_station",
+     "unit_operations:fab_mask_strip",
+     "unit_operations:fab_strip_10um",
+     "unit_operations:fab_strip_6um",
+     "unit_operations:fab_strip_3um",
+     "unit_operations:fab_strip_1um",
+     "unit_operations:gas_strip_ozone_10um",
+     "unit_operations:gas_strip_ozone_6um",
+     "unit_operations:gas_strip_ozone_3um",
+     "unit_operations:gas_strip_ozone_1um"
+    ]
+   },
+   "gate": "抛光硅片（抛光机）+ 高纯铜",
+   "pos": {
+    "col": 10,
+    "row": 1
+   }
+  },
+  {
+   "id": "sputter_station",
+   "title": "溅射镀膜站",
+   "sub": "磁控溅射 · 掩膜闭环",
+   "desc": "清洗后基板 + 铬靶 → 镀铬基板；镀铬基板 + 氧化铬靶 → 镀抗反射层基板（AR 基板），再经涂电子束胶成为掩模基板。6μm 起的掩模全部依赖这条掩膜闭环；中心料 = 清洗后基板。",
+   "stage": "P4",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "furnace_station",
+    "clean_station",
+    "polisher",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:cleaned_substrate"
+   },
+   "unlock": {
+    "machine": "sputter_station",
+    "console": "unit_operations:craft_machine_console_sputter_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_sputter_station",
+     "unit_operations:fab_sputter_ar",
+     "unit_operations:fab_sputter_chromium"
+    ]
+   },
+   "gate": "清洗后基板（清洗站）+ 钛（真空腔体）",
+   "pos": {
+    "col": 9,
+    "row": 2
+   }
+  },
+  {
+   "id": "tier_10um",
+   "title": "10μm 制程",
+   "sub": "曝光 + 10μm 芯片",
+   "desc": "10μm 曝光（lithography_exposure_10um）+ 10μm 机器控制模块。首块 10μm 掩模版是唯一纯手搓掩模（4 步：石英块 + 钻石 → 高纯石英 → + 钻石 + 石英粉 → 手工抛光基板 → + 铬锭 + 电子束胶 → 手工镀铬涂胶基板 → + 钻石 + 金块 + 红石 → reticle_10um）。已知简化 / 口径：去胶检测良率 98/96/94/92%、测试 98/95/90/85%，每片裸片 4/6/10/16（F-06：1μm 期望 ≈9.7 芯片/片，约 10μm 3.84 的 2.5×）；裸片数为抽象值（F-07），四层循环为抽象层循环、无独立层间薄膜/掺杂/金属化（F-12），每片每层 1 个光刻胶（F-08），按设计接受。",
+   "stage": "P3",
+   "branch": "mask",
+   "rank": 5,
+   "root": false,
+   "prereq": [
+    "strip_station",
+    "tester",
+    "mask_writer",
+    "inspect_station",
+    "pellicle_station"
+   ],
+   "cost": {
+    "cards": 12,
+    "fe": 16000,
+    "seconds": 120,
+    "item": "unit_operations:reticle_10um"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:fab_craft_machine_control_module_10um",
+     "unit_operations:lithography_exposure_10um"
+    ]
+   },
+   "gate": "首块 10μm 掩模版（手搓 4 步）+ 10μm 完整流片线",
+   "pos": {
+    "col": 11,
+    "row": 0
+   }
+  },
+  {
+   "id": "tier_6um",
+   "title": "6μm 制程",
+   "sub": "曝光 + 6μm 芯片",
+   "desc": "6μm 曝光 + 6μm 机器控制模块。直写机芯片槽需放 10μm 芯片；掩模基板走「熔融石英 → 抛光 → 清洗 → 溅射铬 → 溅射氧化铬 → 涂胶」的掩膜闭环；晶圆二层布线（6μm 涂胶 → 曝光 → 显影 → 刻蚀 → 去胶）。",
+   "stage": "P4",
+   "branch": "mask",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "tier_10um",
+    "sputter_station"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:reticle_6um"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:fab_craft_machine_control_module_6um",
+     "unit_operations:lithography_exposure_6um"
+    ]
+   },
+   "gate": "10μm 芯片（直写机芯片槽）+ 溅射铬 / 氧化铬掩模基板",
+   "pos": {
+    "col": 12,
+    "row": 0
+   }
+  },
+  {
+   "id": "tier_3um",
+   "title": "3μm 制程",
+   "sub": "曝光 + 3μm 芯片",
+   "desc": "3μm 曝光 + 3μm 机器控制模块 + 任务指挥核心（3μm 芯片 + 控制电路板 + 绿宝石块 + 金块）。直写机需 6μm 芯片；三层布线。",
+   "stage": "P4",
+   "branch": "mask",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "tier_6um"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:reticle_3um"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:fab_craft_machine_control_module_3um",
+     "unit_operations:fab_craft_quest_command_core",
+     "unit_operations:lithography_exposure_3um"
+    ]
+   },
+   "gate": "6μm 芯片 + 三层布线",
+   "pos": {
+    "col": 13,
+    "row": 0
+   }
+  },
+  {
+   "id": "tier_1um",
+   "title": "1μm 制程",
+   "sub": "曝光 + 1μm 芯片",
+   "desc": "1μm 曝光 + 1μm 机器控制模块 + 量子控制核心 + 自检与能量护盾控制模块（1μm 芯片 + 基岩合金块）。直写机需 3μm / 1μm 芯片；四层布线 + 氧化铬抗反射层，是整条链的终点。F-06 后 1μm 期望芯片 ≈9.7 / 片（每片 16 裸片 × 0.92⁴ × 0.85），约 10μm 的 2.5×。",
+   "stage": "P4",
+   "branch": "mask",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "tier_3um"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:reticle_1um"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:fab_craft_machine_control_module_1um",
+     "unit_operations:lithography_exposure_1um"
+    ]
+   },
+   "gate": "3μm 芯片 + 四层布线 + 氧化铬抗反射层",
+   "pos": {
+    "col": 14,
+    "row": 0
+   }
+  },
+  {
+   "id": "cryo_air_tower",
+   "title": "深冷空分塔",
+   "sub": "通用分离 · 8 种可分 / 18 种放掉",
+   "desc": "深冷空分塔（通用分离塔）把任意混合气（最多 18 种组分，如大气收集机的空气、电解池的氯碱/电解水混合气、混配器配气）整罐深冷分离：面板「分离控制」18 行列表（滚轮翻看）——8 种可分（N₂/O₂/Ar/CO₂/Cl₂/H₂/CO/SiH₄）单选 1 种「分出」，18 种任一可多选「放掉」直接放空；分出/放掉 = floor(批次×千分比/1000)，余气 = 批次 − 分出 − 放空（mixed_gas 带新成分），纯气进 1 号罐、余气进 2 号罐；200 刻 · 4000 FE · 64 SU，出气罐 2×20000 mB；余气可回塔改目标再分。中控台特征料 = 氧化铝（铝土 + 氢氧化钠），中心料 = 硼硅玻璃。",
+   "stage": "P1",
+   "branch": "gas",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "electrolysis",
+    "chemical_engineering",
+    "atmosphere_collector",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:alumina"
+   },
+   "unlock": {
+    "machine": "cryo_air_tower",
+    "console": "unit_operations:craft_machine_console_cryo_air_tower",
+    "recipes": [
+     "unit_operations:craft_machine_console_cryo_air_tower"
+    ]
+   },
+   "gate": "氧化铝（电解氯碱）+ 硼硅玻璃；暖瓷搪瓷 + 精密构件；电解混合气出氯 / 氢",
+   "pos": {
+    "col": 5,
+    "row": 0
+   }
+  },
+  {
+   "id": "steam_reformer",
+   "title": "蒸汽重整炉",
+   "sub": "水蒸气重整 · 合成气",
+   "desc": "蒸汽重整炉把煤 / 燃气 / 水蒸气重整变换为 CO + H2 合成气（煤气化 / 部分氧化 / 变换 / 产汽 4 条机器配方）；合成气再供甲醇合成、Mond 法高纯铁、H2S / Claus 硫回收与合成氨进料（化学池 4 条）。已知口径：气-气反应 0 SU、气-固反应 32 SU；FE 按刻取整后有 ±2–3% 偏差（G-16，按设计接受）。中控台特征料 = 石墨电极，中心料 = 坩埚。",
+   "stage": "P1",
+   "branch": "gas",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "arc_smelting",
+    "electrolysis",
+    "chemical_engineering",
+    "organic_chemicals",
+    "gas_mixer",
+    "roasting_kiln"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:graphite_electrode"
+   },
+   "unlock": {
+    "machine": "steam_reformer",
+    "console": "unit_operations:craft_machine_console_steam_reformer",
+    "recipes": [
+     "unit_operations:craft_machine_console_steam_reformer",
+     "unit_operations:gas_chem_claus",
+     "unit_operations:gas_chem_co2_methanol",
+     "unit_operations:gas_chem_h2s",
+     "unit_operations:gas_chem_mond_iron",
+     "unit_operations:gas_reform_boil_steam",
+     "unit_operations:gas_reform_coal_gasify",
+     "unit_operations:gas_reform_partial_ox",
+     "unit_operations:gas_reform_wgs_shift"
+    ]
+   },
+   "gate": "石墨电极 + 坩埚（Create 压实）",
+   "pos": {
+    "col": 7,
+    "row": 3
+   }
+  },
+  {
+   "id": "ozone_generator",
+   "title": "臭氧发生器",
+   "sub": "介质阻挡放电 · 臭氧",
+   "desc": "臭氧发生器用高压放电把纯氧 / 空气制成臭氧（1 条机器配方）；臭氧氧化 SO2 → SO3（硫酸线）与臭氧去胶 / 基板清洗（化学池 + 工位配方）。中控台特征料 = 硼硅玻璃，中心料 = 反应槽 / 电解液槽。",
+   "stage": "P1",
+   "branch": "gas",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "electrolysis",
+    "chemical_engineering",
+    "organic_chemicals",
+    "roasting_kiln"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:borosilicate_glass"
+   },
+   "unlock": {
+    "machine": "ozone_generator",
+    "console": "unit_operations:craft_machine_console_ozone_generator",
+    "recipes": [
+     "unit_operations:craft_machine_console_ozone_generator",
+     "unit_operations:gas_chem_ozone_so2",
+     "unit_operations:gas_gen_ozone"
+    ]
+   },
+   "gate": "硼硅玻璃 + 反应槽；纯氧（电解）",
+   "pos": {
+    "col": 5,
+    "row": 2
+   }
+  },
+  {
+   "id": "gas_mixer",
+   "title": "气体混配器",
+   "sub": "多气配比 · 混合气",
+   "desc": "气体混配器按比例混配多路纯气（H2/CO 合成气、CO2/H2 甲醇气、SiO₂ 前驱气、氨合成进料、HCl 1:1 进料共 5 条机器配方；G-17 补 gas_mix_hcl_feed：H2 1000 + Cl2 1000 → 2000 mB 500/500 混合气）；已改管网进气（从 GAS 口接纯气，不再吃气瓶），进气罐 2×4000 mB。已知口径：FE 按刻取整、混配器配方 stress=0（按设计接受，G-16）。中控台特征料 = 气瓶，中心料 = 气体阀门。",
+   "stage": "P1",
+   "branch": "gas",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "electrolysis",
+    "organic_chemicals",
+    "cryo_air_tower"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:gas_bottle"
+   },
+   "unlock": {
+    "machine": "gas_mixer",
+    "console": "unit_operations:craft_machine_console_gas_mixer",
+    "recipes": [
+     "unit_operations:craft_machine_console_gas_mixer",
+     "unit_operations:gas_mix_ammonia_feed",
+     "unit_operations:gas_mix_co2_h2",
+     "unit_operations:gas_mix_hcl_feed",
+     "unit_operations:gas_mix_sio2_precursor",
+     "unit_operations:gas_mix_syngas_h2_co"
+    ]
+   },
+   "gate": "气瓶 + 气体阀门（气体网 P0 件）",
+   "pos": {
+    "col": 6,
+    "row": 0
+   }
+  },
+  {
+   "id": "ammonia_synthesis_tower",
+   "title": "合成氨塔",
+   "sub": "哈伯法 · 氨 + 硝酸",
+   "desc": "合成氨塔把氮气 + 氢气压合成氨（1 条机器配方）；氨再经氧化 → NO → NO2 → 硝酸 → 硝酸氧化硅片（化学池 4 条）。已知口径：FE 按刻取整、应力 0 SU（G-16）；硝酸氧化硅片需洁净硅片（clean_station）；中控台需熔铸炉的高纯铁 / 镍基高温合金。中控台特征料 = 镍基高温合金锭，中心料 = 高纯铁锭。",
+   "stage": "P2",
+   "branch": "gas",
+   "rank": 4,
+   "root": false,
+   "prereq": [
+    "arc_smelting",
+    "electrolysis",
+    "steam_reformer",
+    "cryo_air_tower",
+    "organic_chemicals",
+    "clean_station",
+    "melting_furnace"
+   ],
+   "cost": {
+    "cards": 10,
+    "fe": 12000,
+    "seconds": 90,
+    "item": "unit_operations:nickel_superalloy_ingot"
+   },
+   "unlock": {
+    "machine": "ammonia_synthesis_tower",
+    "console": "unit_operations:craft_machine_console_ammonia_synthesis_tower",
+    "recipes": [
+     "unit_operations:craft_machine_console_ammonia_synthesis_tower",
+     "unit_operations:gas_chem_nh3_oxidation",
+     "unit_operations:gas_chem_nitric_acid",
+     "unit_operations:gas_chem_nitric_oxidize",
+     "unit_operations:gas_chem_no_oxidation",
+     "unit_operations:gas_syn_ammonia"
+    ]
+   },
+   "gate": "镍基高温合金（钨 / 铬 / 镍）+ 高纯铁（电解 / Mond）",
+   "pos": {
+    "col": 8,
+    "row": 0
+   }
+  },
+  {
+   "id": "cvd_furnace",
+   "title": "气相沉积炉",
+   "sub": "硅烷 / 氯硅烷 · 多晶硅与 SiO₂ 薄膜",
+   "desc": "气相沉积炉（CVD）：SiHCl3 / SiH4 沉积多晶硅（西门子法，2 条）与 SiH4 / 氧气沉积 SiO2 薄膜（1 条）；HCl 与氯硅烷在化学池循环回收（3 条）。四档钝化走高温炉炉管（fab_passivate_*）。已知简化：SiHCl3 + 3H2 → SiH4 + 3HCl 是歧化 + SiCl4 氢化的净式（G-15），不单列 SiCl4 中间体。中控台特征料 = 石墨电极，中心料 = 高纯多晶硅锭（区域熔炼炉）。",
+   "stage": "P2",
+   "branch": "gas",
+   "rank": 4,
+   "root": false,
+   "prereq": [
+    "zone_refiner",
+    "organic_chemicals",
+    "clean_station",
+    "gas_mixer"
+   ],
+   "cost": {
+    "cards": 10,
+    "fe": 12000,
+    "seconds": 90,
+    "item": "unit_operations:purified_silicon_ingot"
+   },
+   "unlock": {
+    "machine": "cvd_furnace",
+    "console": "unit_operations:craft_machine_console_cvd_furnace",
+    "recipes": [
+     "unit_operations:craft_machine_console_cvd_furnace",
+     "unit_operations:gas_chem_hcl",
+     "unit_operations:gas_chem_sih4",
+     "unit_operations:gas_chem_sihcl3",
+     "unit_operations:gas_cvd_siemens_polysilicon",
+     "unit_operations:gas_cvd_silane_polysilicon",
+     "unit_operations:gas_cvd_sio2_film"
+    ]
+   },
+   "gate": "石墨电极 + 高纯多晶硅（区域熔炼炉）+ 氯硅烷 / 硅烷",
+   "pos": {
+    "col": 7,
+    "row": 1
+   }
+  },
+  {
+   "id": "atmosphere_collector",
+   "title": "大气收集机",
+   "sub": "大气取气 · 空气混合气",
+   "desc": "大气收集机从环境大气无输入取气，经进气百叶、滤芯除尘与离心风机压缩，产出 4000 mB 空气配比混合气（N₂ 780 / O₂ 210 / Ar 9 / CO₂ 1‰，1 条机器配方）；只吃 FE 与旋转应力。中控台特征料 = 螺旋桨，中心料 = 铁板。",
+   "stage": "P1",
+   "branch": "gas",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "basic_computing",
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "create:propeller"
+   },
+   "unlock": {
+    "machine": "atmosphere_collector",
+    "console": "unit_operations:craft_machine_console_atmosphere_collector",
+    "recipes": [
+     "unit_operations:craft_machine_console_atmosphere_collector",
+     "unit_operations:gas_air_collect"
+    ]
+   },
+   "gate": "螺旋桨（风机驱动）+ 铁板（机壳）",
+   "pos": {
+    "col": 4,
+    "row": 3
+   }
+  },
+  {
+   "id": "bottling_station",
+   "title": "灌装台",
+   "sub": "空瓶 ↔ 满瓶 · 便携气瓶",
+   "desc": "灌装台（5×4×3）把气体灌进便携气瓶（18 种纯气 + 任意配比混合气，19 条灌装配方），或把满瓶放回空瓶并将气体排回管网（19 条放气配方，共 38 条机器配方）：灌装 40 刻 · 400 FE · 16 SU，放气 20 刻 · 200 FE · 8 SU；混合气成分原样继承。中控台特征料 = 气瓶，中心料 = 铁板。",
+   "stage": "P1",
+   "branch": "gas",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "basic_computing",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "unit_operations:gas_bottle"
+   },
+   "unlock": {
+    "machine": "bottling_station",
+    "console": "unit_operations:craft_machine_console_bottling_station",
+    "recipes": [
+     "unit_operations:craft_machine_console_bottling_station",
+     "unit_operations:gas_bottle_drain_ammonia",
+     "unit_operations:gas_bottle_drain_argon",
+     "unit_operations:gas_bottle_drain_carbon_dioxide",
+     "unit_operations:gas_bottle_drain_carbon_monoxide",
+     "unit_operations:gas_bottle_drain_chlorine",
+     "unit_operations:gas_bottle_drain_hydrogen",
+     "unit_operations:gas_bottle_drain_hydrogen_chloride",
+     "unit_operations:gas_bottle_drain_hydrogen_sulfide",
+     "unit_operations:gas_bottle_drain_mixed_gas",
+     "unit_operations:gas_bottle_drain_nitric_oxide",
+     "unit_operations:gas_bottle_drain_nitrogen",
+     "unit_operations:gas_bottle_drain_nitrogen_dioxide",
+     "unit_operations:gas_bottle_drain_oxygen",
+     "unit_operations:gas_bottle_drain_ozone",
+     "unit_operations:gas_bottle_drain_silane",
+     "unit_operations:gas_bottle_drain_steam",
+     "unit_operations:gas_bottle_drain_sulfur_dioxide",
+     "unit_operations:gas_bottle_drain_sulfur_trioxide",
+     "unit_operations:gas_bottle_drain_trichlorosilane",
+     "unit_operations:gas_bottle_fill_ammonia",
+     "unit_operations:gas_bottle_fill_argon",
+     "unit_operations:gas_bottle_fill_carbon_dioxide",
+     "unit_operations:gas_bottle_fill_carbon_monoxide",
+     "unit_operations:gas_bottle_fill_chlorine",
+     "unit_operations:gas_bottle_fill_hydrogen",
+     "unit_operations:gas_bottle_fill_hydrogen_chloride",
+     "unit_operations:gas_bottle_fill_hydrogen_sulfide",
+     "unit_operations:gas_bottle_fill_mixed_gas",
+     "unit_operations:gas_bottle_fill_nitric_oxide",
+     "unit_operations:gas_bottle_fill_nitrogen",
+     "unit_operations:gas_bottle_fill_nitrogen_dioxide",
+     "unit_operations:gas_bottle_fill_oxygen",
+     "unit_operations:gas_bottle_fill_ozone",
+     "unit_operations:gas_bottle_fill_silane",
+     "unit_operations:gas_bottle_fill_steam",
+     "unit_operations:gas_bottle_fill_sulfur_dioxide",
+     "unit_operations:gas_bottle_fill_sulfur_trioxide",
+     "unit_operations:gas_bottle_fill_trichlorosilane"
+    ]
+   },
+   "gate": "空瓶 + 气瓶（便携转运）",
+   "pos": {
+    "col": 4,
+    "row": 5
+   }
+  },
+  {
+   "id": "leaching_vat",
+   "title": "选矿浸出槽",
+   "sub": "碎矿浸出 · 精矿精制",
+   "desc": "选矿浸出槽（8×3×3）把粉碎矿按矿种分 4 类药方浸出成精矿（12 条机器配方：硫化矿 / 磷灰石 / 萤石 → 硫酸 500 + 水 500；钛铁矿 / 锰 → 硫酸 1000 + 水 500；镍 / 黑钨 → 氢氧化钠溶液 500 + 水 500；锡石 / 硼砂 → 水 1000 重选水洗不加热；100 刻 · 3000 FE · 24 SU；水洗无热、其余加热）。中控台特征料 = 碎黄铁矿（粉碎产物），中心料 = 方解石。O-11：不再统一水 + 方解石，改按硫化矿 / 氧化矿 / 碱浸 / 重选 4 类分药方。2026-12-28 前期生存 P0：浸出槽中控台前移进 P0、水浸锡石 / 硼砂 2 条零门禁放行；节点解锁剩余 10 条酸 / 碱浸（P0 起步节点）。",
+   "stage": "P0",
+   "branch": "metal",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "basic_computing"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "unit_operations:crushed_pyrite"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:refine_apatite",
+     "unit_operations:refine_cobalt",
+     "unit_operations:refine_fluorite",
+     "unit_operations:refine_galena",
+     "unit_operations:refine_ilmenite",
+     "unit_operations:refine_manganese",
+     "unit_operations:refine_molybdenite",
+     "unit_operations:refine_nickel",
+     "unit_operations:refine_pyrite",
+     "unit_operations:refine_wolframite"
+    ]
+   },
+   "gate": "碎矿 + 方解石 + 水（串联浸出槽）",
+   "pos": {
+    "col": 1,
+    "row": 2
+   }
+  },
+  {
+   "id": "roasting_kiln",
+   "title": "焙烧回转窑",
+   "sub": "氧化焙烧 · 精矿煅烧",
+   "desc": "焙烧回转窑（8×4×3）在倾斜回转筒里把精矿氧化焙烧 / 煅烧成可冶炼物料（9 条机器配方：refined_smelt_{pyrite→硫磺粉×2, ilmenite→二氧化钛×2, molybdenite→钼精矿×2, wolframite→钨精矿×2}；原矿 + 煤焙烧出硫磺粉 / 二氧化钛 + 1 铁粒；钨精矿 + 氢氧化钠溶液 500 mB → 三氧化钨；二氧化钛 + 煤 → 海绵钛；氟碳铈矿粗矿 → 焙烧氟碳铈矿（稀土前端氧化焙烧，120 刻 · 4800 FE · 32 SU · 高温））。已知简化：海绵钛用 TiO₂ + 煤碳热还原（O-02，非克劳尔 TiCl₄ / Mg 循环）；钨精矿 + NaOH 一步出 WO₃（O-12，跳过 Na₂WO₄ 浸出 / 酸沉 / 煅烧）；黄铁矿主线铁全丢、焙烧旁路只 1 铁粒（O-13，0.5× 捷径）。中控台特征料 = 精制黄铁矿，中心料 = 耐火黏土。",
+   "stage": "P1",
+   "branch": "metal",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "leaching_vat",
+    "arc_smelting",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:refined_pyrite"
+   },
+   "unlock": {
+    "machine": "roasting_kiln",
+    "console": "unit_operations:craft_machine_console_roasting_kiln",
+    "recipes": [
+     "unit_operations:craft_machine_console_roasting_kiln",
+     "unit_operations:metal_titanium_sponge",
+     "unit_operations:metal_tungsten_oxide",
+     "unit_operations:ore_ilmenite_roast",
+     "unit_operations:ore_pyrite_roast",
+     "unit_operations:re_bastnasite_roast",
+     "unit_operations:refined_smelt_ilmenite",
+     "unit_operations:refined_smelt_molybdenite",
+     "unit_operations:refined_smelt_pyrite",
+     "unit_operations:refined_smelt_wolframite"
+    ]
+   },
+   "gate": "精制矿（浸出槽）+ 耐火黏土",
+   "pos": {
+    "col": 4,
+    "row": 8
+   }
+  },
+  {
+   "id": "melting_furnace",
+   "title": "熔铸炉",
+   "sub": "感应熔炼 · 倾动浇铸",
+   "desc": "熔铸炉（7×3×4）以感应坩埚熔化粉料并倾动浇铸成锭（9 条机器配方：精炼铜×2→高纯铜锭、海绵铁×2→高纯铁锭、氧化锌 + 煤→高纯锌锭；5 条精矿 + 煤还原熔炼 refined_smelt_{cassiterite→锡锭×2、cobalt→钴锭×2、galena→铅锭×2、manganese→锰锭×2、nickel→镍锭×2} 各副产 1 渣；钕铁硼合金 = 2 钕 + 14 铁 + 1 硼砂→合金 ×1；120 刻 · 7200 FE · 48 SU · 高温）。2026-12-30 配方审计：焊锡 = 锡锭 + 铅锭→焊锡锭 ×2 迁回 Create 加热搅拌（create:mixing · ore_solder_alloy）；钼锭（真空烧结炉 sinter_molybdenum）与钨锭（真空电弧炉 metal_tungsten_ingot_vacuum）不再在本炉双写。已知简化：NdFeB 用硼砂作硼源（O-04，无 FeB / 单质硼）；焊料 Sn/Pb 1:1 为 Sn36Pb64 近似（O-08）。中控台特征料 = 钨精矿，中心料 = 坩埚。",
+   "stage": "P2",
+   "branch": "metal",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "roasting_kiln",
+    "arc_smelting",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:tungsten_concentrate"
+   },
+   "unlock": {
+    "machine": "melting_furnace",
+    "console": "unit_operations:craft_machine_console_melting_furnace",
+    "recipes": [
+     "unit_operations:craft_machine_console_melting_furnace",
+     "unit_operations:ndfeb_alloy",
+     "unit_operations:ore_solder_alloy",
+     "unit_operations:purify_copper_ingot",
+     "unit_operations:purify_iron_ingot",
+     "unit_operations:purify_zinc_ingot",
+     "unit_operations:refined_smelt_cassiterite",
+     "unit_operations:refined_smelt_cobalt",
+     "unit_operations:refined_smelt_galena",
+     "unit_operations:refined_smelt_manganese",
+     "unit_operations:refined_smelt_nickel"
+    ]
+   },
+   "gate": "钨精矿（焙烧窑）+ 坩埚",
+   "pos": {
+    "col": 5,
+    "row": 3
+   }
+  },
+  {
+   "id": "vacuum_arc_furnace",
+   "title": "真空电弧炉",
+   "sub": "真空自耗电弧 · 钛锭",
+   "desc": "真空电弧炉（5×5×4）在封闭真空炉壳内用竖直自耗电极 + 水冷铜坩埚熔炼活性金属（3 条机器配方：海绵钛×2 → 钛锭（200 刻 · 24000 FE · 64 SU · 高温）；镍基高温合金 VAR 重熔（2 镍 + 铬 + 铁 + 钨 → 镍基高温合金锭×2）；钨粉×2 → 钨锭（真空电弧，160 刻 · 19200 FE · 64 SU）；GAS 口接氩气保护）。已知简化：上游海绵钛仍是 TiO₂ + 煤碳热还原（O-02），真空电弧炉只承担下游熔炼。中控台特征料 = 海绵钛，中心料 = 石墨电极。",
+   "stage": "P3",
+   "branch": "metal",
+   "rank": 4,
+   "root": false,
+   "prereq": [
+    "melting_furnace",
+    "electrolysis",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 10,
+    "fe": 12000,
+    "seconds": 90,
+    "item": "unit_operations:titanium_sponge"
+   },
+   "unlock": {
+    "machine": "vacuum_arc_furnace",
+    "console": "unit_operations:craft_machine_console_vacuum_arc_furnace",
+    "recipes": [
+     "unit_operations:craft_machine_console_vacuum_arc_furnace",
+     "unit_operations:metal_iridium_reduce",
+     "unit_operations:metal_superalloy_ingot",
+     "unit_operations:metal_titanium_ingot",
+     "unit_operations:metal_tungsten_ingot_vacuum"
+    ]
+   },
+   "gate": "海绵钛（焙烧窑）+ 石墨电极",
+   "pos": {
+    "col": 6,
+    "row": 6
+   }
+  },
+  {
+   "id": "sintering_furnace",
+   "title": "真空烧结炉",
+   "sub": "真空 / 保护气氛烧结 · 钕铁硼",
+   "desc": "真空烧结炉（7×3×4）在砖砌厚壳炉箱里用石墨加热炉膛烧结（14 条机器配方：钕铁硼生坯 → 烧结钕铁硼磁体；钼粉×2 → 钼锭（粉末冶金烧结）；石墨粉×2 + 耐火黏土 → 石墨电极；另含硬质相 / 复合压坯 / 电池正极 / 特种钢等烧结配方；GAS 口接氩气 / 氢气）。2026-12-30 配方审计：钕铁硼合金 → 钕铁硼粉 迁回 Create 磨石（create:milling · ndfeb_powder，200 刻）。已知简化：NdFeB 用硼砂作硼源（O-04，未上 FeB / 单质硼）；真空 / 气氛烧结为近似。中控台特征料 = 钕铁硼合金，中心料 = 石墨电极。",
+   "stage": "P2",
+   "branch": "metal",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "magnetic_press",
+    "melting_furnace",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:ndfeb_alloy"
+   },
+   "unlock": {
+    "machine": "sintering_furnace",
+    "console": "unit_operations:craft_machine_console_sintering_furnace",
+    "recipes": [
+     "unit_operations:craft_machine_console_sintering_furnace",
+     "unit_operations:ndfeb_powder",
+     "unit_operations:ndfeb_sinter",
+     "unit_operations:sinter_graphite_electrode",
+     "unit_operations:sinter_hard_phase_blend",
+     "unit_operations:sinter_molybdenum",
+     "unit_operations:sinter_tungsten_carbide"
+    ]
+   },
+   "gate": "钕铁硼合金 + 石墨电极（取向压机之后）",
+   "pos": {
+    "col": 6,
+    "row": 7
+   }
+  },
+  {
+   "id": "lathe",
+   "title": "车床",
+   "sub": "车削回转体 · 主轴 / 丝杠",
+   "desc": "车床（7×3×3，P1）把铁锭车成回转体机件（3 条机器配方：铁锭×2 → 主轴单元；铁锭 + 安山合金 → 滚珠丝杠；铁锭 → 主轴坯 ×2；80–100 刻 · 2400–3000 FE · 32 SU）。三前置 = 应力 + FE + 冷却液：冷却液/水从背面 FLUID_IN 口进（250 mB/批；水 8 倍耗量），刀头槽放车刀（冷却液 1000 次 / 水 50 次），缺液或缺刀头停机且保留进度。中控台特征料 = 传动轴，结构件核心料 = 铁板 / 安山合金；主轴单元是卧式铣床中控台的中心料、滚珠丝杠是铣床工作台原料。",
+   "stage": "P1",
+   "branch": "metal",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "basic_computing",
+    "chemical_engineering"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "create:shaft"
+   },
+   "unlock": {
+    "machine": "lathe",
+    "console": "unit_operations:craft_machine_console_lathe",
+    "recipes": [
+     "unit_operations:craft_machine_console_lathe",
+     "unit_operations:craft_turning_tool",
+     "unit_operations:lathe_ball_screw",
+     "unit_operations:lathe_spindle_blank",
+     "unit_operations:lathe_spindle_unit"
+    ]
+   },
+   "gate": "铁锭 + 安山合金（Create 普及件）+ 化学工程冷却液 + 车刀",
+   "pos": {
+    "col": 3,
+    "row": 0
+   }
+  },
+  {
+   "id": "machine_tool",
+   "title": "卧式铣床",
+   "sub": "铣削平面 / 槽 · 机件加工",
+   "desc": "卧式铣床（5×4×4，P2）用立柱 + 前伸横梁吊住卧式主轴头，圆盘铣刀在 5 格连纹 T 型槽工作台上铣削（4 条机器配方：铁板×2 → 床身；铁板×2 + 安山合金 → 立柱；铁板×2 + 滚珠丝杠 → 工作台；主轴单元 + 铁板×2 → 主轴箱；各 120 刻 · 4800 FE · 48 SU）。三前置 = 应力 + FE + 冷却液：冷却液/水从背面 FLUID_IN 口进（500 mB/批；水 8 倍耗量），刀头槽放铣刀（冷却液 1000 次 / 水 50 次），缺液或缺刀头停机且保留进度。中控台特征料 = 主轴单元（车床产物），中心料 = 工作台。",
+   "stage": "P2",
+   "branch": "metal",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "lathe",
+    "arc_smelting"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:spindle_unit"
+   },
+   "unlock": {
+    "machine": "machine_tool",
+    "console": "unit_operations:craft_machine_console_machine_tool",
+    "recipes": [
+     "unit_operations:craft_machine_console_machine_tool",
+     "unit_operations:craft_milling_cutter",
+     "unit_operations:mill_machine_bed",
+     "unit_operations:mill_machine_column",
+     "unit_operations:mill_spindle_headstock",
+     "unit_operations:mill_work_table"
+    ]
+   },
+   "gate": "主轴单元（车床）+ 铁板 + 滚珠丝杠 + 冷却液 + 铣刀",
+   "pos": {
+    "col": 4,
+    "row": 6
+   }
+  },
+  {
+   "id": "organic_chemicals",
+   "title": "有机化工",
+   "sub": "煤沥青 · 碳纤维 · 酚醛层压板 · 控制电路板",
+   "desc": "把煤焦油 → 煤沥青 → 沥青纤维 → 预氧化 → 碳纤维 → 预浸料 → 固化 → 酚醛层压板 → 覆铜板 → 蚀刻裸板 → control_pcb 整条链接上：化学池 6 条（含碳纤维；碳-碳复合材料旁路改真空烧结炉高温炭化，不用于 PCB 链）+ 真空烧结炉 1 条 + Create 压实 4 条（固化 / 层压 / 覆铜 / 石英谐振器）+ Create 机械合成 1 条总装；0 新机器 / 0 新流体 / 0 新方块。吃 control_pcb 的 32 个中控台节点以此为前置；沥青纺丝需转轴 ≥32 RPM（16 SU）。",
+   "stage": "P1",
+   "branch": "chem",
+   "rank": 1,
+   "root": false,
+   "prereq": [
+    "chemical_engineering",
+    "electrolysis"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 4000,
+    "seconds": 45,
+    "item": "unit_operations:novolak_resin"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:fab_chem_carbon_carbon",
+     "unit_operations:fab_chem_coal_tar_pitch",
+     "unit_operations:fab_chem_fiber_carbonize",
+     "unit_operations:fab_chem_fiber_stabilize",
+     "unit_operations:fab_chem_pcb_etch",
+     "unit_operations:fab_chem_pitch_fiber",
+     "unit_operations:fab_chem_prepreg",
+     "unit_operations:fab_craft_control_pcb",
+     "unit_operations:fab_press_copper_clad_laminate",
+     "unit_operations:fab_press_cure_prepreg",
+     "unit_operations:fab_press_phenolic_laminate",
+     "unit_operations:fab_press_quartz_resonator"
+    ]
+   },
+   "gate": "酚醛树脂 + 氯碱 + 化学池（煤焦油 → 碳纤维 → 酚醛层压板 → 覆铜板 → 蚀刻 → control_pcb）",
+   "pos": {
+    "col": 3,
+    "row": 1
+   }
+  },
+  {
+   "id": "super_solid_aggregation",
+   "title": "超固态物质聚合场",
+   "sub": "人工基岩 · 凝相骨架聚合",
+   "desc": "超固态物质聚合场（9×9×9）：烧结坯×2 + 液态下界合金 1000 mB + 氩气 1000 mB → 人工基岩×2（600 刻 · 240,000 FE · 128 SU · 高温）。本节点含 8 条加码包前置配方：碳化硅（石英块 + 石墨粉 → 碳化硅 → Create 粉碎 晶须）、特种钢（高纯铁 + 铬 + 钨粉 + 石墨粉 → 特种钢锭 → Create 粉碎 粘结相粉 / 真空烧结 特种钢坯）、复合配料（Create 搅拌）→ 硬质相复合粉（真空烧结）→ 复合压坯（磁压机）→ 烧结坯（真空烧结）。",
+   "stage": "P4",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "tier_1um",
+    "zone_refiner",
+    "melting_furnace",
+    "sintering_furnace",
+    "vacuum_arc_furnace",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:tungsten_carbide"
+   },
+   "unlock": {
+    "machine": "aggregation_field",
+    "console": "unit_operations:craft_machine_console_aggregation_field",
+    "recipes": [
+     "unit_operations:craft_machine_console_aggregation_field",
+     "unit_operations:aggregate_artificial_bedrock",
+     "unit_operations:arc_silicon_carbide",
+     "unit_operations:arc_special_steel",
+     "unit_operations:mill_sic_whisker",
+     "unit_operations:mill_special_steel_binder",
+     "unit_operations:mix_composite_feed",
+     "unit_operations:press_compact",
+     "unit_operations:sinter_composite_billet",
+     "unit_operations:sinter_special_steel"
+    ]
+   },
+   "gate": "烧结坯（复合配料：碳化钨 + 碳-碳 + 碳化硅晶须 + 特种钢粘结相粉 + 铱 + 稀土晶粒细化剂 → 搅拌 → 硬质相复合粉 → 压坯 → 真空烧结）+ 液态下界合金 + 氩气",
+   "pos": {
+    "col": 15,
+    "row": 1
+   }
+  },
+  {
+   "id": "molecular_reassembly",
+   "title": "分子重组仪",
+   "sub": "人工下界之星 · 点石成金 · 铱兜底",
+   "desc": "分子重组仪（9×9×7）：掺钕激光玻璃棒×1 + 钨锭×2 + 氢 2000 + 氩 1000 → 人工下界之星×1（600 刻 · 480,000 FE · 128 SU · 高温）；另有点石成金（深板岩×32 + 虚空星馏分 100 + 虚空息馏分 100 → 金锭）与铱兜底（80 万 FE）。",
+   "stage": "P4",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "tier_1um",
+    "crystal_puller",
+    "zone_refiner",
+    "melting_furnace",
+    "chemical_engineering",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:neodymium_oxide"
+   },
+   "unlock": {
+    "machine": "molecular_reassembler",
+    "console": "unit_operations:craft_machine_console_molecular_reassembler",
+    "recipes": [
+     "unit_operations:craft_machine_console_molecular_reassembler",
+     "unit_operations:reassemble_gold",
+     "unit_operations:reassemble_iridium",
+     "unit_operations:synthesize_artificial_star"
+    ]
+   },
+   "gate": "掺钕激光玻璃棒（直拉单晶炉：氧化钕 + 熔融石英）+ 钨锭 + 氢 / 氩",
+   "pos": {
+    "col": 15,
+    "row": 0
+   }
+  },
+  {
+   "id": "void_distillation",
+   "title": "虚空蒸馏塔",
+   "sub": "虚空相分馏 · 星馏分 / 息馏分 / 釜残",
+   "desc": "虚空蒸馏塔（7×7×13）：人工下界之星 → 虚空星馏分 2000 mB + 釜残 250 mB（高温段）；仿生龙息 2000 mB → 虚空息馏分 1000 mB + 釜残 1000 mB（加热段）；原版下界之星 / 龙息瓶只作 1/4 应急。另配化学池配方 仿生龙息配制 + 釜残回炼。",
+   "stage": "P4",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "tier_1um",
+    "molecular_reassembly",
+    "chemical_engineering",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:rare_earth_phosphor"
+   },
+   "unlock": {
+    "machine": "void_distillation_tower",
+    "console": "unit_operations:craft_machine_console_void_distillation_tower",
+    "recipes": [
+     "unit_operations:craft_machine_console_void_distillation_tower",
+     "unit_operations:distill_bionic_breath",
+     "unit_operations:distill_vanilla_breath_emergency",
+     "unit_operations:distill_vanilla_star_emergency",
+     "unit_operations:distill_void_star",
+     "unit_operations:make_bionic_dragon_breath",
+     "unit_operations:reflux_void_residue"
+    ]
+   },
+   "gate": "人工下界之星（分子重组仪）+ 仿生龙息（稀土荧光粉 + 萤石粉 + 硫粉 + 蒸汽，化学池）",
+   "pos": {
+    "col": 16,
+    "row": 0
+   }
+  },
+  {
+   "id": "bedrock_foundry",
+   "title": "基岩合金熔铸炉",
+   "sub": "液态下界合金 · 基岩合金浸渍熔铸",
+   "desc": "基岩合金熔铸炉（13×5×6）：熔 远古残骸 / 下界合金碎片 / 下界合金锭 → 液态下界合金（1000 / 1000 / 5000 mB）；浸渍熔铸 人工基岩×2 + 人工下界之星×1 + 虚空星馏分 1000 mB + 虚空息馏分 1000 mB → 基岩合金锭×2（600 刻 · 300,000 FE · 128 SU · 高温）。取代占位 fab_chem_bedrock_alloy。",
+   "stage": "P4",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "super_solid_aggregation",
+    "void_distillation",
+    "melting_furnace",
+    "vacuum_arc_furnace"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:hard_phase_blend"
+   },
+   "unlock": {
+    "machine": "bedrock_foundry",
+    "console": "unit_operations:craft_machine_console_bedrock_foundry",
+    "recipes": [
+     "unit_operations:craft_machine_console_bedrock_foundry",
+     "unit_operations:cast_bedrock_alloy",
+     "unit_operations:melt_liquid_netherite_debris",
+     "unit_operations:melt_liquid_netherite_ingot",
+     "unit_operations:melt_liquid_netherite_scrap"
+    ]
+   },
+   "gate": "人工基岩（超固态聚合场）+ 人工下界之星（分子重组仪）+ 虚空星馏分 / 虚空息馏分（虚空蒸馏塔）",
+   "pos": {
+    "col": 17,
+    "row": 1
+   }
+  },
+  {
+   "id": "spatial_compressor",
+   "title": "空间压缩工厂",
+   "sub": "9 → 1 空间压块 · 物流奇观",
+   "desc": "空间压缩工厂（11×9×7）：9 基岩合金锭 + 虚空息馏分 100 mB → 基岩合金块（100 刻 · 36,000 FE），反向解压；金 / 铁块 9↔1。基岩合金块唯一来源（删 3×3 手搓）。",
+   "stage": "P4",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "bedrock_foundry",
+    "void_distillation"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:bedrock_alloy_ingot"
+   },
+   "unlock": {
+    "machine": "spatial_compressor",
+    "console": "unit_operations:craft_machine_console_spatial_compressor",
+    "recipes": [
+     "unit_operations:craft_machine_console_spatial_compressor",
+     "unit_operations:spatial_compress_bedrock_alloy_block",
+     "unit_operations:spatial_compress_gold_block",
+     "unit_operations:spatial_compress_iron_block",
+     "unit_operations:spatial_decompress_bedrock_alloy_block",
+     "unit_operations:spatial_decompress_gold_block",
+     "unit_operations:spatial_decompress_iron_block"
+    ]
+   },
+   "gate": "基岩合金锭（熔铸炉）+ 虚空息馏分（虚空蒸馏塔）",
+   "pos": {
+    "col": 18,
+    "row": 0
+   }
+  },
+  {
+   "id": "bedrock_forge",
+   "title": "基岩合金锻造台",
+   "sub": "终局装备 · 9 件锻造",
+   "desc": "基岩合金锻造台（9×7×6）：锻造 9 件装备（4 甲 5 工具；头盔+碳化钨 / 胸甲+铱 / 护腿+碳-碳 / 靴子+人工基岩，能力←原料），每件追加特种钢件（护甲×2 / 工具×1；车床：特种钢坯 + 冷却液 250 mB）；原版工作台搓的 quantum_control_core / self_check_shield_module / bedrock_gold_composite 改归本节点。",
+   "stage": "P4",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "bedrock_foundry",
+    "spatial_compressor"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:bedrock_alloy_ingot"
+   },
+   "unlock": {
+    "machine": "bedrock_forge",
+    "console": "unit_operations:craft_machine_console_bedrock_forge",
+    "recipes": [
+     "unit_operations:craft_machine_console_bedrock_forge",
+     "unit_operations:bedrock_gold_composite",
+     "unit_operations:fab_craft_quantum_control_core",
+     "unit_operations:fab_craft_self_check_shield_module",
+     "unit_operations:forge_bedrock_axe",
+     "unit_operations:forge_bedrock_boots",
+     "unit_operations:forge_bedrock_chestplate",
+     "unit_operations:forge_bedrock_helmet",
+     "unit_operations:forge_bedrock_hoe",
+     "unit_operations:forge_bedrock_leggings",
+     "unit_operations:forge_bedrock_pickaxe",
+     "unit_operations:forge_bedrock_shovel",
+     "unit_operations:forge_bedrock_sword",
+     "unit_operations:lathe_special_steel_part"
+    ]
+   },
+   "gate": "基岩合金锭（熔铸炉）+ 基岩合金块（空间压缩工厂）+ 特种钢件（车床）+ 1μm 芯片 / 控制电路板（tier_1um）",
+   "pos": {
+    "col": 19,
+    "row": 0
+   }
+  },
+  {
+   "id": "filter_press",
+   "title": "板框压滤机",
+   "sub": "板框压滤 · 稀土浸出液固液分离",
+   "desc": "板框压滤机（3×2×3）把稀土浸出液固液分离成滤液与滤饼：1000 mB 稀土浸出液 + 滤布 ×1 → 800 mB 稀土滤液 + 滤饼 ×1（160 刻 · 4800 FE · 32 SU · 常温不加热）。控制器 (1,0,2) 朝南；物品进 (0,0,2) 朝西（中控台左侧第一层，投滤布）、物品出 (2,0,2) 朝东（中控台右侧第一层，卸滤饼）、液体进 (0,0,1) 朝西、液体出 (1,0,0) 朝北、FE (2,0,1) 朝东、应力 (0,1,0) 朝西；蓝图「板框压滤机蓝图.nbt」。正式多方块替代已退役的 Create 机械压机 + 工作盆过渡做法（O-10：1000→800 mB 的 200 mB 差额计入滤饼、滤布每批消耗）。中控台中心料 = 滤布（辅料铁板）。",
+   "stage": "P1",
+   "branch": "metal",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "chemical_engineering",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 60,
+    "item": "unit_operations:filter_cloth"
+   },
+   "unlock": {
+    "machine": "filter_press",
+    "console": "unit_operations:craft_machine_console_filter_press",
+    "recipes": [
+     "unit_operations:craft_machine_console_filter_press",
+     "unit_operations:re_filter_press"
+    ]
+   },
+   "gate": "滤布 + 稀土浸出液（化学池浸出）",
+   "pos": {
+    "col": 4,
+    "row": 7
+   }
+  },
+  {
+   "id": "thermal_power",
+   "title": "火力发电机组",
+   "sub": "燃煤 / 岩浆发电 · 8,192 FE/t",
+   "desc": "火力发电机组（thermal_power_unit，13×9×6，P2，382 非空气 / 320 空气）把可烧物品（原版 stack.getBurnTime，如煤 / 木炭 1600 刻、煤炭块 16000 刻）与 Create Addition liquid_burning 液体燃料（1000 mB 起烧，岩浆 20000 刻）转成 FE：一份燃料总电量 E = round(64000 × (b/1600)^1.2)，固定并炉倍率 S = 128，燃烧刻 d = max(1, round(b/128))，额定输出封顶 8192 FE/t（超出则拉长 d = ceil(E/8192)，总电量不变）；每刻实发 floor(E/d) 且余数摊到末尾若干刻，求和严格等于 E。水耗起烧一次扣 ceil(b/8) mB（蓄水罐 4000 mB，只认水）；液体燃料罐 4000 mB，液体进液口一个口按流体自动分罐（水 → 水罐，有 liquid_burning 配方 → 燃料罐）。内部只出不进 FE 缓冲 128,000 FE（不能回灌），FE 经朝外蓝色 FE 口 machine_fe_port 输出（≤8192 FE/t）。例子：煤 64,000 FE · 13 刻 · 4923 FE/t · 200 mB 水；煤炭块 1,014,332 FE · 125 刻 · 8115 FE/t · 2000 mB；岩浆（1000 mB / 岩浆桶）1,325,782 FE · 162 刻 · 8184 FE/t · 2500 mB。控制器 (8,1,5) 朝南（machine_console_thermal_power_unit）；物品进 (4,0,5) 朝南、液体进 (0,0,2) 朝西、FE (12,0,2) 朝东；无应力 / 无气体口。状态：空转 IDLE / 运行中 RUNNING / 未成型 UNFORMED / 缺燃料 NO_FUEL / 缺水 NO_WATER / 输出缓冲满 OUTPUT_FULL（暂停态冻结进度不吞料）。中控台 Create 序列装配（起始 耐火砖柜体×1 → 部署 显示屏 / 石墨电极 / 铁板 / 控制电路板 → 压片；1 轮 5 步：4 次部署 + 1 次压片，loops=1；过渡件 machine_base_assembly）；12 种 v5s_tpu_* 结构件 + 红砖填充；蓝图「火力发电机组蓝图.nbt」。",
+   "stage": "P2",
+   "branch": "metal",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "melting_furnace",
+    "chemical_engineering",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 8000,
+    "seconds": 75,
+    "item": "unit_operations:graphite_electrode"
+   },
+   "unlock": {
+    "machine": "thermal_power_unit",
+    "console": "unit_operations:craft_machine_console_thermal_power_unit",
+    "recipes": [
+     "unit_operations:craft_machine_console_thermal_power_unit"
+    ]
+   },
+   "gate": "石墨电极 + 控制电路板；煤炭 / 煤炭块 / 岩浆发电，蓝口出 8192 FE/t",
+   "pos": {
+    "col": 6,
+    "row": 8
+   }
+  },
+  {
+   "id": "lead_acid_storage",
+   "title": "铅酸蓄电池",
+   "sub": "Pb / PbO₂ / H₂SO₄ · 最早可充",
+   "desc": "铅酸蓄电池（Pb–PbO₂ 体系；lead_acid_storage，P1 r2，4 卡 / 3,000 FE / 40 s；前置 化学工程 + 浸出槽；样件 lead_acid_battery）。解锁 2 条配方：chem_lead_oxide（化学池 · 加热：铅锭×1 + 氧气 500 mB → 氧化铅×2；80 刻 · 24 FE/t）与 mix_lead_acid_battery（Create 搅拌：铅锭×1 + 氧化铅×2 + 硼硅玻璃×1 + 玄武岩纤维×1 + 硫酸 500 mB → 铅酸蓄电池×1；100 刻）。档位 T0：4,096,000 FE · 8,192 / 8,192 FE/t · 满充满放 1:1 无损耗（100%）· 2.05× 容量 / 1.64× 功率 CA。",
+   "stage": "P1",
+   "branch": "chem",
+   "rank": 2,
+   "root": false,
+   "prereq": [
+    "chemical_engineering",
+    "leaching_vat"
+   ],
+   "cost": {
+    "cards": 4,
+    "fe": 3000,
+    "seconds": 40,
+    "item": "unit_operations:lead_acid_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:chem_lead_oxide",
+     "unit_operations:mix_lead_acid_battery"
+    ]
+   },
+   "gate": "化学工程 + 浸出槽 → 基础铅/玻璃/纤维 → 廉价起步电池",
+   "pos": {
+    "col": 3,
+    "row": 2
+   }
+  },
+  {
+   "id": "sodium_ion_storage",
+   "title": "钠离子电池",
+   "sub": "Na(Ni,Fe,Mn)O₂ / 硬碳 · 无锂无钴",
+   "desc": "钠离子电池（Na-ion 体系；sodium_ion_storage，P2 r4，8 卡 / 10,000 FE / 75 s；前置 铅酸蓄电池 + 真空烧结炉；样件 sodium_ion_battery）。解锁 7 条配方：chem_sodium_carbonate（化学池 · 加热：NaOH 溶液 1000 + CO₂ 1000 → 碳酸钠×2；80 刻 · 16 FE/t）、sinter_sodium_cathode（烧结炉 · 高温：碳酸钠×1 + 镍锭×1 + 锰锭×1 + 铁锭×1 → 钠电正极材料×4；160 刻 · 16,000 FE · 32 SU）、sinter_hard_carbon（烧结炉 · 高温：煤沥青×1 → 硬碳×2；120 刻 · 12,000 FE · 24 SU）、cell_sodium_ion（Create 搅拌：钠电正极×2 + 硬碳×2 + 盐×1 + 铜板×1 + 水 1000 → 钠离子电芯×2；160 刻；水系路线免电解液）、craft_sodium_ion_battery（机械合成：钠离子电芯×4 + 铁锭×2 + 铜板×1 + 控制电路板×1 → 钠离子电池×1），以及供高阶通用的 chem_dmc 与 chem_battery_electrolyte。档位 T2：16,384,000 FE · 32,768 / 32,768 FE/t · 满充满放 1:1 无损耗（100%）· 8.19× 容量 / 6.55× 功率 CA。",
+   "stage": "P2",
+   "branch": "chem",
+   "rank": 4,
+   "root": false,
+   "prereq": [
+    "lead_acid_storage",
+    "sintering_furnace"
+   ],
+   "cost": {
+    "cards": 8,
+    "fe": 10000,
+    "seconds": 75,
+    "item": "unit_operations:sodium_ion_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:cell_sodium_ion",
+     "unit_operations:chem_battery_electrolyte",
+     "unit_operations:chem_dmc",
+     "unit_operations:chem_sodium_carbonate",
+     "unit_operations:craft_sodium_ion_battery",
+     "unit_operations:sinter_hard_carbon",
+     "unit_operations:sinter_sodium_cathode"
+    ]
+   },
+   "gate": "铅酸蓄电池 + 烧结炉 → 无锂无钴钠电链（水系电芯，低档免深链）",
+   "pos": {
+    "col": 7,
+    "row": 5
+   }
+  },
+  {
+   "id": "lfp_blade_storage",
+   "title": "磷酸铁锂刀片电池",
+   "sub": "LiFePO₄ 刀片长电芯 · CTP 无模组",
+   "desc": "磷酸铁锂刀片电池（LFP 体系；lfp_blade_storage，P3 r4，14 卡 / 22,000 FE / 125 s；前置 钠离子电池 + 焙烧回转窑 + 电解；样件 lfp_blade_battery）。解锁 11 条配方：锂辉石线 5 条（ore_spodumene_crush / spodumene_wash / roast_spodumene / chem_lithium_sulfate / chem_lithium_carbonate）、铝 2 条（electro_aluminum / press_aluminum_foil）、chem_iron_phosphate、sinter_lfp_cathode（240 刻 · 28,800 FE · 64 SU）、cell_lfp_blade（Create 搅拌：磷酸铁锂正极×2 + 石墨粉×2 + 铝箔×1 + 玄武岩纤维×1 + 电解液 1000 → 刀片电芯×2；320 刻）与 craft_lfp_blade_battery（机械合成：刀片电芯×4 + 铝锭×2 + 铜板×1 + 控制电路板×1 → 磷酸铁锂刀片电池×1）。档位 T4：65,536,000 FE · 131,072 / 131,072 FE/t · 满充满放 1:1 无损耗（100%）· 32.77× 容量 / 26.21× 功率 CA。",
+   "stage": "P3",
+   "branch": "chem",
+   "rank": 4,
+   "root": false,
+   "prereq": [
+    "sodium_ion_storage",
+    "roasting_kiln",
+    "electrolysis"
+   ],
+   "cost": {
+    "cards": 14,
+    "fe": 22000,
+    "seconds": 125,
+    "item": "unit_operations:lfp_blade_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:cell_lfp_blade",
+     "unit_operations:chem_iron_phosphate",
+     "unit_operations:chem_lithium_carbonate",
+     "unit_operations:chem_lithium_sulfate",
+     "unit_operations:craft_lfp_blade_battery",
+     "unit_operations:electro_aluminum",
+     "unit_operations:ore_spodumene_crush",
+     "unit_operations:press_aluminum_foil",
+     "unit_operations:roast_spodumene",
+     "unit_operations:sinter_lfp_cathode",
+     "unit_operations:spodumene_wash"
+    ]
+   },
+   "gate": "钠离子电池 + 焙烧回转窑 + 电解 → 铁 + 锂（锂辉石酸焙烧法）→ 刀片电芯",
+   "pos": {
+    "col": 8,
+    "row": 4
+   }
+  },
+  {
+   "id": "ncm_4680_storage",
+   "title": "三元锂电池",
+   "sub": "NCM811 + 硅碳负极 · 4680",
+   "desc": "三元锂电池（NCM811 体系；ncm_4680_storage，P3 r5，24 卡 / 44,000 FE / 220 s；前置 磷酸铁锂刀片电池 + 真空烧结炉 + 有机化工；样件 ncm_4680_battery）。解锁 6 条配方：chem_lithium_hydroxide、chem_ncm_precursor（化学池 · 加热：镍锭×10 + 钴锭×2 + 锰锭×1 + 硫酸 4000 + NaOH 4000 → 前驱体×10 + 氢气 2000；260 刻 · 48 FE/t）、sinter_ncm_cathode（300 刻 · 40,000 FE · 80 SU）、sinter_sic_anode（240 刻 · 32,000 FE · 64 SU）、cell_ncm_4680（Create 搅拌：三元正极×2 + 硅碳负极×2 + 铝箔×1 + 铜板×1 + 玄武岩纤维×1 + 电解液 1000 → 大圆柱电芯×2；360 刻）与 craft_ncm_4680_battery（机械合成 5×5：电芯×8 + 铝锭×6 + 铜板×3 + 控制电路板×1 + 玄武岩纤维×1 + 特种钢锭×2 + 碳-碳复合材料×1 → 三元锂电池×1）。档位 T5：131,072,000 FE · 262,144 / 262,144 FE/t · 满充满放 1:1 无损耗（100%）· 65.54× 容量 / 52.43× 功率 CA。",
+   "stage": "P3",
+   "branch": "chem",
+   "rank": 5,
+   "root": false,
+   "prereq": [
+    "lfp_blade_storage",
+    "sintering_furnace",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 24,
+    "fe": 44000,
+    "seconds": 220,
+    "item": "unit_operations:ncm_4680_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:cell_ncm_4680",
+     "unit_operations:chem_lithium_hydroxide",
+     "unit_operations:chem_ncm_precursor",
+     "unit_operations:craft_ncm_4680_battery",
+     "unit_operations:sinter_ncm_cathode",
+     "unit_operations:sinter_sic_anode"
+    ]
+   },
+   "gate": "磷酸铁锂刀片电池 + 烧结炉 + 有机化工 → NCM811 高镍链 + 硅碳 + 特殊钢 5×5 封装",
+   "pos": {
+    "col": 9,
+    "row": 4
+   }
+  },
+  {
+   "id": "solid_state_storage",
+   "title": "固态电池",
+   "sub": "LATP 陶瓷固态电解质 + 硅碳",
+   "desc": "固态电池（LATP 体系；solid_state_storage，P4 r6，38 卡 / 76,000 FE / 360 s；前置 三元锂电池 + 真空烧结炉 + 超固态物质聚合场；样件 solid_state_battery）。解锁 3 条配方：chem_latp（化学池 · 过热：碳酸锂×2 + 氧化铝×1 + 二氧化钛×2 + 磷酸 1000 → LATP 电解质×2；240 刻 · 64 FE/t）、cell_solid_state（Create 搅拌：LATP×2 + 三元正极×2 + 硅碳×2 + 铝箔×1 + 铜板×1 → 固态电芯×2；400 刻；免注液）与 craft_solid_state_battery（机械合成 5×5：固态电芯×9 + 铝锭×6 + 铜板×3 + 控制电路板×2 + 特种钢锭×2 + 碳-碳复合材料×2 → 固态电池×1）。档位 T6：262,144,000 FE · 524,288 / 524,288 FE/t · 满充满放 1:1 无损耗（100%）· 131.07× 容量 / 104.86× 功率 CA。",
+   "stage": "P4",
+   "branch": "chem",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "ncm_4680_storage",
+    "sintering_furnace",
+    "super_solid_aggregation"
+   ],
+   "cost": {
+    "cards": 38,
+    "fe": 76000,
+    "seconds": 360,
+    "item": "unit_operations:solid_state_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:cell_solid_state",
+     "unit_operations:chem_latp",
+     "unit_operations:craft_solid_state_battery"
+    ]
+   },
+   "gate": "三元锂电池 + 超固态物质聚合场 → LATP 陶瓷固态电解质 + 固态电芯 5×5 封装",
+   "pos": {
+    "col": 16,
+    "row": 1
+   }
+  },
+  {
+   "id": "supercapacitor_storage",
+   "title": "超级电容器",
+   "sub": "活性炭 / LiPF₆-DMC · 功率之王",
+   "desc": "超级电容器（EDLC 体系；supercapacitor_storage，P4 r6，64 卡 / 150,000 FE / 620 s；前置 固态电池 + 磷酸铁锂刀片电池 + 超固态物质聚合场 + 锂硫电池；样件 supercapacitor）。解锁 3 条配方：chem_activated_carbon（化学池 · 过热：碳-碳×2 + 水蒸气 1500 → 活性炭×2；160 刻 · 64 FE/t）、cell_supercap（Create 搅拌：活性炭×2 + 铝箔×2 + 碳-碳×2 + 铜板×1 + 电解液 1000 → 超容电芯×2；300 刻）与 craft_supercapacitor（机械合成 5×5：超容电芯×10 + 特种钢锭×6 + 铜板×4 + 控制电路板×2 + 碳-碳×1 → 超级电容器×1）。档位 T8：524,288,000 FE · 充 1,048,576 / 放 4,194,304 FE/t（放电 = 4× 充电 = 4× T7 放电）· 满充满放 1:1 无损耗（100%）· 容量 262.14× / 充 209.72× / 放 838.86× CA，功率之王。",
+   "stage": "P4",
+   "branch": "chem",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "solid_state_storage",
+    "lfp_blade_storage",
+    "super_solid_aggregation",
+    "li_s_storage"
+   ],
+   "cost": {
+    "cards": 64,
+    "fe": 150000,
+    "seconds": 620,
+    "item": "unit_operations:supercapacitor"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:cell_supercap",
+     "unit_operations:chem_activated_carbon",
+     "unit_operations:craft_supercapacitor"
+    ]
+   },
+   "gate": "固态电池 + 锂硫电池 + 超固态物质聚合场 → 活性炭双电层 + 特殊钢 5×5 封装（终局高门槛）",
+   "pos": {
+    "col": 18,
+    "row": 1
+   }
+  },
+  {
+   "id": "nimh_storage",
+   "title": "镍氢电池",
+   "sub": "储氢合金 / 水基电解液 · 耐过充",
+   "desc": "镍氢电池（NiMH；nimh_storage，P1 r3，6 卡 / 6,000 FE / 55 s；前置 铅酸蓄电池；样件 nimh_battery）。解锁 2 条配方：chem_hydrogen_storage_alloy（化学池 · 加热：镍锭×2 + 锰锭×2 + 铁锭×1 → 储氢合金×4；100 刻 · 24 FE/t）与 mix_nimh_battery（Create 搅拌：镍锭×1 + 储氢合金×3 + 玄武岩纤维×1 + 硼硅玻璃×1 + 水 1000 mB → 镍氢电池×1；100 刻）。档位 T1：8,192,000 FE · 16,384 / 16,384 FE/t · 满充满放 1:1 无损耗（100%）· 4.10× 容量 / 3.28× 功率 CA。",
+   "stage": "P1",
+   "branch": "chem",
+   "rank": 3,
+   "root": false,
+   "prereq": [
+    "lead_acid_storage"
+   ],
+   "cost": {
+    "cards": 6,
+    "fe": 6000,
+    "seconds": 55,
+    "item": "unit_operations:nimh_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:chem_hydrogen_storage_alloy",
+     "unit_operations:mix_nimh_battery"
+    ]
+   },
+   "gate": "铅酸蓄电池 + 镍/锰/铁 → 储氢合金 → 早期镍氢电池",
+   "pos": {
+    "col": 4,
+    "row": 9
+   }
+  },
+  {
+   "id": "lco_storage",
+   "title": "钴酸锂电池",
+   "sub": "LiCoO₂ / 18650 蓝钢壳 · 高能量密度",
+   "desc": "钴酸锂电池（LCO 18650；lco_storage，P3 r5，12 卡 / 18,000 FE / 105 s；前置 磷酸铁锂刀片电池 + 有机化工；样件 lco_18650_battery）。解锁 3 条配方：chem_lco_cathode（化学池 · 加热：碳酸锂×1 + 钴锭×1 + 氧气 1000 → 钴酸锂正极材料×2；120 刻 · 32 FE/t）、cell_lco_18650（Create 搅拌：钴酸锂正极材料×2 + 石墨粉×2 + 铝箔×1 + 铜板×1 + 玄武岩纤维×1 + 电解液 1000 mB → 钴酸锂电芯×2；260 刻）与 craft_lco_18650_battery（机械合成：钴酸锂电芯×4 + 铝锭×2 + 铜板×1 + 控制电路板×1 → 钴酸锂电池×1）。档位 T3：32,768,000 FE · 65,536 / 65,536 FE/t · 满充满放 1:1 无损耗（100%）· 16.38× 容量 / 13.11× 功率 CA。",
+   "stage": "P3",
+   "branch": "chem",
+   "rank": 5,
+   "root": false,
+   "prereq": [
+    "lfp_blade_storage",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 12,
+    "fe": 18000,
+    "seconds": 105,
+    "item": "unit_operations:lco_18650_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:cell_lco_18650",
+     "unit_operations:chem_lco_cathode",
+     "unit_operations:craft_lco_18650_battery"
+    ]
+   },
+   "gate": "磷酸铁锂刀片电池 + 钴/锂 → 钴酸锂 → 18650 钴酸锂电池",
+   "pos": {
+    "col": 9,
+    "row": 3
+   }
+  },
+  {
+   "id": "li_s_storage",
+   "title": "锂硫电池",
+   "sub": "硫碳复合正极 + 锂箔负极 · 高能量密度",
+   "desc": "锂硫电池（Li–S；li_s_storage，P4 r6，56 卡 / 120,000 FE / 520 s；前置 固态电池 + 超固态物质聚合场 + 有机化工；样件 li_s_battery）。解锁 4 条配方：chem_sulfur_carbon_cathode（化学池 · 加热：硫粉×2 + 碳-碳×1 → 硫碳复合正极材料×2；160 刻 · 40 FE/t）、chem_lithium_foil（化学池 · 过热：碳酸锂×2 + 氢气 1500 → 锂箔×2；200 刻 · 64 FE/t）、cell_li_s（Create 搅拌：硫碳复合正极材料×3 + 锂箔×3 + 铝箔×2 + 碳-碳×2 + 电解液 1500 → 锂硫电芯×2；480 刻）与 craft_li_s_battery（机械合成 5×5：锂硫电芯×9 + 铝锭×1 + 铜板×2 + 控制电路板×2 + 碳-碳复合材料×3 + 特种钢锭×6 → 锂硫电池×1）。档位 T7：524,288,000 FE · 1,048,576 / 1,048,576 FE/t · 满充满放 1:1 无损耗（100%）· 容量之王（262.14× CA 容量 / 209.72× 功率 CA）。",
+   "stage": "P4",
+   "branch": "chem",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "solid_state_storage",
+    "super_solid_aggregation",
+    "organic_chemicals"
+   ],
+   "cost": {
+    "cards": 56,
+    "fe": 120000,
+    "seconds": 520,
+    "item": "unit_operations:li_s_battery"
+   },
+   "unlock": {
+    "machine": null,
+    "console": null,
+    "recipes": [
+     "unit_operations:cell_li_s",
+     "unit_operations:chem_lithium_foil",
+     "unit_operations:chem_sulfur_carbon_cathode",
+     "unit_operations:craft_li_s_battery"
+    ]
+   },
+   "gate": "固态电池 + 超固态物质聚合场 → 锂硫电芯 5×5 封装（P4 高门槛）",
+   "pos": {
+    "col": 17,
+    "row": 0
+   }
+  },
+  {
+   "id": "fuel_cell_power",
+   "title": "氢氧燃料电池发电机组",
+   "sub": "H₂ + O₂ → 水 + 电 · 16,384 FE/t",
+   "desc": "氢氧燃料电池发电机组（fuel_cell_plant，7×3×4，P3，非空气 46 / 空气 38）是统一暖瓷满铺底座 + 开放设备的 PEMFC 电站：只吃 unit_operations:hydrogen 与 unit_operations:oxygen（2:1 化学计量）产 FE + 副产水，不烧煤油、无烟囱。电堆原子单元 2 mB H₂ + 1 mB O₂ → 2 mB 水 + 16 FE（8 FE/mB H₂）；每刻 u = min(1,024, FE 余量//16, H₂//2, O₂, 水罐余量//2)；满功率 u=1,024 → H₂ 2,048 mB/t + O₂ 1,024 mB/t → 水 2,048 mB/t + 16,384 FE/t（2× 火电 8,192）。罐容 H₂ 32,000 / O₂ 16,000 / 水 32,000 mB；内部只出不进 FE 缓冲 128,000 FE（GeneratorEnergyStorage），FE 经朝外蓝色 FE 口 machine_fe_port 输出（≤16,384 FE/t）；副产水（minecraft:water）经 FLUID_OUT 口只出不进，可回送电解池闭环（电解 500 水 + 6,400 FE → 500 H₂ + 250 O₂，往返效率 62.5%）。双 GAS 口：GAS_H2 (1,0,0) 朝北、GAS_O2 (5,0,0) 朝北，两格都是 machine_gas_port，按端口格号区分 H₂ / O₂，只收对应纯气、只进不出；STRESS 口 (0,0,1) 朝西，256 RPM 满速 = 128 SU（2 RPM = 1 SU，su = clamp(rpm//2,0,128)），应力不足停堆且不占应力；控制器 (3,0,3) 朝南（machine_console_fuel_cell_plant）；FLUID_OUT (0,0,3) 朝南、FE (6,0,3) 朝南。8 态优先级：未成型 UNFORMED → 缺氢 NO_H2 → 缺氧 NO_O2 → 水满 WATER_FULL → FE 满 FE_FULL → 应力不足 NO_STRESS → 运行中 RUNNING → 满功率 FULL；停堆态 u=0（不扣气、不产水、不发电）。15 件 v5s_fcp_* 专属件（stack / stack_top / humidifier / separator / inverter / h2_tank / o2_tank / cooling_fan / tank_cap / radiator / regulator / exhaust / water_tank / dc_box / compressor）+ 通用件 dz:porcelain×22 / bp / mp / dy；y=0 满铺 28 格暖瓷底座、y=1 12 格、y=2 6 格、不封顶、dg 0 格。中控台 Create 序列装配（起始 钢柜体×1 → 部署 显示屏 / 石墨电极 / 铁板 / 控制电路板 → 压片；1 轮 5 步：4 次部署 + 1 次压片，loops=1；过渡件 machine_base_assembly）；蓝图「氢氧燃料电池发电机组蓝图.nbt」。",
+   "stage": "P3",
+   "branch": "gas",
+   "rank": 5,
+   "root": false,
+   "prereq": [
+    "thermal_power",
+    "steam_reformer",
+    "cryo_air_tower",
+    "electrolysis"
+   ],
+   "cost": {
+    "cards": 12,
+    "fe": 16000,
+    "seconds": 120,
+    "item": "unit_operations:graphite_electrode"
+   },
+   "unlock": {
+    "machine": "fuel_cell_plant",
+    "console": "unit_operations:craft_machine_console_fuel_cell_plant",
+    "recipes": [
+     "unit_operations:craft_machine_console_fuel_cell_plant"
+    ]
+   },
+   "gate": "石墨电极 + 控制电路板；H₂ + O₂ 2:1 产水 + 16,384 FE/t（128 SU · 双气口）",
+   "pos": {
+    "col": 8,
+    "row": 3
+   }
+  },
+  {
+   "id": "solar_power",
+   "title": "太阳能光伏电站",
+   "sub": "光伏棚 · 峰值 65,536 FE/t · 棚下作物 ×2",
+   "desc": "太阳能光伏电站（solar_pv_plant，9×5×7，P3，非空气 103 / 空气 212）是四角柱水平平顶光伏棚：y=0 四角柱脚 4 格（(0,0,6) 中控台朝南 / (8,0,6) FE 口朝东 / (0,0,0)(8,0,0) 暖瓷地台）、y=1..2 四角 v5s_spv_trestle 8 格、y=3 钢灰承托环 v5k_deck 28 格、y=4 薄板 63 格（56 v5s_spv_panel + 7 v5s_spv_panel_end），棚下开放空气 212 格（y=0 59 / y=1 59 / y=2 59 / y=3 35）。只靠太阳发电、零消耗：t = dayTime % 24000（0 日出 06:00 · 6000 正午 12:00 · 12000 日落 18:00）；0 ≤ t < 12000 时 P(t) = round(65,536 × sin²(π·t / 12000)) FE/t，否则 0；关键点 0 / 32,768（09:00）/ 49,152（10:00）/ 61,146（11:00）/ 65,536（12:00）/ 32,768（15:00）/ 0 / 0；日总 ≈ 393,216,000 FE/日，24h 均摊 16,384 FE/t（= 火电 8,192 的 2×、= 燃料电池 16,384；正午峰值 65,536 = 8× 火电 / 4× 燃料电池）。内部只出不进 FE 缓冲 262,144 FE（GeneratorEnergyStorage），FE 经朝外蓝色 FE 口 machine_fe_port 输出，每刻最多可被抽走 65,536 FE/t（正午满缓冲 4 刻抽空）。5 态优先级：未成型 UNFORMED → 遮挡 OCCLUDED（任一光伏板格正上方同列更高处有非空气方块）→ 夜间 NIGHT → 缓冲满 FE_FULL → 运行中 RUNNING；缓冲满时不注入但面板仍按公式显示 P(t)，正午为运行中并标注「正午峰值」。成型时每 tick 对棚下 212 格开放区每株未成熟作物以 3/4096 概率追加一次 randomTick（生长 ×2，agrivoltaics 农业复合）。整机仅 2 接口：控制器 CONTROLLER (0,0,6) 朝南（machine_console_solar_pv_plant）+ FE (8,0,6) 朝东；无物品 / 流体 / 应力 / 气体口。3 件 v5s_spv_* 专属件（spv_panel / spv_panel_end / spv_trestle）+ 通用件 v5k_deck×28 / v5k_deck_porcelain×2。中控台 Create 序列装配（起始 单晶硅锭×1 → 部署 钢柜体 / 显示屏 / 硅片 / 控制电路板 → 压片；1 轮 5 步：4 次部署 + 1 次压片，loops=1；过渡件 machine_base_assembly）；蓝图「太阳能光伏电站蓝图.nbt」。",
+   "stage": "P3",
+   "branch": "metal",
+   "rank": 6,
+   "root": false,
+   "prereq": [
+    "fuel_cell_power",
+    "crystal_puller",
+    "tier_10um",
+    "polisher"
+   ],
+   "cost": {
+    "cards": 16,
+    "fe": 24000,
+    "seconds": 150,
+    "item": "unit_operations:silicon_wafer"
+   },
+   "unlock": {
+    "machine": "solar_pv_plant",
+    "console": "unit_operations:craft_machine_console_solar_pv_plant",
+    "recipes": [
+     "unit_operations:craft_machine_console_solar_pv_plant"
+    ]
+   },
+   "gate": "硅片（切片机）+ 控制电路板；光伏棚峰值 65,536 FE/t（24h 均摊 16,384 · 棚下作物 ×2）",
+   "pos": {
+    "col": 12,
+    "row": 1
+   }
+  }
+ ]
+}

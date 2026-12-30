@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "unit_operations:block/electrolysis_pool"
+    }
+  }
+}

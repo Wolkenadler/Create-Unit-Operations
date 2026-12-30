@@ -1,0 +1,33 @@
+{
+  "generator": "gen_re_chain_items.py",
+  "files": [
+    "src/main/resources/assets/unit_operations/models/item/cerium_oxide.json",
+    "src/main/resources/assets/unit_operations/models/item/crushed_bastnasite.json",
+    "src/main/resources/assets/unit_operations/models/item/crushed_monazite.json",
+    "src/main/resources/assets/unit_operations/models/item/lanthanum_oxide.json",
+    "src/main/resources/assets/unit_operations/models/item/ndfeb_alloy.json",
+    "src/main/resources/assets/unit_operations/models/item/ndfeb_green_compact.json",
+    "src/main/resources/assets/unit_operations/models/item/ndfeb_magnet.json",
+    "src/main/resources/assets/unit_operations/models/item/ndfeb_powder.json",
+    "src/main/resources/assets/unit_operations/models/item/neodymium_metal.json",
+    "src/main/resources/assets/unit_operations/models/item/neodymium_oxide.json",
+    "src/main/resources/assets/unit_operations/models/item/rare_earth_hydroxide.json",
+    "src/main/resources/assets/unit_operations/models/item/rare_earth_phosphor.json",
+    "src/main/resources/assets/unit_operations/models/item/rare_earth_sulfate.json",
+    "src/main/resources/assets/unit_operations/models/item/roasted_bastnasite.json",
+    "src/main/resources/assets/unit_operations/textures/item/cerium_oxide.png",
+    "src/main/resources/assets/unit_operations/textures/item/crushed_bastnasite.png",
+    "src/main/resources/assets/unit_operations/textures/item/crushed_monazite.png",
+    "src/main/resources/assets/unit_operations/textures/item/lanthanum_oxide.png",
+    "src/main/resources/assets/unit_operations/textures/item/ndfeb_alloy.png",
+    "src/main/resources/assets/unit_operations/textures/item/ndfeb_green_compact.png",
+    "src/main/resources/assets/unit_operations/textures/item/ndfeb_magnet.png",
+    "src/main/resources/assets/unit_operations/textures/item/ndfeb_powder.png",
+    "src/main/resources/assets/unit_operations/textures/item/neodymium_metal.png",
+    "src/main/resources/assets/unit_operations/textures/item/neodymium_oxide.png",
+    "src/main/resources/assets/unit_operations/textures/item/rare_earth_hydroxide.png",
+    "src/main/resources/assets/unit_operations/textures/item/rare_earth_phosphor.png",
+    "src/main/resources/assets/unit_operations/textures/item/rare_earth_sulfate.png",
+    "src/main/resources/assets/unit_operations/textures/item/roasted_bastnasite.png"
+  ]
+}

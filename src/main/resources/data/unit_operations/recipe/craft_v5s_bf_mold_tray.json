@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "unit_operations:cast_stone"
+    }
+  },
+  "pattern": [
+    "S S",
+    "STS",
+    "SCS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_bf_mold_tray"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "test",
+  "ingredients": [
+    {
+      "item": "unit_operations:molded_chip"
+    }
+  ],
+  "result": "unit_operations:chip_1um",
+  "chance": 0.85,
+  "fail_result": "unit_operations:defective_chip",
+  "tier": 3
+}

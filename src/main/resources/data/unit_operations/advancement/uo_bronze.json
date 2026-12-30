@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "unit_operations:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancements.unit_operations.uo_bronze.title"
+    },
+    "description": {
+      "translate": "advancements.unit_operations.uo_bronze.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "unit_operations:uo_first_pan",
+  "criteria": {
+    "has_bronze_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:bronze_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_bronze_ingot"
+    ]
+  ]
+}

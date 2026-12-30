@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "unit_operations:cast_stone"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "SGS",
+    "STS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_fcp_h2_tank"
+  },
+  "show_notification": false
+}

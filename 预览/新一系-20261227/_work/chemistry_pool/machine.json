@@ -1,0 +1,21 @@
+{
+ "id": "chemistry_pool",
+ "zh": "化学反应池",
+ "en": "Chemistry Pool",
+ "pitch": "三槽梯级湿法化学反应池：西端储罐 + 料斗供药，中段搅拌槽 + 阶梯溢流堰逐级溢流，东端热底槽（HEAT）北侧贴背墙悬酸雾集气罩、经底座外圈 GAS 口抽雾。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER",
+  "FLUID_IN",
+  "FLUID_OUT",
+  "GAS",
+  "HEAT"
+ ],
+ "signature": "砖色耐酸砖主色机壳（brick 地台 + 两格高实心耐酸砖背墙 dz:brick + 七格连续耐酸砖折板顶 dg:brick）+ 钢色池列：西端 lq 储罐 + ld 料斗，五格连槽（浸槽-溢流堰-搅拌槽-溢流堰-热槽），东端热槽北侧贴背墙悬钢集气罩 fh。",
+ "palette": "主色：brick 耐酸砖红棕（dz 地台、dz 实心背墙/后机壳、dg 折板顶，占外露面 60% 以上）；辅色：steel 钢（lq/ld/rk 槽罐与 3 件专属件）；液色：低饱和 lchem 酸液；无黄铜/铜/霓虹，仅 HEAT 格保留热源标识。",
+ "notes": "湿法化学反应/溶解/酸化：两路液体（西侧 FLUID_IN 进池列上沿、东侧 FLUID_OUT 出热槽），固体药剂经料斗由储罐上方投入；池列自西向东由溢流堰逐级跌水，中段搅拌槽带顶置电机柱，东端槽坐在 HEAT 热底上，酸雾由悬顶集气罩经 GAS 口抽走。第一层 y=0 底座外圈布置全部接口：前沿 z=3 为 IN:S(x1) K:S(x3) OUT:S(x5)；北边 z=0 为 STRESS:W(x0)、FE:N(x2)、FLUID_OUT:N(x4)、GAS:N(x6)；西边 FLUID_IN:W(0,0,2)；东边 (6,0,2) 为 HEAT:U；所有接口两两曼哈顿距离 >= 2。第三轮：去掉 yb/ye/jl/kj，地台与折板顶统一为 brick 耐酸砖饰面。接口移到底座修订：原 y>=1 侧墙的 STRESS/FE/FLUID_OUT/FLUID_IN/GAS 全部移到 y=0 底座外圈边格朝外，背面两排补成完整 7 格连纹，原墙端端口格清空。去薄板修订（2026-12-27）：kit 删去 bf 包板，背面两排 14 格包板（bf:porcelain:S）全部改为 dz 实心壳块（现 dz:brick），后机壳变成 2 格高实心耐酸砖壳块，主色与剪影不变；fh 仍贴 y=2 东端实心壳块落地。饰面换砖修订（2026-12-28）：主色机壳由暖瓷搪瓷（porcelain）改为耐酸砖（brick）饰面，去掉吃硼酸+石膏的暖瓷件，解科研入口死锁（dz:porcelain → dz:brick、dg:porcelain:S → dg:brick:S），结构与剪影不变。",
+ "layout": "y=0\nSTRESS:W dz:brick FE:N dz:brick FLUID_OUT:N dz:brick GAS:N\ndz:brick dz:brick dz:brick dz:brick dz:brick dz:brick dz:brick\nFLUID_IN:W dz:brick dz:brick dz:brick dz:brick dz:brick HEAT:U\ndz:brick IN:S dz:brick K:S dz:brick OUT:S dz:brick\ny=1\ndz:brick dz:brick dz:brick dz:brick dz:brick dz:brick dz:brick\n. . . . . . .\n. lq rk wr ag wr rk\n. . . . . . .\ny=2\ndz:brick dz:brick dz:brick dz:brick dz:brick dz:brick dz:brick\n. . . . . . fh\n. ld . . . . .\n. . . . . . .\ny=3\ndg:brick:S dg:brick:S dg:brick:S dg:brick:S dg:brick:S dg:brick:S dg:brick:S\n. . . . . . .\n. . . . . . .\n. . . . . . ."
+}

@@ -1,0 +1,2697 @@
+{
+  "schema": 2,
+  "updated": "2026-11-23",
+  "meta": {
+    "title": "矿石 O1 · 12 种 P0/P1 · 总体规划 70% 波次",
+    "mod": "机械动力：工法",
+    "status": "第一阶段世界生成 + 第二阶段初级加工 + 30-A 化学/难熔金属 + 工具等级/石墨提纯均已落地；构建+自测 13237/0；剩余 30-B/30-C",
+    "sourceNote": "70% = 总体规划完成度。第一阶段 12 矿 + R1 岩石世界生成、第二阶段 29 件产物 + 34 条配方、30-A 化学桥/难熔金属/合金、工具等级（8 铁 / 3 钻石 / 1 木）与煤炭提纯石墨均已落盘；构建+自测 13237/0。剩余 30%：稀土/贵金属/化合物半导体/工业岩石/富集线。",
+    "yWorld": {
+      "min": -64,
+      "max": 128
+    },
+    "flowNote": "加工链是第二阶段（世界生成之后）。流程图中的机器、时间、加热要求与数量是设计值；拓扑按现实工序 + Create 标准矿石处理拼接。Create 没有重选/摇床：锡/铅/镍/锰/钴的洗矿是重力富集的近似，不把分选折进粉碎产物；真正的分选机是总纲 §3.1.2 的缺口，留到以后。",
+    "principleNote": "不覆盖原矿：替换标签的值里没有任何以 _ore 结尾的方块 id，特征用 neoforge:add_features 追加在 underground_ores 末尾；世界生成全 JSON、数据驱动。"
+  },
+  "ores": [
+    {
+      "id": "cassiterite",
+      "name": "锡石矿",
+      "nameEn": "Cassiterite Ore",
+      "mineral": "锡石",
+      "formula": "SnO₂",
+      "host": "花岗岩 / 接触带石头",
+      "hostBlocks": [
+        "minecraft:granite",
+        "minecraft:stone"
+      ],
+      "hardness": 3.0,
+      "resistance": 3.0,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "STONE",
+      "colorHint": "#8a7a62",
+      "spawnText": "山地 / 风袭丘陵 / 森林 / 针叶林 · Y 24–80 · 替换花岗岩 + 接触带石头",
+      "feature": {
+        "size": 12,
+        "discard": 0.25,
+        "targetTag": "unit_operations:cassiterite_replaceables",
+        "targetLabel": "花岗岩 + 接触带石头",
+        "targetDetail": "granite · stone（接触带）"
+      },
+      "placed": {
+        "count": 8,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": 24,
+        "yMax": 80,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_cassiterite",
+        "categories": [
+          "mountain",
+          "hill",
+          "forest",
+          "taiga"
+        ],
+        "labels": [
+          "山地",
+          "风袭丘陵",
+          "森林",
+          "针叶林"
+        ],
+        "text": "山地 / 风袭丘陵 / 森林 / 针叶林"
+      },
+      "drop": {
+        "id": "unit_operations:cassiterite",
+        "name": "锡石矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_cassiterite",
+        "name": "锡石粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "花岗岩型锡石矿 → 破碎磨矿 → 重选（跳汰/摇床）→ 焙烧去硫砷 → 加碳还原熔炼 → 粗锡 → 精炼。",
+      "notes": [
+        "只换花岗岩与接触带石头；不碰任何 _ore。",
+        "山地 / 风袭丘陵，浅中层；discard 0.25 避免地表露头。",
+        "锡石密度大，现实靠重选富集；游戏里用 Create 洗矿表达。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/cassiterite.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/cassiterite.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/cassiterite.json",
+        "blockTag": "data/unit_operations/tags/block/cassiterite_replaceables.json",
+        "biomeTag": "data/unit_operations/tags/worldgen/biome/has_cassiterite.json"
+      },
+      "texC": "cassiterite-C.png",
+      "texName": "cassiterite",
+      "texture": {
+        "host": "granite",
+        "pattern": "granular",
+        "palette": [
+          [
+            38,
+            28,
+            22
+          ],
+          [
+            60,
+            44,
+            32
+          ],
+          [
+            88,
+            66,
+            46
+          ],
+          [
+            116,
+            92,
+            66
+          ]
+        ],
+        "clusters": 6,
+        "note": "黑褐/暖棕 2×2 粒 + 少量 1px；不要 1×3 竖条"
+      }
+    },
+    {
+      "id": "galena",
+      "name": "方铅矿",
+      "nameEn": "Galena Ore",
+      "mineral": "方铅矿",
+      "formula": "PbS",
+      "host": "深板岩 / 凝灰岩",
+      "hostBlocks": [
+        "minecraft:deepslate",
+        "minecraft:tuff"
+      ],
+      "hardness": 3.5,
+      "resistance": 3.5,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "DEEPSLATE",
+      "colorHint": "#6a727e",
+      "spawnText": "山地 / 风袭丘陵 / 沼泽 / 红树林沼泽 · Y -48–16 · 替换深板岩 + 凝灰岩 + 石墨片岩",
+      "feature": {
+        "size": 10,
+        "discard": 0.0,
+        "targetTag": "unit_operations:galena_replaceables",
+        "targetLabel": "深板岩 + 凝灰岩 + 石墨片岩",
+        "targetDetail": "deepslate · tuff · graphite_schist"
+      },
+      "placed": {
+        "count": 6,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -48,
+        "yMax": 16,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_galena",
+        "categories": [
+          "mountain",
+          "hill",
+          "swamp"
+        ],
+        "labels": [
+          "山地",
+          "风袭丘陵",
+          "沼泽",
+          "红树林沼泽"
+        ],
+        "text": "山地 / 风袭丘陵 / 沼泽 / 红树林沼泽"
+      },
+      "drop": {
+        "id": "unit_operations:galena",
+        "name": "方铅矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_galena",
+        "name": "方铅矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "方铅矿 → 破碎磨矿 → 浮选 → 焙烧（PbS → PbO + SO₂）→ 焦炭还原熔炼 → 铅锭 → 帕克斯法/灰吹法回收银。",
+      "notes": [
+        "深板岩族；不碰任何 _ore。",
+        "方铅矿是银的主要载体：银随铅走，洗矿/直接熔炼都按 15%/锭副产银粒。",
+        "焙烧烟气 SO₂ 是下一轮硫酸线的源头。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/galena.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/galena.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/galena.json",
+        "blockTag": "data/unit_operations/tags/block/galena_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "galena-C.png",
+      "texName": "galena",
+      "texture": {
+        "host": "deepslate",
+        "pattern": "cubic",
+        "palette": [
+          [
+            52,
+            58,
+            66
+          ],
+          [
+            74,
+            82,
+            92
+          ],
+          [
+            96,
+            106,
+            118
+          ],
+          [
+            130,
+            140,
+            152
+          ]
+        ],
+        "clusters": 6,
+        "note": "2×2/2×3 立方解理；单侧暗棱 + 单像素冷灰亮面"
+      }
+    },
+    {
+      "id": "fluorite",
+      "name": "萤石矿",
+      "nameEn": "Fluorite Ore",
+      "mineral": "萤石",
+      "formula": "CaF₂",
+      "host": "Create 石灰岩 / 方解石 / 凝灰岩",
+      "hostBlocks": [
+        "create:limestone",
+        "minecraft:calcite",
+        "minecraft:tuff"
+      ],
+      "hardness": 2.5,
+      "resistance": 3.0,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "COLOR_PURPLE",
+      "colorHint": "#7d6b8f",
+      "spawnText": "山地 / 风袭丘陵 · Y -16–48 · 替换石灰岩 + 方解石 + 凝灰岩",
+      "feature": {
+        "size": 10,
+        "discard": 0.2,
+        "targetTag": "unit_operations:fluorite_replaceables",
+        "targetLabel": "石灰岩 + 方解石 + 凝灰岩",
+        "targetDetail": "create:limestone · calcite · tuff"
+      },
+      "placed": {
+        "count": 6,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -16,
+        "yMax": 48,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_fluorite",
+        "categories": [
+          "mountain",
+          "hill"
+        ],
+        "labels": [
+          "山地",
+          "风袭丘陵"
+        ],
+        "text": "山地 / 风袭丘陵"
+      },
+      "drop": {
+        "id": "unit_operations:fluorite",
+        "name": "萤石矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:fluorite_dust",
+        "name": "萤石粉",
+        "count": 2,
+        "chance": null,
+        "note": "粉碎 2"
+      },
+      "realProcess": "萤石 → 破碎筛分 → 酸级萤石精矿（CaF₂ ≥97%）→ 与硫酸反应 → 氢氟酸 + 石膏；低品位作助熔剂。",
+      "notes": [
+        "只换 Create 石灰岩、原版方解石与凝灰岩；不碰任何 _ore。",
+        "萤石是 HF 的唯一矿源；HF 线要等硫酸线（下一轮）。",
+        "铁镐可采：2026-11-22 工具等级调整后，萤石与其余七种铁镐矿同档（唯一木镐矿改为硼砂）。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/fluorite.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/fluorite.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/fluorite.json",
+        "blockTag": "data/unit_operations/tags/block/fluorite_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "fluorite-C.png",
+      "texName": "fluorite",
+      "texture": {
+        "host": "limestone",
+        "pattern": "cubic",
+        "palette": [
+          [
+            92,
+            70,
+            112
+          ],
+          [
+            112,
+            88,
+            132
+          ],
+          [
+            132,
+            108,
+            152
+          ]
+        ],
+        "clusters": 6,
+        "note": "紫/青 2×2 立方晶，暗棱；紫青交替，不要荧光紫",
+        "altPalette": [
+          [
+            76,
+            118,
+            110
+          ],
+          [
+            100,
+            142,
+            132
+          ],
+          [
+            124,
+            164,
+            154
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pyrite",
+      "name": "硫铁矿",
+      "nameEn": "Pyrite Ore",
+      "mineral": "黄铁矿",
+      "formula": "FeS₂",
+      "host": "深板岩 / 石头",
+      "hostBlocks": [
+        "minecraft:deepslate",
+        "minecraft:stone"
+      ],
+      "hardness": 3.0,
+      "resistance": 3.0,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "COLOR_YELLOW",
+      "colorHint": "#a08a4a",
+      "spawnText": "主世界全部群系（背景矿） · Y -32–48 · 替换深板岩 + 石头",
+      "feature": {
+        "size": 8,
+        "discard": 0.1,
+        "targetTag": "unit_operations:pyrite_replaceables",
+        "targetLabel": "深板岩 + 石头",
+        "targetDetail": "deepslate · stone"
+      },
+      "placed": {
+        "count": 6,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -32,
+        "yMax": 48,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_pyrite",
+        "categories": [
+          "overworld"
+        ],
+        "labels": [
+          "主世界全部群系（背景矿）"
+        ],
+        "text": "主世界全部群系（背景矿）"
+      },
+      "drop": {
+        "id": "unit_operations:pyrite",
+        "name": "硫铁矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_pyrite",
+        "name": "硫铁矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "黄铁矿 → 破碎 → 浮选 → 焙烧（FeS₂ → Fe₂O₃ + SO₂）→ 硫酸；烧渣炼铁。",
+      "notes": [
+        "硫源：硫粉 → 硫酸（下一轮）；烧渣副产铁。",
+        "只换深板岩与石头；不碰任何 _ore。",
+        "黄铜色立方，低饱和，避免荧光黄。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/pyrite.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/pyrite.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/pyrite.json",
+        "blockTag": "data/unit_operations/tags/block/pyrite_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "pyrite-C.png",
+      "texName": "pyrite",
+      "texture": {
+        "host": "stone",
+        "pattern": "cubic",
+        "palette": [
+          [
+            86,
+            70,
+            30
+          ],
+          [
+            118,
+            98,
+            42
+          ],
+          [
+            150,
+            128,
+            58
+          ],
+          [
+            176,
+            154,
+            78
+          ]
+        ],
+        "clusters": 6,
+        "note": "黄铜色 2×2 立方，单侧暗棱；低饱和，不要荧光黄"
+      }
+    },
+    {
+      "id": "borax",
+      "name": "硼砂矿",
+      "nameEn": "Borax Ore",
+      "mineral": "硼砂",
+      "formula": "Na₂B₄O₇·10H₂O",
+      "host": "砂岩 / 陶瓦",
+      "hostBlocks": [
+        "minecraft:sandstone",
+        "minecraft:terracotta"
+      ],
+      "hardness": 2.0,
+      "resistance": 2.5,
+      "tool": "木镐",
+      "toolTier": "wood",
+      "mapColor": "TERRACOTTA_WHITE",
+      "colorHint": "#b8bec6",
+      "spawnText": "沙漠 / 恶地 · Y 40–80 · 替换砂岩 + 陶瓦",
+      "feature": {
+        "size": 8,
+        "discard": 0.35,
+        "targetTag": "unit_operations:borax_replaceables",
+        "targetLabel": "砂岩 + 陶瓦",
+        "targetDetail": "sandstone 系 · terracotta 系"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": 40,
+        "yMax": 80,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_borax",
+        "categories": [
+          "desert",
+          "badlands"
+        ],
+        "labels": [
+          "沙漠",
+          "恶地"
+        ],
+        "text": "沙漠 / 恶地"
+      },
+      "drop": {
+        "id": "unit_operations:borax",
+        "name": "硼砂矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:borax_dust",
+        "name": "硼砂",
+        "count": 2,
+        "chance": null,
+        "note": "粉碎 2（物品 id 用 borax_dust，避免与硼砂方块物品冲突）"
+      },
+      "realProcess": "蒸发岩 → 破碎 → 溶解/结晶 → 硼砂；硼砂 + 硫酸 → 硼酸 → 硼掺杂/硼硅玻璃。",
+      "notes": [
+        "干旱盆地蒸发岩；只换砂岩/陶瓦，不碰任何 _ore。",
+        "硼源：硼硅玻璃/掺杂下一轮；70% 只到硼砂。",
+        "白色晶簇，亮面压到浅灰，不要近白。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/borax.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/borax.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/borax.json",
+        "blockTag": "data/unit_operations/tags/block/borax_replaceables.json",
+        "biomeTag": "data/unit_operations/tags/worldgen/biome/has_borax.json"
+      },
+      "texC": "borax-C.png",
+      "texName": "borax",
+      "texture": {
+        "host": "sandstone",
+        "pattern": "cubic",
+        "palette": [
+          [
+            140,
+            150,
+            162
+          ],
+          [
+            162,
+            172,
+            182
+          ],
+          [
+            182,
+            190,
+            198
+          ],
+          [
+            200,
+            206,
+            212
+          ]
+        ],
+        "clusters": 5,
+        "note": "白色 2×2 晶簇/立方，浅蓝灰暗棱；亮面不超过 (200,206,212)"
+      }
+    },
+    {
+      "id": "apatite",
+      "name": "磷灰石矿",
+      "nameEn": "Apatite Ore",
+      "mineral": "磷灰石",
+      "formula": "Ca₅(PO₄)₃(F,Cl,OH)",
+      "host": "石头 / 深板岩 / 石墨片岩",
+      "hostBlocks": [
+        "minecraft:stone",
+        "minecraft:deepslate"
+      ],
+      "hardness": 3.0,
+      "resistance": 3.0,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "COLOR_CYAN",
+      "colorHint": "#5f9a7a",
+      "spawnText": "山地 / 风袭丘陵 / 海洋 / 海滩 · Y -32–64 · 替换石头 + 深板岩",
+      "feature": {
+        "size": 8,
+        "discard": 0.1,
+        "targetTag": "unit_operations:apatite_replaceables",
+        "targetLabel": "石头 + 深板岩",
+        "targetDetail": "stone · deepslate"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -32,
+        "yMax": 64,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_apatite",
+        "categories": [
+          "mountain",
+          "hill",
+          "ocean"
+        ],
+        "labels": [
+          "山地",
+          "风袭丘陵",
+          "海洋",
+          "海滩"
+        ],
+        "text": "山地 / 风袭丘陵 / 海洋 / 海滩"
+      },
+      "drop": {
+        "id": "unit_operations:apatite",
+        "name": "磷灰石矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:phosphate_rock",
+        "name": "磷矿石",
+        "count": 2,
+        "chance": null,
+        "note": "粉碎 2"
+      },
+      "realProcess": "火成/变质磷灰石 → 破碎 → 浮选 → 磷精矿 → 硫酸 → 磷酸；磷用于 n 型掺杂。",
+      "notes": [
+        "磷源：磷酸/磷掺杂下一轮；70% 只到磷矿石。",
+        "磷灰石含氟，粉碎时少量副产萤石粉。",
+        "绿色/青色柱状或块状；2×2 为主，少量 2×3。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/apatite.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/apatite.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/apatite.json",
+        "blockTag": "data/unit_operations/tags/block/apatite_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "apatite-C.png",
+      "texName": "apatite",
+      "texture": {
+        "host": "stone",
+        "pattern": "prismatic",
+        "palette": [
+          [
+            46,
+            92,
+            74
+          ],
+          [
+            64,
+            116,
+            92
+          ],
+          [
+            86,
+            140,
+            112
+          ],
+          [
+            110,
+            162,
+            132
+          ]
+        ],
+        "clusters": 6,
+        "note": "绿色/青色 2×2 块 + 少量 2×3 柱；暗棱，不要整片平涂"
+      }
+    },
+    {
+      "id": "nickel",
+      "name": "镍矿",
+      "nameEn": "Nickel Ore",
+      "mineral": "镍黄铁矿/硅镁镍矿",
+      "formula": "(Ni,Fe)₉S₈ / Ni₃Si₂O₅(OH)₄",
+      "host": "深板岩 / 凝灰岩",
+      "hostBlocks": [
+        "minecraft:deepslate"
+      ],
+      "hardness": 3.5,
+      "resistance": 3.5,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "DEEPSLATE",
+      "colorHint": "#7d8a5e",
+      "spawnText": "主世界全部群系（背景矿） · Y -48–8 · 替换深板岩 + 凝灰岩 + 铝土矿（红土型）",
+      "feature": {
+        "size": 6,
+        "discard": 0.0,
+        "targetTag": "unit_operations:nickel_replaceables",
+        "targetLabel": "深板岩 + 凝灰岩 + 铝土矿（红土型）",
+        "targetDetail": "deepslate · tuff · bauxite（红土型高 Y 分支）"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -48,
+        "yMax": 8,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_nickel",
+        "categories": [
+          "overworld"
+        ],
+        "labels": [
+          "主世界全部群系（背景矿）"
+        ],
+        "text": "主世界全部群系（背景矿）"
+      },
+      "drop": {
+        "id": "unit_operations:nickel",
+        "name": "镍矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_nickel",
+        "name": "镍矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "超基性岩/硫化镍矿 → 破碎磨矿 → 浮选 → 熔炼 → 镍锍 → 精炼 → 镍。",
+      "notes": [
+        "深板岩族；不碰任何 _ore。",
+        "镀层/合金/催化；钴/铂族副产下一轮。",
+        "硅镁镍矿的土状绿褐斑，2×2 软斑 + 少量金属灰点。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/nickel.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/nickel.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/nickel.json",
+        "blockTag": "data/unit_operations/tags/block/nickel_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "nickel-C.png",
+      "texName": "nickel",
+      "texture": {
+        "host": "deepslate",
+        "pattern": "earthy",
+        "palette": [
+          [
+            72,
+            82,
+            58
+          ],
+          [
+            92,
+            104,
+            72
+          ],
+          [
+            112,
+            124,
+            88
+          ],
+          [
+            132,
+            144,
+            104
+          ]
+        ],
+        "clusters": 5,
+        "note": "绿褐土状 2×2 软斑 + 少量 1px 金属灰点；不要规则网格"
+      }
+    },
+    {
+      "id": "wolframite",
+      "name": "钨锰铁矿",
+      "nameEn": "Wolframite Ore",
+      "mineral": "钨锰铁矿",
+      "formula": "(Fe,Mn)WO₄",
+      "host": "花岗岩 / 石头",
+      "hostBlocks": [
+        "minecraft:granite",
+        "minecraft:stone"
+      ],
+      "hardness": 4.5,
+      "resistance": 5.0,
+      "tool": "钻石镐",
+      "toolTier": "diamond",
+      "mapColor": "COLOR_BLACK",
+      "colorHint": "#5a4a3e",
+      "spawnText": "山地 / 风袭丘陵 · Y -16–48 · 替换花岗岩 + 石头",
+      "feature": {
+        "size": 6,
+        "discard": 0.15,
+        "targetTag": "unit_operations:wolframite_replaceables",
+        "targetLabel": "花岗岩 + 石头",
+        "targetDetail": "granite · stone"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -16,
+        "yMax": 48,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_wolframite",
+        "categories": [
+          "mountain",
+          "hill"
+        ],
+        "labels": [
+          "山地",
+          "风袭丘陵"
+        ],
+        "text": "山地 / 风袭丘陵"
+      },
+      "drop": {
+        "id": "unit_operations:wolframite",
+        "name": "钨锰铁矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_wolframite",
+        "name": "钨锰铁矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "花岗岩型黑钨矿 → 破碎 → 重选/浮选 → 钨精矿 → 碱浸 → 钨酸铵 → 煅烧 WO₃ → 氢还原 → 钨粉 → 烧结。",
+      "notes": [
+        "花岗岩型高温热液；山地/风袭丘陵。",
+        "钨精矿 → WO₃ → 钨粉（下一轮）；70% 只到钨精矿。",
+        "黑褐板状/柱状 2×2/3×2，暗棱，不要长直条。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/wolframite.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/wolframite.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/wolframite.json",
+        "blockTag": "data/unit_operations/tags/block/wolframite_replaceables.json",
+        "biomeTag": "data/unit_operations/tags/worldgen/biome/has_wolframite.json"
+      },
+      "texC": "wolframite-C.png",
+      "texName": "wolframite",
+      "texture": {
+        "host": "granite",
+        "pattern": "tabular",
+        "palette": [
+          [
+            42,
+            34,
+            28
+          ],
+          [
+            60,
+            48,
+            38
+          ],
+          [
+            82,
+            66,
+            52
+          ],
+          [
+            104,
+            86,
+            68
+          ]
+        ],
+        "clusters": 5,
+        "note": "黑褐 2×2/3×2 板状，暗棱；不要 1×3 长条"
+      }
+    },
+    {
+      "id": "ilmenite",
+      "name": "钛铁矿",
+      "nameEn": "Ilmenite Ore",
+      "mineral": "钛铁矿",
+      "formula": "FeTiO₃",
+      "host": "深板岩 / 石头",
+      "hostBlocks": [
+        "minecraft:deepslate",
+        "minecraft:stone"
+      ],
+      "hardness": 3.5,
+      "resistance": 3.5,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "COLOR_BLACK",
+      "colorHint": "#4a4e56",
+      "spawnText": "主世界全部群系（背景矿） · Y -16–48 · 替换深板岩 + 石头",
+      "feature": {
+        "size": 8,
+        "discard": 0.1,
+        "targetTag": "unit_operations:ilmenite_replaceables",
+        "targetLabel": "深板岩 + 石头",
+        "targetDetail": "deepslate · stone"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -16,
+        "yMax": 48,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_ilmenite",
+        "categories": [
+          "overworld"
+        ],
+        "labels": [
+          "主世界全部群系（背景矿）"
+        ],
+        "text": "主世界全部群系（背景矿）"
+      },
+      "drop": {
+        "id": "unit_operations:ilmenite",
+        "name": "钛铁矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_ilmenite",
+        "name": "钛铁矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "钛铁矿 → 破碎 → 重选 → 硫酸法/氯化法 → TiO₂ → 镁热还原 → 海绵钛 → 钛锭。",
+      "notes": [
+        "基性岩/砂矿；只换深板岩与石头。",
+        "TiO₂ → 海绵钛/钛锭（下一轮）；70% 只到 TiO₂。",
+        "黑色金属砂粒 1–2px + 少量 2×2，冷灰高光。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/ilmenite.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/ilmenite.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/ilmenite.json",
+        "blockTag": "data/unit_operations/tags/block/ilmenite_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "ilmenite-C.png",
+      "texName": "ilmenite",
+      "texture": {
+        "host": "deepslate",
+        "pattern": "metallic",
+        "palette": [
+          [
+            32,
+            34,
+            38
+          ],
+          [
+            48,
+            50,
+            56
+          ],
+          [
+            66,
+            68,
+            74
+          ],
+          [
+            88,
+            90,
+            96
+          ]
+        ],
+        "clusters": 6,
+        "note": "黑色金属砂粒 1–2px + 少量 2×2；冷灰单像素高光，不要大片黑"
+      }
+    },
+    {
+      "id": "manganese",
+      "name": "锰矿",
+      "nameEn": "Manganese Ore",
+      "mineral": "软锰矿/菱锰矿",
+      "formula": "MnO₂ / MnCO₃",
+      "host": "石头 / 深板岩",
+      "hostBlocks": [
+        "minecraft:stone",
+        "minecraft:deepslate"
+      ],
+      "hardness": 3.0,
+      "resistance": 3.0,
+      "tool": "铁镐",
+      "toolTier": "iron",
+      "mapColor": "COLOR_BLACK",
+      "colorHint": "#4a4440",
+      "spawnText": "山地 / 风袭丘陵 / 海洋 / 海滩 · Y -32–48 · 替换石头 + 深板岩",
+      "feature": {
+        "size": 8,
+        "discard": 0.1,
+        "targetTag": "unit_operations:manganese_replaceables",
+        "targetLabel": "石头 + 深板岩",
+        "targetDetail": "stone · deepslate"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -32,
+        "yMax": 48,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_manganese",
+        "categories": [
+          "mountain",
+          "hill",
+          "ocean"
+        ],
+        "labels": [
+          "山地",
+          "风袭丘陵",
+          "海洋",
+          "海滩"
+        ],
+        "text": "山地 / 风袭丘陵 / 海洋 / 海滩"
+      },
+      "drop": {
+        "id": "unit_operations:manganese",
+        "name": "锰矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_manganese",
+        "name": "锰矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "沉积/火山锰矿 → 破碎 → 洗选 → 还原熔炼 → 锰铁/电解锰。",
+      "notes": [
+        "钢合金/电池； manganese 锭先按简化还原熔炼。",
+        "只换石头与深板岩；不碰任何 _ore。",
+        "黑色树枝状/锰结核：1px 枝 + 2×2 核。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/manganese.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/manganese.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/manganese.json",
+        "blockTag": "data/unit_operations/tags/block/manganese_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "manganese-C.png",
+      "texName": "manganese",
+      "texture": {
+        "host": "stone",
+        "pattern": "dendritic",
+        "palette": [
+          [
+            30,
+            30,
+            30
+          ],
+          [
+            44,
+            44,
+            44
+          ],
+          [
+            58,
+            58,
+            58
+          ],
+          [
+            74,
+            74,
+            74
+          ]
+        ],
+        "clusters": 6,
+        "note": "黑色 1px 树枝 + 2×2 结核；不要规则点阵"
+      }
+    },
+    {
+      "id": "cobalt",
+      "name": "钴矿",
+      "nameEn": "Cobalt Ore",
+      "mineral": "钴华/辉砷钴矿",
+      "formula": "CoAsS / Co₃(AsO₄)₂·8H₂O",
+      "host": "深板岩 / 凝灰岩",
+      "hostBlocks": [
+        "minecraft:deepslate"
+      ],
+      "hardness": 4.0,
+      "resistance": 4.5,
+      "tool": "钻石镐",
+      "toolTier": "diamond",
+      "mapColor": "COLOR_PINK",
+      "colorHint": "#8a5f6b",
+      "spawnText": "主世界全部群系（背景矿） · Y -48–8 · 替换深板岩 + 凝灰岩 + 石墨片岩",
+      "feature": {
+        "size": 4,
+        "discard": 0.0,
+        "targetTag": "unit_operations:cobalt_replaceables",
+        "targetLabel": "深板岩 + 凝灰岩 + 石墨片岩",
+        "targetDetail": "deepslate · tuff · graphite_schist"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -48,
+        "yMax": 8,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_cobalt",
+        "categories": [
+          "overworld"
+        ],
+        "labels": [
+          "主世界全部群系（背景矿）"
+        ],
+        "text": "主世界全部群系（背景矿）"
+      },
+      "drop": {
+        "id": "unit_operations:cobalt",
+        "name": "钴矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_cobalt",
+        "name": "钴矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "热液钴矿/铜钴矿 → 破碎 → 浮选 → 焙烧 → 浸出 → 电解/氢还原 → 钴。",
+      "notes": [
+        "热液/超基性；深板岩族，不碰任何 _ore。",
+        "合金/催化/电池；砷/铂族副产下一轮。",
+        "钴华粉/玫瑰灰 2×2 软斑 + 少量金属灰点。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/cobalt.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/cobalt.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/cobalt.json",
+        "blockTag": "data/unit_operations/tags/block/cobalt_replaceables.json",
+        "biomeTag": null
+      },
+      "texC": "cobalt-C.png",
+      "texName": "cobalt",
+      "texture": {
+        "host": "deepslate",
+        "pattern": "earthy",
+        "palette": [
+          [
+            92,
+            64,
+            72
+          ],
+          [
+            114,
+            82,
+            90
+          ],
+          [
+            136,
+            102,
+            110
+          ],
+          [
+            158,
+            124,
+            132
+          ]
+        ],
+        "clusters": 5,
+        "note": "玫瑰灰/钴华粉 2×2 软斑 + 少量金属灰点；不要荧光粉"
+      }
+    },
+    {
+      "id": "molybdenite",
+      "name": "辉钼矿",
+      "nameEn": "Molybdenite Ore",
+      "mineral": "辉钼矿",
+      "formula": "MoS₂",
+      "host": "花岗岩 / 石头",
+      "hostBlocks": [
+        "minecraft:granite",
+        "minecraft:stone"
+      ],
+      "hardness": 3.5,
+      "resistance": 4.0,
+      "tool": "钻石镐",
+      "toolTier": "diamond",
+      "mapColor": "COLOR_LIGHT_BLUE",
+      "colorHint": "#7a8496",
+      "spawnText": "山地 / 风袭丘陵 · Y -16–48 · 替换花岗岩 + 石头",
+      "feature": {
+        "size": 4,
+        "discard": 0.15,
+        "targetTag": "unit_operations:molybdenite_replaceables",
+        "targetLabel": "花岗岩 + 石头",
+        "targetDetail": "granite · stone"
+      },
+      "placed": {
+        "count": 4,
+        "inSquare": true,
+        "heightType": "minecraft:uniform",
+        "yMin": -16,
+        "yMax": 48,
+        "step": "underground_ores"
+      },
+      "biomes": {
+        "raw": "#unit_operations:has_molybdenite",
+        "categories": [
+          "mountain",
+          "hill"
+        ],
+        "labels": [
+          "山地",
+          "风袭丘陵"
+        ],
+        "text": "山地 / 风袭丘陵"
+      },
+      "drop": {
+        "id": "unit_operations:molybdenite",
+        "name": "辉钼矿",
+        "count": 1,
+        "note": "掉自身（与 R1 岩石一致）"
+      },
+      "product": {
+        "id": "unit_operations:crushed_molybdenite",
+        "name": "辉钼矿粗矿",
+        "count": 1,
+        "chance": 0.75,
+        "note": "粉碎 1 + 75% 额外（平均 1.75）"
+      },
+      "realProcess": "斑岩钼矿 → 破碎 → 浮选 → 钼精矿 → 焙烧 → MoO₃ → 氢还原 → 钼粉。",
+      "notes": [
+        "斑岩钼矿/花岗岩型；山地/风袭丘陵。",
+        "钼精矿 → MoO₃ → 钼粉（下一轮）；70% 只到钼精矿。",
+        "银蓝金属片 2×2/3×2，冷蓝高光，不要白点。"
+      ],
+      "jsonPaths": {
+        "configured": "data/unit_operations/worldgen/configured_feature/molybdenite.json",
+        "placed": "data/unit_operations/worldgen/placed_feature/molybdenite.json",
+        "biome": "data/unit_operations/neoforge/biome_modifier/molybdenite.json",
+        "blockTag": "data/unit_operations/tags/block/molybdenite_replaceables.json",
+        "biomeTag": "data/unit_operations/tags/worldgen/biome/has_molybdenite.json"
+      },
+      "texC": "molybdenite-C.png",
+      "texName": "molybdenite",
+      "texture": {
+        "host": "granite",
+        "pattern": "metallic",
+        "palette": [
+          [
+            76,
+            84,
+            96
+          ],
+          [
+            100,
+            110,
+            124
+          ],
+          [
+            124,
+            136,
+            152
+          ],
+          [
+            148,
+            160,
+            176
+          ]
+        ],
+        "clusters": 5,
+        "note": "银蓝 2×2/3×2 金属片，冷蓝单像素高光；不要白点"
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "crushed_cassiterite",
+      "name": "锡石粗矿",
+      "kind": "item",
+      "note": "锡石矿粉碎产物"
+    },
+    {
+      "id": "tin_nugget",
+      "name": "锡粒",
+      "kind": "item",
+      "note": "洗矿产物；9 粒 = 1 锭"
+    },
+    {
+      "id": "tin_ingot",
+      "name": "锡锭",
+      "kind": "item",
+      "note": "粗矿熔炼/锡粒合成"
+    },
+    {
+      "id": "crushed_galena",
+      "name": "方铅矿粗矿",
+      "kind": "item",
+      "note": "方铅矿粉碎产物"
+    },
+    {
+      "id": "lead_nugget",
+      "name": "铅粒",
+      "kind": "item",
+      "note": "洗矿产物；9 粒 = 1 锭"
+    },
+    {
+      "id": "lead_ingot",
+      "name": "铅锭",
+      "kind": "item",
+      "note": "粗矿熔炼/铅粒合成"
+    },
+    {
+      "id": "silver_nugget",
+      "name": "银粒",
+      "kind": "item",
+      "note": "方铅矿副产"
+    },
+    {
+      "id": "silver_ingot",
+      "name": "银锭",
+      "kind": "item",
+      "note": "9 银粒合成"
+    },
+    {
+      "id": "solder_ingot",
+      "name": "焊锡锭",
+      "kind": "item",
+      "note": "锡 + 铅加热混合"
+    },
+    {
+      "id": "fluorite_dust",
+      "name": "萤石粉",
+      "kind": "item",
+      "note": "萤石矿粉碎产物；酸级精矿"
+    },
+    {
+      "id": "crushed_pyrite",
+      "name": "硫铁矿粗矿",
+      "kind": "item",
+      "note": "硫铁矿粉碎产物"
+    },
+    {
+      "id": "sulfur_dust",
+      "name": "硫粉",
+      "kind": "item",
+      "note": "焙烧/还原产物；硫酸原料"
+    },
+    {
+      "id": "borax_dust",
+      "name": "硼砂",
+      "kind": "item",
+      "note": "硼砂矿粉碎产物（物品 id 用 borax_dust，避免与硼砂方块物品冲突）"
+    },
+    {
+      "id": "phosphate_rock",
+      "name": "磷矿石",
+      "kind": "item",
+      "note": "磷灰石粉碎产物"
+    },
+    {
+      "id": "crushed_nickel",
+      "name": "镍矿粗矿",
+      "kind": "item",
+      "note": "镍矿粉碎产物"
+    },
+    {
+      "id": "nickel_nugget",
+      "name": "镍粒",
+      "kind": "item",
+      "note": "洗矿产物；9 粒 = 1 锭"
+    },
+    {
+      "id": "nickel_ingot",
+      "name": "镍锭",
+      "kind": "item",
+      "note": "粗矿熔炼/镍粒合成"
+    },
+    {
+      "id": "crushed_wolframite",
+      "name": "钨锰铁矿粗矿",
+      "kind": "item",
+      "note": "钨锰铁矿粉碎产物"
+    },
+    {
+      "id": "tungsten_concentrate",
+      "name": "钨精矿",
+      "kind": "item",
+      "note": "洗矿产物；WO₃/钨粉下一轮"
+    },
+    {
+      "id": "crushed_ilmenite",
+      "name": "钛铁矿粗矿",
+      "kind": "item",
+      "note": "钛铁矿粉碎产物"
+    },
+    {
+      "id": "titanium_dioxide",
+      "name": "二氧化钛",
+      "kind": "item",
+      "note": "钛精矿焙烧产物；海绵钛下一轮"
+    },
+    {
+      "id": "crushed_manganese",
+      "name": "锰矿粗矿",
+      "kind": "item",
+      "note": "锰矿粉碎产物"
+    },
+    {
+      "id": "manganese_nugget",
+      "name": "锰粒",
+      "kind": "item",
+      "note": "洗矿产物；9 粒 = 1 锭"
+    },
+    {
+      "id": "manganese_ingot",
+      "name": "锰锭",
+      "kind": "item",
+      "note": "粗矿熔炼/锰粒合成"
+    },
+    {
+      "id": "crushed_cobalt",
+      "name": "钴矿粗矿",
+      "kind": "item",
+      "note": "钴矿粉碎产物"
+    },
+    {
+      "id": "cobalt_nugget",
+      "name": "钴粒",
+      "kind": "item",
+      "note": "洗矿产物；9 粒 = 1 锭"
+    },
+    {
+      "id": "cobalt_ingot",
+      "name": "钴锭",
+      "kind": "item",
+      "note": "粗矿熔炼/钴粒合成"
+    },
+    {
+      "id": "crushed_molybdenite",
+      "name": "辉钼矿粗矿",
+      "kind": "item",
+      "note": "辉钼矿粉碎产物"
+    },
+    {
+      "id": "molybdenum_concentrate",
+      "name": "钼精矿",
+      "kind": "item",
+      "note": "洗矿产物；MoO₃/钼粉下一轮"
+    }
+  ],
+  "biomes": [
+    {
+      "id": "overworld",
+      "label": "主世界",
+      "desc": "#minecraft:is_overworld（全部主世界群系）"
+    },
+    {
+      "id": "mountain",
+      "label": "山地",
+      "desc": "#minecraft:is_mountain"
+    },
+    {
+      "id": "hill",
+      "label": "风袭丘陵",
+      "desc": "#minecraft:is_hill"
+    },
+    {
+      "id": "badlands",
+      "label": "恶地",
+      "desc": "#minecraft:is_badlands"
+    },
+    {
+      "id": "desert",
+      "label": "沙漠",
+      "desc": "minecraft:desert"
+    },
+    {
+      "id": "jungle",
+      "label": "丛林",
+      "desc": "#minecraft:is_jungle"
+    },
+    {
+      "id": "forest",
+      "label": "森林",
+      "desc": "#minecraft:is_forest"
+    },
+    {
+      "id": "swamp",
+      "label": "沼泽",
+      "desc": "minecraft:swamp / minecraft:mangrove_swamp"
+    },
+    {
+      "id": "taiga",
+      "label": "针叶林",
+      "desc": "#minecraft:is_taiga"
+    },
+    {
+      "id": "savanna",
+      "label": "热带草原",
+      "desc": "#minecraft:is_savanna（碳酸岩省）"
+    },
+    {
+      "id": "ocean",
+      "label": "海洋 / 海滩",
+      "desc": "#minecraft:is_ocean + #minecraft:is_beach（砂矿）"
+    }
+  ],
+  "flows": [
+    {
+      "id": "tin",
+      "title": "锡石 → 锡锭 → 焊锡",
+      "phase": "O1 设计 · 70%",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:cassiterite"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 220,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_cassiterite",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "洗矿",
+          "type": "create:splashing",
+          "time": 0,
+          "heat": null,
+          "needs": [
+            "水"
+          ]
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:tin_nugget",
+          "count": 9,
+          "chance": null
+        },
+        {
+          "kind": "recipe",
+          "label": "合成（9 粒 → 1 锭）",
+          "type": "minecraft:crafting_shaped",
+          "time": 0,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:tin_ingot",
+          "count": 1,
+          "chance": null
+        },
+        {
+          "kind": "item",
+          "id": "minecraft:quartz",
+          "count": 1,
+          "chance": 0.75
+        }
+      ],
+      "branches": [
+        {
+          "title": "焊锡：锡锭 + 铅锭 → 焊锡锭",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:tin_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:lead_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "合金熔炼",
+              "type": "create:mixing",
+              "time": 0,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:solder_ingot",
+              "count": 2,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "焊锡用于贴片/封装回流焊；不替换现有贴片胶，作为新增焊料路线。"
+            }
+          ]
+        },
+        {
+          "title": "直接熔炼：粗矿也可跳过洗矿",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:crushed_cassiterite",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "鼓风机熔炼",
+              "type": "minecraft:blasting",
+              "time": 100,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:tin_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "洗矿多产 9 锡粒 + 石英副产；直接熔炼更短。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lead_silver",
+      "title": "方铅矿 → 铅锭 + 银粒",
+      "phase": "O1 设计 · 70%",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:galena"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 230,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_galena",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "洗矿",
+          "type": "create:splashing",
+          "time": 0,
+          "heat": null,
+          "needs": [
+            "水"
+          ]
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:lead_nugget",
+          "count": 9,
+          "chance": null
+        },
+        {
+          "kind": "recipe",
+          "label": "合成（9 粒 → 1 锭）",
+          "type": "minecraft:crafting_shaped",
+          "time": 0,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:lead_ingot",
+          "count": 1,
+          "chance": null
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:silver_nugget",
+          "count": 1,
+          "chance": 0.15
+        }
+      ],
+      "branches": [
+        {
+          "title": "银锭：9 银粒 → 1 银锭",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:silver_nugget",
+              "count": 9,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "合成（9 粒 → 1 锭）",
+              "type": "minecraft:crafting_shaped",
+              "time": 0,
+              "heat": null,
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:silver_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "银的现实去向：导电胶填料、触点、可选键合丝；量少，按副产处理。"
+            }
+          ]
+        },
+        {
+          "title": "直接熔炼：粗矿跳过洗矿",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:crushed_galena",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "鼓风机熔炼",
+              "type": "minecraft:blasting",
+              "time": 110,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:lead_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "直接熔炼更短，但不副产银；洗矿才把银粒分出来。"
+            }
+          ]
+        },
+        {
+          "title": "下一轮：焙烧烟气 → 硫酸",
+          "stages": [
+            {
+              "kind": "note",
+              "text": "方铅矿焙烧产生 SO₂；SO₂ → SO₃ → 硫酸，供萤石制 HF 与铜电解。硫酸线未做，本轮只留接口。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluorite",
+      "title": "萤石 → 萤石粉 →（下一轮）氢氟酸",
+      "phase": "O1 设计 · 70% + P1 接口",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:fluorite"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 210,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:fluorite_dust",
+          "count": 2,
+          "chance": null
+        },
+        {
+          "kind": "item",
+          "id": "minecraft:calcite",
+          "count": 1,
+          "chance": 0.25
+        }
+      ],
+      "branches": [
+        {
+          "title": "下一轮：酸级萤石粉 + 硫酸 → 氢氟酸 + 石膏",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:fluorite_dust",
+              "count": 2,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "酸解（加热混合）",
+              "type": "create:mixing",
+              "time": 0,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:hydrofluoric_acid",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "HF 去向：晶圆湿法清洗、玻璃刻蚀、CaF₂ 深紫外镜头。硫酸线未做，本轮只留接口。"
+            }
+          ]
+        },
+        {
+          "title": "本轮可用：助熔 / 玻璃",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:fluorite_dust",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "助熔（加热混合）",
+              "type": "create:mixing",
+              "time": 0,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "minecraft:glass",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "萤石降低玻璃/炉渣熔点；低品位萤石作助熔剂是现实用途。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limestone",
+      "title": "复用：石灰岩 / 方解石 → 助熔剂",
+      "phase": "复用现有",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "create:limestone"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 200,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "minecraft:calcite",
+          "count": 2,
+          "chance": null
+        },
+        {
+          "kind": "note",
+          "text": "不新增石灰石方块：复用 Create 石灰岩与原生方解石；方解石作助熔/玻璃/中和。"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "pyrite",
+      "title": "硫铁矿 → 硫粉 →（下一轮）硫酸",
+      "phase": "O1 设计 · 70% + P1 接口",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:pyrite"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 210,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_pyrite",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "焙烧（加热混合，+煤）",
+          "type": "create:mixing",
+          "time": 0,
+          "heat": "heated",
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:sulfur_dust",
+          "count": 1,
+          "chance": null
+        },
+        {
+          "kind": "item",
+          "id": "minecraft:iron_nugget",
+          "count": 1,
+          "chance": 0.5
+        }
+      ],
+      "branches": [
+        {
+          "title": "下一轮：硫粉 → 硫酸",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:sulfur_dust",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "SO₂ → SO₃ → 硫酸；供萤石制 HF、铜电解与中和。硫酸线未做，本轮只到硫粉。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borax",
+      "title": "硼砂 → 硼砂（硼源）",
+      "phase": "O1 设计 · 70%",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:borax"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 200,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:borax_dust",
+          "count": 2,
+          "chance": null
+        },
+        {
+          "kind": "note",
+          "text": "硼砂 → 硼酸/硼硅玻璃/硼掺杂（下一轮）；70% 只到硼砂。"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "apatite",
+      "title": "磷灰石 → 磷矿石（磷源）",
+      "phase": "O1 设计 · 70%",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:apatite"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 210,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:phosphate_rock",
+          "count": 2,
+          "chance": null
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:fluorite_dust",
+          "count": 1,
+          "chance": 0.15
+        },
+        {
+          "kind": "note",
+          "text": "磷灰石含氟，粉碎副产少量萤石粉；磷酸/磷掺杂下一轮。"
+        }
+      ],
+      "branches": []
+    },
+    {
+      "id": "nickel",
+      "title": "镍矿 → 镍锭",
+      "phase": "O1 设计 · 70%",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:nickel"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 220,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_nickel",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "洗矿",
+          "type": "create:splashing",
+          "time": 0,
+          "heat": null,
+          "needs": [
+            "水"
+          ]
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:nickel_nugget",
+          "count": 9,
+          "chance": null
+        },
+        {
+          "kind": "recipe",
+          "label": "合成（9 粒 → 1 锭）",
+          "type": "minecraft:crafting_shaped",
+          "time": 0,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:nickel_ingot",
+          "count": 1,
+          "chance": null
+        }
+      ],
+      "branches": [
+        {
+          "title": "直接熔炼：粗矿跳过洗矿",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:crushed_nickel",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "鼓风机熔炼",
+              "type": "minecraft:blasting",
+              "time": 120,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:nickel_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "镍是可锻金属；直接熔炼更短，洗矿多产镍粒。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wolframite",
+      "title": "钨锰铁矿 → 钨精矿 →（下一轮）钨粉",
+      "phase": "O1 设计 · 70% + P1 接口",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:wolframite"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 240,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_wolframite",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "洗矿",
+          "type": "create:splashing",
+          "time": 0,
+          "heat": null,
+          "needs": [
+            "水"
+          ]
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:tungsten_concentrate",
+          "count": 1,
+          "chance": null
+        },
+        {
+          "kind": "item",
+          "id": "minecraft:quartz",
+          "count": 1,
+          "chance": 0.25
+        }
+      ],
+      "branches": [
+        {
+          "title": "下一轮：钨精矿 → WO₃ → 钨粉 → 钨锭",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:tungsten_concentrate",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "碱浸 → 钨酸铵 → 煅烧 WO₃ → 氢还原 → 钨粉 → 烧结。钨金属下一轮。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilmenite",
+      "title": "钛铁矿 → 二氧化钛 →（下一轮）海绵钛",
+      "phase": "O1 设计 · 70% + P1 接口",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:ilmenite"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 220,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_ilmenite",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "焙烧（加热混合，+煤）",
+          "type": "create:mixing",
+          "time": 0,
+          "heat": "heated",
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:titanium_dioxide",
+          "count": 1,
+          "chance": null
+        },
+        {
+          "kind": "item",
+          "id": "minecraft:iron_nugget",
+          "count": 1,
+          "chance": 0.5
+        }
+      ],
+      "branches": [
+        {
+          "title": "下一轮：TiO₂ → 海绵钛 → 钛锭",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:titanium_dioxide",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "硫酸法/氯化法 → TiO₂ → 镁热还原 → 海绵钛 → 钛锭。钛金属下一轮。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manganese",
+      "title": "锰矿 → 锰锭",
+      "phase": "O1 设计 · 70%",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:manganese"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 220,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_manganese",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "洗矿",
+          "type": "create:splashing",
+          "time": 0,
+          "heat": null,
+          "needs": [
+            "水"
+          ]
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:manganese_nugget",
+          "count": 9,
+          "chance": null
+        },
+        {
+          "kind": "recipe",
+          "label": "合成（9 粒 → 1 锭）",
+          "type": "minecraft:crafting_shaped",
+          "time": 0,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:manganese_ingot",
+          "count": 1,
+          "chance": null
+        }
+      ],
+      "branches": [
+        {
+          "title": "直接熔炼：粗矿跳过洗矿",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:crushed_manganese",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "鼓风机熔炼",
+              "type": "minecraft:blasting",
+              "time": 120,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:manganese_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "锰先按简化还原熔炼；锰铁/电解锰下一轮可细化。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cobalt",
+      "title": "钴矿 → 钴锭",
+      "phase": "O1 设计 · 70%",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:cobalt"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 230,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_cobalt",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "洗矿",
+          "type": "create:splashing",
+          "time": 0,
+          "heat": null,
+          "needs": [
+            "水"
+          ]
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:cobalt_nugget",
+          "count": 9,
+          "chance": null
+        },
+        {
+          "kind": "recipe",
+          "label": "合成（9 粒 → 1 锭）",
+          "type": "minecraft:crafting_shaped",
+          "time": 0,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:cobalt_ingot",
+          "count": 1,
+          "chance": null
+        }
+      ],
+      "branches": [
+        {
+          "title": "直接熔炼：粗矿跳过洗矿",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:crushed_cobalt",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "recipe",
+              "label": "鼓风机熔炼",
+              "type": "minecraft:blasting",
+              "time": 130,
+              "heat": "heated",
+              "needs": []
+            },
+            {
+              "kind": "item",
+              "id": "unit_operations:cobalt_ingot",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "钴常伴生砷/铂族；副产下一轮。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molybdenite",
+      "title": "辉钼矿 → 钼精矿 →（下一轮）钼粉",
+      "phase": "O1 设计 · 70% + P1 接口",
+      "stages": [
+        {
+          "kind": "block",
+          "id": "unit_operations:molybdenite"
+        },
+        {
+          "kind": "recipe",
+          "label": "粉碎",
+          "type": "create:crushing",
+          "time": 220,
+          "heat": null,
+          "needs": []
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:crushed_molybdenite",
+          "count": 1,
+          "chance": 0.75
+        },
+        {
+          "kind": "recipe",
+          "label": "洗矿",
+          "type": "create:splashing",
+          "time": 0,
+          "heat": null,
+          "needs": [
+            "水"
+          ]
+        },
+        {
+          "kind": "item",
+          "id": "unit_operations:molybdenum_concentrate",
+          "count": 1,
+          "chance": null
+        }
+      ],
+      "branches": [
+        {
+          "title": "下一轮：钼精矿 → MoO₃ → 钼粉 → 钼锭",
+          "stages": [
+            {
+              "kind": "item",
+              "id": "unit_operations:molybdenum_concentrate",
+              "count": 1,
+              "chance": null
+            },
+            {
+              "kind": "note",
+              "text": "焙烧 → MoO₃ → 氢还原 → 钼粉 → 烧结。钼金属下一轮。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "item": "锡锭",
+      "target": "1000 锭",
+      "ore": "锡石矿",
+      "orePerUnit": "0.57 块/锭",
+      "chunks": "约 6 区块",
+      "basis": "1 矿 → 平均 1.75 粗矿 → 1 粗矿熔 1 锭；按约 100 块/区块估算"
+    },
+    {
+      "item": "铅锭",
+      "target": "1000 锭",
+      "ore": "方铅矿",
+      "orePerUnit": "0.57 块/锭",
+      "chunks": "约 6 区块",
+      "basis": "同上；深板岩母岩占比高，约 100 块/区块"
+    },
+    {
+      "item": "焊锡锭",
+      "target": "1000 锭",
+      "ore": "锡石矿 + 方铅矿",
+      "orePerUnit": "0.29 + 0.29 块/锭",
+      "chunks": "约 6 区块",
+      "basis": "1 焊锡 = 0.5 锡 + 0.5 铅；两条矿脉合计"
+    },
+    {
+      "item": "银锭（副产）",
+      "target": "1000 锭",
+      "ore": "方铅矿",
+      "orePerUnit": "约 34 块/锭",
+      "chunks": "约 343 区块",
+      "basis": "按洗矿 15% 银粒折算；直接熔炼不产银。银是副产，不做主产量"
+    },
+    {
+      "item": "氢氟酸（下一轮）",
+      "target": "1000 桶",
+      "ore": "萤石矿",
+      "orePerUnit": "1 块/桶",
+      "chunks": "约 30–40 区块",
+      "basis": "1 矿 → 2 萤石粉 → 1000 mB HF；按约 25–35 块/区块估算"
+    },
+    {
+      "item": "硫粉",
+      "target": "1000 份",
+      "ore": "硫铁矿",
+      "orePerUnit": "0.57 块/份",
+      "chunks": "约 12 区块",
+      "basis": "1 矿 → 1.75 粗矿 → 1.75 硫粉；按约 50 块/区块估算"
+    },
+    {
+      "item": "硼砂",
+      "target": "1000 份",
+      "ore": "硼砂矿",
+      "orePerUnit": "0.5 块/份",
+      "chunks": "约 13 区块",
+      "basis": "1 矿 → 2 硼砂；按约 40 块/区块估算"
+    },
+    {
+      "item": "磷矿石",
+      "target": "1000 份",
+      "ore": "磷灰石矿",
+      "orePerUnit": "0.5 块/份",
+      "chunks": "约 10 区块",
+      "basis": "1 矿 → 2 磷矿石；按约 50 块/区块估算"
+    },
+    {
+      "item": "镍锭",
+      "target": "1000 锭",
+      "ore": "镍矿",
+      "orePerUnit": "0.57 块/锭",
+      "chunks": "约 12 区块",
+      "basis": "1 矿 → 1.75 粗矿 → 1.75 锭；按约 50 块/区块估算"
+    },
+    {
+      "item": "钨精矿",
+      "target": "1000 份",
+      "ore": "钨锰铁矿",
+      "orePerUnit": "0.57 块/份",
+      "chunks": "约 18 区块",
+      "basis": "1 矿 → 1.75 粗矿 → 1.75 精矿；按约 32 块/区块估算"
+    },
+    {
+      "item": "二氧化钛",
+      "target": "1000 份",
+      "ore": "钛铁矿",
+      "orePerUnit": "0.57 块/份",
+      "chunks": "约 15 区块",
+      "basis": "1 矿 → 1.75 粗矿 → 1.75 TiO₂；按约 40 块/区块估算"
+    },
+    {
+      "item": "锰锭",
+      "target": "1000 锭",
+      "ore": "锰矿",
+      "orePerUnit": "0.57 块/锭",
+      "chunks": "约 12 区块",
+      "basis": "1 矿 → 1.75 粗矿 → 1.75 锭；按约 50 块/区块估算"
+    },
+    {
+      "item": "钴锭",
+      "target": "1000 锭",
+      "ore": "钴矿",
+      "orePerUnit": "0.57 块/锭",
+      "chunks": "约 29 区块",
+      "basis": "1 矿 → 1.75 粗矿 → 1.75 锭；钴稀有，按约 20 块/区块估算"
+    },
+    {
+      "item": "钼精矿",
+      "target": "1000 份",
+      "ore": "辉钼矿",
+      "orePerUnit": "0.57 块/份",
+      "chunks": "约 29 区块",
+      "basis": "1 矿 → 1.75 粗矿 → 1.75 精矿；按约 20 块/区块估算"
+    }
+  ],
+  "integration": [
+    {
+      "title": "焊料（锡 + 铅）",
+      "use": "贴片/封装回流焊、引脚焊接、SMT",
+      "hook": "后道 die_attach / package 线新增焊料路线；control_module_* 的锡膏印刷/回流焊可直接吃焊锡；不替换现有贴片胶。",
+      "status": "70%：初级产品；后道接入下一轮",
+      "tone": "now"
+    },
+    {
+      "title": "银",
+      "use": "导电胶填料、触点、测试探针、可选键合丝",
+      "hook": "die_attach 现有金粒填料可升级为银；银触点用于测试/电极。",
+      "status": "70%：副产银粒；深加工下一轮",
+      "tone": "next"
+    },
+    {
+      "title": "铅",
+      "use": "电子束/曝光设备辐射屏蔽、铅玻璃观察窗",
+      "hook": "mask_writer 屏蔽件、铅玻璃；注意：lead_frame 是『引线框架』，不是铅，别混。",
+      "status": "70%：铅锭；屏蔽/铅玻璃下一轮",
+      "tone": "next"
+    },
+    {
+      "title": "萤石 / HF",
+      "use": "晶圆湿法清洗、玻璃刻蚀、CaF₂ 深紫外镜头",
+      "hook": "clean_station 的 HF 清洗配方；193 nm 级 CaF₂ 镜头。",
+      "status": "70%：萤石粉；HF 下一轮（需硫酸）",
+      "tone": "next"
+    },
+    {
+      "title": "石灰岩 / 方解石",
+      "use": "助熔、玻璃、中和",
+      "hook": "复用 Create 石灰岩 + 原生方解石；不新增方块。",
+      "status": "复用",
+      "tone": "now"
+    },
+    {
+      "title": "硫 / 硫酸",
+      "use": "硫酸、硫化、铜电解、中和",
+      "hook": "硫铁矿 → 硫粉；SO₂ → SO₃ → 硫酸下一轮。",
+      "status": "70%：硫粉；硫酸下一轮",
+      "tone": "next"
+    },
+    {
+      "title": "硼 / 磷",
+      "use": "p/n 型掺杂、硼硅玻璃、磷酸",
+      "hook": "硼砂/磷矿石 → 初级产品；硼酸/磷酸/掺杂下一轮。",
+      "status": "70%：硼砂/磷矿石",
+      "tone": "next"
+    },
+    {
+      "title": "镍 / 钨 / 钛 / 锰 / 钴 / 钼",
+      "use": "镀层、合金、触点、坩埚、真空设备、电池、催化、溅射靶",
+      "hook": "矿脉 + 粗矿/精矿/锭；钨/钛/钼金属还原与合金下一轮。",
+      "status": "70%：初级产品",
+      "tone": "next"
+    }
+  ],
+  "art": {
+    "recommend": "C",
+    "headline": "C：自绘母岩 + 参考原版颗粒度 + 矿物特征矿点",
+    "why": "用户 2026-11-22：矿石可以适当参考原版，但不要被原版局限。母岩按 R1 天然石语言自绘（7 色阶、1–2px 颗粒、无统一外框）；矿点按每种矿物的真实形态单独画，不直接复制原版宿主底图。",
+    "options": [
+      {
+        "id": "C",
+        "title": "自绘母岩 + 参考原版颗粒度",
+        "pros": [
+          "完全自有资产",
+          "与 R1 岩石同一画风",
+          "矿点可突出矿物特征"
+        ],
+        "cons": [
+          "母岩颗粒度要逐块校准，不能回到机器件语言"
+        ]
+      },
+      {
+        "id": "A",
+        "title": "原版宿主底 + 自绘矿点",
+        "pros": [
+          "与宿主石无缝",
+          "和原版矿石同一语言"
+        ],
+        "cons": [
+          "受原版素材限制与许可口径",
+          "用户已否：别被原版局限"
+        ]
+      },
+      {
+        "id": "B",
+        "title": "全自绘、更风格化",
+        "pros": [
+          "识别度最高",
+          "完全自有"
+        ],
+        "cons": [
+          "可能和原版并排像第二套材质包"
+        ]
+      }
+    ]
+  },
+  "scope": {
+    "now": [
+      "第一阶段（先做）：12 种矿脉 + R1 五种岩石的世界生成与规矩（已落地）",
+      "12 组 worldgen 三层 JSON；9 个自定义替换标签 + 4 个群系标签（已落地）",
+      "方块注册 / C 贴图 / 模型 / blockstate / 掉落 / lang / 工具标签 / c: 标签（已落地）",
+      "自测第 107 组：注册面 / 资产 / worldgen / 标签 / 不覆盖原矿 / 密度 / 与 R1 共存（已落地）",
+      "预览：12 矿 + R1 岩石的 Y 滑块 / 群系 / 地层 / 剖面 / 密度预算（已落地）"
+    ],
+    "notNow": [
+      "硫酸 / HF 流体链；萤石/硫铁矿只到萤石粉/硫粉",
+      "钨 / 钛 / 钼金属还原（只到精矿/TiO₂）",
+      "合金 / 掺杂 / 稀土 / 贵金属 / 化合物半导体",
+      "实机部署与最终美术打磨"
+    ],
+    "next": [
+      "第一阶段：ModOres 注册 + 资源 + worldgen 三层 JSON + tags + lang + 自测第 107 组",
+      "构建 + 自测 + 实机验 12 矿脉 / 不覆盖原矿 / 与 R1 岩石共存",
+      "第二阶段：补 29 件产物与初级加工链，向总体规划 70% 推",
+      "剩余 30%：硫酸/HF、钨钛钼金属、合金/掺杂、稀土/贵金属"
+    ],
+    "nowNote": "本轮只把“世界搭起来、规矩立住”：矿脉能生成、母岩正确、密度可控、不挤占原版矿。",
+    "notNowNote": "加工链和产物设计已写在 flows/products 里，作下一波参考；本轮不落配方 JSON。",
+    "phase1": [
+      "第一阶段（先做）：12 种矿脉 + R1 五种岩石的世界生成与规矩（已落地）",
+      "12 组 worldgen 三层 JSON；9 个自定义替换标签 + 4 个群系标签（已落地）",
+      "方块注册 / C 贴图 / 模型 / blockstate / 掉落 / lang / 工具标签 / c: 标签（已落地）",
+      "自测第 107 组：注册面 / 资产 / worldgen / 标签 / 不覆盖原矿 / 密度 / 与 R1 共存（已落地）",
+      "预览：12 矿 + R1 岩石的 Y 滑块 / 群系 / 地层 / 剖面 / 密度预算（已落地）"
+    ],
+    "phase2": [
+      "第二阶段（世界生成立住之后）：29 件加工产物 + 粉碎 / 洗选 / 熔炼 / 合成配方（已落地）",
+      "9 粒合成锭、洗矿副产、直接熔炼分支；JEI 可查（已落地）",
+      "自测扩展到加工链；实机跑通锡 / 铅银 / 镍 / 锰 / 钴等初级链（已落地）"
+    ]
+  },
+  "checks": [
+    "12 种矿的 C 贴图 16×16、近白 0、平铺无缝",
+    "世界生成全部 JSON/tag_match，标签值不含 _ore",
+    "加工链全部走 Create/原版现有类型，不新造工位",
+    "注册 / 资产 / 配方 / lang / 自测第 107 组全绿",
+    "页面自包含 / three.js CDN / node --check 通过"
+  ]
+}

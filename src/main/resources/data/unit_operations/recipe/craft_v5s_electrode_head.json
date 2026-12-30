@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "K": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "unit_operations:graphite_electrode"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "SXS",
+    "SKS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_electrode_head"
+  },
+  "show_notification": false
+}

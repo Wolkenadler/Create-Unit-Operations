@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "V": {
+      "item": "unit_operations:gas_valve"
+    }
+  },
+  "pattern": [
+    "S S",
+    "SVS",
+    "SSS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_bt_bottle_nest"
+  },
+  "show_notification": false
+}

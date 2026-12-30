@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "unit_operations:graphite_electrode"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "SXS",
+    "SAS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_circ_compressor"
+  },
+  "show_notification": false
+}

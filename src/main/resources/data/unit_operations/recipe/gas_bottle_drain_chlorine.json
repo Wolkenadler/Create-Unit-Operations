@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "bottling_station",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:gas_bottle",
+        "bottle_fluid": "unit_operations:chlorine"
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:gas_bottle",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:chlorine",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 20,
+  "fe": 200,
+  "stress": 8,
+  "heat": "—"
+}

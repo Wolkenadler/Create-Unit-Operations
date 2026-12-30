@@ -1,0 +1,29 @@
+// ⚠️ 本文件照抄 `源码/craftmethod/settings.gradle`（那一份又照抄 gunsmith），
+//    本 repo 十个自建 mod 用同一个形态 —— 别在这里「顺手优化」，
+//    改插件仓库配置会直接影响到 `net.neoforged.moddev` 2.0.91 能不能解析到。
+//
+// 三处仓库的分工：
+//   · mavenLocal()         —— 本地 ~/.m2；
+//   · gradlePluginPortal() —— Gradle 官方插件门户，`net.neoforged.moddev` 从这儿来；
+//   · maven.neoforged.net  —— NeoForge 自己的仓库，userdev / neoform 从这儿拉。
+//
+// 🔴 走 `--offline` 时这三处都**不会联网**，一切靠 ~/.gradle 缓存 ——
+//    这就是为什么 neo_version 必须钉死在 21.1.248（缓存里有）而不是 250（缓存里没有）。
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+}
+
+// foojay-resolver：当本机没有合适的 JDK 时，让 Gradle 自己去下。
+// ⚠️ 它同样受 `--offline` 约束 —— 本机已有合适的 JDK 时，
+//    工具链本来就解析得到，这个插件在离线构建里不构成依赖。
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// ⚠️ 刻意**没有** `rootProject.name = '...'`：本 repo 其余各工程都没有。
+//    缺了它，Gradle 用目录名当工程名；对本工程无影响
+//    （单工程、无子模块、产物名由 build.gradle 的 archivesName 决定）。

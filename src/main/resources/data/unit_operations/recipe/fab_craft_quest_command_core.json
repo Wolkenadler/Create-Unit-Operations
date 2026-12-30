@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "GCG",
+    " K "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:emerald_block"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "C": {
+      "item": "unit_operations:control_pcb"
+    },
+    "K": {
+      "item": "unit_operations:chip_3um"
+    }
+  },
+  "result": {
+    "id": "unit_operations:quest_command_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "bedrock_forge",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:bedrock_alloy_ingot",
+        "count": 3
+      },
+      {
+        "item": "unit_operations:special_steel_part",
+        "count": 1
+      },
+      {
+        "item": "create:iron_sheet",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:bedrock_alloy_pickaxe",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 48000,
+  "stress": 64,
+  "heat": "高温"
+}

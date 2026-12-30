@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "steam_reformer",
+  "inputs": {
+    "items": [
+      {
+        "tag": "minecraft:coals",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:steam",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:carbon_monoxide",
+        "amount": 1000
+      },
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 4800,
+  "stress": 32,
+  "heat": "高温"
+}

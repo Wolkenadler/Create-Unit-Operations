@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:large_vein",
+  "config": {
+    "size": 6,
+    "height": 4,
+    "richness": 0.48,
+    "min_y": -24,
+    "max_y": 16,
+    "raw_chance": 0.02,
+    "wall": {
+      "Name": "minecraft:tuff"
+    },
+    "raw": {
+      "Name": "unit_operations:spodumene"
+    },
+    "targets": [
+      {
+        "state": {
+          "Name": "unit_operations:spodumene"
+        },
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "unit_operations:spodumene_replaceables"
+        }
+      }
+    ]
+  }
+}

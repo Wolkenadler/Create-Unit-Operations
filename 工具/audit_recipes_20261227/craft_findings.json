@@ -1,0 +1,114 @@
+[
+ {
+  "id": "C-01", "domain": "craft", "severity": "P0", "dimension": "进度与闭环", "family": "research-deadlock",
+  "category": "起步可达性/依赖环", "recipe": "craft_v4_cabinet.json + TransistorComputerLayout.java + research_tree.json（+ chem_* 氧气链）",
+  "title": "科研入口死锁：唯一研究终端（晶体管主机）要 348 个 v4_cabinet → 硼酸+石膏 → 硫酸 → 氧气；而所有产氧配方都在科研门禁之后",
+  "evidence": "TransistorComputerLayout.ROWS 数出 V=348（v4_cabinet）；craft_v4_cabinet = 4 iron_sheet + copper_sheet + borosilicate_glass + boric_acid + gypsum → 4 个；boric_acid 只由 chem_boric_acid（硼砂 + sulfuric_acid 500）产出；gypsum 只由 chem_hydrofluoric_acid / chem_phosphoric_acid（均要 sulfuric_acid 500）或 filter_cake 路线（re_bastnasite_acid 要硫酸 / re_monazite_caustic 要 NaOH 溶液，NaOH 只由氯碱电解产出）给出；sulfuric_acid ← chem_sulfuric_acid（SO₃ + 水）← chem_sulfur_trioxide（SO₂ + O₂ 500）← chem_sulfur_dioxide（硫 + O₂ 1000）；oxygen 的全部产出者 = electrolysis_water（门禁：electrolysis）、gas_chem_ozone_so2（门禁：ozone_generator，且要先有 O₃）、gas_cryo_extract_oxygen / oxygen_water / hydrogen_water（门禁：cryo_air_tower）。ResearchTerminalBlockEntity.handleMenuButton 第一步 `if (!this.structureFormed) return false;`；MinicomputerTerminalBlockEntity.handleMenuButton 同样要求 structureFormed，而 7 个小型机部件（craft_minicomputer_*）全部要 chip_10um（fab_test_10um 机器链产物 → 又要中控台 → v4_cabinet → 氧气）。",
+  "reasoning": "新世界 ResearchState 只预置 basic_computing 已完成（done={root}）。任何节点入队都要终端成型 → 主机 32×5×15 要 348 个 v4_cabinet → 要硼酸与石膏 → 要硫酸 → 要 SO₃/SO₂ → 要氧气；氧气在生存里只能从电解池（electrolysis_water）、臭氧发生器或空分塔来，而这三条配方全部登记在研究树门禁里（ResearchGate.isUnlocked 看 owner 节点是否 done）→ 生存模式一条研究都开不了，36 节点/194 门禁后的全部机器与配方不可达。小型机入口被 chip_10um 同样锁死。",
+  "fix": "解环二选一：① 把 electrolysis_water（以及 chem_pool_sulfur_dioxide / chem_sulfur_trioxide / chem_sulfuric_acid 或旧的 Create 搅拌链）从门禁表中移除（设为 P0 起步配方），让氧气在零研究时可得；② 或让主机/中控台不吃含氧饰面（v4_cabinet → v4_cabinet_brick/olive，v5k steel/cream → brick/olive/graphite），使 348 格的闭合只依赖 P0 材料。无论哪种，都建议在 UnitOperationsSelfTest 加一条固定点自测：从 done={root} 出发能到达「可入队第一条研究 → 可造主机 → 新解锁配方在零氧世界可跑」。"
+ },
+ {
+  "id": "C-02", "domain": "craft", "severity": "P1", "dimension": "进度与闭环", "family": "gate-prereq",
+  "category": "门禁一致", "recipe": "research_tree.json: chemical_engineering / clean_station",
+  "title": "chemical_engineering 解锁的 4 条化学池配方全部要氧气/硫酸/滤饼；clean_station 节点 cost 硼酸在仅前置 chemical_engineering 下不可得",
+  "evidence": "chemical_engineering 解锁 chem_pool_boric_acid（要硫酸 500）、chem_pool_sulfuric_acid（要 SO₃ 1000）、chem_pool_sulfur_dioxide（要 O₂ 1000）、chem_pool_filter_cake_recover（要滤饼）；其 prereq 只有 ['basic_computing']。clean_station：cost.item = boric_acid、prereq = ['chemical_engineering']；gate 文案写「石膏 / 硼酸 / 磷酸（硫酸线三把 P1 钥匙）」。",
+  "reasoning": "节点自身只给化学池配方，但每一步都卡在电解节点的氧气上（或稀土线的滤饼）；按前置闭包，玩家解锁 chemical_engineering 后凑不出它的任何配方，gate 文案里的「磷酸」也不是本节点解锁的内容。clean_station 的钥匙材料 boric_acid 同样要化学工程 +（氧气）电解。",
+  "fix": "给 chemical_engineering 增加 prereq electrolysis（或给硫氧化链一条无氧入口）；给 clean_station 增加 prereq electrolysis；同步删掉 gate 文案中未解锁的「磷酸」。"
+ },
+ {
+  "id": "C-03", "domain": "craft", "severity": "P1", "dimension": "进度与闭环", "family": "v5s-late-mats",
+  "category": "依赖层/门禁一致", "recipe": "craft_v5s_spec_stage / craft_v5s_wafer_stage / craft_v5s_eb_stage / craft_v5s_maskstage",
+  "title": "v5s 结构件吃 clean_wafer / mask_blank，把 inspect_station、tester、mask_writer、pellicle_station 拖到 P2 直拉炉或 P4 溅射站之后",
+  "evidence": "craft_v5s_spec_stage = brass_sheet + iron_sheet + clean_wafer → 2；craft_v5s_wafer_stage = andesite_alloy + iron_sheet + shaft + clean_wafer + control_pcb → 2；craft_v5s_eb_stage = copper_sheet + iron_sheet + mask_blank → 2；craft_v5s_maskstage = andesite_alloy + iron_sheet + mask_blank → 2。MachineSpecsLibrary：inspect_station 含 v5s_spec_stage×1、tester 含 v5s_wafer_stage×1、mask_writer 含 v5s_eb_stage×1、pellicle_station 含 v5s_maskstage×1。clean_wafer ← fab_clean_wafer（clean_station）← polished_wafer（polisher）← silicon_wafer（wafer_saw）← monocrystal_silicon_ingot（crystal_puller）← purified_silicon_ingot（zone_refiner）；mask_blank ← fab_spin_mask_blank（spin_coater）← ar_coated_substrate（sputter_station）。",
+  "reasoning": "这 4 条 v5s 结构件把后段工艺产物（清洗后晶圆、掩模基板）当普通建材，导致树里标 P1 rank2/3 的 4 台机器实际要等 P2 直拉炉 / P4 溅射站建成，前置与阶段标注全部失真（不构成环，但顺序错位；见上文机器依赖层表：inspect/tester 落层 3、mask_writer/pellicle 落层 5）。",
+  "fix": "把这 4 条 v5s 配方里的 clean_wafer / mask_blank 换成 P0/P1 材料（如 quartz + borosilicate_glass、graphite_electrode + glass），或把实际依赖的机器节点补进 prereq 并把 stage/rank 上调到对应层。"
+ },
+ {
+  "id": "C-04", "domain": "craft", "severity": "P1", "dimension": "进度与闭环", "family": "v5-oxygen-lock",
+  "category": "起步可达性/成本一致性", "recipe": "craft_v5k_deck / craft_v5k_column / craft_v5k_truss / craft_v5k_foldroof(_steel/_cream) + craft_v4_cabinet*.json",
+  "title": "v5 基色饰面（steel/cream）与 v4_cabinet 都吃氧：设计稿「层 0 = 化学池/电解池/电弧炉」只剩电解池",
+  "evidence": "gen_v5_recipes.py FIN_ADD：steel = high_purity_zinc_ingot + cast_stone；cream = borosilicate_glass + boric_acid + gypsum；base id（deck/column/truss/foldroof）默认就是 steel/cream。MachineSpecsLibrary：electrolysis_pool 只用 v5k_deck_graphite/v5k_electrode/v5s_ep_*（无氧）；arc_furnace 用 v5k_deck×20 + v5k_foldroof_steel×4；chemistry_pool 用 v5k_deck_cream×33 + v5k_foldroof×7。high_purity_zinc_ingot ← purify_zinc_oxide（create:crushed_raw_zinc + oxygen 1000）；26/27 个 craft_machine_console_* 用 v4_cabinet（+1 用 v4_cabinet_steel，同样吃高纯锌）。",
+  "reasoning": "v4 时代层 0 三台靠 v4_cabinet_brick 等无氧件起步；v5 改用 steel/cream 默认饰面后，电弧炉、化学池与几乎全部机器结构都引入氧依赖（氧气只在门禁后）→ 严格固定点 L0 只剩电解池，方案 §1/§5.1 的层表已失效。",
+  "fix": "给 P0 两机（及全部 P1 机）换 olive / brick / graphite 等无氧饰面，或为 high_purity_zinc_ingot、boric_acid、gypsum 提供不依赖氧气的路线（如菱锌矿焙烧、直接压盆），并更新《方案》§1/§5.1 的层表。"
+ },
+ {
+  "id": "C-05", "domain": "craft", "severity": "P1", "dimension": "进度与闭环", "family": "tier-inversion",
+  "category": "门禁一致", "recipe": "research_tree.json: tier_10um / tier_6um",
+  "title": "档位节点 stage/rank/cost 与前置倒挂：P1 的 tier_10um 排在 P3 strip_station 之后、P2 的 tier_6um 排在 P4 sputter_station 之后，且成本更低",
+  "evidence": "tier_10um：stage=P1 rank=3 cost 8 卡/8000 FE/75 s，prereq 含 strip_station（stage=P3 rank=5，12 卡/16000 FE/120 s）；tier_6um：stage=P2 rank=4 cost 10 卡/12000 FE/90 s，prereq 含 sputter_station（stage=P4 rank=6，16 卡/24000 FE/150 s）。其余节点 rank→cost 与 rank 1..6 成本表（4/4000/45 … 16/24000/150）一致。",
+  "reasoning": "成本与耗时随 rank 单调递增的前提被这两条打破；UI 上会出现「更贵的前置已解锁，更便宜的档位反而显示在更低阶段」。",
+  "fix": "tier_10um 上调为 P3 rank5（12 卡/16000 FE/120 s）、tier_6um 上调为 P4 rank6（16 卡/24000 FE/150 s）；或把 strip_station / sputter_station 节点下调并重排 prereq。"
+ },
+ {
+  "id": "C-06", "domain": "craft", "severity": "P1", "dimension": "进度与闭环", "family": "gas-prereq",
+  "category": "门禁一致", "recipe": "research_tree.json: cryo_air_tower / steam_reformer / ozone_generator / ammonia_synthesis_tower / atmosphere_collector",
+  "title": "气体节点解锁的配方所需气体来自其它节点，prereq 未列出",
+  "evidence": "cryo_air_tower（prereq electrolysis, chemical_engineering）解锁的 8 条 gas_cryo_extract_* 全部输入 mixed_gas —— mixed_gas 只由 gas_air_collect（owner=atmosphere_collector）产出；steam_reformer（prereq arc_smelting）解锁 gas_reform_partial_ox 要 oxygen（owner=electrolysis）、gas_chem_claus 要 SO₂（只由 chem_pool_sulfur_dioxide/chem_sulfur_dioxide 链 → 要 oxygen）；ozone_generator（prereq electrolysis）解锁 gas_chem_ozone_so2 要 SO₂；ammonia_synthesis_tower（prereq arc_smelting, electrolysis, steam_reformer）解锁 gas_syn_ammonia 要氮气（只由 gas_cryo_extract_nitrogen，owner=cryo_air_tower）；atmosphere_collector（prereq basic_computing）的中控台用 v4_cabinet（要硼酸+硫酸 → 氧气）。",
+  "reasoning": "按 prereq 闭包，玩家解锁节点后其配方仍缺关键气体（或中控台吃 v4_cabinet 而要氧气），出现「能研究不能跑」的空窗。",
+  "fix": "补 prereq：cryo_air_tower += atmosphere_collector；steam_reformer += electrolysis, chemical_engineering；ozone_generator += chemical_engineering；ammonia_synthesis_tower += cryo_air_tower, atmosphere_collector；atmosphere_collector += electrolysis（控制台需 v4_cabinet）。"
+ },
+ {
+  "id": "C-07", "domain": "craft", "severity": "P2", "dimension": "进度与闭环", "family": "cost-text",
+  "category": "门禁一致", "recipe": "research_tree.json: spin_coater + craft_machine_console_spin_coater.json",
+  "title": "spin_coater 节点 cost.item = photoresist，但它的中控台配方里没有光刻胶",
+  "evidence": "craft_machine_console_spin_coater 特料 = create:precision_mechanism ×2 + v4_platter（+ v4_cabinet、v4_screen、control_pcb、copper_sheet），不含 photoresist；节点 cost.item = unit_operations:photoresist，gate = 「奶油搪瓷 + 光刻胶（苯系湿法）」。其余 26 个中控台节点 cost.item 都在各自 console 配方里。",
+  "reasoning": "玩家按提示备好光刻胶后发现中控台并不吃它，研究台钥匙与机器配方脱节。",
+  "fix": "把 console 特征料改为 photoresist×2（中心料仍 v4_platter），或把 cost.item 改为 v4_platter 并同步 gate 文案。"
+ },
+ {
+  "id": "C-08", "domain": "craft", "severity": "P2", "dimension": "口径一致与注记", "family": "cost-text",
+  "category": "命名", "recipe": "research_tree.json: die_attacher / wire_bonder",
+  "title": "die_attacher 与 wire_bonder 的 gate 文案残留 v4 设计的「钢灰基座（高纯锌）」，与实际 cost/console 不符",
+  "evidence": "两节点 gate 均为「奶油搪瓷 + 钢灰基座（高纯锌）」；die_attacher cost.item = v4_hotplate（console 特料 precision_mechanism×2 + v4_hotplate），wire_bonder cost.item = bond_wire（console 特料 bond_wire×2 + v4_hotplate），配方里都没有 high_purity_zinc_ingot。",
+  "reasoning": "研究工作台提示的钥匙材料并非实际消耗，误导备料。",
+  "fix": "die_attacher gate 改「奶油搪瓷 + 热台（v4_hotplate）」，wire_bonder 改「奶油搪瓷 + 键合线（bond_wire）」。"
+ },
+ {
+  "id": "C-09", "domain": "craft", "severity": "P2", "dimension": "数值与比例平衡", "family": "v5s-count",
+  "category": "成本一致性", "recipe": "craft_v5s_test_head.json / craft_v5s_wire_bonder_head.json",
+  "title": "两条 v5s 头部件产出 1（其余 96 条 v5s 全出 2），且单价比产出 2 的 probe_card 还贵",
+  "evidence": "craft_v5s_test_head：iron_sheet×5 + andesite_alloy + electron_tube + control_pcb + graphite_electrode → count 1；craft_v5s_wire_bonder_head：iron_sheet×3 + brass_sheet + control_pcb×2 + graphite_electrode → count 1；对照 craft_v5s_probe_card：copper_sheet + iron_sheet + control_pcb + graphite_electrode → count 2。",
+  "reasoning": "同为单机用量 1 的头部件，test_head 原料更多却每张只出 1，单位成本约为 probe_card 的 1.6–1.8 倍，且与其余 96 条 v5s 的 count=2 规则不一致。",
+  "fix": "两条 count 改 2（与同族一致）；或把 probe_card 也改 1 并同步重算 tester / wire_bonder 机器成本。"
+ },
+ {
+  "id": "C-10", "domain": "craft", "severity": "P2", "dimension": "数值与比例平衡", "family": "v5s-cbe",
+  "category": "成本一致性", "recipe": "craft_v5s_cbe.json",
+  "title": "v5s_cbe 成本异常低：只吃硼硅玻璃产 2，没有任何铁板/金属件",
+  "evidence": "craft_v5s_cbe：5 个 borosilicate_glass → 2（2.5 玻璃/件）；同族 craft_v5s_cbd = iron_sheet×4 + borosilicate_glass×5 → 2；其余 96 条 v5s 均含 3–8 铁板（或等价铜/黄铜板）。",
+  "reasoning": "作为深冷空分塔 v5s 结构件，其配方不含任何结构金属，与同量级特殊件成本差 3–5 倍；且硼硅玻璃一次搅拌出 2，实际更便宜。",
+  "fix": "补核心材料，如 iron_sheet×4 + borosilicate_glass×3 → 2（对齐 cbd 与其它玻璃件）。"
+ },
+ {
+  "id": "C-11", "domain": "craft", "severity": "P2", "dimension": "数值与比例平衡", "family": "v5k-busbar",
+  "category": "成本一致性", "recipe": "craft_v5k_busbar.json vs craft_v4_busbar.json",
+  "title": "同功能母排 v5k 单位成本约为 v4 的 4–5 倍",
+  "evidence": "craft_v5k_busbar = copper_sheet×3 + iron_sheet×3 + andesite_alloy×1 → 2（3.5 料/件）；craft_v4_busbar = copper_sheet×2 + copper_wire×1 → 4（0.75 料/件）；v5k 其它 kit 多在 1.2–1.5 料/件（pipe/tank/rail）。",
+  "reasoning": "v5k 母排同时吃铜板与铁板且只出 2，与 v4 母排及 v5k 其它通用件的成本梯度脱节。",
+  "fix": "改为产出 4，或精简为 copper_sheet×2 + copper_wire + andesite_alloy → 4。"
+ },
+ {
+  "id": "C-12", "domain": "craft", "severity": "P2", "dimension": "口径一致与注记", "family": "litho-naming",
+  "category": "命名", "recipe": "craft_litho_*.json（12 条）",
+  "title": "光刻机 12 条 craft_litho_* 的输出 id 没有 litho 前缀，与 craft_<out> 规则不一致；control_panel 是中控格局却不在 36 台机器/研究树内",
+  "evidence": "craft_litho_casing → unit_operations:casing、craft_litho_plinth → unit_operations:plinth、craft_litho_control_panel → unit_operations:control_panel（SCS/PHP/MAM 格局，含 v4_cabinet）等 12 条；全部 craft_* 中仅这 12 条文件名 ≠ craft_<输出 id>。",
+  "reasoning": "通用名（plinth / casing / viewport / wafer_stage）与 v4_plinth / v5s_wafer_stage 等易混淆；control_panel 与机器中控台同构但未纳入机器/研究树/门禁口径。",
+  "fix": "把输出重命名为 litho_casing / litho_plinth / litho_control_panel 等（或加映射兼容旧 id），并在文档注明旧光刻机命名例外；确认 control_panel 是否要纳入门禁或加注释。"
+ },
+ {
+  "id": "C-13", "domain": "craft", "severity": "P2", "dimension": "口径一致与注记", "family": "stale-comments",
+  "category": "文档/数据", "recipe": "ResearchGate.java:18 注释 / research_tree.json",
+  "title": "ResearchGate.java 注释仍写「146 条」，当前研究树已 36 节点 / 194 门禁（审计期间还在长）",
+  "evidence": "ResearchGate.java:18「受门禁 = 研究树里 unlock.recipes 列出的配方 id（146 条：113 条 unit_operations 专有类型 + 26 条 P1+ 中控台 / 终端 + 7 条芯片应用）」；当前 research_tree.json = 36 节点 / 194 门禁（含新加的 bottling_station 39 条 + 空分塔 8 条 + 8 台气体机器中控台等）。",
+  "reasoning": "注释/文档数字与数据脱节，维护者按注释核对会得出错误结论（本报告初读时也被 148→194 的跳变绊了一下）。",
+  "fix": "把 ResearchGate 注释改为动态口径（「条数见 research_tree.json 与自测断言」），或在生成器里同步数字。"
+ },
+ {
+  "id": "C-14", "domain": "craft", "severity": "P2", "dimension": "进度与闭环", "family": "reticle-dup",
+  "category": "重复/门禁", "recipe": "fab_craft_reticle_10um.json vs fab_mask_pellicle_10um.json",
+  "title": "reticle_10um 两条产出路径：未门禁的手搓配方 + 门禁后的贴膜站配方，产物同名",
+  "evidence": "fab_craft_reticle_10um（minecraft:crafting_shaped：diamond + gold_block×2 + hand_coated_blank + redstone → reticle_10um）不在任何节点 unlock 列表（不受门禁）；fab_mask_pellicle_10um（process_station pellicle：inspected_mask + pellicle → reticle_10um）owner = tier_10um。craft_machine_console_mask_writer 吃 reticle_10um。",
+  "reasoning": "手搓首版掩模版是有意入口（设计稿 §一 Bootstrap 闸门），但它同时是 mask_writer 中控台的中心料，使 P1 的 mask_writer 可绕开 tier_10um；两条路径同产物容易在 JEI 造成重复条目。",
+  "fix": "明确保留手工入口并在 gate/描述注明；或把手工产物另起 id（reticle_10um_handmade）供 mask_writer 中控台消费，tier_10um 及之后统一用 fab_mask_pellicle_10um 的产物。"
+ }
+]

@@ -1,0 +1,44 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:copper_clad_laminate"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:photoresist"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "unit_operations:sodium_hydroxide_solution",
+      "amount": 500
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:chlorine",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:etched_pcb",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 160,
+  "fe_per_tick": 0,
+  "min_rpm": 0.0,
+  "stress": 0.0
+}

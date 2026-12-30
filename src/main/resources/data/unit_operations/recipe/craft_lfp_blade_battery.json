@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "unit_operations:aluminum_ingot"
+    },
+    "B": {
+      "item": "unit_operations:control_pcb"
+    },
+    "C": {
+      "item": "unit_operations:lfp_blade_cell"
+    },
+    "P": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "CBC",
+    "CP "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:lfp_blade_battery"
+  },
+  "show_notification": false
+}

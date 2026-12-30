@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "unit_operations:ndfeb_alloy"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "unit_operations:ndfeb_powder"
+    }
+  ]
+}

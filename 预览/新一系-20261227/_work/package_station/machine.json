@@ -1,0 +1,17 @@
+{
+ "id": "package_station",
+ "zh": "塑封机",
+ "en": "Package Station",
+ "pitch": "传递模塑塑封压机：搪瓷上横梁 + 双液压主缸压住钢制动压板，四根石墨立柱间夹热模压台与传递料筒完成塑封。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "搪瓷重铸上横梁压在双钢制液压主缸上，动压板、热模压台与传递料筒夹在四根石墨立柱之间；主色搪瓷/钢/石墨——两侧为搪瓷实心侧壳（dz:porcelain），东前角为钢制进线护块（dz:steel），黄铜只留料筒柱塞、热橙只留小面积锈红电热槽。",
+ "palette": "主饰面：搪瓷米白（yk 上横梁、dz:porcelain 实心侧护壳）+ 钢（dz:steel 地台与东前角进线护块、hc 主缸、hs 动压板、md 热模、tp 料筒）+ 石墨（kj 立柱）；点缀：黄铜仅传递料筒柱塞杆、热橙（锈红 hot1）仅模腔/电热棒小槽；无装饰黄铜螺栓/油口。",
+ "notes": "整机为立式四柱传递模塑压机：底层槽钢地台，x=1/3 两排石墨立柱支撑搪瓷上横梁；横梁下挂两只钢制液压主缸，压住钢制动压板（通用滑座件）上下压合；动压板对准热模压台（前，小面积锈红电热带）与传递料筒黄铜柱塞（后）。前排在槽钢地台前沿布置接口：中控台居中，物品进/出口分列两端；右翼为实心搪瓷侧壳 + 东前角钢制进线护块（dz:steel）+ 地台外圈 FE:E(4,0,1)；左翼为搪瓷实心侧护壳 + 压力表立盘（yb 坐在西侧 kj 柱顶）+ 地台外圈 STRESS:W(0,0,1)；后排为液压站（油箱—泵—电机—管道—手轮阀）。去薄板修订（2026-12-27）：bf 侧护板 (0,1,1)/(0,2,1)/(4,1,1) → dz:porcelain 实心侧壳，ye 百叶 (4,2,1) → dz:porcelain 并入东侧壳，mj 检修盖 (4,1,2) → dz:steel 钢制进线护块（紧邻 FE 进线）。端口位置/尺寸不变。",
+ "layout": "y=0\ndz:steel dz:steel dz:steel dz:steel dz:steel\nSTRESS:W dz:steel dz:steel dz:steel FE:E\ndz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel K:S dz:steel OUT:S\ny=1\nlq bp:S dy:S rg:S zf:S\ndz:porcelain kj:graphite tp kj:graphite dz:porcelain\nkj:graphite kj:graphite md kj:graphite dz:steel\n. . . . .\ny=2\n. . . . .\ndz:porcelain kj:graphite hs:S kj:graphite dz:porcelain\nyb:S kj:graphite hs:S kj:graphite .\n. . . . .\ny=3\n. . . . .\n. kj:graphite hc kj:graphite .\n. kj:graphite hc kj:graphite .\n. . . . .\ny=4\n. . . . .\n. yk yk yk .\n. yk yk yk .\n. . . . ."
+}

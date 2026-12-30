@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:graphite_powder",
+        "count": 2
+      },
+      {
+        "item": "unit_operations:refractory_clay",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:graphite_electrode",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 19200,
+  "stress": 48,
+  "heat": "高温"
+}

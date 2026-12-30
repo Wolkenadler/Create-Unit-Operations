@@ -1,0 +1,10 @@
+{
+  "type": "unit_operations:lithography_exposure",
+  "reticle": {
+    "item": "unit_operations:reticle_10um"
+  },
+  "wafer": {
+    "item": "unit_operations:coated_wafer"
+  },
+  "result": "unit_operations:exposed_wafer_10um"
+}

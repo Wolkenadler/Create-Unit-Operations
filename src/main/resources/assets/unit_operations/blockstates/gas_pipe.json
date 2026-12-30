@@ -1,0 +1,1058 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_core"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/lu_x"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ru_x"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ld_x"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/rd_x"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ud_x"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/u_x"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/d_x"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/lr_x"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/l_x"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/r_x"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/lu_y"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ru_y"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ld_y"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/rd_y"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ud_y"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/u_y"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/d_y"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/lr_y"
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/l_y"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/r_y"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "true",
+        "up": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/lu_z"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "up": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ru_z"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "true",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ld_z"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "false",
+        "up": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/rd_z"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "false",
+        "up": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/ud_z"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "up": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/u_z"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "false",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/d_z"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "true",
+        "up": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/lr_z"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "true",
+        "up": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/l_z"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false",
+        "up": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe/r_z"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_down"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_north"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_south"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_east"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_west"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "up"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_up"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "up"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_rim_up"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "down"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_down"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "down"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_rim_down"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "north"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_north"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "north"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_rim_north"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "south"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_south"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "south"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_rim_south"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "east"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_east"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "east"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_rim_east"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "west"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_arm_west"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "west"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_rim_west"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_casing"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_isolated"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_pipe_isolated",
+        "y": 90
+      }
+    }
+  ]
+}

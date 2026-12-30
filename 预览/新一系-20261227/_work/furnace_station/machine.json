@@ -1,0 +1,18 @@
+{
+ "id": "furnace_station",
+ "zh": "高温氧化炉 / Oxidation Furnace",
+ "en": "Oxidation Furnace",
+ "pitch": "封闭搪瓷箱式炉膛：FE 供电热辉 + 工艺气（GAS）经东西横贯的石英炉管通入，正面铸铁炉门圆窗 + 顶部低矮排烟帽。",
+ "roles": [
+  "CONTROLLER",
+  "FE",
+  "STRESS",
+  "GAS",
+  "ITEM_IN",
+  "ITEM_OUT"
+ ],
+ "signature": "矮胖封闭搪瓷炉箱（奶白搪瓷实心炉墙 dz:porcelain + 钢角柱 kj + 钢箍带 dz:steel）+ 东西两墙同高穿出的石英炉管口（钢穿墙座·小暗橙热带）+ 钢框里的石墨铸铁炉门圆窗 + 炉顶中央一座低矮钢制排烟帽；石墨折板顶 + 槽钢地台收边。",
+ "palette": "主饰面：搪瓷 porcelain（炉体四壁 dz:porcelain 实心机壳块，占外露面 60% 以上）、钢 steel（地台 dz、角柱 kj、上箍带 dz:steel、后墙中央钢检修板 dz:steel、炉门框/石英管座/排烟帽）、石墨 graphite（折板顶 dg、隐藏炉芯 dz、炉门板）；小面积点缀：热橙仅炉门 2×2 热核与石英管 2px 热带（2 号暗橙）；无黄铜饰条、无砖红、无亮橙。去薄板修订：原 bf 薄包板 / mj 检修盖全部换为同饰面 dz 实心机壳块。",
+ "notes": "5×5×5 搪瓷箱式高温氧化炉。y0 槽钢地台：前沿 IN:S(x0)/K:S(x2)/OUT:S(x4) 三口互隔一格，不设仪表盘；第四轮接口移到底座外圈（y=0 边格朝外）：西侧 GAS:W(0,0,1)（石英管进气端正下方）、东侧 FE:E(4,0,1)（石英管封端正下方）、北侧 STRESS:N(1,0,0)。y1 炉体下段：钢角柱 kj:steel + 搪瓷实心炉墙 dz:porcelain（四面墙均为整格实心机壳块，连成整面搪瓷箱体）。y2 炉体/炉膛段：东西墙 z1 石英氧化管 rt:S / rt:N 穿出，前墙 x1/x3 实心钢壳块 dz:steel 夹铸铁炉门 fd:S，北墙中央实心钢检修板 dz:steel。y3 钢箍带（整圈 dz:steel + kj:steel 角柱）。去薄板修订（2026-12-27）：原 bf:porcelain×14 / bf:steel×12 薄包板与 mj 检修盖×1 全部替换为同饰面 dz 实心机壳块（dz:porcelain×14、dz:steel×13，dz:graphite 炉芯未变），外轮廓/尺寸/端口/专属件 fd / rt / fl 位置与朝向全不变。y4 石墨折板顶 dg:graphite:N + 中央低矮排烟帽 fl:S。隐藏炉芯格为 dz:graphite 实心块。第三轮：门前砖框改钢包板，专属件全面去黄铜/亮橙、每面 <=5 色，铰链与排烟帽支柱加厚到 2px。",
+ "layout": "y=0\ndz STRESS:N dz dz dz\nGAS:W dz dz dz FE:E\ndz dz dz dz dz\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\nkj:steel dz:porcelain dz:porcelain dz:porcelain kj:steel\ndz:porcelain dz:graphite dz:graphite dz:graphite dz:porcelain\ndz:porcelain dz:graphite dz:graphite dz:graphite dz:porcelain\nkj:steel dz:porcelain dz:porcelain dz:porcelain kj:steel\n. . . . .\ny=2\nkj:steel dz:porcelain dz:steel dz:porcelain kj:steel\nrt:S dz:graphite dz:graphite dz:graphite rt:N\ndz:porcelain dz:graphite dz:graphite dz:graphite dz:porcelain\nkj:steel dz:steel fd:S dz:steel kj:steel\n. . . . .\ny=3\nkj:steel dz:steel dz:steel dz:steel kj:steel\ndz:steel dz:graphite dz:graphite dz:graphite dz:steel\ndz:steel dz:graphite dz:graphite dz:graphite dz:steel\nkj:steel dz:steel dz:steel dz:steel kj:steel\n. . . . .\ny=4\ndg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N\ndg:graphite:N dg:graphite:N fl:S dg:graphite:N dg:graphite:N\ndg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N\ndg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N\n. . . . ."
+}

@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "unit_operations:graphite_electrode"
+    },
+    "e": {
+      "item": "unit_operations:carbon_carbon"
+    },
+    "w": {
+      "item": "unit_operations:tungsten_carbide"
+    }
+  },
+  "pattern": [
+    "XwX",
+    "eee",
+    "XwX"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_as_coil"
+  },
+  "show_notification": false
+}

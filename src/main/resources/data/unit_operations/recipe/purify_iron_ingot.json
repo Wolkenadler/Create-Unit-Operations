@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "melting_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:sponge_iron",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:high_purity_iron_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 7200,
+  "stress": 48,
+  "heat": "高温"
+}

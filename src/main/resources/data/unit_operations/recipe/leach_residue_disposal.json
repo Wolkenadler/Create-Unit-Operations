@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:leach_residue"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel"
+    }
+  ]
+}

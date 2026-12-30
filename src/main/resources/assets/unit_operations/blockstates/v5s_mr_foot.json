@@ -1,0 +1,1028 @@
+{
+  "variants": {
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r0_f0_c15",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 0
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r0_f0_c15",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r0_f0_c15",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 0
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 0
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true,facing=north": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r0_f0_c15",
+      "y": 0
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r3_f1_c00",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r3_f1_c15",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r3_f1_c00",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 90
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r3_f1_c15",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r3_f1_c00",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r3_f1_c15",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r3_f1_c00",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r0_f0_c12",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 90
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 90
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true,facing=east": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r3_f1_c15",
+      "y": 90
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r2_f2_c00",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r2_f2_c15",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r2_f2_c00",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 180
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r2_f2_c15",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r2_f2_c00",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r2_f2_c15",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r2_f2_c00",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r3_f1_c12",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 180
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 180
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true,facing=south": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r2_f2_c15",
+      "y": 180
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r1_f3_c00",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r1_f3_c15",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r1_f3_c00",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 270
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 270
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r1_f3_c15",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r1_f3_c00",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r1_f3_c15",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_single_r1_f3_c00",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r2_f0_c04",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r0_f0_c08",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r2_f2_c12",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r3_f0_c02",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r3_f0_c06",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r0_f0_c10",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r0_f0_c14",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_end_r1_f0_c01",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r2_f0_c05",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_corner_r1_f0_c09",
+      "y": 270
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r2_f0_c13",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_strip_r1_f0_c03",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r3_f0_c07",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_edge_r1_f0_c11",
+      "y": 270
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true,facing=west": {
+      "model": "unit_operations:block/v5s_mr_foot_interior_r1_f3_c15",
+      "y": 270
+    }
+  }
+}

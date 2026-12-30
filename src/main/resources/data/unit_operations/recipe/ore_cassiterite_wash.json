@@ -1,0 +1,18 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:crushed_cassiterite"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:tin_nugget",
+      "count": 9
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.75
+    }
+  ]
+}

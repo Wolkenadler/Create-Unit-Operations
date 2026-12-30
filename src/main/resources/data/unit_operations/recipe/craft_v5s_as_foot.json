@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:graphite_electrode"
+    },
+    {
+      "item": "unit_operations:cobalt_ingot"
+    },
+    {
+      "item": "unit_operations:cobalt_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_as_foot",
+      "count": 2
+    }
+  ]
+}

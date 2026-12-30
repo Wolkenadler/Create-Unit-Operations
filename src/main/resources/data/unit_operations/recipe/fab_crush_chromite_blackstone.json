@@ -1,0 +1,15 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:blackstone"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "unit_operations:chromite_chunk",
+      "chance": 0.25
+    }
+  ]
+}

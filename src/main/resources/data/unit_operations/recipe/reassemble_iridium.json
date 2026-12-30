@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "molecular_reassembler",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:deepslate",
+        "count": 64
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:void_star_distillate",
+        "amount": 1000
+      },
+      {
+        "fluid": "unit_operations:void_residue",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:iridium_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 800,
+  "fe": 800000,
+  "stress": 128,
+  "heat": "高温"
+}

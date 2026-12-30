@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:wolframite",
+    "unit_operations:cobalt",
+    "unit_operations:molybdenite",
+    "unit_operations:monazite",
+    "unit_operations:bastnasite"
+  ]
+}

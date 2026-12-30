@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "melting_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:refined_cobalt",
+        "count": 1
+      },
+      {
+        "item": "minecraft:coal",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:cobalt_ingot",
+        "count": 2
+      },
+      {
+        "id": "unit_operations:smelt_slag_cobalt",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 7200,
+  "stress": 48,
+  "heat": "高温"
+}

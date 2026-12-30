@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "unit_operations:graphite_electrode"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_bfg_hearth",
+      "count": 2
+    }
+  ]
+}

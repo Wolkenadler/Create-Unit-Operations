@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    },
+    "c": {
+      "item": "unit_operations:control_pcb"
+    }
+  },
+  "pattern": [
+    "SWS",
+    "SCS",
+    "ScS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_fcp_dc_box"
+  },
+  "show_notification": false
+}

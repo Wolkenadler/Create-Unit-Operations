@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:quartzite",
+    "unit_operations:graphite_schist",
+    "unit_operations:bauxite"
+  ]
+}

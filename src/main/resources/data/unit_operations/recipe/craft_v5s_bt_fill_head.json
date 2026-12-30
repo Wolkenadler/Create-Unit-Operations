@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "V": {
+      "item": "unit_operations:gas_valve"
+    }
+  },
+  "pattern": [
+    " B ",
+    "SVS",
+    " A "
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_bt_fill_head"
+  },
+  "show_notification": false
+}

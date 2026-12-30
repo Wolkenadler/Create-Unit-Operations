@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "X": {
+      "item": "unit_operations:electrolytic_copper"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "RXR",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:computer_cabinet_storage"
+  },
+  "show_notification": false
+}

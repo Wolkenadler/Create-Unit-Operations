@@ -1,0 +1,195 @@
+{
+ "generated": "2026-10-03 13:21:27",
+ "generator": "工具/gen_pools.py",
+ "regions": {
+  "A": [
+   0,
+   0,
+   8,
+   7
+  ],
+  "B": [
+   0,
+   8,
+   8,
+   16
+  ],
+  "C": [
+   9,
+   0,
+   15,
+   7
+  ],
+  "D": [
+   9,
+   9,
+   15,
+   15
+  ],
+  "E": [
+   1,
+   7,
+   7,
+   8
+  ]
+ },
+ "variants": [
+  {
+   "id": "R1",
+   "pool": "化学反应池",
+   "kind": "react",
+   "style": "S1",
+   "note": "1970s 主导：奶油机身 + 暖炭面板",
+   "metrics": {
+    "opaque": 204,
+    "unique": 11,
+    "iso": 0.0,
+    "dark": 0.5392,
+    "lum_med": 0.407
+   }
+  },
+  {
+   "id": "R2",
+   "pool": "化学反应池",
+   "kind": "react",
+   "style": "S2",
+   "note": "Create 主导：冷灰机身，1970s 只做点缀",
+   "metrics": {
+    "opaque": 204,
+    "unique": 11,
+    "iso": 0.0,
+    "dark": 0.9118,
+    "lum_med": 0.31
+   }
+  },
+  {
+   "id": "R3",
+   "pool": "化学反应池",
+   "kind": "react",
+   "style": "S3",
+   "note": "冷暖对分：上奶油 / 下暖炭",
+   "metrics": {
+    "opaque": 204,
+    "unique": 10,
+    "iso": 0.0,
+    "dark": 0.3235,
+    "lum_med": 0.713
+   }
+  },
+  {
+   "id": "R4",
+   "pool": "化学反应池",
+   "kind": "react",
+   "style": "S4",
+   "note": "橄榄绿面板 + 芥末黄第二点缀",
+   "metrics": {
+    "opaque": 204,
+    "unique": 11,
+    "iso": 0.0,
+    "dark": 0.5392,
+    "lum_med": 0.426
+   }
+  },
+  {
+   "id": "R5",
+   "pool": "化学反应池",
+   "kind": "react",
+   "style": "S5",
+   "note": "橙色面积放大（对照实验）",
+   "metrics": {
+    "opaque": 204,
+    "unique": 11,
+    "iso": 0.0,
+    "dark": 0.5392,
+    "lum_med": 0.407
+   }
+  },
+  {
+   "id": "E1",
+   "pool": "电解池",
+   "kind": "electro",
+   "style": "S1",
+   "note": "1970s 主导：奶油机身 + 暖炭面板",
+   "metrics": {
+    "opaque": 204,
+    "unique": 12,
+    "iso": 0.0147,
+    "dark": 0.5637,
+    "lum_med": 0.331
+   }
+  },
+  {
+   "id": "E2",
+   "pool": "电解池",
+   "kind": "electro",
+   "style": "S2",
+   "note": "Create 主导：冷灰机身，1970s 只做点缀",
+   "metrics": {
+    "opaque": 204,
+    "unique": 12,
+    "iso": 0.0147,
+    "dark": 0.9167,
+    "lum_med": 0.31
+   }
+  },
+  {
+   "id": "E3",
+   "pool": "电解池",
+   "kind": "electro",
+   "style": "S3",
+   "note": "冷暖对分：上奶油 / 下暖炭",
+   "metrics": {
+    "opaque": 204,
+    "unique": 11,
+    "iso": 0.0147,
+    "dark": 0.348,
+    "lum_med": 0.713
+   }
+  },
+  {
+   "id": "E4",
+   "pool": "电解池",
+   "kind": "electro",
+   "style": "S4",
+   "note": "橄榄绿面板 + 芥末黄第二点缀",
+   "metrics": {
+    "opaque": 204,
+    "unique": 11,
+    "iso": 0.0147,
+    "dark": 0.5637,
+    "lum_med": 0.426
+   }
+  },
+  {
+   "id": "E5",
+   "pool": "电解池",
+   "kind": "electro",
+   "style": "S5",
+   "note": "橙色面积放大（对照实验）",
+   "metrics": {
+    "opaque": 204,
+    "unique": 12,
+    "iso": 0.0147,
+    "dark": 0.5637,
+    "lum_med": 0.426
+   }
+  }
+ ],
+ "baseline": {
+  "basin": {
+   "opaque": 204,
+   "unique": 12,
+   "iso": 0.2255,
+   "dark": 1.0,
+   "lum_med": 0.31
+  },
+  "iron": {
+   "opaque": 204,
+   "unique": 11,
+   "iso": 0.2549,
+   "dark": 0.9804,
+   "lum_med": 0.31
+  },
+  "basin_transparent": 144
+ }
+}

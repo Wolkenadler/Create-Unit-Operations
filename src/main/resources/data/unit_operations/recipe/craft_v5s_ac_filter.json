@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "L": {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "SLS",
+    "SAS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_ac_filter"
+  },
+  "show_notification": false
+}

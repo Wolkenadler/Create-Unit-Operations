@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_spodumene",
+  "features": "unit_operations:spodumene",
+  "step": "underground_ores"
+}

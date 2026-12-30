@@ -1,0 +1,17 @@
+{
+ "id": "die_attacher",
+ "zh": "贴片机",
+ "en": "Die Attacher",
+ "pitch": "开放式贴片工位：双列短立柱托起导轨横梁，贴片头直接吊在梁下压向铜热台；左卡盘供裸片、右点胶筒点胶，引线框架沿滚轮轨道下线。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "两列两节 kj 石墨立柱 + 顶置 hl 钢导轨横梁，th 贴片头直接吊在导轨下压向 tp 加热台；台左 zz 转盘卡座托裸片、台右 sy 钢壳点胶筒（正面小琥珀观察窗）；暖瓷色实心机壳后墙（dz:porcelain）+ dg 折板檐、东前角钢制接线护罩（dz:steel）+ 石墨地台。",
+ "palette": "主色 steel（hl 导轨、gl 滚轮、dy 电机、dz:steel 接线护罩）+ porcelain（后墙 dz:porcelain 实心机壳与 dg:porcelain 折板檐）+ graphite（地台 dz、立柱 kj）；铜只留在 th 加热带、tp 热板铜垫与中央铜排；黄铜只留吸嘴与针尖各 2×2；热橙只留 tp 面板一个 2×2 锈红小灯；琥珀只留 sy 正面 2×4 观察窗。",
+ "notes": "取放臂：两列 kj 石墨立柱（y=1..2，z=3）托起 y=3 的 hl 钢导轨横梁，th 贴片头从导轨底面直接下垂，吸嘴正触 tp 加热台芯片座（几何首尾相接）。左前 zz 转盘卡座托裸片、台右 sy 钢壳点胶筒；后排 z=1 gl 滚轮段为引线框架输送线；后墙中央两格为 dz:graphite 排热风道（原 ye 百叶，去薄板修订）。东前角 dz:steel 实心钢护罩（原 mj:S 检修盖，dy 电机旁）、后侧 dy 电机；底座外圈西边格 FE:W(0,0,2)、东边格 STRESS:E(6,0,2)（不再挂侧墙）。前沿 y=0 两端 IN/OUT（x=1/x=5），中控 K 居中（x=3）。第三轮：删掉折板顶整排、前置操作屏与电控柜顶的 yb 仪表盘，恢复后墙与导轨横梁大面；贴图每面 3–5 色、去掉大块铜板与装饰黄铜。去控制柜修订：原 (6,1,3) 电控柜 → 钢制电机接线检修盖 mj:S。接口移到底座修订：原 (0,1,0) FE:W / (6,1,0) STRESS:E 移到 y=0 底座外圈 (0,0,2)/(6,0,2) 朝外，原后墙角格补 porcelain 包板（现为 dz:porcelain 实心机壳），后墙两排补成完整连纹。 去薄板修订（2026-12-27）：bf 包板后墙（y1×7 格 + y2×5 格）→ dz:porcelain 实心机壳，ye 百叶两格 → dz:graphite 排热风道（嵌入整面暖瓷壳中央），y3 z0 五格加 dg:porcelain:N 折板檐封顶；东前角 mj 检修盖 → dz:steel 实心接线护罩。端口位置/尺寸不变。",
+ "layout": "y=0\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nFE:W dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite STRESS:E\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\ndz:graphite IN:S dz:graphite K:S dz:graphite OUT:S dz:graphite\ny=1\ndz:porcelain dz:porcelain dz:porcelain dz:graphite dz:porcelain dz:porcelain dz:porcelain\ngl gl gl gl gl . .\n. . . . . . dy:S\nzz kj:graphite . tp:S sy:S kj:graphite dz:steel\n. . . . . . .\ny=2\n. dz:porcelain dz:porcelain dz:graphite dz:porcelain dz:porcelain .\n. . . . . . .\n. . . . . . .\n. kj:graphite . th:S . kj:graphite .\n. . . . . . .\ny=3\n. dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N .\n. . . . . . .\n. . . . . . .\nhl:N hl:N hl:N hl:N hl:N . .\n. . . . . . ."
+}

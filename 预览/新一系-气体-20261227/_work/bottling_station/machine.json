@@ -1,0 +1,11 @@
+{
+ "id": "bottling_station",
+ "zh": "灌装台",
+ "en": "Bottling Station",
+ "pitch": "1970s 砖红搪瓷灌装泵站：背面砖色灌装柜（顶置砖色折板顶）做背景墙，前置五格灌装线：左进料滚轮 → 中央气瓶卡座与正上方灌装压头 → 右出料滚轮，右端是增压泵 + 配气联箱叠成的泵站柱；空瓶左进、压头灌装、满瓶右出，气体自背面底座 GAS 口进、经泵与联箱由东侧管段横跨送到压头进气口；满瓶也可倒放，气体经 GAS 口回管网。",
+ "roles": ["ITEM_IN", "ITEM_OUT", "FE", "STRESS", "GAS", "CONTROLLER"],
+ "signature": "砖红搪瓷（brick）地台 + 背面 5×2 砖色灌装柜 + 砖色折板顶（dg:brick:S ×5，南低北高）；正面五格灌装线（z=1, y=1）：gl:N 进料滚轮(1,1,1) → 灌装卡座 bn:S(2,1,1)（杯座 + 通顶卡口环 + 东西夹爪）→ gl:N 出料滚轮(3,1,1) → 右端增压泵 bp:S(4,1,1)；卡座正上方悬停灌装头 bf:S(2,2,1)（钟口压头 + 压肩 + 黄铜阀杆头 + 侧面黄铜活接进气），压头东侧经管段 rg:N(3,2,1) 接右端配气联箱 bm:S(4,2,1)（叠在泵上：正面低压压力表 + 黄铜调压手轮，侧面出气接头朝西接管段，背面安全泄放口顶柜壁）。",
+ "palette": "主色：砖红搪瓷 brick（dz:brick 地台 9 格 + 灌装柜 10 格 + dg:brick 折板顶 5 格 = 24/37 非空气格 ≈65%；正背两侧外露面砖色占主导）；辅色：钢灰（bp 泵站 + rg 管段 + bn/bf/bm 三件专属件机身）、石墨蓝灰（gl 滚轮台 ×2）；点缀：专属件黄铜只出现在气路接头 / 阀杆 / 调压手轮 / 夹紧螺栓 / 瓶口衬套（3 件专属件黄铜像素 <2%，无铜、无热橙、无霓虹、无警戒斜纹）；仪表只保留联箱正面 1 只 5×5 低饱和压力表。",
+ "notes": "5 宽 × 3 深 × 4 高（60 格，非空气 37 格）。y=0 整片砖色地台 dz:brick，6 个接口全部嵌在底座外圈边格、朝外：正面 z=2 为 IN:S(0,0,2) / K:S(2,0,2) / OUT:S(4,0,2)；背面 z=0 为 FE:W(0,0,0) / GAS:N(2,0,0) / STRESS:E(4,0,0)。y=1：z=0 为 5 格砖柜下层 dz:brick；z=1 为五格灌装线：gl:N(1,1,1) 进料滚轮、bn:S(2,1,1) 灌装卡座、gl:N(3,1,1) 出料滚轮、bp:S(4,1,1) 增压泵（右端机泵柱下段）。y=2：z=0 为 5 格砖柜上层 dz:brick；z=1 为灌装工作层：bf:S(2,2,1) 灌装头（悬在卡座正上方）、rg:N(3,2,1) 管段（沿 X 横跨出料滚轮上方，把联箱气送给压头侧面进气接头）、bm:S(4,2,1) 配气联箱（叠在泵与压头旁，坐落在 bp 顶出管上、背面顶柜壁）。y=3：z=0 排 dg:brick:S ×5 单坡折板顶（南低北高，向后抬升）。气路读法：背面底座 GAS 口在砖柜正中 → 柜内气路到右端增压泵 bp（泵顶出管）→ 配气联箱 bm 调压稳压 → 侧面出气接头朝西 → 管段 rg → 灌装头 bf 侧面进气接头 → 钟口对卡座上的气瓶灌装 / 抽放。物品线读法：左 IN 进空瓶 → 左滚轮 gl → 中央卡座 bn 夹紧、压头 bf 灌装 → 右滚轮 gl → 右 OUT 出满瓶。通用件只用 dz / dg / gl ×2 / bp / rg 五种，专属件 3 件（bf / bn / bm）。",
+ "layout": "y=0\nFE:W dz:brick GAS:N dz:brick STRESS:E\ndz:brick dz:brick dz:brick dz:brick dz:brick\nIN:S dz:brick K:S dz:brick OUT:S\ny=1\ndz:brick dz:brick dz:brick dz:brick dz:brick\n. gl:N bn:S gl:N bp:S\n. . . . .\ny=2\ndz:brick dz:brick dz:brick dz:brick dz:brick\n. . bf:S rg:N bm:S\n. . . . .\ny=3\ndg:brick:S dg:brick:S dg:brick:S dg:brick:S dg:brick:S\n. . . . .\n. . . . .\n"
+}

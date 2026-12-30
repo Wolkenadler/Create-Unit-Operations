@@ -1,0 +1,23 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:stabilized_fiber"
+      },
+      "count": 2
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:carbon_fiber",
+      "count": 2,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 200,
+  "fe_per_tick": 40,
+  "min_rpm": 0.0,
+  "stress": 0.0,
+  "heat_requirement": "superheated"
+}

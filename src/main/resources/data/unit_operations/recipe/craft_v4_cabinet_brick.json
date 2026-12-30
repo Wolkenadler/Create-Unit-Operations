@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v4_cabinet_brick",
+      "count": 4
+    }
+  ]
+}

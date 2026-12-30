@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:lanthanum_oxide"
+    },
+    {
+      "item": "unit_operations:cerium_oxide"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:re_grain_refiner",
+      "count": 8
+    }
+  ],
+  "processing_time": 100
+}

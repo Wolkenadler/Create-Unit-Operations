@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "H": {
+      "item": "unit_operations:v4_cabinet_brick"
+    },
+    "P": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "unit_operations:v4_screen"
+    },
+    "X": {
+      "item": "unit_operations:spindle_unit"
+    },
+    "Y": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SHX",
+    "YPY",
+    "CXS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:machine_console_machine_tool"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "gas_mixer",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:carbon_monoxide",
+        "amount": 1000
+      },
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 2000
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:mixed_gas",
+        "amount": 3000,
+        "comp": {
+          "carbon_monoxide": 333,
+          "hydrogen": 667
+        }
+      }
+    ]
+  },
+  "ticks": 20,
+  "fe": 400,
+  "stress": 0,
+  "heat": "—"
+}

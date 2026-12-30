@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "cvd_furnace",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:silane",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:purified_silicon_ingot",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 2000
+      }
+    ]
+  },
+  "ticks": 300,
+  "fe": 36000,
+  "stress": 32,
+  "heat": "加热"
+}

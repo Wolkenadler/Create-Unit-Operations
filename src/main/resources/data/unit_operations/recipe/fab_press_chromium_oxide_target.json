@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "unit_operations:chromium_oxide"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:chromium_oxide_target"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "S": {
+      "item": "unit_operations:silver_ingot"
+    },
+    "W": {
+      "item": "createaddition:gold_wire"
+    }
+  },
+  "pattern": [
+    " W ",
+    "SGP",
+    " I "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v4_head_probe"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "crystal_puller",
+ "zh": "直拉单晶炉",
+ "en": "Crystal Puller",
+ "pitch": "矮胖炉体 + 粗提拉腔的直拉单晶炉：5×4 钢地台上坐 3×3 宽、2 格高的炉体（正面钢框立柱夹着 2 格高的石墨坩埚炉膛观察口 + 坩埚颈感应加热套，东西两侧暖瓷搪瓷护板）→ 炉顶靠后 3 宽 × 2 深、2 格高的水冷提拉腔大块 → 3 宽 × 2 深的钢色卷筒提拉头；FE 供感应加热、STRESS 驱动籽晶提拉，多晶硅 + 籽晶进、单晶硅锭出。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "敦实的直拉单晶炉（5×6×4）：5×4 钢地台上 3×3×2 炉体——正面两根钢框立柱夹着 2 格高的石墨炉膛段（下格小圆观察口见熔硅暖橙、上格坩埚颈一圈铜环感应加热套），东西两侧整面 2×2 暖瓷搪瓷实心炉壳（dz:porcelain 壳块）；炉顶后半坐 3 宽 × 2 深 × 2 格高的石墨水冷提拉腔（贯通钢法兰 + 正面横向压箍 + 背面导管带），其上 3×2 钢色卷筒提拉头（正面一根 48px 宽横向分段卷筒 + 抬起的三个轴承罩）。无细柱、无尖塔冠/天轮。石墨 + 钢 + 搪瓷为主，铜/暖橙只作小面积点缀。",
+ "palette": "石墨（graphite）坩埚炉膛、水冷提拉腔与北墙壳块 dz:graphite + 钢（steel）地台/钢框立柱/提拉腔法兰/提拉头机壳 + 暖瓷搪瓷（porcelain）炉体东西两侧实心炉壳 dz:porcelain；点缀：感应加热套自带铜环、观察口小面积熔硅暖橙（2 号暗橙 2×4）。",
+ "notes": "y=0 为 5×4 钢地台，前沿 z=3 一排：IN:S 在最西 x=0、K:S 居中 x=2、OUT:S 在最东 x=4（两两间距 2 格）。y=1..2 为 3×3 炉体（x=1..3, z=1..3）：正面 z=3 一排是两根钢框立柱 kj:steel 夹着中央（y=1 石墨坩埚炉膛 mc:S 观察口朝南；y=2 感应加热套 jr:S 铜环朝南）；东/西两墙各 2 深 × 2 高是暖瓷搪瓷实心炉壳 dz:porcelain 壳块；北墙中央 dz:graphite ×2、中心隐藏芯 dz:steel；接口移到底座修订：原 FE(0,1,2)/STRESS(4,1,2) 移到 y=0 底座外圈 (0,0,1)/(4,0,1) 朝外，原两侧翼格清空（炉壳 2×2 完整无缺）。去薄板修订（2026-12-27）：kit 删去 bf 包板，东西两侧 8 格 bf:porcelain:W/E 改为 dz:porcelain 实心壳块、北墙 2 格 bf:graphite:N 改为 dz:graphite 实心壳块，3×3×2 炉体变成完整实心炉壳（中心芯 dz:steel 不变），主色与剪影不变。底座外圈 FE:W(0,0,1)、STRESS:E(4,0,1) 各自独立、与其它接口均不相邻（不再挂侧墙）。y=3..4 为 3 宽 × 2 深(x=1..3, z=1..2) 水冷提拉腔 pc:S 竖叠两层（法兰节拍 + 横向压箍，炉顶前沿留出 1 格肩台）；y=5 为 3 宽 × 2 深(x=1..3, z=1..2) 钢色卷筒提拉头 sd:S。",
+ "layout": "y=0\ndz:steel dz:steel dz:steel dz:steel dz:steel\nFE:W dz:steel dz:steel dz:steel STRESS:E\ndz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel K:S dz:steel OUT:S\ny=1\n. . . . .\n. dz:porcelain dz:graphite dz:porcelain .\n. dz:porcelain dz:steel dz:porcelain .\n. kj:steel mc:S kj:steel .\ny=2\n. . . . .\n. dz:porcelain dz:graphite dz:porcelain .\n. dz:porcelain dz:steel dz:porcelain .\n. kj:steel jr:S kj:steel .\ny=3\n. . . . .\n. pc:S pc:S pc:S .\n. pc:S pc:S pc:S .\n. . . . .\ny=4\n. . . . .\n. pc:S pc:S pc:S .\n. pc:S pc:S pc:S .\n. . . . .\ny=5\n. . . . .\n. sd:S sd:S sd:S .\n. sd:S sd:S sd:S .\n. . . . ."
+}

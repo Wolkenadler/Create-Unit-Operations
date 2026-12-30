@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "G": {
+      "item": "unit_operations:gas_pipe"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    " G ",
+    "CRC",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:gas_valve"
+  },
+  "show_notification": false
+}

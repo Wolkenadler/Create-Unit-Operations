@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "melting_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:neodymium_metal",
+        "count": 2
+      },
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 14
+      },
+      {
+        "item": "unit_operations:borax_dust",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:ndfeb_alloy",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 7200,
+  "stress": 48,
+  "heat": "高温"
+}

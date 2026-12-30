@@ -1,0 +1,23 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:nitric_oxide",
+      "amount": 400
+    },
+    {
+      "fluid": "unit_operations:oxygen",
+      "amount": 200
+    }
+  ],
+  "gas_outputs": [
+    {
+      "fluid": "unit_operations:nitrogen_dioxide",
+      "amount": 400
+    }
+  ],
+  "processing_time": 40,
+  "fe_per_tick": 30,
+  "min_rpm": 0.0,
+  "stress": 0.0
+}

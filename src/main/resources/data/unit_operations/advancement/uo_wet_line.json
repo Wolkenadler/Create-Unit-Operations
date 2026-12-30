@@ -1,0 +1,46 @@
+{
+  "display": {
+    "icon": {
+      "id": "unit_operations:sulfur_dust"
+    },
+    "title": {
+      "translate": "advancements.unit_operations.uo_wet_line.title"
+    },
+    "description": {
+      "translate": "advancements.unit_operations.uo_wet_line.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "unit_operations:uo_p0_machine",
+  "criteria": {
+    "has_sulfur": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:sulfur_dust"
+          }
+        ]
+      }
+    },
+    "has_refined": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:refined_cassiterite"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_sulfur",
+      "has_refined"
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "vacuum_arc_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:high_purity_iron_ingot",
+        "count": 4
+      },
+      {
+        "item": "unit_operations:chromium_ingot",
+        "count": 1
+      },
+      {
+        "item": "unit_operations:tungsten_powder",
+        "count": 1
+      },
+      {
+        "item": "unit_operations:graphite_powder",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:special_steel_ingot",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 240,
+  "fe": 36000,
+  "stress": 64,
+  "heat": "高温"
+}

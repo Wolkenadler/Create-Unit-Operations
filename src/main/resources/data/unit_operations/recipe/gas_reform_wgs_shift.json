@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "steam_reformer",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:carbon_monoxide",
+        "amount": 1000
+      },
+      {
+        "gas": "unit_operations:steam",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:carbon_dioxide",
+        "amount": 1000
+      },
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 80,
+  "fe": 3200,
+  "stress": 0,
+  "heat": "加热"
+}

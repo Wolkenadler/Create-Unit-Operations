@@ -1,0 +1,38 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:activated_carbon"
+    },
+    {
+      "item": "unit_operations:activated_carbon"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "unit_operations:battery_electrolyte"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:supercap_cell",
+      "count": 2
+    }
+  ],
+  "processing_time": 300
+}

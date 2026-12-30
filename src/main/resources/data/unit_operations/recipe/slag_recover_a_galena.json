@@ -1,0 +1,30 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:smelt_slag_galena"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "unit_operations:sulfuric_acid"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:lead_ingot"
+    },
+    {
+      "id": "unit_operations:leach_residue"
+    },
+    {
+      "id": "unit_operations:silver_nugget",
+      "chance": 0.15
+    }
+  ],
+  "processing_time": 160
+}

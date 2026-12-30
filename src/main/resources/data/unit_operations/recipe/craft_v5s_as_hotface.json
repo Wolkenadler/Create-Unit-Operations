@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "unit_operations:graphite_electrode"
+    },
+    "g": {
+      "item": "unit_operations:cobalt_ingot"
+    },
+    "w": {
+      "item": "unit_operations:tungsten_carbide"
+    }
+  },
+  "pattern": [
+    "SXS",
+    "SwS",
+    "SgS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_as_hotface"
+  },
+  "show_notification": false
+}

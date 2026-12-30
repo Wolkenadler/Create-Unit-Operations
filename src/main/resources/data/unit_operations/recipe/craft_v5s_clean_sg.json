@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "E E",
+    "SSS",
+    "SAS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_clean_sg"
+  },
+  "show_notification": false
+}

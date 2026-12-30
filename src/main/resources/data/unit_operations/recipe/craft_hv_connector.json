@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    " C ",
+    " I "
+  ],
+  "key": {
+    "P": {
+      "item": "unit_operations:v5k_column_porcelain"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "unit_operations:hv_connector",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "fx": [
+  {"img": "main", "x": 0.348, "y": 0.665, "w": 0.305, "h": 0.100, "type": "pulse", "color": "#ee8a3a", "speed": 1.2, "opacity": 0.75},
+  {"img": "main", "x": 0.352, "y": 0.281, "w": 0.297, "h": 0.095, "type": "shimmer", "color": "#4fd8e6", "speed": 0.8, "opacity": 0.45},
+  {"img": "main", "x": 0.484, "y": 0.166, "w": 0.032, "h": 0.026, "type": "steam", "color": "#ee8ad0", "speed": 1.5, "opacity": 0.8}
+ ]
+}

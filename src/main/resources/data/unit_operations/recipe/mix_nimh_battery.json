@@ -1,0 +1,34 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:nickel_ingot"
+    },
+    {
+      "item": "unit_operations:hydrogen_storage_alloy"
+    },
+    {
+      "item": "unit_operations:hydrogen_storage_alloy"
+    },
+    {
+      "item": "unit_operations:hydrogen_storage_alloy"
+    },
+    {
+      "item": "unit_operations:basalt_fiber"
+    },
+    {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:nimh_battery"
+    }
+  ],
+  "processing_time": 100
+}

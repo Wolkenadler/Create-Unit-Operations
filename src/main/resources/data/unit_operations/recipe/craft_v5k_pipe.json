@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SKS",
+    " S "
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:v5k_pipe"
+  },
+  "show_notification": false
+}

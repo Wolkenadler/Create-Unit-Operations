@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "cvd_furnace",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:trichlorosilane",
+        "amount": 1000
+      },
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:purified_silicon_ingot",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:hydrogen_chloride",
+        "amount": 3000
+      }
+    ]
+  },
+  "ticks": 400,
+  "fe": 60000,
+  "stress": 32,
+  "heat": "高温"
+}

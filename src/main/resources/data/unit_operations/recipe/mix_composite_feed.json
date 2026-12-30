@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "item": "unit_operations:sic_whisker"
+    },
+    {
+      "item": "unit_operations:special_steel_binder"
+    },
+    {
+      "item": "unit_operations:iridium_ingot"
+    },
+    {
+      "item": "unit_operations:re_grain_refiner"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:composite_feed",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

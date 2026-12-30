@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "J": {
+      "item": "unit_operations:gas_pipe"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "Y": {
+      "item": "unit_operations:gas_bottle"
+    }
+  },
+  "pattern": [
+    "SJS",
+    "SYS",
+    "SFS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_fcp_humidifier"
+  },
+  "show_notification": false
+}

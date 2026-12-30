@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "gas_inputs": [
+    { "fluid": "unit_operations:sulfur_trioxide", "amount": 1000 }
+  ],
+  "fluid_inputs": [
+    { "fluid": "minecraft:water", "amount": 1000 }
+  ],
+  "fluid_outputs": [
+    { "fluid": "unit_operations:sulfuric_acid", "amount": 1000 }
+  ],
+  "processing_time": 100
+}

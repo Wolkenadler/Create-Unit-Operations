@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "unit_operations:basalt_fiber"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_bf_plinth",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    }
+  },
+  "pattern": [
+    "CWC",
+    "SBS",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_tpu_generator"
+  },
+  "show_notification": false
+}

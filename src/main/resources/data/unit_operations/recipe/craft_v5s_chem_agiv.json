@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "K": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "SKS",
+    "SGS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_chem_agiv"
+  },
+  "show_notification": false
+}

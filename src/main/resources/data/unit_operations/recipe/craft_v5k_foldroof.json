@@ -1,0 +1,27 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    {
+      "item": "unit_operations:boric_acid"
+    },
+    {
+      "item": "unit_operations:gypsum"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5k_foldroof",
+      "count": 4
+    }
+  ]
+}

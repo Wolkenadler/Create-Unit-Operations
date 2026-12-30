@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/manganese"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:manganese_nugget",
+      "count": 9
+    }
+  ]
+}

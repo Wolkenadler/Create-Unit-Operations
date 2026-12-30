@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TT",
+    "TT"
+  ],
+  "key": {
+    "T": {
+      "item": "unit_operations:talc_powder"
+    }
+  },
+  "result": {
+    "id": "unit_operations:talc",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "unit_operations:block/v5s_launder",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "unit_operations:block/v5s_launder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "unit_operations:block/v5s_launder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "unit_operations:block/v5s_launder",
+      "y": 270
+    }
+  }
+}

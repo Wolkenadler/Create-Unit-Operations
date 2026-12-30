@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "lathe",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:special_steel_billet",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:coolant",
+        "amount": 250
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:special_steel_part",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 6000,
+  "stress": 32,
+  "heat": "—"
+}

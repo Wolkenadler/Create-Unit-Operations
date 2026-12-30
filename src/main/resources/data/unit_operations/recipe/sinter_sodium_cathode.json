@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:sodium_carbonate"
+      },
+      {
+        "item": "unit_operations:nickel_ingot"
+      },
+      {
+        "item": "unit_operations:manganese_ingot"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:sodium_cathode",
+        "count": 4
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 16000,
+  "stress": 32,
+  "heat": "高温"
+}

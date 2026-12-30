@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "unit_operations:graphite_electrode"
+    },
+    "title": {
+      "translate": "advancements.unit_operations.uo_first_research.title"
+    },
+    "description": {
+      "translate": "advancements.unit_operations.uo_first_research.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "unit_operations:uo_p0_machine",
+  "criteria": {
+    "has_graphite_electrode": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:graphite_electrode"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_graphite_electrode"
+    ]
+  ]
+}

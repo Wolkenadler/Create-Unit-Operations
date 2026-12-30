@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "vacuum_arc_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:tungsten_powder",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:tungsten_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 19200,
+  "stress": 64,
+  "heat": "高温"
+}

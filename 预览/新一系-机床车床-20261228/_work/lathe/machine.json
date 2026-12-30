@@ -1,0 +1,18 @@
+{
+ "id": "lathe",
+ "zh": "车床",
+ "en": "Engine Lathe",
+ "pitch": "长床身卧式车床：钢灰长床身沿 X 一通到底，西端主轴箱 + 卡盘夹持工件，中段大拖板 / 方刀架带手轮，东端尾座顶针；北侧石墨护板 + 折板檐挡屑，背后一台驱动电机",
+ "roles": [
+  "CONTROLLER",
+  "FE",
+  "STRESS",
+  "FLUID_IN",
+  "ITEM_IN",
+  "ITEM_OUT"
+ ],
+ "signature": "7×3×3 长条卧式车床：y=0 钢灰槽钢地台；y=1 后排（z=0）是石墨挡屑护板（x=1..6 六格连纹）+ 西端驱动电机 dy:S（x=0 朝东出轴对主轴箱），中排（z=1）是 7 格连纹长床身 lb（床脚 + 床身 + 两条导轨 + 正面丝杠线）；y=2 后排护板顶压 6 格石墨折板檐 dg:graphite:S，中排从左到右是主轴箱 lh（正面控制面板 + 橙开关 + 冷却液视窗）、卡盘 lc、空位（工件）、大拖板 / 方刀架 ls（正面手轮 + 车刀伸出）、空位、尾座 lt（西向顶针 + 东端手轮）。",
+ "palette": "主色钢灰 steel：地台 dz:steel ×16、床身 lb ×7、卡盘 lc、拖板 ls、尾座 lt（含饰面大面积）；辅色石墨 graphite：后排护板 dz:graphite ×6、折板檐 dg:graphite:S ×6、主轴箱 lh 壳体（深色铸铁机身 + 钢灰面板）；点缀：热橙 2/3 只作主轴箱开关、拖板手轮握把、丝杠油标；冷却液视窗用青蓝两档（gblue）小面积；黄铜仅尾座手轮轮缘。专属件内橙 + 青 + 铜合计 < 6%。",
+ "notes": "端口：IN:S (0,0,2) 前沿最西、K:S (3,0,2) 前沿居中、OUT:S (6,0,2) 前沿最东；FE:W (0,0,0) 底座西缘北角（驱动电机脚下）、STRESS:E (6,0,0) 底座东缘北角（床尾动力输入）、FLUID_IN:N (3,0,0) 底座北排正中（冷却液 / 水入口，替换一格地台）。冷却液入口与所有既有端口两两曼哈顿距离 ≥2：K–FLUID 2、FE–FLUID 3、STRESS–FLUID 3、IN–FLUID 5、OUT–FLUID 5。流程：工件从 IN 进 → 卡盘（x=1）与尾座顶针（x=5）之间车削 → 成品从 OUT 出；冷却液/水从背面 FLUID_IN 进。",
+ "layout": "y=0\nFE:W dz:steel dz:steel FLUID_IN:N dz:steel dz:steel STRESS:E\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel dz:steel K:S dz:steel dz:steel OUT:S\ny=1\ndy:S dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nlb lb lb lb lb lb lb\n. . . . . . .\ny=2\n. dg:graphite:S dg:graphite:S dg:graphite:S dg:graphite:S dg:graphite:S dg:graphite:S\nlh lc . ls . lt .\n. . . . . . ."
+}

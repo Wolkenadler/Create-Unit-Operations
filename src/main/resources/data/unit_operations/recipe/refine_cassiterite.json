@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "leaching_vat",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:crushed_cassiterite",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "minecraft:water",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:refined_cassiterite",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 3000,
+  "stress": 24,
+  "heat": "—"
+}

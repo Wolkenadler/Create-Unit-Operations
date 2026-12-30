@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "etch",
+  "ingredients": [
+    {
+      "item": "unit_operations:developed_wafer_1um"
+    }
+  ],
+  "fluid": "unit_operations:hydrofluoric_acid",
+  "result": "unit_operations:etched_wafer_1um",
+  "tier_op": "COPY",
+  "layer_op": "COPY"
+}

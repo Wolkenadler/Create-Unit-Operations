@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c00"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c01"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c02"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c03"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c04"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c05"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c06"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c07"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c08"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c09"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c10"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c11"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c12"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c13"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c14"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c15"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c16"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c17"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c18"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c19"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c20"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c21"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c22"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c23"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c24"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c25"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c26"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c27"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c28"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c29"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c30"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c31"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c32"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c33"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c34"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c35"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c36"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c37"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c38"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_tank_c39"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c40"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c41"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c42"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c43"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c44"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c45"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c46"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_tank_c47"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c48"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c49"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c50"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c51"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c52"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c53"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c54"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_tank_c55"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c56"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c57"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c58"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c59"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c60"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c61"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c62"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_tank_c63"
+    }
+  }
+}

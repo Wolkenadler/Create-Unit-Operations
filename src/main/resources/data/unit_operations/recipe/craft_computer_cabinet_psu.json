@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    },
+    "X": {
+      "item": "unit_operations:graphite_powder"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "WXW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:computer_cabinet_psu"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 110,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "unit_operations:crushed_galena"
+  },
+  "result": {
+    "id": "unit_operations:lead_ingot",
+    "count": 1
+  }
+}

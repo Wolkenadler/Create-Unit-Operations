@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "unit_operations:chromium_target"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "CTC",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v4_head_target"
+  },
+  "show_notification": false
+}

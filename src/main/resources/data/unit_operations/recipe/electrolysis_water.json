@@ -1,0 +1,21 @@
+{
+  "type": "unit_operations:electrolysis_gas",
+  "electrodes": {
+    "anode": {
+      "tag": "unit_operations:anode"
+    },
+    "cathode": {
+      "tag": "unit_operations:cathode"
+    }
+  },
+  "electrolyte": {
+    "fluid": "minecraft:water"
+  },
+  "electrolyte_amount": 500,
+  "anode_gas": "unit_operations:oxygen",
+  "anode_gas_amount": 250,
+  "cathode_gas": "unit_operations:hydrogen",
+  "cathode_gas_amount": 500,
+  "processing_time": 100,
+  "fe_per_tick": 64
+}

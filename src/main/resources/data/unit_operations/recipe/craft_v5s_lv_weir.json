@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "unit_operations:cast_stone"
+    }
+  },
+  "pattern": [
+    "S S",
+    "SAS",
+    "STS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_lv_weir"
+  },
+  "show_notification": false
+}

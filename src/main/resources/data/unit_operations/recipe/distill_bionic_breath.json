@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "void_distillation_tower",
+  "inputs": {
+    "fluids": [
+      {
+        "fluid": "unit_operations:bionic_dragon_breath",
+        "amount": 2000
+      }
+    ]
+  },
+  "outputs": {
+    "fluids": [
+      {
+        "fluid": "unit_operations:void_breath_distillate",
+        "amount": 1000
+      },
+      {
+        "fluid": "unit_operations:void_residue",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 16000,
+  "stress": 32,
+  "heat": "加热"
+}

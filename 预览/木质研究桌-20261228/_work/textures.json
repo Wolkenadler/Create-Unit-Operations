@@ -1,0 +1,302 @@
+{
+ "palette": {
+  "BRASS": {
+   "hex": "#d9b24c",
+   "note": "黄铜·基色（拉手 / 尺 / 瓶口 / 夹子）"
+  },
+  "BRASS_H": {
+   "hex": "#ecd282",
+   "note": "黄铜·高光（拉手反光）"
+  },
+  "DIRT": {
+   "hex": "#7c583c",
+   "note": "场景·泥土·基色"
+  },
+  "DIRT_D": {
+   "hex": "#60442c",
+   "note": "场景·泥土·暗"
+  },
+  "DIRT_L": {
+   "hex": "#946c4c",
+   "note": "场景·泥土·亮"
+  },
+  "GR": {
+   "hex": "#5e9648",
+   "note": "场景·草皮·基色"
+  },
+  "GR_D": {
+   "hex": "#48783a",
+   "note": "场景·草皮·暗"
+  },
+  "GR_L": {
+   "hex": "#78b05a",
+   "note": "场景·草皮·亮"
+  },
+  "G_B": {
+   "hex": "#b89a6e",
+   "note": "场景·工坊地板木·基色"
+  },
+  "G_D": {
+   "hex": "#967a52",
+   "note": "场景·工坊地板木·暗"
+  },
+  "G_L": {
+   "hex": "#d0b487",
+   "note": "场景·工坊地板木·亮"
+  },
+  "G_S": {
+   "hex": "#7a6040",
+   "note": "场景·工坊地板木·缝"
+  },
+  "INK": {
+   "hex": "#2c3a55",
+   "note": "墨·深蓝黑（字迹 / 墨水瓶 / 工具剪影）"
+  },
+  "PAPER": {
+   "hex": "#e8dec0",
+   "note": "纸·基色（图纸 / 笔杆）"
+  },
+  "WOOD_B": {
+   "hex": "#8f5a30",
+   "note": "木·基色（台体主色）"
+  },
+  "WOOD_D": {
+   "hex": "#6b4223",
+   "note": "木·深（板缝 / 边框阴影 / 钉痕）"
+  },
+  "WOOD_H": {
+   "hex": "#c48a50",
+   "note": "木·顶光（板条上棱）"
+  },
+  "WOOD_L": {
+   "hex": "#ad7440",
+   "note": "木·亮（板面高光 / 倒角）"
+  },
+  "WOOD_S": {
+   "hex": "#4e2e18",
+   "note": "木·最深（桌下暗部 / 板缝阴影）"
+  }
+ },
+ "textures": {
+  "bench_bottom": {
+   "chars": [
+    "b",
+    "d",
+    "l"
+   ],
+   "colors": 3,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "bench",
+   "max_ch": 173,
+   "name": "bench_bottom",
+   "palette": [
+    "WOOD_B",
+    "WOOD_D",
+    "WOOD_L"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVR42mPIdlL+D8NrSxxwYmR5ZD0MpBjQH2UAxjgNgCnAholyATmYgZB/CWEUA7A5l6AByP7EFmCEMG3CgNj0gBIG6N4g2gB0jYT8jB4+tAsDYqMSZ17AZgBJeQFbWqBJXgAA+kYWlRlLmTwAAAAASUVORK5CYII=",
+   "title": "底面（错缝木板 + 四角腿根）"
+  },
+  "bench_east": {
+   "chars": [
+    "b",
+    "d",
+    "h",
+    "l",
+    "r",
+    "s",
+    "y"
+   ],
+   "colors": 7,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "bench",
+   "max_ch": 236,
+   "name": "bench_east",
+   "palette": [
+    "BRASS",
+    "BRASS_H",
+    "WOOD_B",
+    "WOOD_D",
+    "WOOD_H",
+    "WOOD_L",
+    "WOOD_S"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYklEQVR42mM40hXwnxLMsLbE4T8y7o8yAGN0cVyYAaaBGJztpAzGyGIMMEFyMfUMINbPMIzTAFgA3tzkg4KR5Ygy4M2lJhRMtAEUe4FqYYAcDtjkqG8AVRKSn54EUXhwGQAACGgV9XQ20BIAAAAASUVORK5CYII=",
+   "title": "东面（厚台沿 + 单抽屉：拉手偏上 + 2×2 黄铜锁牌 + 底部两角腿 / 暗部）"
+  },
+  "bench_north": {
+   "chars": [
+    "b",
+    "d",
+    "h",
+    "l",
+    "r",
+    "s",
+    "y"
+   ],
+   "colors": 7,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "bench",
+   "max_ch": 236,
+   "name": "bench_north",
+   "palette": [
+    "BRASS",
+    "BRASS_H",
+    "WOOD_B",
+    "WOOD_D",
+    "WOOD_H",
+    "WOOD_L",
+    "WOOD_S"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZklEQVR42mM40hXwnxLMsLbE4T8M90cZgDGyGCE5BpgEOs52UgZjPz0JMEYXh/EZYAK4MMwAXPIEDSCE4QZg8zc+jNUAUgKRNi5Axjc3+aBgkg14c6kJBQ+BMKA4HSCnOkJ4cBkAAKHTEXlGR2x3AAAAAElFTkSuQmCC",
+   "title": "北面 / 正面（厚台沿 + 单抽屉 + 4×2 黄铜拉手 + 底部两角腿 / 暗部）"
+  },
+  "bench_south": {
+   "chars": [
+    "b",
+    "d",
+    "h",
+    "l",
+    "r",
+    "s",
+    "y"
+   ],
+   "colors": 7,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "bench",
+   "max_ch": 236,
+   "name": "bench_south",
+   "palette": [
+    "BRASS",
+    "BRASS_H",
+    "WOOD_B",
+    "WOOD_D",
+    "WOOD_H",
+    "WOOD_L",
+    "WOOD_S"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYUlEQVR42mM40hXwnxLMsLbE4T867o8yAGNscuiYAaYYH852UgZjbHIMMElyMfUMQPf7zU0+YIwrXLAagIzfXGoCY1yBR30vUD0MYBg5LJDlCYYBobCgTRj46UkQhYeZAQDrq/1SSw4G6QAAAABJRU5ErkJggg==",
+   "title": "南面 / 背面（厚台沿 + 上下两层窄抽屉 + 2×2 黄铜拉手 + 底部两角腿 / 暗部）"
+  },
+  "bench_top": {
+   "chars": [
+    "P",
+    "b",
+    "d",
+    "h",
+    "k",
+    "l",
+    "r"
+   ],
+   "colors": 7,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "bench",
+   "max_ch": 232,
+   "name": "bench_top",
+   "palette": [
+    "BRASS",
+    "INK",
+    "PAPER",
+    "WOOD_B",
+    "WOOD_D",
+    "WOOD_H",
+    "WOOD_L"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuUlEQVR42mM40hXwn1ic7aQMxshiDCDi5iYfMAax15Y4YOD+KAMwhhkA44MwigEv7h3AwMiKQZphalEMACnUsQrFwCBxmK0wDJOD8eEG4MLo4QAzACUMkF2AzkYPB/TwwWoArjCA2YoSiCACXxiA5NH9jYzhBuDC2AxASQfIzsGXBmB8ZBeiGIDsLGRDQRgW9+heBBuAzV+EMIoBhNI9up/R0wIDvnSPSw7DAJgfCWF0A8DRSE4YIGMAKCJTsOSmAooAAAAASUVORK5CYII=",
+   "title": "台面俯视（错缝木板 + 图纸 / 墨水瓶 / 笔 / 黄铜尺 / 手锯剪影 + 锯口 + 铅笔痕）"
+  },
+  "bench_west": {
+   "chars": [
+    "b",
+    "d",
+    "h",
+    "l",
+    "r",
+    "s",
+    "y"
+   ],
+   "colors": 7,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "bench",
+   "max_ch": 236,
+   "name": "bench_west",
+   "palette": [
+    "BRASS",
+    "BRASS_H",
+    "WOOD_B",
+    "WOOD_D",
+    "WOOD_H",
+    "WOOD_L",
+    "WOOD_S"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZ0lEQVR42mM40hXwnxLMsLbE4T8+3B9lAMa45BlgCrKdlMEYxicWM8A0koupZwChsEDHWA0gFGDI8jhdcHOTDwomyQUg/OZSEwom2QBc3kAXp34gkh2NpCRfbOLUTYl+ehJEYaoaAACv6BeZshixhgAAAABJRU5ErkJggg==",
+   "title": "西面（厚台沿 + 单抽屉：拉手偏左 + 底部横档 + 两角腿 / 暗部）"
+  },
+  "g_dirt": {
+   "chars": [
+    "T",
+    "t",
+    "u"
+   ],
+   "colors": 3,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "scene",
+   "max_ch": 148,
+   "name": "g_dirt",
+   "palette": [
+    "DIRT",
+    "DIRT_D",
+    "DIRT_L"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWElEQVR42mOoibD5D8JTcnzAGMZHxwkuOmCMro6BagagK8RlEPUNwOV0XOLoFlBuAKmBho6pZwCx0YiunnIDcEngMgjdQMoNINXJJMcCQQNIdTJGIFJqAAD4XRFfxuUd3wAAAABJRU5ErkJggg==",
+   "title": "泥土（场景布景）"
+  },
+  "g_grass": {
+   "chars": [
+    "A",
+    "a",
+    "e"
+   ],
+   "colors": 3,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "scene",
+   "max_ch": 176,
+   "name": "g_grass",
+   "palette": [
+    "GR",
+    "GR_D",
+    "GR_L"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAXUlEQVR42mOIm+bxH4QrNkSBMYwPwx4VVmCMLg5Tz0A1A4jVgK6OcgMIOZ2QPOUGoEugK0D3ErqBlBtAyKmEvEa5AYQCDVe0YoQBxQYQMgiXFyk3gNjAwxmIlBoAAN7iO+//NmYkAAAAAElFTkSuQmCC",
+   "title": "草皮（场景布景）"
+  },
+  "g_planks": {
+   "chars": [
+    "O",
+    "Q",
+    "o"
+   ],
+   "colors": 3,
+   "isolated": 0,
+   "isolated_px": [],
+   "kind": "scene",
+   "max_ch": 208,
+   "name": "g_planks",
+   "palette": [
+    "G_B",
+    "G_L",
+    "G_S"
+   ],
+   "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAZUlEQVR42mO4sKX9PyFcleCAU44BROyYlQfGhAzApo4BmQNTgI7RXYAsxwCSpAQzkOJfnGFAkQHY/IsrLLBh6ocBqWmCAT1qSDYAXSMhP6OHEe3CgNjoxJkXsBlAUl7Alh5okhcAdbux4FSDMk4AAAAASUVORK5CYII=",
+   "title": "工坊地板（场景布景）"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "generator": "gen_organic_items.py",
+  "files": [
+    "src/main/resources/assets/unit_operations/models/item/carbon_carbon.json",
+    "src/main/resources/assets/unit_operations/models/item/carbon_fiber.json",
+    "src/main/resources/assets/unit_operations/models/item/carbon_fiber_prepreg.json",
+    "src/main/resources/assets/unit_operations/models/item/coal_tar_pitch.json",
+    "src/main/resources/assets/unit_operations/models/item/copper_clad_laminate.json",
+    "src/main/resources/assets/unit_operations/models/item/cured_prepreg.json",
+    "src/main/resources/assets/unit_operations/models/item/etched_pcb.json",
+    "src/main/resources/assets/unit_operations/models/item/phenolic_laminate.json",
+    "src/main/resources/assets/unit_operations/models/item/pitch_fiber.json",
+    "src/main/resources/assets/unit_operations/models/item/quartz_resonator.json",
+    "src/main/resources/assets/unit_operations/models/item/stabilized_fiber.json",
+    "src/main/resources/assets/unit_operations/textures/item/carbon_carbon.png",
+    "src/main/resources/assets/unit_operations/textures/item/carbon_fiber.png",
+    "src/main/resources/assets/unit_operations/textures/item/carbon_fiber_prepreg.png",
+    "src/main/resources/assets/unit_operations/textures/item/coal_tar_pitch.png",
+    "src/main/resources/assets/unit_operations/textures/item/copper_clad_laminate.png",
+    "src/main/resources/assets/unit_operations/textures/item/cured_prepreg.png",
+    "src/main/resources/assets/unit_operations/textures/item/etched_pcb.png",
+    "src/main/resources/assets/unit_operations/textures/item/phenolic_laminate.png",
+    "src/main/resources/assets/unit_operations/textures/item/pitch_fiber.png",
+    "src/main/resources/assets/unit_operations/textures/item/quartz_resonator.png",
+    "src/main/resources/assets/unit_operations/textures/item/stabilized_fiber.png"
+  ]
+}

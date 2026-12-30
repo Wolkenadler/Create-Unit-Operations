@@ -1,0 +1,14 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "polish",
+  "ingredients": [
+    {
+      "item": "unit_operations:silicon_wafer"
+    },
+    {
+      "item": "unit_operations:lanthanum_oxide"
+    }
+  ],
+  "fluid": "minecraft:water",
+  "result": "unit_operations:polished_wafer"
+}

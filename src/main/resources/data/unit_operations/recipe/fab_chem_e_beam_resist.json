@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:novolak_resin"
+    },
+    {
+      "item": "unit_operations:naphthoquinone"
+    },
+    {
+      "item": "unit_operations:toluene"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:e_beam_resist",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

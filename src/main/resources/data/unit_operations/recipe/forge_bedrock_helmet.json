@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "bedrock_forge",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:bedrock_alloy_ingot",
+        "count": 5
+      },
+      {
+        "item": "unit_operations:tungsten_carbide",
+        "count": 1
+      },
+      {
+        "item": "unit_operations:special_steel_part",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:bedrock_alloy_helmet",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 64000,
+  "stress": 64,
+  "heat": "高温"
+}

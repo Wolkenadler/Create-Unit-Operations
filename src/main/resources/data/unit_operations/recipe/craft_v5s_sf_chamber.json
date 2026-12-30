@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_sf_chamber",
+      "count": 2
+    }
+  ]
+}

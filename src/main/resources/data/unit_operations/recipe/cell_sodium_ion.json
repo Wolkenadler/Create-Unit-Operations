@@ -1,0 +1,35 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:sodium_cathode"
+    },
+    {
+      "item": "unit_operations:sodium_cathode"
+    },
+    {
+      "item": "unit_operations:hard_carbon"
+    },
+    {
+      "item": "unit_operations:hard_carbon"
+    },
+    {
+      "item": "unit_operations:salt"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:sodium_ion_cell",
+      "count": 2
+    }
+  ],
+  "processing_time": 160
+}

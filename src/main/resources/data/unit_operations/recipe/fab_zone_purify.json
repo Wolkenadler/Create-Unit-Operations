@@ -1,0 +1,11 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "zone",
+  "ingredients": [
+    {
+      "item": "unit_operations:silicon_ingot"
+    }
+  ],
+  "result": "unit_operations:purified_silicon_ingot",
+  "fail_result": "unit_operations:silicon_ingot"
+}

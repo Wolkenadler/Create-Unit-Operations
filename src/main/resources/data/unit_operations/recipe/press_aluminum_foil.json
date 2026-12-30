@@ -1,0 +1,14 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "unit_operations:aluminum_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:aluminum_foil",
+      "count": 2
+    }
+  ]
+}

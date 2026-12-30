@@ -1,0 +1,16 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "saw",
+  "ingredients": [
+    {
+      "item": "unit_operations:passivated_wafer"
+    },
+    {
+      "item": "unit_operations:dicing_tape"
+    }
+  ],
+  "result": "unit_operations:diced_die",
+  "result_count": 4,
+  "tier": 0,
+  "tier_op": "COPY"
+}

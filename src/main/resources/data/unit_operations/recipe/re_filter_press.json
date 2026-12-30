@@ -1,0 +1,36 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "filter_press",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:filter_cloth",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:rare_earth_leachate",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:filter_cake",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:rare_earth_filtrate",
+        "amount": 800
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 4800,
+  "stress": 32,
+  "heat": "—"
+}

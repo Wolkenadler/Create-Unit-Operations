@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:smelt_slag_nickel"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "unit_operations:sulfuric_acid"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:nickel_ingot"
+    },
+    {
+      "id": "unit_operations:leach_residue"
+    }
+  ],
+  "processing_time": 160
+}

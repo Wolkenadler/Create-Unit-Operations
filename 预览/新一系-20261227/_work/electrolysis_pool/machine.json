@@ -1,0 +1,21 @@
+{
+ "id": "electrolysis_pool",
+ "zh": "电解池",
+ "en": "Electrolysis Pool",
+ "pitch": "低矮冷色石墨槽 + 石墨电极 + 单柱整流柜 + 低集气罩：电解精炼 / 电解液制气，底部热源加热，气体经西侧 GAS 标准气体口接自建管网。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER",
+  "FLUID_IN",
+  "FLUID_OUT",
+  "HEAT",
+  "GAS"
+ ],
+ "signature": "石墨蓝灰主色机壳（graphite 地台 + 2×1 冷蓝电解液精炼槽 + 石墨导气罩 + 石墨整流柜）+ 一根石墨电极棒直插槽内；前低后高、无储罐无桁架无高塔；接口全部嵌在地台/池壁外圈（北 FE/STRESS、西 FLUID_IN 与 GAS、东 FLUID_OUT）。",
+ "palette": "主色：graphite 石墨蓝灰（dz 地台 + epc/epr/eph 三件 + dj 电极）；辅色：steel 钢（仅标准端口）；液色：低饱和冷蓝 gblue（仅槽内液面与端面液窗）；铜只留整流柜表盘 2×2 指针一处。",
+ "notes": "主外露面：2 格并排精炼槽四面槽壁（x 向）与顶面电解液（xy 向）连纹（epc）；整流柜四面连纹（epr）；热源 HEAT 位于池底 y=0；气体经池顶集气罩 eph 由西侧 GAS 标准气体口 machine_gas_port（0,2,1）朝西接自建管网（不再需要收集室）；物品口 IN/K/OUT 在正面第一层前沿两端与居中；整流柜单柱两格高立在池东。第三轮：地台改 graphite、删去两只 lq 储罐与 rg 管段、电极减为 1 根。第四轮接口移到底座外圈（y=0 边格朝外）：FE:N(1,0,0)、STRESS:N(3,0,0) 嵌在北侧地台边格，FLUID_IN:W(0,0,1) 嵌在西侧地台边格（槽西端正下方）、FLUID_OUT:E(4,0,1) 嵌在东侧地台边格；原侧墙接口格留空，槽体西端面与北面直接外露；所有接口两两曼哈顿距离 >= 2。第五轮：弃用并删除 gas_chamber 气体收集室，删除 y=3 层、整机高 3 格（5×4×3），在 (0,2,1) 西边界朝西新增标准气体口 GAS:W。",
+ "layout": "y=0\ndz:graphite FE:N dz:graphite STRESS:N dz:graphite\nFLUID_IN:W dz:graphite HEAT:U dz:graphite FLUID_OUT:E\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nIN:S dz:graphite K:S dz:graphite OUT:S\ny=1\n. . . . .\n. epc epc epr:S .\n. . . . .\n. . . . .\ny=2\n. . . . .\nGAS:W eph dj epr:S .\n. . . . .\n. . . . ."
+}

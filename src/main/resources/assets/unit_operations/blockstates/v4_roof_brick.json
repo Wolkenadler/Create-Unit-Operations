@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c00"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c01"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c02"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c03"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c04"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c05"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c06"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c07"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c08"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c09"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c10"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c11"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c12"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c13"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c14"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c15"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c16"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c17"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c18"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c19"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c20"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c21"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c22"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c23"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c24"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c25"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c26"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c27"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c28"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c29"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c30"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c31"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c32"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c33"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c34"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c35"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c36"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c37"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c38"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c39"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c40"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c41"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c42"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c43"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c44"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c45"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c46"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c47"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c48"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c49"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c50"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c51"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c52"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c53"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c54"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/v4_roof_brick_c55"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c56"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c57"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c58"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c59"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c60"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c61"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c62"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/v4_roof_brick_c63"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "unit_operations:etched_pcb"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "Q": {
+      "item": "unit_operations:quartz_resonator"
+    }
+  },
+  "pattern": [
+    "GQ",
+    " B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:control_pcb"
+  },
+  "show_notification": false
+}

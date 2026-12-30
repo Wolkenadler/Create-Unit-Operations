@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_wolframite",
+  "features": "unit_operations:wolframite",
+  "step": "underground_ores"
+}

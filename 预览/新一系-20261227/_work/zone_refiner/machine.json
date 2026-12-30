@@ -1,0 +1,17 @@
+{
+ "id": "zone_refiner",
+ "zh": "区域熔炼炉",
+ "en": "Zone Refiner",
+ "pitch": "长条横向隧道式区熔炉：石英横管上的铜感应熔区环沿管往返，把冶金硅锭拉成高纯多晶硅。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "8 格低平横向炉体（3 格高）：石墨地台 + 搪瓷米白实心前护墙 dz:porcelain（上覆 dg:porcelain 折板檐）夹钢端柱 kj；顶部一条石英横管（钢卡箍）纵贯全机，一只钢/铜感应加热环套在横管上作熔区（小观察窗）；后部橄榄色实心电源墙 dz:olive + 折叠钢顶檐，一段铜母排骑在墙顶直供加热环集电臂。",
+ "palette": "主色 porcelain 搪瓷实心机壳（前护墙 dz:porcelain ×6）+ graphite 石墨地台/管下支座 + steel 钢端柱 kj/炉管端门/折板顶檐 dg:steel + olive 后部实心电源墙 dz:olive ×6；点缀：铜只留加热环线圈带/集电臂与一段墙顶母排 mp，热橙只作 1px 熔线与小窗核心。去薄板修订：原 bf 薄包板 / mj 检修盖 / ye 百叶统一换为 dz 实心机壳块。",
+ "notes": "FE 从西侧底座端口进线供后部橄榄电源墙→墙顶铜母排→横管上的感应加热环；STRESS 从东侧底座端口输入，驱动加热环沿横管往返（底靴滑行）。前端 y=0 前沿：进料在最西端 x=0、中控台居中 x=3、出料在最东端 x=7（两两间距 ≥3）；后墙两端底座外圈格为 FE:W(0,0,0) / STRESS:E(7,0,0)。去薄板修订（2026-12-27）：原 bf:olive×6 后墙包板换为 dz:olive×6（整面 6 格实心电源墙）；原 bf:porcelain×4 + mj:S 检修盖×1 + ye:S 百叶×1 前护板换为 dz:porcelain×6（整面实心搪瓷前护墙）；y=2 前墙顶 dg:porcelain:S×6 折板檐（2026-12-27 用户口径：靠近终端一侧的折板顶转 180°，改为高边朝南、低边朝北），既封住前墙顶面又给炉口加一道檐口。尺寸 8×3×3、端口、四角 kj:steel 立柱、y=2 的 zd/zt/zr 石英管组件与 mp:E 母排位置朝向均不变。",
+ "layout": "y=0\nFE:W dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite STRESS:E\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nIN:S dz:graphite dz:graphite K:S dz:graphite dz:graphite dz:graphite OUT:S\ny=1\nkj:steel dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive kj:steel\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nkj:steel dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain kj:steel\ny=2\n. dg:steel:N dg:steel:N dg:steel:N mp:E dg:steel:N dg:steel:N .\nzd:W zt zt zt zr zt zt zd:E\n. dg:porcelain:S dg:porcelain:S dg:porcelain:S dg:porcelain:S dg:porcelain:S dg:porcelain:S ."
+}

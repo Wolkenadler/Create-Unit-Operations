@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "pattern": [
+    "SS",
+    "GG"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:viewport"
+  },
+  "show_notification": false
+}

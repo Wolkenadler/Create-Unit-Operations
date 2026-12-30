@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:ncm_precursor",
+        "count": 2
+      },
+      {
+        "item": "unit_operations:lithium_hydroxide",
+        "count": 2
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:oxygen",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:ncm_cathode",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 300,
+  "fe": 40000,
+  "stress": 80,
+  "heat": "高温"
+}

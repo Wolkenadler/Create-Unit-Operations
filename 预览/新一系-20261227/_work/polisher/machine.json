@@ -1,0 +1,18 @@
+{
+  "id": "polisher",
+  "zh": "抛光机",
+  "en": "Polisher",
+  "pitch": "开放式 CMP 抛光工位：石墨机座上立着低矮钢制摆臂与承载压头，转盘卡盘托起抛光垫，泵站立管—分配臂从盘缘滴注抛光液。",
+  "roles": [
+    "ITEM_IN",
+    "ITEM_OUT",
+    "FE",
+    "STRESS",
+    "CONTROLLER",
+    "FLUID_IN"
+  ],
+  "signature": "石墨蓝灰主色开放圆盘工位（graphite 地台 + 石墨立柱 + 石墨抛光垫）+ 钢色承盘/承载压头/摆臂/分配臂：低矮 L 形摆臂悬住紧凑承载压头，西侧泵站立管 + 分配臂伸到盘缘。",
+  "palette": "主色：graphite 石墨蓝灰（dz 地台、kj 立柱、pd 抛光垫，占外露面 60% 以上）；辅色：steel 钢（pd 承盘/压环、ch、sa、ar；lq 储罐、bp 泵站、zz 转盘卡盘、dy 电机为钢件）；点缀：黄铜仅 pd 盘心 2×2、抛光液低饱和 lchem（sa 立管窗/横臂槽 + pd 侧壁浆迹）。",
+  "notes": "收敛版 5×3×4 占地：y=0 前沿两端 IN/OUT、正中 K（两两隔一格）；y=0 底座外圈 FLUID_IN:W(0,0,0)、FE:N(2,0,0)、STRESS:E(4,0,0)（三者隔一格地台、两两距离 ≥2）；中排西起 lq 储罐（后）+ bp 泵站（前）→ 转盘卡盘 → 电机，立柱在后；y=2 抛光盘 pd（西缘挡浆唇）+ 分配臂 sa（骑在泵站顶出管口）；y=3 后侧低摆臂 ar 抱持承载压头 ch（总高 4 格）。第三轮：去掉 xp 操作屏，地台保持 graphite。 接口移到底座修订（2026-12-27 用户口径）：FLUID_IN 从 (0,1,0) 移到 (0,0,0):W、FE 从 (3,1,0) 移到 (2,0,0):N、STRESS 从 (4,1,1) 移到 (4,0,0):E；原 y=1 三个接口格补回 kj:graphite 角柱/护柱，保持 graphite 主色与原有工位件不动。",
+  "layout": "y=0\nFLUID_IN:W dz:graphite FE:N dz:graphite STRESS:E\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nIN:S dz:graphite K:S dz:graphite OUT:S\ny=1\nkj:graphite lq kj:graphite kj:graphite .\n. bp:W zz dy kj:graphite\n. . . . .\ny=2\n. . kj:graphite . .\n. sa pd . .\n. . . . .\ny=3\n. . ar . .\n. . ch . .\n. . . . .\n"
+}

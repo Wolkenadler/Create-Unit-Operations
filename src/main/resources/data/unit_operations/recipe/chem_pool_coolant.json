@@ -1,0 +1,26 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:methanol"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "unit_operations:phosphoric_acid"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:coolant",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 100
+}

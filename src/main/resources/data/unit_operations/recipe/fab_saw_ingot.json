@@ -1,0 +1,18 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "unit_operations:monocrystal_silicon_ingot"
+    }
+  ],
+  "processing_time": 160,
+  "results": [
+    {
+      "id": "unit_operations:silicon_wafer",
+      "count": 8
+    },
+    {
+      "id": "unit_operations:seed_crystal"
+    }
+  ]
+}

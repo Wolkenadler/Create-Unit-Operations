@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:granite",
+    "minecraft:stone",
+    "unit_operations:quartzite",
+    "unit_operations:kaolin"
+  ]
+}

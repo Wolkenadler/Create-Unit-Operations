@@ -1,0 +1,24 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:acid_resistant_brick",
+      "count": 2
+    }
+  ]
+}

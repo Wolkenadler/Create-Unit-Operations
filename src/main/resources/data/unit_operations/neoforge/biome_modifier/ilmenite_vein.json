@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_ilmenite",
+  "features": "unit_operations:ilmenite_vein",
+  "step": "underground_ores"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/boron"
+    }
+  ],
+  "processing_time": 230,
+  "results": [
+    {
+      "id": "unit_operations:crushed_borax",
+      "count": 2
+    },
+    {
+      "id": "unit_operations:crushed_borax",
+      "chance": 0.5
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "bottling_station",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:gas_bottle",
+        "bottle_empty": true
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:nitrogen_dioxide",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:gas_bottle",
+        "count": 1,
+        "fluid": "unit_operations:nitrogen_dioxide",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 40,
+  "fe": 400,
+  "stress": 16,
+  "heat": "—"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/titanium"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "unit_operations:crushed_ilmenite"
+    },
+    {
+      "id": "unit_operations:crushed_ilmenite",
+      "chance": 1.0
+    }
+  ]
+}

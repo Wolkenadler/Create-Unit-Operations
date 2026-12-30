@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "roasting_kiln",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:refined_spodumene"
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:sulfuric_acid",
+        "amount": 500
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:roasted_spodumene"
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 4800,
+  "stress": 32,
+  "heat": "高温"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_cassiterite",
+  "features": "unit_operations:cassiterite",
+  "step": "underground_ores"
+}

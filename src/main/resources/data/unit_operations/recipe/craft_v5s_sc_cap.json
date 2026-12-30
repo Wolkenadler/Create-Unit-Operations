@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "i": {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "SiS",
+    "SCS",
+    "SSS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_sc_cap"
+  },
+  "show_notification": false
+}

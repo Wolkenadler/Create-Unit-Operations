@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "unit_operations:chromium_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:chromium_target"
+    }
+  ]
+}

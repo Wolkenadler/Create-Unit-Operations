@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:rare_earth_hydroxide"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "unit_operations:sulfuric_acid",
+      "amount": 500
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "unit_operations:rare_earth_leachate",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 120,
+  "fe_per_tick": 0,
+  "min_rpm": 0.0,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:latp_electrolyte"
+    },
+    {
+      "item": "unit_operations:latp_electrolyte"
+    },
+    {
+      "item": "unit_operations:ncm_cathode"
+    },
+    {
+      "item": "unit_operations:ncm_cathode"
+    },
+    {
+      "item": "unit_operations:silicon_carbon_anode"
+    },
+    {
+      "item": "unit_operations:silicon_carbon_anode"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "create:copper_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:solid_state_cell",
+      "count": 2
+    }
+  ],
+  "processing_time": 400
+}

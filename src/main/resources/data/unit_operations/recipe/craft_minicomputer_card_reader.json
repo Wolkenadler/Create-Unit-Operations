@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "X": {
+      "item": "unit_operations:silicon_ingot"
+    },
+    "N": {
+      "item": "unit_operations:novolak_resin"
+    }
+  },
+  "pattern": [
+    "SRS",
+    "PXP",
+    "SNS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:minicomputer_card_reader"
+  },
+  "show_notification": false
+}

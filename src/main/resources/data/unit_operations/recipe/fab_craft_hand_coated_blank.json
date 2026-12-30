@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "unit_operations:hand_polished_substrate"
+    },
+    {
+      "item": "unit_operations:chromium_ingot"
+    },
+    {
+      "item": "unit_operations:e_beam_resist"
+    }
+  ],
+  "result": {
+    "id": "unit_operations:hand_coated_blank",
+    "count": 1
+  }
+}

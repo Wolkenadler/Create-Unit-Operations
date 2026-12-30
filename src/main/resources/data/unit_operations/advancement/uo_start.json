@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "unit_operations:gold_pan"
+    },
+    "title": {
+      "translate": "advancements.unit_operations.uo_start.title"
+    },
+    "description": {
+      "translate": "advancements.unit_operations.uo_start.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/oak_planks.png"
+  },
+  "criteria": {
+    "has_gold_pan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:gold_pan"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_gold_pan"
+    ]
+  ]
+}

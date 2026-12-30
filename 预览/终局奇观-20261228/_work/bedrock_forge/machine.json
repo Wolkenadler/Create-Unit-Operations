@@ -1,0 +1,131 @@
+{
+ "id": "bedrock_forge",
+ "zh": "基岩合金锻造台",
+ "en": "Bedrock Forge",
+ "pitch": "9×7×6 终局锻造大厅：左后单进深三点火锻炉（炉火口 + 排烟罩 + 烟囱），前左双深巨风箱，中央 3×2 基岩砧座上立单柱悬臂吊锤（3 格工字横梁 + 落锤）与炽热坯料，前中三格铜带淬火槽，前右双座护甲陈列台，右后双格料架囤积热锭/合金锭，东缘双格工装架挂镐/剑/斧；基岩合金锭 + 能力原料在此锻成 9 件装备（4 甲 + 5 工具），并承接 quantum_control_core / self_check_shield_module / bedrock_gold_composite 配方归属。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "9×7 缩形退台分段基座（y=0，52/63 格：23 格拼形台座 pd + 18 格拼形墩座 ft + 6 格钢质地台 dz:steel（IN/OUT/K 侧方台垫）+ 5 接口，其余 11 格镂空留阴影/缺口）承起 9×7×6 铸铁黑锻造大厅：左后 3×1×2 铸铁锻炉砌块（砌缝退台 + 正面窄幅灼热送风槽），正面中央 (1,1,0) 嵌炉火口铸铁拱炭火（热点 ① 熔火橙），之上 3×1 排烟罩（铸铁加强肋 + 百叶槽）+ 竖叠 2 格烟囱（节箍/清灰门/爬梯/烟道口）；前左 1×2×2 巨风箱（旧橄榄皮革囊风琴褶 + 铸铁包边/箍带 + 东端铸铁同心轴毂 + 西端铜风口环）；中央阶梯厚台座加宽（z=2..5 连成整片承台，前沿带竖向加强肋）承 3×2 基岩砧座（全铸铁箍带/十字槽/锚板）：重砧坐西格（底脚/收腰/砧面/前伸砧角 + 四面炽热坯料余温 + 4px 靛蓝合金印记），东格立 2 格锤架立柱（铸铁抱箍/凹面板），柱顶挑出 3 格工字横梁（凹入腹板 + 竖向加劲肋）悬在砧上方，横梁下吊 1 格落锤（铸铁导块/锤颈/重锤头，0 橙）；前中 3 格淬火槽（铸铁槽壁 + 淬火水蓝水面/水线，焦点 ②）坐 pd 前承台；前右 2 座护甲陈列台（铸铁龛壁 + 靛蓝基岩合金甲，焦点 ③）；右后 2 宽 × 2 高料架（铸铁坯锭货位 + 顶板四摞铸铁锭）；东缘 2 深 × 2 高工装架（东面挂板镐/剑/斧，背面铸铁交叉斜撑）。非焦点件 hd/cm/pl/fr/bm/hm/st/tr/pd/ft/bl 全部 0 大胆点缀色，回铸铁黑（风箱橄榄灰）+ 材质细节；主色铸铁黑/深炭褐（六面像素 92.0%）；大胆点缀色收成整机级稀疏焦点：六面像素 4.19%、整机外露面加权 3.13%（16 件专属件 228 外露面内 3.63%；熔火橙 0.82% + 淬火水蓝 1.63% + 电光靛蓝 0.69%）；橄榄灰 3.28%（仅风箱）；铜/黄铜 0.60%；ROUND7 IN/OUT 侧方各补 2 格 dz:steel 接口底座；ROUND8 把 pd/ft 基座补 conn（四侧 x + 顶 xy）并重画为跨格并缝；ROUND9 曾把 pd/ft 改成单盒平顶全方块（误解，ROUND10 已回退；ROUND9 在 K 左右两侧补的 2 格 dz:steel 保留）；ROUND10 改为「邻接自动拼形」：pd/ft 带 shape_boxes 6 形状（interior 单盒 16³ 平接、edge/corner/strip/end 外缘退台 d=4/h=5、single 原 4 盒四阶退台 / 3 盒切角墩座），相邻同件自动拼成一整片大台座，阶梯/切角只在整片外缘与转角，conn 四侧 x + 顶 xy 不变。",
+ "palette": "主色：铸铁黑 / 深炭褐（PAL belt 色阶 e #1f1d1a / d #2c2925 / m #45413b / k #56524a / l #6d6a60 / h #8a8679 / H #a5a192 + p #bdb8a8，低饱和砂铸质感：2×2 色阶底纹 + 4~7 档明暗、加强筋/面板缝/倒角亮暗边/成对螺栓）—— 全部 16 件专属件的机壳与基座（fh / mo / hd / cm / pl / an / fr / bm / hm / st / tr / qu / ar / pd / ft）；连纹件 border_pal='belt'（e/d/l/h = #1f1d1a/#2c2925/#6d6a60/#8a8679，与铸铁主色阶 e/d/l/h 同色，mask 后仍 ≤7 色）。橄榄灰（o #4c5149 / O #5a6056 / q #67795c / Q #728566 / r #979b8a / R #a6aa96，旧皮革色）只用于巨风箱 bl 的皮囊与顶板（border_pal='olive'）。三套大胆点缀色收成整机级稀疏焦点（整机外露面加权合计 3.13%，≤6%；六面像素合计 4.19%；非焦点件每面 0）：① 熔火橙 z #6e2413 / 1 #b84a20 / 2 #e07624 / 3 #ee8a2a / 4 #eebf5c（加权 0.82%：只出现在炉火口 mo 炭火 south 10×7 火膛 27.3% + north 8×4 除灰口余烬 12.5%、炉体 fh south 窄送风槽 10×4 15.6% + north 通长窄缝余烬 2 行 12.5%（跨格并缝）、重砧 an 四面坯料余温 7~10.5%）；② 淬火水蓝 w #2a6a86 / W #3a94b6 / U #4fc3e8 / y #96dcec / Y #c4e8ee（加权 1.63%：只出现在淬火槽 qu 顶面整片水面 100% + 南北壁 18.8% 水线 + 两端面 9.4% 水线截面）；③ 电光靛蓝 i #2a2f6a / I #3d4aa8 / j #5b6fe8 / J #7f92ee / V #9aa8ee（加权 0.69%：只出现在护甲陈列台 ar 装备本体 单面 14~27% + 重砧 an 坯料正面 4px 小印记）；铜 c/C 只给风箱西端连续铜风槽带、炉体东侧通长铜管带、淬火槽端面冷却带与底面排水塞；黄铜 b 只给工装架东面工具柄与北端挂钩。ROUND8：pd/ft 基座全四侧 x + 顶 xy 连纹并缝（去每格重复边框/铭牌/百叶/螺栓/铜接线盒）。另有接口底座 dz:steel 6 格——ROUND7 的 IN 侧方 (1,0,6)(2,0,6)、OUT 侧方 (6,0,6)(7,0,6) + ROUND9 的 K 两侧 (3,0,6)(5,0,6)，为 kit 通用钢饰面地台全方块（中性钢灰，不是点缀色）；pd/ft 在 ROUND10 为「邻接自动拼形」基座（shape_boxes 6 形状：interior 单盒 16³ 平接 / edge/corner/strip/end 外缘退台 / single 原雕形；ROUND9 的平顶全方块已回退；ROUND9 补的 K 两侧 2 格 dz:steel 保留）。全图亮部 ≤238，无纯黑，无玻璃/观察窗。",
+ "notes": "y=0 为「缩形退台 + 分段基座」（ROUND6 加厚 46 格 + ROUND7 接口底座 4 格 + ROUND9 K 两侧 2 格 = 52/63 格实格，11 格空气留缝/切角；ROUND9 起 pd/ft 曾改单盒 16³ 平顶全方块，ROUND10 已回退为「邻接自动拼形」6 形状（interior 单盒全方块平接 / edge/corner/strip/end 外缘退台 / single 原雕形））：阶梯厚台座 pd 23 格 = 中央砧座下 (3..7,0,2..3) 5×2=10 + 西接台 (1..2,0,3) 2 + 前承台 (1..6,0,4) 6 + 淬火槽前承台 (2..6,0,5) 5，连成一整片宽台阶（侧/后排 4 阶退台，前沿 6 格竖向加强肋）；切角墩座 ft 18 格 = 炉座 (0..2,0,0)(0..2,0,1) 6（炉体 3 宽满坐）+ 料架座 (6..7,0,0)(6..7,0,1) 4 + 炉桥墩 (2,0,2) 1 + 东列 (8,0,2) 1 + 前左风箱墩 (0,0,4)(0,0,5)(1,0,5) 3 + 东南臂 (7,0,4)(7,0,5)(8,0,5) 3；接口底座 dz:steel 共 6 格（kit 通用地台钢饰面全方块，非亮色）：ROUND7 的 IN 侧方 (1,0,6)(2,0,6) + OUT 侧方 (6,0,6)(7,0,6)，ROUND9 再补 K 左右两侧 (3,0,6)(5,0,6)——前/右前沿 z=6 的 x=1..7 连成一整条钢台垫（IN(0)—dz×3—K(4)—dz×3—OUT(8)），三终端坐在同一连续钢台垫上并与 z=5 的 ft/pd 机座连成一体；5 个接口格：IN:S(0,0,6) / K:S(4,0,6) / OUT:S(8,0,6) / FE:W(0,0,3) / STRESS:E(8,0,3)，坐标朝向不动，两两曼哈顿 >=2；留空 11 格：z=0/1 的 (3..5) 炉—料架间深缝 6 格 + (8,0,0)(8,0,1) 东北切角 2 格 + (0..1,0,2) 2 格 + (8,0,4) 拐角缺口 1 格（z=6 前沿已无空格：(0,0,6) IN、(4,0,6) K、(8,0,6) OUT 三个终端与 6 格 dz:steel 台垫连成一线）。（注：pd 23 + ft 18 + dz 6 + 接口 5 = 52 格。）y=1 炉体 fh×2 + 炉火口 mo(1,1,0)；料架 st×2(x=6..7,z=0)；砧座 pl×6(x=4..6,z=2..3)；工装架 tr×2((8,1,2)(8,1,3))；风箱 bl×2((0,1,4)(0,1,5))；淬火槽 qu×3(x=2..4,z=5)；护甲台 ar×2(x=6..7,z=5)。y=2 炉体上层 fh×3；料架上层 st×2；重砧 an(4,2,2)；立柱 fr(6,2,2)；风箱上层 bl×2((0,2,4)(0,2,5))；工装架上层 tr×2。y=3 排烟罩 hd×3(x=0..2,z=0)；落锤 hm(4,3,2)；立柱上层 fr(6,3,2)。y=4 烟囱 cm 下节 (1,4,0)；3 格悬臂吊锤横梁 bm(4..6,4,2) 搭在立柱顶与落锤导块上。y=5 烟囱上节 (1,5,0)。整机 9×7×6（x 列 9 × z 深 7 × y 高 6）；无观察窗/玻璃，所有可见面为实心功能面。\nROUND8（底座连纹合并 + 去无意义重复）：基座专属件 conn —— bfg_dais(pd) 已有 {四侧 x + 顶 xy}（核查并重画为跨格连续周期底纹/平行倒角带），bfg_foot(ft) 新增同样 conn {四侧 x + 顶 xy}（全部跨格并缝，去每格四边描边/百叶/菱形凸台/四角螺栓/铜接线盒，基座功能小件 0 处）。其余多格件按既有 conn 统一周期并缝去重复：fh（北面通长余烬缝、东面通长铜管带、西面通高竖肋）、hd（连续百叶带 + 周期 8/16 加强肋，顶面连续十字带）、cm（节箍 + 连续竖缝/环箍/通高爬梯，去百叶窗与清灰门重复）、bl（东端连续笛面 + 铁箍带，西端连续铜风槽带，去轴毂/风口环重复）、pl（顶面 8×8 板格、通长箍带与周期 4 竖肋，去十字槽/锚板/螺栓）、fr（上下节缝 + 通高竖肋/凹槽带，两格叠合处成一道抱箍）、bm（周期 8 加劲肋与铆钉、通长腹板/导轨槽）、st（周期 8 坯锭与四摞锭，通长拉杆）、tr（东面通长挂轨 + 周期 8 镐/斧，西面单一交叉斜撑）、qu（水面波纹跨格无缝、正背面连续壁板，去每格排水阀重复）。ROUND6 点缀焦点（mo/fh 南面炭火与送风槽、qu 液面、ar/an 靛蓝）、工业主色、盒形、布局、端口、尺寸、dz:steel 均未动。ROUND8 重算外露面加权点缀 2118 px = 3.13%（橙 551 = 0.82% / 水蓝 1104 = 1.63% / 靛 463 = 0.69%），仍在 3~5% 区间。\nROUND9（特殊底座改可合并整格全方块 + 终端两侧补底座）：bfg_dais(pd) 与 bfg_foot(ft) 的 boxes 由多盒退台/收腰（分别 4 盒与 3 盒）改为单盒 [(0,0,0,16,16,16)] 整格全方块（与 kit dz 同做法），相邻同件 / dz:steel / 端口格在六向几何无缝可合并放置（不再有每格凸台/退台缝）；conn 保持 {四侧 x + 顶 xy}，ROUND8 跨格并缝贴图与顶面连续板格/十字槽一律保留；在 K (4,0,6) 左右侧补 dz:steel (3,0,6)(5,0,6)，终端 K 被底座托住、与 IN/OUT 台垫连成一条连续钢台垫；y=0 50 → 52 格（dz 4 → 6），留空 13 → 11 格；非空气 91 → 93/378，造型件 86 → 88 格，盒子 279 → 176，接触边 361 → 262。外露面加权点缀仍为 2118 px = 3.13%（264 面 × 256 = 67584 px；橙 0.82% / 水蓝 1.63% / 靛 0.69%；16 件专属件 228 外露面内 3.63%），六面像素 4.19% 不变。其余专属件盒形、布局、端口坐标朝向、尺寸、配色点缀均未动。\nROUND10（特殊底座邻接自动拼形；ROUND9 平顶方块已回退，终端两侧 dz:steel 保留）：bfg_dais(pd)/bfg_foot(ft) 新增 shape_boxes（6 canonical 形状 interior/edge/corner/strip/end/single）与 tex(shape)，boxes = shape_boxes['single'] = 原雕形（pd 4 盒四阶退台 / ft 3 盒切角墩座）；interior = 单盒 16³ 全方块（相邻内部格平接成连续台面）；edge/corner/strip/end = 下层 deck（全格、高 16-h=11）+ 上层 cap（从外露边内缩 d=4、连接边齐格边、高 16）+ 连接边与裸露边相交处 2px 全高桩（每形状 4 盒；strip 为 4 盒边梁+cap → 2~5 盒）——只在整片外缘与转角做退台/切角，连接边整条截面全高 0..16，与任意相邻形状共享边界严丝合缝（无洞）；各形状共用同一套 ROUND8 跨格并缝 16×16 面贴图（盒子面按绝对坐标取子矩阵，退台/踏面与平台面自然衔接），conn 四侧 x + 顶 xy（belt）不变，0 点缀色。判形由 render.py 按同 pid 水平四邻自动完成：pd 在布局中取 interior×8 / edge×8 / corner×7，ft 取 corner×9 / end×5 / edge×3 / single×1（(8,0,2) 孤立墩座保留原 3 盒雕形）。y=0 仍 52 格（23 pd + 18 ft + 6 dz:steel + 5 接口，留空 11），布局/端口/尺寸/def 其它件/配色/点缀未动；几何统计：非空气 93/378、造型件 88 格、盒子 274、接触边 552。外露面加权点缀仍 3.13%（2118/67584 px；16 件专属件 228 外露面内 3.63%），六面像素 4.19% 不变。",
+ "layout": "y=0\nft ft ft . . . ft ft .\nft ft ft . . . ft ft .\n. . ft pd pd pd pd pd ft\nFE:W pd pd pd pd pd pd pd STRESS:E\nft pd pd pd pd pd pd ft .\nft ft pd pd pd pd pd ft ft\nIN:S dz:steel dz:steel dz:steel K:S dz:steel dz:steel dz:steel OUT:S\ny=1\nfh mo fh . . . st st .\n. . . . . . . . .\n. . . . pl pl pl . tr\n. . . . pl pl pl . tr\nbl . . . . . . . .\nbl . qu qu qu . ar ar .\n. . . . . . . . .\ny=2\nfh fh fh . . . st st .\n. . . . . . . . .\n. . . . an . fr . tr\n. . . . . . . . tr\nbl . . . . . . . .\nbl . . . . . . . .\n. . . . . . . . .\ny=3\nhd hd hd . . . . . .\n. . . . . . . . .\n. . . . hm . fr . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\ny=4\n. cm . . . . . . .\n. . . . . . . . .\n. . . . bm bm bm . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\ny=5\n. cm . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .\n. . . . . . . . .",
+ "special": [
+  {
+   "token": "fh",
+   "pid": "bfg_hearth",
+   "block_id": "v5s_bfg_hearth",
+   "zh": "锻炉炉体",
+   "en": "Forge Hearth Block"
+  },
+  {
+   "token": "mo",
+   "pid": "bfg_mouth",
+   "block_id": "v5s_bfg_mouth",
+   "zh": "炉火口",
+   "en": "Forge Fire Mouth"
+  },
+  {
+   "token": "hd",
+   "pid": "bfg_hood",
+   "block_id": "v5s_bfg_hood",
+   "zh": "排烟罩",
+   "en": "Smoke Hood"
+  },
+  {
+   "token": "cm",
+   "pid": "bfg_chimney",
+   "block_id": "v5s_bfg_chimney",
+   "zh": "烟囱",
+   "en": "Forge Chimney"
+  },
+  {
+   "token": "bl",
+   "pid": "bfg_bellows",
+   "block_id": "v5s_bfg_bellows",
+   "zh": "巨风箱",
+   "en": "Giant Bellows"
+  },
+  {
+   "token": "pl",
+   "pid": "bfg_plinth",
+   "block_id": "v5s_bfg_plinth",
+   "zh": "基岩砧座",
+   "en": "Bedrock Anvil Plinth"
+  },
+  {
+   "token": "an",
+   "pid": "bfg_anvil",
+   "block_id": "v5s_bfg_anvil",
+   "zh": "重砧",
+   "en": "Great Anvil"
+  },
+  {
+   "token": "fr",
+   "pid": "bfg_frame",
+   "block_id": "v5s_bfg_frame",
+   "zh": "锤架立柱",
+   "en": "Hammer Frame Column"
+  },
+  {
+   "token": "bm",
+   "pid": "bfg_beam",
+   "block_id": "v5s_bfg_beam",
+   "zh": "吊锤横梁",
+   "en": "Hammer Gantry Beam"
+  },
+  {
+   "token": "hm",
+   "pid": "bfg_hammer",
+   "block_id": "v5s_bfg_hammer",
+   "zh": "落锤",
+   "en": "Drop Hammer"
+  },
+  {
+   "token": "st",
+   "pid": "bfg_stock",
+   "block_id": "v5s_bfg_stock",
+   "zh": "料架",
+   "en": "Stock Rack"
+  },
+  {
+   "token": "tr",
+   "pid": "bfg_rack",
+   "block_id": "v5s_bfg_rack",
+   "zh": "工装架",
+   "en": "Tool Rack"
+  },
+  {
+   "token": "qu",
+   "pid": "bfg_quench",
+   "block_id": "v5s_bfg_quench",
+   "zh": "淬火槽",
+   "en": "Quench Tank"
+  },
+  {
+   "token": "ar",
+   "pid": "bfg_armor",
+   "block_id": "v5s_bfg_armor",
+   "zh": "护甲陈列台",
+   "en": "Armor Display Stand"
+  },
+  {
+   "token": "pd",
+   "pid": "bfg_dais",
+   "block_id": "v5s_bfg_dais",
+   "zh": "阶梯厚台座",
+   "en": "Stepped Cast-Iron Dais"
+  },
+  {
+   "token": "ft",
+   "pid": "bfg_foot",
+   "block_id": "v5s_bfg_foot",
+   "zh": "切角墩座",
+   "en": "Chamfered Pier Foot"
+  }
+ ]
+}

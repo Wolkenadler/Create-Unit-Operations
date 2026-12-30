@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "unit_operations:graphite_electrode"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "G",
+    "I",
+    "G"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v4_electrode"
+  },
+  "show_notification": false
+}

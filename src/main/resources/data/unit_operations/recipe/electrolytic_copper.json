@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:electrolysis_refining",
+  "anode": {
+    "item": "unit_operations:copper_anode"
+  },
+  "anode_count": 1,
+  "cathode": {
+    "tag": "unit_operations:cathode"
+  },
+  "electrolyte": {
+    "fluid": "unit_operations:copper_sulfate_solution"
+  },
+  "electrolyte_amount": 25,
+  "products": {
+    "deposit": {
+      "id": "unit_operations:electrolytic_copper",
+      "count": 3
+    },
+    "spent_anode": {
+      "id": "unit_operations:spent_anode",
+      "count": 1
+    },
+    "anode_slime": {
+      "id": "unit_operations:anode_slime",
+      "count": 1
+    }
+  },
+  "processing_time": 100,
+  "fe_per_tick": 64
+}

@@ -1,0 +1,18 @@
+{
+ "id": "develop_station",
+ "zh": "显影站",
+ "en": "Develop Station",
+ "pitch": "碱性显影液长槽湿台：基板从前口送入，在连纹显影槽内被三格连纹喷淋排与溢流堰循环的显影液洗去曝光区胶层，前口出料。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER",
+  "FLUID_IN"
+ ],
+ "signature": "橄榄灰主色机壳（olive 地台 + 两格高实心后壁（dz:olive ×6 壳块 + 两端 kj:olive 立柱 ×4 收边） + 五格连续折板檐）+ 钢槽：3 格连纹开口显影长槽（lchem 液面）+ 三格连纹悬空喷淋排（吊耳挂在四格连纹钢导轨下，导轨西端由两格高钢立柱（(0,1,2)+(0,2,2) kj）自机座托起）+ 东端矮溢流堰盒与回流弯头；石墨不参与。",
+ "palette": "主饰面：橄榄灰 olive（dz 地台、dz 实心后壁、kj:olive 端柱、dg 折板檐，占外露面 60% 以上）；辅色：钢 steel（rk 槽、kj:steel 立柱、hl 导轨、rg 管、zf 阀、bp 泵与 wv/rb/sb 三件专属件）；液色：低饱和 lchem 显影液；无黄铜 / 铜 / 霓虹。",
+ "notes": "湿法前道显影湿台，5 宽 × 4 深 × 4 高：y=0 整片 olive 槽钢地台，前沿 z=3 放 IN(0,0,3)/K(2,0,3)/OUT(4,0,3)，K 居中、物品口在两端、互不相邻；y=1 后排 z=0 后壁 dz:olive ×3 + 两端 kj:olive 端柱（接口已移到底座），中排 z=1 显影液循环管线 bp—rg—zf—rg—rb，前中排 z=2 3 格 rk 显影槽 + 东端 wv 堰盒；接口移到底座修订：STRESS:W(0,0,1)/FE:E(4,0,1)/FLUID_IN:N(2,0,0) 全在 y=0 底座外圈朝外；y=2 后壁第二层 dz:olive ×3 + 两端 kj:olive 端柱 + z=2 西端单根 kj:steel 钢立柱 + 三格连纹 sb 喷淋排；原框住喷淋排/堰盒西端的 FLUID_IN:W 墙格清空（槽西端敞口接 rk）；y=3 后墙顶单排 5 格 dg olive 折板檐 + 悬空 4 格 hl 导轨（西端坐在 kj 立柱上、下挂喷淋排吊耳）。第三轮：去掉东端 kj 立柱、后壁与檐口改 olive、喷淋排/堰盒/弯头全钢色去黄铜。去薄板修订（2026-12-27）：kit 删去 bf 包板，两排 10 格 bf:olive:S 改为 6 格 dz:olive 实心壳块 + 4 格 kj:olive 墙端立柱（左右两端各 2 格高，托住五格 dg:olive 折板檐），后壁成实心橄榄灰机壳。",
+ "layout": "y=0\ndz:olive dz:olive FLUID_IN:N dz:olive dz:olive\nSTRESS:W dz:olive dz:olive dz:olive FE:E\ndz:olive dz:olive dz:olive dz:olive dz:olive\nIN:S dz:olive K:S dz:olive OUT:S\ny=1\nkj:olive dz:olive dz:olive dz:olive kj:olive\nbp:W rg:S zf:S rg:S rb\nkj:steel rk rk rk wv\n. . . . .\ny=2\nkj:olive dz:olive dz:olive dz:olive kj:olive\n. . . . .\nkj:steel sb:S sb:S sb:S .\n. . . . .\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\n. . . . .\nhl:S hl:S hl:S hl:S .\n. . . . ."
+}

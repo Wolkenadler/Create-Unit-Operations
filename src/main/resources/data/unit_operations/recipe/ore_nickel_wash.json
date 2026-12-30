@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:crushed_nickel"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:nickel_nugget",
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_galena",
+  "features": "unit_operations:galena",
+  "step": "underground_ores"
+}

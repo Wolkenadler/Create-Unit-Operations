@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>交互试玩（模拟 GUI）· 2026-12-30</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0f1215;color:#e8e4d8;font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:23px;color:#ecc883;margin:0 0 6px}
+  .sub{color:#9aa3ab;font-size:13px;margin:0 0 18px}
+  h2{font-size:15px;color:#d9a441;margin:26px 0 8px;border-left:3px solid #733d1e;padding-left:8px}
+  .cards{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
+  .card{flex:1;min-width:280px;background:#161d25;border:1px solid #2a323b;border-radius:6px;padding:14px 16px}
+  .card h3{font-size:15px;color:#eee7c9;margin:0 0 4px}
+  .card p{font-size:12.5px;color:#9aa3ab;margin:0 0 10px}
+  a.big{display:inline-block;background:#d6a75c;color:#0d1013;font-weight:bold;padding:8px 18px;border-radius:5px;text-decoration:none;border:1px solid #733d1e}
+  a.big:hover{background:#ecc883}
+  a.big:active{transform:translateY(1px)}
+  a{color:#eea055}
+  code{font-family:Consolas,monospace;color:#eea055;background:#131a21;border:1px solid #2a323b;border-radius:3px;padding:0 4px;font-size:12px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}
+  td,th{border:1px solid #2a323b;padding:4px 8px;text-align:left;vertical-align:top}
+  th{color:#d9a441;background:#131a21}
+  td:first-child{white-space:nowrap;color:#f0d9a8;font-family:Consolas,monospace}
+  .note{background:#131a21;border:1px solid #2a323b;border-radius:5px;padding:8px 12px;font-size:12px;color:#9aa3ab}
+  li{margin:2px 0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>交互试玩（模拟 GUI）· 2026-12-30</h1>
+  <p class="sub">用途：把游戏内 GUI 的坐标 / 槽位 / 按钮协议做成浏览器里可点的「模拟试玩」，方便讨论手感、流程与界面布局。每份都是<strong>单文件离线 HTML</strong>（内嵌贴图 / 数据 / 脚本），可单独发给别人双击打开，不需要联网，也不需要装 Minecraft 或整合包。数值状态机为演示简化，不代表服务端真实数值。</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>终局奇观 · 6 台</h3>
+      <p>聚合场 / 分子重组仪 / 虚空蒸馏塔 / 熔铸炉 / 空间压缩工厂 / 锻造台：图标按钮、3×3 配方格、输入/输出/背包槽、模拟运行/暂停/复位/自动/选档/取出成品。</p>
+      <a class="big" href="终局奇观6台.html">打开「终局奇观 6 台」→</a>
+    </div>
+    <div class="card">
+      <h3>其他机器 GUI · 41 屏</h3>
+      <p>19 工位、8 台气体机（含深冷空分塔分离控制模态）、化学池 / 电解池、磁压机 / 分选机 / 车床 / 铣床、火电 / 燃料电池 / 太阳能 / 光刻、计算柜维护、研究终端（定稿新研究界面：竖向树 P0→P4、三机主题与分级可见 T0 22 / T1 50 / T2 63、传递归约显示边、直角正交走线、详情 / 队列 / 维护弹层 / 状态预设）、智能管道选气 / 过滤。</p>
+      <a class="big" href="其他机器GUI.html">打开「其他机器 GUI」→</a>
+    </div>
+  </div>
+
+  <h2>操作说明（两份模拟统一手感，尽量模拟原版容器）</h2>
+  <table>
+    <tr><th>操作</th><th>效果</th></tr>
+    <tr><td>左键</td><td>拿起整叠 / 放下整叠 / 同类合并 / 不同类交换（输出槽只出不进，受限槽只收对应物品）</td></tr>
+    <tr><td>右键</td><td>拿起半叠（向上取整）/ 放下 1 个 / 同类只并入 1 个；输出与受限槽不交换</td></tr>
+    <tr><td>Shift + 左键</td><td>快速移动：背包 → 机器输入/受限槽（先合并再填空槽）；输入槽 / 输出槽 → 背包</td></tr>
+    <tr><td>悬停槽位按 1–9</td><td>与快捷栏对应格交换 / 放入 / 合并；输出槽只允许把物品拿进空快捷栏</td></tr>
+    <tr><td>悬停槽位按 Q</td><td>丢弃 1 个；Shift+Q 丢弃整叠（演示里直接消失，可「重置本页」恢复）</td></tr>
+    <tr><td>按住左键拖过多格</td><td>均分放置（余数从前往后各 +1）；按住右键拖每格放 1 个</td></tr>
+    <tr><td>双击</td><td>收集其它槽里的同类物品到光标（最多 64）</td></tr>
+    <tr><td>点击空白 / Esc</td><td>取消携带，放回背包（放不下的部分留在光标上，避免误删）</td></tr>
+    <tr><td>悬停按钮</td><td>提示名称 / 协议 id；按下有 1px 下压与暗化；禁用态吸收点击但不发包</td></tr>
+    <tr><td>排出电力</td><td>发电机页（火力发电 / 氢氧燃料电池 / 太阳能光伏电站）的演示工具按钮：把该机内部 FE 缓冲 / 内置电池当前存量一次性排出清零，日志记录「排出电力 N FE」；缓冲为空时按钮禁用</td></tr>
+    <tr><td>重置本页</td><td>顶部操作栏：当前标签页回到初始演示状态（不影响其它标签页）</td></tr>
+    <tr><td>缩放 / 点击音效</td><td>顶部操作栏：自适应 / x2 / x3 / x4（整数倍保持像素清晰；研究终端页按 1.0 / 1.5 / 2.0 等比缩放内嵌新界面）；音效默认关闭可勾选</td></tr>
+    <tr><td>研究终端（新界面）</td><td>标签页切换后整页即定稿新研究界面：顶栏切三台机器（木质研究桌 T0 / 1980 小型机 T1 / 晶体管终端 T2，分级可见 22 / 50 / 63 节点）、选状态预设、播放暂停、重置当前机器、节点设 可研 / 完成 / 锁定 / 研究中；画布点选节点看详情、滚轮缩放 / 拖动平移 / 双击聚焦、点阶段页签 P0–P4、详情按钮「加入研究队列 / 移出队列」、底部队列条点槽 / 等待槽 × 移出、顶栏「维护」开计算柜更换弹层。「重置本页」重载研究终端初始状态</td></tr>
+  </table>
+
+  <h2>文件与生成</h2>
+  <p class="note">本目录两份 HTML 是生成器的同步副本：<br>
+  · <code>预览/终局奇观GUI-20261230-按钮图标/gen_interactive.py</code> → <code>终局奇观6台.html</code><br>
+  · <code>预览/其他GUI交互模拟-20261230/gen_interactive.py</code> → <code>其他机器GUI.html</code><br>
+  重新运行对应生成器（幂等）会自动更新这里的副本。</p>
+  <p class="note" style="margin-top:10px">注意：模拟只复刻界面坐标、槽位与按钮协议；配方与数值是演示用简化值。真实逻辑以 <code>src/main/java</code> 对应 Screen / Menu / BlockEntity 为准。</p>
+</div>
+</body>
+</html>

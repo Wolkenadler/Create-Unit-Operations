@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:large_vein",
+  "config": {
+    "size": 4,
+    "height": 3,
+    "richness": 0.45,
+    "min_y": -8,
+    "max_y": 8,
+    "raw_chance": 0.02,
+    "wall": {
+      "Name": "unit_operations:carbonatite"
+    },
+    "raw": {
+      "Name": "unit_operations:bastnasite"
+    },
+    "targets": [
+      {
+        "state": {
+          "Name": "unit_operations:bastnasite"
+        },
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "unit_operations:bastnasite_replaceables"
+        }
+      }
+    ]
+  }
+}

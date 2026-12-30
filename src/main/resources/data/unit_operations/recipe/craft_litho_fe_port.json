@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CRC",
+    " S "
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:fe_port"
+  },
+  "show_notification": false
+}

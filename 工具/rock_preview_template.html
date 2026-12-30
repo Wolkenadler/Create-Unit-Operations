@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>岩石底座 R1 · 预览</title>
+<meta name="description" content="机械动力：工法 · R1 岩石底座预览：5 种天然岩石与 5 件加工产物，世界生成参数直接读取 data/unit_operations/worldgen/**。">
+<style>
+  :root{
+    --bg:#141414; --bg2:#191715; --panel:#1d1b18; --panel2:#232019;
+    --line:#35302a; --line2:#4a4338; --fg:#ece7de; --dim:#a49d91; --mute:#7b756b;
+    --brass:#c58a3a; --orange:#e08a3c; --fe:#4a86c8; --fe-soft:#8ab4e6;
+    --ok:#8fd6a0; --warn:#e0b48a; --bad:#d97b6c;
+    --grid:rgba(197,138,58,.045);
+    --shadow:0 18px 40px rgba(0,0,0,.38);
+    --radius:12px;
+    --sans:"Noto Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    --mono:"Space Grotesk","Consolas","Courier New",monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg,var(--grid) 1px, transparent 1px) 0 0/32px 32px,
+      var(--bg);
+    color:var(--fg);
+    font:15px/1.7 var(--sans);
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important}
+  img{max-width:100%}
+  a{color:var(--brass)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  h1,h2,h3{text-wrap:balance}
+  code{font:12px/1.4 var(--mono);color:var(--ok);background:#12100e;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+  .wrap{width:100%;max-width:1280px;margin:0 auto}
+
+  /* 吸顶导航 */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(20,20,20,.94);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+  .nav-inner{max-width:1280px;margin:0 auto;display:flex;gap:2px;align-items:center;
+    overflow-x:auto;scrollbar-width:none;padding:7px 2px}
+  .nav-inner::-webkit-scrollbar{display:none}
+  .nav a{flex:none;color:var(--dim);text-decoration:none;font-size:12.5px;
+    padding:6px 10px;border-radius:7px;white-space:nowrap}
+  .nav a:hover,.nav a.active{color:var(--fg);background:#241f18}
+  .nav a.active{color:var(--brass);font-weight:700}
+  .nav .nav-brand{color:var(--brass);font:700 12px var(--mono);letter-spacing:.08em;
+    padding-right:10px;margin-right:4px;border-right:1px solid var(--line)}
+
+  /* 顶部 */
+  .hero{padding:46px 0 34px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+  h1{font:700 clamp(34px,5.2vw,58px)/1.1 var(--sans);letter-spacing:-.02em;margin:12px 0}
+  .hero-sub{color:var(--dim);font-size:16px;max-width:900px;margin:0}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+    border-radius:999px;padding:5px 11px;font-size:12px;color:var(--dim);background:#1b1916}
+  .badge b{color:var(--fg);font-family:var(--mono);font-weight:600}
+  .badge.ok{color:var(--ok);border-color:#2d4a34;background:#17201a}
+  .badge.warn{color:var(--warn);border-color:#5a3a24;background:#241a12}
+
+  section{padding:38px 0 10px;border-top:1px solid var(--line);scroll-margin-top:56px}
+  section:first-of-type{border-top:none}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin-bottom:8px}
+  .sec-num{font:700 12px var(--mono);letter-spacing:.12em;color:var(--brass);white-space:nowrap}
+  h2{font:700 clamp(24px,3.2vw,36px)/1.2 var(--sans);margin:0}
+  .lead{color:var(--dim);max-width:900px;margin:8px 0 18px;font-size:14px}
+  .note{border-left:3px solid var(--brass);background:#201a13;padding:10px 14px;
+    border-radius:0 8px 8px 0;color:#d8cdbc;font-size:13px;margin:14px 0}
+  .note.warn{border-left-color:var(--warn);background:#241a12;color:#e2d5c2}
+  .note strong{color:var(--fg)}
+  .subhead{font:600 15px var(--sans);color:var(--brass);margin:22px 0 4px}
+
+  /* 画廊 */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px;margin:16px 0}
+  .rock-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:opacity .2s,border-color .2s,transform .2s;min-width:0}
+  .rock-card:hover{border-color:var(--line2)}
+  .rock-card.off{opacity:.34;filter:saturate(.5)}
+  .rc-view{position:relative;height:168px;background:
+    radial-gradient(circle at 50% 42%,#25221d 0%,#171512 72%)}
+  .rc-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  .rc-view canvas:active{cursor:grabbing}
+  .rc-iso-tag{position:absolute;left:9px;bottom:7px;font:10px var(--mono);letter-spacing:.06em;
+    color:#8b8478;background:rgba(20,20,20,.6);padding:1px 6px;border-radius:4px;pointer-events:none}
+  .rc-body{padding:12px 14px 13px}
+  .rc-head{display:flex;align-items:flex-start;gap:8px}
+  .rc-title{flex:1;min-width:0}
+  .rc-title h3{margin:0;font:600 16px var(--sans)}
+  .rc-title code{display:inline-block;margin-top:2px;font-size:10.5px;color:#7f8b78;background:#12100e}
+  .tier{flex:none;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .tier.stone{color:#e0b06a;background:#241d12;border:1px solid #4a3a20}
+  .tier.wood{color:#c9b6a0;background:#221e18;border:1px solid #443a2a}
+  .rc-spawn{font-size:12px;line-height:1.55;color:var(--dim);margin:7px 0 8px;min-height:38px}
+  .rc-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mute)}
+  .rc-meta b{color:var(--fg);font-family:var(--mono);font-weight:600}
+  .rc-product{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;
+    border-top:1px dashed #2c2823;font-size:11.5px;color:var(--dim)}
+  .rc-product img{width:22px;height:22px;image-rendering:pixelated}
+  .rc-product b{color:var(--fg);font-size:12.5px}
+  .rc-product small{font-family:var(--mono);color:var(--mute)}
+
+  /* 贴图条 */
+  .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+  .strip.tex-row{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .strip.tex-row figure{flex:0 0 272px}
+  .strip figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:12px 8px 9px;text-align:center}
+  .strip figcaption{font-size:11px;color:var(--dim);margin-top:7px}
+  .strip figcaption code{font-size:9.5px;background:none;padding:0;color:var(--mute)}
+  .strip .tex16 img{width:256px;image-rendering:pixelated;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .strip .tex8 img{width:min(100%,128px);image-rendering:pixelated;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .strip-label{font:600 12px var(--mono);letter-spacing:.1em;color:var(--mute);margin:20px 0 2px;text-transform:uppercase}
+
+  /* 控件 */
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:13px 15px;margin:14px 0}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tab{appearance:none;cursor:pointer;border:1px solid var(--line);background:#1b1916;
+    color:var(--dim);border-radius:8px;padding:6px 12px;font:12.5px var(--sans)}
+  .tab small{display:block;font:9.5px var(--mono);color:var(--mute)}
+  .tab:hover{color:var(--fg);border-color:var(--line2)}
+  .tab.on{color:var(--brass);border-color:#6a4c22;background:#241d12}
+  .yslider{display:flex;align-items:center;gap:10px;flex:1;min-width:260px}
+  .yslider label{font:600 12px var(--mono);color:var(--dim);white-space:nowrap}
+  .yslider input[type=range]{flex:1;accent-color:var(--brass);min-width:120px}
+  .yv{font:700 18px var(--mono);color:var(--brass);min-width:56px;text-align:right}
+  .status{font-size:13px;color:var(--dim);margin:0 0 4px;min-height:22px}
+  .status b{color:var(--fg)}
+  .status .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;margin:2px 4px 2px 0;font-size:11.5px;color:var(--fg);background:#1b1916}
+  .status .tag i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+
+  /* 图表卡 */
+  .viz{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;margin:14px 0}
+  .viz-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;
+    padding:10px 15px;border-bottom:1px solid var(--line);background:#1a1815}
+  .viz-title{font:600 13px var(--sans);color:var(--fg)}
+  .viz-title span{font:500 10.5px var(--mono);color:var(--mute);margin-left:8px}
+  .viz-body{padding:10px 12px 14px}
+  .viz svg{display:block;width:100%;height:auto}
+  .section-wrap{position:relative;padding:10px 12px 4px}
+  #section{display:block;width:100%;height:auto;border-radius:8px;background:#15130f}
+  .sec-note{font-size:11.5px;color:var(--mute);padding:2px 15px 13px;margin:0}
+  .sec-note strong{color:var(--warn)}
+  .legend-row{display:flex;flex-wrap:wrap;gap:6px 14px;padding:4px 15px 12px;font-size:11.5px;color:var(--dim)}
+  .legend-row span{display:inline-flex;align-items:center;gap:5px}
+  .legend-row i{display:inline-block;width:9px;height:9px;border-radius:2px}
+
+  /* 参数表 */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0;background:#181614}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5px}
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #2a2621;vertical-align:top}
+  th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);
+    background:#1b1916;position:sticky;top:0}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.off{opacity:.35}
+  tbody tr.hot{background:#221c14}
+  td .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  td b{font-weight:600}
+  td code{font-size:10.5px;background:none;padding:0;color:#8b9483}
+  td:first-child code{white-space:nowrap}
+  .mono{font-family:var(--mono);color:var(--fg)}
+  .muted{color:var(--mute)}
+  .pathblock{background:#181614;border:1px solid var(--line);border-radius:10px;padding:11px 14px;
+    font:11.5px/1.8 var(--mono);color:var(--mute);margin:12px 0;overflow-wrap:anywhere}
+  .pathblock b{color:var(--brass);font-weight:600}
+
+  /* 流程图 */
+  .flow-box{background:#191715;border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;margin:14px 0}
+  .flow-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 13.5px var(--sans);color:var(--brass);flex-wrap:wrap}
+  .flow-title .rock-chip{font:600 11px var(--mono);color:var(--mute)}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;line-height:1.35}
+  .fnode{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+    background:#211e1a;border-radius:8px;padding:4px 8px;font-size:12px;color:var(--fg);max-width:100%}
+  .fnode img{width:20px;height:20px;image-rendering:pixelated;flex:none}
+  .fnode b{font-weight:600}
+  .fnode small{display:block;font-size:10px;color:var(--dim);font-weight:400;line-height:1.4}
+  .fnode.recipe{border-left:3px solid var(--brass);background:#231f18}
+  .fnode.recipe .ic{font-size:15px;color:var(--brass);line-height:1}
+  .fnode.block{border-color:#5a4a2e}
+  .farrow{color:var(--brass);font-family:var(--mono);font-size:14px;opacity:.85}
+  .fnote{flex-basis:100%;background:#231a10;border:1px solid #4a3520;border-radius:9px;
+    padding:8px 12px;color:#e2d5c2;font-size:12px;margin:4px 0}
+  .branch{margin-top:12px;border-top:1px dashed #2c2823;padding-top:10px}
+  .branch-title{font-size:11.5px;color:var(--mute);margin:0 0 7px;font-family:var(--mono)}
+  .flow-note{font-size:11.5px;color:var(--mute);margin:10px 0 0}
+
+  /* 说明 */
+  .scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:14px 0}
+  .scope-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .scope-card h3{font:600 13px var(--sans);margin:0 0 5px;color:var(--fg)}
+  .scope-card p{font-size:12.5px;color:var(--dim);margin:0;line-height:1.65}
+  .scope-card.now{border-top:3px solid var(--ok)}
+  .scope-card.next{border-top:3px solid var(--warn)}
+
+  /* 自检 */
+  .checks{display:grid;gap:7px;margin:12px 0}
+  .check{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--dim);
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+  .check .ok{color:var(--ok);font-weight:700;flex:none}
+  .check code{font-size:11px}
+
+  /* 资产样张 */
+  .asset-card{background:#f4f2ee;border:1px solid var(--line);border-radius:10px;padding:10px;margin:12px 0}
+  .asset-card img{display:block;width:100%;height:auto;image-rendering:pixelated}
+  .asset-card figcaption{font-size:11.5px;color:#5a544a;margin:7px 2px 0;font-family:var(--mono)}
+  .asset-card.small{max-width:760px}
+
+  footer{padding:30px 0 46px;border-top:1px solid var(--line);color:var(--mute);font-size:12px;margin-top:26px}
+  footer code{font-size:11px}
+
+  @media (max-width:700px){
+    .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rc-view{height:150px}
+    table{min-width:760px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="页面导航">
+  <div class="nav-inner">
+    <span class="nav-brand">UO · R1</span>
+    <a href="#gallery" class="active">01 岩石画廊</a>
+    <a href="#worldgen">02 世界生成</a>
+    <a href="#flows">03 岩石 → 产物 → 下游</a>
+    <a href="#scope">04 本轮范围</a>
+    <a href="#assets">05 资产样张</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">机械动力：工法 · 自然资源层</div>
+    <h1>岩石底座 R1</h1>
+    <p class="hero-sub">
+      5 种天然岩石 + 5 件加工产物。本页的生成参数不是抄来的死表 ——
+      每一块的 <b>size / count / Y 区间 / 群系 / 替换标签 / step</b> 都由生成器
+      读取 <code>data/unit_operations/worldgen/**</code> 后写进页面。
+    </p>
+    <div class="badges">
+      <span class="badge ok"><b>自测</b> 12308 / 0 通过</span>
+      <span class="badge"><b>5</b> 岩石方块</span>
+      <span class="badge"><b>5</b> 加工产物</span>
+      <span class="badge"><b>3</b> 层世界生成 JSON</span>
+      <span class="badge"><b>10</b> 配方（5 粉碎 + 2 混合 + 2 压实 + 1 抛光）</span>
+      <span class="badge warn">示意剖面不是实机截图</span>
+    </div>
+  </header>
+
+  <!-- 01 画廊 -->
+  <section id="gallery">
+    <div class="sec-head"><span class="sec-num">01</span><h2>岩石画廊</h2></div>
+    <p class="lead">
+      5 个方块都是简单 <code>Block</code>：完整 16³ 立方体、石声、需正确工具。
+      3D 视图用 three.js 按真实方块贴图实时渲染，可拖动旋转。
+    </p>
+    <div class="gallery" id="gallery-grid"></div>
+
+    <div class="strip-label">方块贴图 · 16× 放大（16px → 256px，可横向滚动）</div>
+    <div class="strip tex-row" id="tex-strip"></div>
+    <div class="strip-label">加工产物图标 · 8× 放大</div>
+    <div class="strip" id="prod-strip"></div>
+    <p class="lead" style="margin-top:8px">
+      图标与贴图均为 <code>assets/unit_operations/textures/**</code> 原图 base64 内联，页面可离线双击打开。
+    </p>
+  </section>
+
+  <!-- 02 世界生成 -->
+  <section id="worldgen">
+    <div class="sec-head"><span class="sec-num">02</span><h2>世界生成预览</h2></div>
+    <p class="lead">
+      下面三张视图共用同一份参数：拖动 Y 滑块只高亮该高度会出现的岩石；切换群系只保留该群系可生成的岩石。
+    </p>
+
+    <div class="controls">
+      <div class="tabs" id="biome-tabs" role="tablist" aria-label="群系"></div>
+      <div class="yslider">
+        <label for="yslider">Y 高度</label>
+        <input id="yslider" type="range" min="-64" max="128" step="1" value="64"
+               aria-label="Y 高度滑块">
+        <span class="yv" id="yv">64</span>
+      </div>
+    </div>
+    <p class="status" id="status"></p>
+
+    <div class="viz">
+      <div class="viz-head">
+        <div class="viz-title">Y 轴地层图 <span>5 条区间条 · 按真实 Y 映射</span></div>
+        <div class="viz-title" style="font-size:11px"><span style="margin:0">data/unit_operations/worldgen/**</span></div>
+      </div>
+      <div class="viz-body"><div id="strata"></div></div>
+      <div class="legend-row" id="strata-legend"></div>
+    </div>
+
+    <div class="viz">
+      <div class="viz-head">
+        <div class="viz-title">剖面示意 <span>3 区块宽（48 格） × 全 Y（-64 ~ 128）</span></div>
+        <div class="viz-title" style="font-size:11px"><span style="margin:0">矿团按 count / size / Y 区间生成</span></div>
+      </div>
+      <div class="section-wrap"><canvas id="section" width="760" height="560"></canvas></div>
+      <div class="legend-row" id="section-legend"></div>
+      <p class="sec-note">
+        <strong>这是按 JSON 参数生成的示意，不是实机截图。</strong>
+        矿团位置由固定种子随机分布，用来表达密度与层位，不代表实际存档。
+      </p>
+    </div>
+
+    <div class="subhead">逐块生成参数</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>岩石</th><th>size</th><th>count</th><th>Y 区间</th>
+          <th>群系标签</th><th>替换标签</th><th>step</th>
+        </tr></thead>
+        <tbody id="param-body"></tbody>
+      </table>
+    </div>
+    <div class="pathblock" id="paths"></div>
+    <div class="note" id="source-note"></div>
+  </section>
+
+  <!-- 03 流程 -->
+  <section id="flows">
+    <div class="sec-head"><span class="sec-num">03</span><h2>岩石 → 产物 → 下游</h2></div>
+    <p class="lead">
+      每条链的机器、耗时、加热要求、产出数量与概率都从
+      <code>data/unit_operations/recipe/rock_*.json</code> 读取；箭头顺序按本轮任务拼接。
+    </p>
+    <div id="flow-list"></div>
+    <div class="note" id="flow-note"></div>
+  </section>
+
+  <!-- 04 范围 -->
+  <section id="scope">
+    <div class="sec-head"><span class="sec-num">04</span><h2>本轮范围</h2></div>
+    <p class="lead">这一轮只落“自然资源层”的岩石与产物，其余按计划下一轮。</p>
+    <div class="scope">
+      <div class="scope-card now">
+        <h3>本轮已完成</h3>
+        <p>5 种天然岩石方块 + 5 件加工产物；注册、贴图、模型、配方、掉落表、
+           世界生成三层 JSON 全部落盘。</p>
+      </div>
+      <div class="scope-card now">
+        <h3>世界生成口径</h3>
+        <p>全部数据驱动，不写 Java 生成器；<code>configured_feature</code> +
+           <code>placed_feature</code> + <code>neoforge/biome_modifier</code> 三层分离。</p>
+      </div>
+      <div class="scope-card next">
+        <h3>下一轮：矿脉</h3>
+        <p>锡 / 铅 / 萤石矿脉，含独立矿脉生成与对应加工链。
+           本轮页面里不出现，避免与已落盘的 5 种岩石混淆。</p>
+      </div>
+      <div class="scope-card next">
+        <h3>下一轮：矿石贴图 A/B 样张</h3>
+        <p>矿石方块贴图的 A/B 两套候选样张，下一轮单独出图拍板后再落代码。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 资产 + 自检 -->
+  <section id="assets">
+    <div class="sec-head"><span class="sec-num">05</span><h2>资产样张与自检</h2></div>
+    <p class="lead">本轮资产证据（与页面内贴图同源）：</p>
+
+    <figure class="asset-card" id="asset-iso">
+      <img alt="5 个岩石方块的等轴测样张">
+      <figcaption>预览/岩石-资产/rock-iso.png · 等轴测样张（浅底）</figcaption>
+    </figure>
+    <figure class="asset-card small" id="asset-blocks">
+      <img alt="5 个岩石方块贴图 8 倍样张">
+      <figcaption>预览/岩石-资产/rock-blocks-8x.png · 方块贴图 8×</figcaption>
+    </figure>
+    <figure class="asset-card small" id="asset-items">
+      <img alt="5 件加工产物图标 8 倍样张">
+      <figcaption>预览/岩石-资产/rock-items-8x.png · 产物图标 8×</figcaption>
+    </figure>
+
+    <div class="subhead">生成器自检</div>
+    <div class="checks" id="checks"></div>
+    <div class="pathblock">
+      <b>本页由</b> <code>工具/gen_rock_preview.py</code> + <code>工具/rock_preview_template.html</code> 生成；
+      <b>输出</b> <code>预览/岩石/index.html</code>。<br>
+      改世界生成/配方 JSON 后重跑生成器即可更新本页，页面内没有手抄的生成参数表。
+    </div>
+  </section>
+
+  <footer>
+    <span id="footer-meta"></span><br>
+    页面为预览产物，最终观感以实机为准。
+  </footer>
+</main>
+
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  "use strict";
+  const D = __DATA__;
+  const ROCKS = D.rocks;
+  const BIOMES = D.biomes;
+  const state = { y: 64, biome: "overworld", media: false };
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    state.media = true;
+  }
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, c => (
+      {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]
+    ));
+  }
+  function fmtNum(v){
+    return (Math.round(v * 10) / 10).toString();
+  }
+  function biomeLabel(id){
+    const b = BIOMES.filter(x => x.id === id)[0];
+    return b ? b.label : id;
+  }
+
+  /* ── 01 画廊 ─────────────────────────────────────────────────────────── */
+  function buildGallery(){
+    const grid = $("#gallery-grid");
+    ROCKS.forEach(function(r){
+      const card = document.createElement("article");
+      card.className = "rock-card";
+      card.id = "card-" + r.id;
+      card.innerHTML =
+        '<div class="rc-view"><canvas id="iso-' + esc(r.id) + '" ' +
+          'aria-label="' + esc(r.name) + ' 的 3D 等轴测"></canvas>' +
+          '<span class="rc-iso-tag">3D · 拖动旋转</span></div>' +
+        '<div class="rc-body">' +
+          '<div class="rc-head"><div class="rc-title">' +
+            '<h3>' + esc(r.name) + '</h3>' +
+            '<code>unit_operations:' + esc(r.id) + '</code></div>' +
+            '<span class="tier ' + esc(r.toolTier) + '">' + esc(r.tool) + '</span></div>' +
+          '<p class="rc-spawn">' + esc(r.spawnText) + '</p>' +
+          '<div class="rc-meta">' +
+            '<span>硬度 <b>' + fmtNum(r.hardness) + '</b></span>' +
+            '<span>抗爆 <b>' + fmtNum(r.resistance) + '</b></span>' +
+            '<span>地图色 <b>' + esc(r.mapColor) + '</b></span></div>' +
+          '<div class="rc-product">' +
+            (r.product.icon ? '<img src="' + r.product.icon + '" alt="">' : '') +
+            '<span><b>' + esc(r.product.name) + '</b> ' +
+            '<small>粉碎产出' +
+            (r.product.count ? ' ×' + r.product.count : '') +
+            (r.product.chance ? ' +' + Math.round(r.product.chance * 100) + '%' : '') +
+            '</small></span></div>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+  }
+
+  function buildStrips(){
+    const tex = $("#tex-strip");
+    ROCKS.forEach(function(r){
+      const fig = document.createElement("figure");
+      fig.className = "tex16";
+      fig.innerHTML = '<img src="' + r.tex + '" alt="' + esc(r.name) + ' 方块贴图">' +
+        '<figcaption>' + esc(r.name) + '<br><code>block/' + esc(r.id) + '.png</code></figcaption>';
+      tex.appendChild(fig);
+    });
+    const prod = $("#prod-strip");
+    D.products.forEach(function(p){
+      const fig = document.createElement("figure");
+      fig.className = "tex8";
+      fig.innerHTML = (p.icon ? '<img src="' + p.icon + '" alt="' + esc(p.name) + '">' : '') +
+        '<figcaption>' + esc(p.name) + '<br><code>item/' + esc(p.id) + '.png</code></figcaption>';
+      prod.appendChild(fig);
+    });
+  }
+
+  function makeViewer(canvas, r){
+    if (!window.THREE){
+      canvas.parentElement.insertAdjacentHTML("beforeend",
+        '<div style="position:absolute;inset:0;display:grid;place-items:center;color:#7b756b;font-size:12px">three.js 未加载（需联网）</div>');
+      return;
+    }
+    const holder = canvas.parentElement;
+    const renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    const scene = new THREE.Scene();
+    const fh = 3.5;
+    let cam = new THREE.OrthographicCamera(-2, 2, 2, -2, 0.1, 100);
+    cam.position.set(4.4, 3.6, 5.0);
+    cam.lookAt(0, 0, 0);
+
+    const controls = new THREE.OrbitControls(cam, renderer.domElement);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.09;
+    controls.autoRotate = !state.media;
+    controls.autoRotateSpeed = 1.15;
+    controls.target.set(0, 0, 0);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2620, 0.92));
+    const key = new THREE.DirectionalLight(0xfff4e2, 1.02);
+    key.position.set(5, 8, 6);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0x9fc0ff, 0.34);
+    fill.position.set(-6, 2, -4);
+    scene.add(fill);
+
+    const shadow = new THREE.Mesh(
+      new THREE.CircleGeometry(1.9, 40),
+      new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: 0.26})
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = -1.55;
+    scene.add(shadow);
+
+    const loader = new THREE.TextureLoader();
+    const tex = loader.load(r.tex);
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = 1;
+
+    const mat = new THREE.MeshStandardMaterial({map: tex, roughness: 0.88, metalness: 0.02});
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(2.35, 2.35, 2.35), mat);
+    scene.add(cube);
+
+    function resize(){
+      const w = holder.clientWidth || 240;
+      const h = holder.clientHeight || 168;
+      renderer.setSize(w, h, false);
+      const aspect = Math.max(0.6, w / h);
+      cam.left = -fh * aspect / 2;
+      cam.right = fh * aspect / 2;
+      cam.top = fh / 2;
+      cam.bottom = -fh / 2;
+      cam.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    (function loop(){
+      requestAnimationFrame(loop);
+      controls.update();
+      renderer.render(scene, cam);
+    })();
+  }
+
+  function initViewers(){
+    ROCKS.forEach(function(r){
+      const c = document.getElementById("iso-" + r.id);
+      if (c) makeViewer(c, r);
+    });
+  }
+
+  /* ── 02 群系 / Y 状态 ───────────────────────────────────────────────── */
+  function availableIn(biome){
+    return ROCKS.filter(function(r){
+      const cats = r.biomes.categories;
+      return cats.indexOf("overworld") >= 0 || cats.indexOf(biome) >= 0;
+    });
+  }
+
+  function rocksAtY(){
+    return availableIn(state.biome).filter(function(r){
+      return state.y >= r.placed.yMin && state.y <= r.placed.yMax;
+    });
+  }
+
+  function buildTabs(){
+    const wrap = $("#biome-tabs");
+    BIOMES.forEach(function(b){
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab";
+      btn.setAttribute("role", "tab");
+      btn.dataset.biome = b.id;
+      btn.innerHTML = esc(b.label) + '<small>' + esc(b.desc) + '</small>';
+      btn.addEventListener("click", function(){
+        state.biome = b.id;
+        update();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function buildTable(){
+    const body = $("#param-body");
+    ROCKS.forEach(function(r){
+      const tr = document.createElement("tr");
+      tr.id = "row-" + r.id;
+      tr.innerHTML =
+        '<td><span class="sw" style="background:' + esc(r.color) + '"></span>' +
+          '<b>' + esc(r.name) + '</b><br><code>unit_operations:' + esc(r.id) + '</code></td>' +
+        '<td class="mono">' + r.feature.size + '</td>' +
+        '<td class="mono">' + r.placed.count + ' / 区块' +
+          (r.placed.inSquare ? '<br><span class="muted">in_square</span>' : '') + '</td>' +
+        '<td class="mono">' + r.placed.yMin + ' ~ ' + r.placed.yMax + '<br>' +
+          '<span class="muted">' + esc(r.placed.heightType) + '</span></td>' +
+        '<td>' + esc(r.biomes.text) + '<br><code>' + esc(r.biomes.raw) + '</code></td>' +
+        '<td>' + esc(r.feature.targetLabel) + '<br><span class="muted">' +
+          esc(r.feature.targetDetail) + '</span></td>' +
+        '<td class="mono">' + esc(r.placed.step) + '</td>';
+      body.appendChild(tr);
+    });
+
+    const paths = $("#paths");
+    paths.innerHTML = "<b>逐块 JSON 路径</b>（生成器读取的原文件）：<br>" +
+      ROCKS.map(function(r){
+        return esc(r.name) + "： " +
+          "<code>" + esc(r.jsonPaths.configured) + "</code> · " +
+          "<code>" + esc(r.jsonPaths.placed) + "</code> · " +
+          "<code>" + esc(r.jsonPaths.biome) + "</code>";
+      }).join("<br>");
+  }
+
+  /* ── Y 轴地层图 ─────────────────────────────────────────────────────── */
+  function yPix(v, top, bottom, wMin, wMax){
+    return bottom - (v - wMin) / (wMax - wMin) * (bottom - top);
+  }
+
+  function renderStrata(){
+    const wMin = D.meta.yWorld.min, wMax = D.meta.yWorld.max;
+    const W = 760, H = 392;
+    const top = 58, bottom = 344;
+    const labelX = 100;
+    const colStart = 138, colW = 96, gap = 14;
+    const hot = rocksAtY();
+    const avail = availableIn(state.biome);
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="5 种岩石的 Y 区间地层图">';
+
+    // 背景网格
+    for (let v = wMin; v <= wMax; v += 32){
+      const y = yPix(v, top, bottom, wMin, wMax);
+      s += '<line x1="' + labelX + '" y1="' + y + '" x2="' + (colStart + 5 * colW + 4 * gap) +
+        '" y2="' + y + '" stroke="#2c2721" stroke-width="1"/>';
+      s += '<text x="' + (labelX - 8) + '" y="' + (y + 4) +
+        '" text-anchor="end" fill="#7b756b" font-family="Consolas,monospace" font-size="11">Y ' + v + '</text>';
+    }
+
+    ROCKS.forEach(function(r, i){
+      const x = colStart + i * (colW + gap);
+      const yTop = yPix(r.placed.yMax, top, bottom, wMin, wMax);
+      const yBot = yPix(r.placed.yMin, top, bottom, wMin, wMax);
+      const isAvail = avail.indexOf(r) >= 0;
+      const isHot = hot.indexOf(r) >= 0;
+      const op = isAvail ? (isHot ? 0.92 : 0.55) : 0.14;
+
+      // 列轨道
+      s += '<rect x="' + x + '" y="' + top + '" width="' + colW + '" height="' +
+        (bottom - top) + '" rx="7" fill="rgba(255,255,255,.035)"/>';
+      // 区间条
+      s += '<rect x="' + x + '" y="' + yTop + '" width="' + colW + '" height="' +
+        Math.max(2, yBot - yTop) + '" rx="6" fill="' + r.color + '" opacity="' + op + '"' +
+        (isHot && isAvail ? ' stroke="#ece7de" stroke-width="1.6"' : '') + '/>';
+      // 区间文字
+      const mid = (yTop + yBot) / 2;
+      if (yBot - yTop > 34){
+        s += '<text x="' + (x + colW / 2) + '" y="' + (mid - 2) +
+          '" text-anchor="middle" fill="#141414" font-family="Consolas,monospace" font-size="10.5" font-weight="700">' +
+          r.placed.yMin + ' ~ ' + r.placed.yMax + '</text>';
+      }
+      // 列头
+      s += '<rect x="' + (x + 8) + '" y="12" width="10" height="10" rx="2" fill="' + r.color + '"/>';
+      s += '<text x="' + (x + 22) + '" y="21" fill="' + (isAvail ? "#ece7de" : "#6c665c") +
+        '" font-family="Noto Sans SC,Microsoft YaHei,sans-serif" font-size="11.5" font-weight="600">' + esc(r.name) + '</text>';
+      s += '<text x="' + x + '" y="38" fill="#7b756b" font-family="Consolas,monospace" font-size="9.5">' +
+        esc(r.biomes.labels.join(" / ")) + '</text>';
+      s += '<text x="' + x + '" y="50" fill="#5f5a51" font-family="Consolas,monospace" font-size="9">' +
+        'size ' + r.feature.size + ' · ×' + r.placed.count + '</text>';
+    });
+
+    // 当前 Y 线
+    const yNow = yPix(state.y, top, bottom, wMin, wMax);
+    s += '<line x1="' + (labelX - 2) + '" y1="' + yNow + '" x2="' +
+      (colStart + 5 * colW + 4 * gap + 4) + '" y2="' + yNow +
+      '" stroke="#c58a3a" stroke-width="1.8" stroke-dasharray="6 4"/>';
+    s += '<rect x="' + (labelX + 2) + '" y="' + (yNow - 10) +
+      '" width="58" height="18" rx="5" fill="#c58a3a"/>';
+    s += '<text x="' + (labelX + 31) + '" y="' + (yNow + 3) +
+      '" text-anchor="middle" fill="#141414" font-family="Consolas,monospace" font-size="11" font-weight="700">Y ' + state.y + '</text>';
+
+    s += '</svg>';
+    $("#strata").innerHTML = s;
+
+    $("#strata-legend").innerHTML = ROCKS.map(function(r){
+      return '<span><i style="background:' + r.color + '"></i>' + esc(r.name) +
+        ' <span class="muted">Y ' + r.placed.yMin + '~' + r.placed.yMax + '</span></span>';
+    }).join("");
+  }
+
+  /* ── 剖面示意 ───────────────────────────────────────────────────────── */
+  function hashStr(s){
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function mulberry32(a){
+    return function(){
+      a |= 0;
+      a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  const GROUND = {
+    overworld: ["#6d6a62", "#5d5a52", "#4a4740", "#33312c"],
+    badlands: ["#9c5b35", "#8a4a2a", "#a86a3e", "#7a3f24"],
+    desert: ["#c7b483", "#b9a676", "#a89463", "#8f7c50"],
+    jungle: ["#6f6a4e", "#5d5a43", "#4f4a37", "#3b372a"]
+  };
+
+  function drawSection(){
+    const cv = $("#section");
+    if (!cv) return;
+    const cssW = cv.parentElement.clientWidth || 720;
+    const W = 760, H = 560;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr;
+    cv.height = H * dpr;
+    cv.style.aspectRatio = W + " / " + H;
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const L = 58, R = W - 18, T = 24, B = H - 22;
+    const wMin = D.meta.yWorld.min, wMax = D.meta.yWorld.max;
+    const yp = function(v){ return yPix(v, T, B, wMin, wMax); };
+
+    // 地层
+    const palette = GROUND[state.biome] || GROUND.overworld;
+    ctx.fillStyle = palette[0];
+    ctx.fillRect(L, T, R - L, B - T);
+    const band = 8;
+    for (let v = wMin; v < wMax; v += band){
+      const idx = (Math.floor((v + 64) / band) % palette.length);
+      ctx.fillStyle = palette[idx];
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(L, yp(v + band), R - L, yp(v) - yp(v + band) + 0.5);
+    }
+    ctx.globalAlpha = 1;
+
+    // 顶部草皮 / 地表
+    const surface = state.biome === "desert" ? "#d8c68f" :
+      (state.biome === "badlands" ? "#b3703f" : "#6d7a4a");
+    ctx.fillStyle = surface;
+    ctx.fillRect(L, T, R - L, Math.max(4, yp(120) - T));
+
+    // 区块分隔线（3 区块）
+    ctx.strokeStyle = "rgba(0,0,0,.32)";
+    ctx.lineWidth = 1;
+    for (let c = 1; c < 3; c++){
+      const x = L + (R - L) * c / 3;
+      ctx.beginPath();
+      ctx.moveTo(x, T);
+      ctx.lineTo(x, B);
+      ctx.stroke();
+    }
+
+    // 矿团
+    const avail = availableIn(state.biome);
+    const hot = rocksAtY();
+    const colW = (R - L) / 48;
+    avail.forEach(function(r){
+      const rng = mulberry32(hashStr(r.id + "|" + state.biome));
+      const isHot = hot.indexOf(r) >= 0;
+      ctx.globalAlpha = isHot ? 0.98 : 0.5;
+      for (let chunk = 0; chunk < 3; chunk++){
+        for (let i = 0; i < r.placed.count; i++){
+          const cy = r.placed.yMin + rng() * (r.placed.yMax - r.placed.yMin);
+          const cx = (chunk + rng()) * 16;
+          const cells = Math.max(5, Math.round(r.feature.size * 0.36));
+          const spread = Math.sqrt(r.feature.size) * 0.82;
+          // 核心
+          const cpx = L + cx * colW, cpy = yp(cy);
+          ctx.fillStyle = r.colorSoft;
+          ctx.fillRect(cpx - 3.4, cpy - 2.6, 6.8, 5.2);
+          ctx.fillStyle = r.color;
+          ctx.fillRect(cpx - 2.4, cpy - 1.8, 4.8, 3.6);
+          for (let k = 0; k < cells; k++){
+            const ang = rng() * Math.PI * 2;
+            const rad = Math.sqrt(rng()) * spread;
+            const bx = cx + Math.cos(ang) * rad;
+            const by = cy + Math.sin(ang) * rad * 0.92;
+            if (bx < 0 || bx > 48 || by < wMin || by > wMax) continue;
+            const px = L + bx * colW;
+            const py = yp(by);
+            ctx.fillStyle = (k % 4 === 0) ? r.colorSoft : r.color;
+            ctx.fillRect(px - 2.2, py - 1.7, 4.4, 3.4);
+          }
+        }
+      }
+    });
+    ctx.globalAlpha = 1;
+
+    // Y 当前线
+    const yNow = yp(state.y);
+    ctx.strokeStyle = "#c58a3a";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath();
+    ctx.moveTo(L, yNow);
+    ctx.lineTo(R, yNow);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#c58a3a";
+    ctx.fillRect(L - 4, yNow - 9, 52, 18);
+    ctx.fillStyle = "#141414";
+    ctx.font = "700 11px Consolas,monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Y " + state.y, L + 22, yNow + 0.5);
+
+    // 坐标轴
+    ctx.strokeStyle = "#4a4338";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(L, T, R - L, B - T);
+    ctx.fillStyle = "#7b756b";
+    ctx.font = "10px Consolas,monospace";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (let v = wMin; v <= wMax; v += 32){
+      const y = yp(v);
+      ctx.fillRect(L - 5, y, 5, 1);
+      ctx.fillText("Y " + v, L - 9, y);
+    }
+    ctx.fillStyle = "#7b756b";
+    ctx.font = "10px Consolas,monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    for (let c = 0; c < 3; c++){
+      ctx.fillText("区块 " + (c + 1), L + (R - L) * (c + 0.5) / 3, B + 5);
+    }
+
+    const legend = $("#section-legend");
+    legend.innerHTML = avail.map(function(r){
+      const on = hot.indexOf(r) >= 0;
+      return '<span style="opacity:' + (on ? 1 : 0.55) + '"><i style="background:' +
+        r.color + '"></i>' + esc(r.name) + ' <span class="muted">×' +
+        r.placed.count + '/区块 · size ' + r.feature.size + '</span></span>';
+    }).join("");
+  }
+
+  /* ── 交互 ───────────────────────────────────────────────────────────── */
+  function renderStatus(){
+    const biome = biomeLabel(state.biome);
+    const avail = availableIn(state.biome);
+    const hot = rocksAtY();
+    const el = $("#status");
+    if (!hot.length){
+      el.innerHTML = '<b>' + esc(biome) + '</b> · <span class="mono">Y ' + state.y +
+        '</span>：该群系在此高度没有这 5 种岩石生成（仍可能有原版矿）。';
+      return;
+    }
+    el.innerHTML = '<b>' + esc(biome) + '</b> · <span class="mono">Y ' + state.y +
+      '</span>：可生成 ' + hot.length + ' / ' + avail.length + ' 种 —— ' +
+      hot.map(function(r){
+        return '<span class="tag"><i style="background:' + r.color + '"></i>' +
+          esc(r.name) + ' <span class="muted">' + r.placed.yMin + '~' + r.placed.yMax +
+          '</span></span>';
+      }).join("");
+  }
+
+  function update(){
+    $$("#biome-tabs .tab").forEach(function(b){
+      b.classList.toggle("on", b.dataset.biome === state.biome);
+    });
+    $("#yslider").value = state.y;
+    $("#yv").textContent = state.y;
+
+    const avail = availableIn(state.biome);
+    const hot = rocksAtY();
+    ROCKS.forEach(function(r){
+      const card = document.getElementById("card-" + r.id);
+      if (card){
+        card.classList.toggle("off", hot.indexOf(r) < 0);
+      }
+      const row = document.getElementById("row-" + r.id);
+      if (row){
+        const isAvail = avail.indexOf(r) >= 0;
+        row.classList.toggle("off", !isAvail || hot.indexOf(r) < 0);
+        row.classList.toggle("hot", hot.indexOf(r) >= 0);
+      }
+    });
+    renderStatus();
+    renderStrata();
+    drawSection();
+  }
+
+  /* ── 03 流程 ────────────────────────────────────────────────────────── */
+  function nodeHtml(n){
+    if (n.kind === "note"){
+      return '<span class="fnote">' + esc(n.text) + '</span>';
+    }
+    if (n.kind === "recipe"){
+      const r = n.recipe;
+      const sub = [r.type, r.time ? r.time + "t" : "",
+        r.heat === "heated" ? "加热" : ""].filter(Boolean).join(" · ");
+      const needs = (n.needs || []).length
+        ? '<small style="color:#c9a06a">+ ' + esc(n.needs.join(" + ")) + '</small>' : "";
+      return '<span class="fnode recipe" title="' + esc("recipe/" + r.file + ".json") + '">' +
+        '<span class="ic">⚙</span><span><b>' + esc(r.label) + '</b>' +
+        '<small>' + esc(sub) + '</small>' + needs + '</span></span>';
+    }
+    const icon = n.icon ? '<img src="' + n.icon + '" alt="">' : '';
+    let qty = "";
+    if (n.count && n.count > 1) qty += " ×" + n.count;
+    if (n.chance) qty += " +" + Math.round(n.chance * 100) + "%";
+    if (n.amount) qty += " " + n.amount + " mB";
+    return '<span class="fnode ' + (n.kind === "block" ? "block" : "") + '">' +
+      icon + '<span><b>' + esc(n.name) + '</b>' +
+      (qty ? '<small>' + esc(qty.trim()) + '</small>' : "") + '</span></span>';
+  }
+
+  function flowRow(nodes){
+    return nodes.map(function(n){
+      return nodeHtml(n);
+    }).join('<span class="farrow">→</span>');
+  }
+
+  function renderFlows(){
+    const list = $("#flow-list");
+    D.flows.forEach(function(f){
+      const box = document.createElement("div");
+      box.className = "flow-box";
+      let html = '<div class="flow-title">' + esc(f.title) +
+        ' <span class="rock-chip">' + esc(f.rock) + '</span></div>' +
+        '<div class="flow">' + flowRow(f.nodes) + '</div>';
+      (f.branches || []).forEach(function(b){
+        html += '<div class="branch"><div class="branch-title">↳ ' + esc(b.title) + '</div>' +
+          '<div class="flow">' + flowRow(b.nodes) + '</div></div>';
+      });
+      box.innerHTML = html;
+      list.appendChild(box);
+    });
+    $("#flow-note").innerHTML = "<strong>" + esc(D.meta.flowNote) + "</strong>" +
+      " 配方节点标题上悬停可看文件名。";
+  }
+
+  /* ── 自检 / 元信息 ──────────────────────────────────────────────────── */
+  function renderChecks(){
+    const imgs = $$("img").filter(function(i){ return /^data:image\//.test(i.src); });
+    const checks = [
+      ["页面自包含：所有 img 为 base64 data URI", imgs.length + " 张内联图"],
+      ["three.js r128 + OrbitControls 来自 unpkg CDN", "两条 script 均存在"],
+      ["无外部相对路径 / 无外链样式表", "生成器扫描通过"],
+      ["无占位符残留", "生成器扫描通过"],
+      ["内联 JS 语法（node --check）", "生成器执行通过"],
+      ["世界生成参数来自 JSON", ROCKS.length + " 块 × 3 层 JSON"]
+    ];
+    $("#checks").innerHTML = checks.map(function(c){
+      return '<div class="check"><span class="ok">✓</span><span>' + esc(c[0]) +
+        ' <code>' + esc(c[1]) + '</code></span></div>';
+    }).join("");
+    $("#footer-meta").textContent = D.meta.mod + " · " + D.meta.title +
+      " · 生成器 工具/gen_rock_preview.py";
+    $("#source-note").innerHTML = "<strong>" + esc(D.meta.sourceNote) + "</strong>";
+  }
+
+  /* ── 资产样张 ───────────────────────────────────────────────────────── */
+  function renderAssets(){
+    const map = { "asset-iso": D.assets.iso,
+      "asset-blocks": D.assets.blocks8, "asset-items": D.assets.items8 };
+    Object.keys(map).forEach(function(id){
+      const fig = document.getElementById(id);
+      if (!fig) return;
+      const img = fig.querySelector("img");
+      if (map[id]) img.src = map[id];
+      else fig.hidden = true;
+    });
+  }
+
+  /* ── 启动 ───────────────────────────────────────────────────────────── */
+  function boot(){
+    buildGallery();
+    buildStrips();
+    buildTabs();
+    buildTable();
+    renderFlows();
+    renderAssets();
+    $("#yslider").addEventListener("input", function(e){
+      state.y = parseInt(e.target.value, 10);
+      update();
+    });
+    update();
+    renderChecks();
+    initViewers();
+    // 吸顶导航滚动高亮
+    const sections = $$("main section");
+    const links = $$(".nav a");
+    window.addEventListener("scroll", function(){
+      let best = sections[0];
+      sections.forEach(function(s){
+        if (s.getBoundingClientRect().top <= 90) best = s;
+      });
+      links.forEach(function(a){
+        a.classList.toggle("active", a.getAttribute("href") === "#" + best.id);
+      });
+    }, {passive: true});
+  }
+
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

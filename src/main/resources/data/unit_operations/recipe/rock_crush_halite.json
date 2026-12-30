@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:halite"
+    }
+  ],
+  "processing_time": 210,
+  "results": [
+    {
+      "id": "unit_operations:salt",
+      "count": 3
+    },
+    {
+      "id": "unit_operations:salt",
+      "chance": 0.25
+    }
+  ]
+}

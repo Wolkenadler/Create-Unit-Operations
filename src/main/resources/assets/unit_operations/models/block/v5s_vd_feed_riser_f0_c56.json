@@ -1,0 +1,83 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "unit_operations:block/v5s_vd_feed_riser_north_m07",
+    "north": "unit_operations:block/v5s_vd_feed_riser_north_m07",
+    "south": "unit_operations:block/v5s_vd_feed_riser_south_m11",
+    "east": "unit_operations:block/v5s_vd_feed_riser_east_m03",
+    "west": "unit_operations:block/v5s_vd_feed_riser_west_m03",
+    "up": "unit_operations:block/v5s_vd_feed_riser_up",
+    "down": "unit_operations:block/v5s_vd_feed_riser_down"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            4,
+            16
+          ],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            4,
+            16
+          ],
+          "texture": "#south"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#east"
+        },
+        "west": {
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "texture": "#west"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#up"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

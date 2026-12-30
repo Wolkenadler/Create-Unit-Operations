@@ -1,0 +1,188 @@
+工法 / Craft Method
+All Rights Reserved (Non-Commercial Use Permitted)
+Copyright (c) 2026 Wolkenadler. All Rights Reserved.
+
+==============================================================================
+1. 授权范围 / Scope
+==============================================================================
+
+本软件（下称「本作品」）指 Minecraft 模组「工法」/ "Craft Method"
+（mod id: craftmethod），包括但不限于：
+
+  - 全部 Java 源代码与其编译产物；
+  - 全部数据文件（data/craftmethod/ 下的定义、标签、配方）；
+  - 全部资源文件（assets/craftmethod/ 下的模型、方块状态、语言文件、贴图）；
+  - 本工程内的全部文档与注释。
+
+This software (the "Work") means the Minecraft mod "Craft Method"
+(Chinese name: 工法, mod id: craftmethod), including but not limited to its
+source code, compiled binaries, data files (definitions, tags, recipes),
+resource files (models, blockstates, language files, textures), documentation
+and comments.
+
+本作品为 Wolkenadler 的版权作品。保留所有权利。
+
+The Work is the copyrighted property of Wolkenadler.
+ALL RIGHTS RESERVED.
+
+==============================================================================
+2. 许可 / License
+==============================================================================
+
+本作品**保留所有权利（All Rights Reserved）**。版权持有人 Wolkenadler 在此
+**明确授予下列权利**，其余一切权利均予保留：
+
+  允许（无需另行申请许可）：
+  **非商业使用** —— 任何人可以安装、运行、游玩本作品（单人存档与服务器
+  均可），并可为非商业目的在视频、直播、文章中展示本作品。
+
+  未经版权持有人事先书面许可，任何人不得：
+  (a) **再分发** —— 不得将本作品（或其任何部分）以任何形式复制、发布、上传、
+      转载、再打包或再发布出去，包括但不限于单独上传到网盘 / 论坛、
+      在视频简介中提供下载链接；
+  (b) **商业使用** —— 不得将本作品或其任何部分用于任何商业目的，包括但不限于
+      出售、付费墙后分发、与付费内容捆绑、用于付费服务器或付费整合包；
+  (c) **修改** —— 不得修改、改写、反编译、反汇编、二次创作本作品或其任何部分，
+      亦不得基于本作品制作衍生作品；
+  (d) 移除、篡改或以任何方式隐藏本作品中的作者署名与版权声明。
+
+  🔸 **整合包豁免** —— 「禁止再分发」一条的**唯一豁免**：
+      允许将本作品**原样**收录进整合包并随其分发。豁免的前提是
+      （i）完整保留本 LICENSE 与作者署名，（ii）不对本作品作任何修改。
+      付费整合包见 (b)，**不在豁免之列**。
+
+The Work is **ALL RIGHTS RESERVED**. The copyright holder Wolkenadler hereby
+**expressly grants the following rights**; all other rights are reserved:
+
+  PERMITTED (no further permission needed):
+  **NON-COMMERCIAL USE** -- anyone may install, run and play the Work
+  (single-player and on servers), and may show the Work for non-commercial
+  purposes in videos, streams and articles.
+
+  NOT PERMITTED without prior written permission from the copyright holder:
+  (a) **REDISTRIBUTION** -- the Work (or any part of it) may not be copied,
+      published, uploaded, reposted, repackaged or otherwise redistributed,
+      including but not limited to uploading it standalone to a file host or
+      forum, or providing a download link in a video description;
+  (b) **COMMERCIAL USE** -- the Work or any part of it may not be used for any
+      commercial purpose, including but not limited to selling it, distributing
+      it behind a paywall, bundling it with paid content, or using it on a paid
+      server or in a paid modpack;
+  (c) **MODIFICATION** -- the Work or any part of it may not be modified,
+      rewritten, decompiled, disassembled or adapted, nor may derivative works
+      be created based on the Work;
+  (d) removing, altering or in any way concealing the author attribution and
+      copyright notices in the Work.
+
+  MODPACK EXEMPTION -- the ONLY exemption from the "no redistribution" rule:
+      the Work may be included VERBATIM in a modpack and distributed as part of
+      it. The exemption requires (i) this LICENSE file and the author
+      attribution to be retained in full, and (ii) the Work itself not to be
+      modified. Paid modpacks are covered by (b) and are NOT exempt.
+
+本许可未明确授予的一切权利，均由版权持有人 Wolkenadler 保留。
+
+All rights not expressly granted by this license are reserved by the copyright
+holder, Wolkenadler.
+
+==============================================================================
+3. 第三方内容不在本授权范围内 / Third-Party Content Is Not Covered
+==============================================================================
+
+本授权【只覆盖 Wolkenadler 原创的内容】。本作品中可能引用的第三方模组
+（包括但不限于 **机械动力 / create**、
+**沉浸工程 / Immersive Engineering**、
+**机械动力：火炮 / Create: Big Cannons**、createaddition、simulated、
+synaxis、avionics 等）仅以【物品 id / 方块 id / 配方 id / 事件名 的字符串引用】
+或【compileOnly 的编译期引用】的形式出现，其代码、贴图与其它资源均不属于
+本作品，也不在本授权覆盖范围内，各自遵循其原作者的授权条款。
+
+This license covers ONLY the original content created by Wolkenadler. Third-party
+mods referenced by the Work (including but not limited to **Create**,
+**Immersive Engineering**, **Create: Big Cannons**, createaddition,
+simulated, synaxis and avionics) appear only as string references to item ids /
+block ids / recipe ids / event names, or as `compileOnly` compile-time
+references. Their code, textures and other assets are not part of the Work, are
+not covered by this license, and remain under their respective authors' terms.
+
+🔴 特别声明（本工程是**独立模组**，不是任何 mod 的附属或分支）：
+本作品对「机械动力」/ Create（mod id: create，作者 simibubi 及贡献者，MIT 许可）
+是**功能性依赖**，不是附属、不是移植、更不是替代品：
+  · 本作品**不包含** Create 的任何代码、贴图或其它资源；
+  · 本作品**不修改** Create 的任何字节码（**零 mixin 打进第三方**）；
+  · 本作品只以 `compileOnly` 在**编译期**引用 Create 的**公开接口**
+    （方块基类 `KineticBlock` / 旋转接口 `IRotate` / `IBE`），
+    运行时由整合包提供 Create —— 它既不进本作品的运行期类路径，
+    也不随本作品分发；
+  · ⇒ Create 的著作权完全归其原作者，本授权**不对 Create 施加任何条款**，
+      也不代表 Create 的作者认可本作品。
+
+🔴 关于 Create 的 **jar-in-jar 内嵌前置**（flywheel / ponder / Registrate）：
+本工程为**编译期**引用而从 Create 自己的 jar 中抽出过这三份文件（命令记录在
+build.gradle 的注释里）。它们**只用于编译**，不进本作品的运行期类路径、
+也不随本作品分发，各自遵循其原作者的授权条款。
+
+⚠️ 实测（2026-09-29，逐个摘掉重编）之后，**其中只有 `ponder` 那一行留了下来**：
+本作品的 `MachineToolBlockEntity extends KineticBlockEntity`，而那条父链上
+有 `net.createmod.ponder.api.VirtualBlockEntity` —— **javac 解析父类链需要它**。
+`flywheel` 与 `Registrate` 对本作品的编译**没有任何贡献**，那两行已从
+build.gradle 删除（实验记录与报错原文写在那份注释里）。
+
+🔴 **这不代表本作品引用了 Ponder 的类** —— 本作品**一个都没有引用**，
+`ponder` 留在编译期类路径上是为了「编译得过 Create 的父类链」这一件事。
+它是 Create 的内嵌前置，其自身著作权归其原作者。
+
+In particular, the Work is an INDEPENDENT mod -- it is not an add-on to, a port
+of, or a replacement for any other mod. The Work has a FUNCTIONAL dependency on
+"Create" (mod id: create, by simibubi and contributors, MIT licensed):
+  - The Work contains none of Create's code, textures or other assets.
+  - The Work modifies none of Create's bytecode (NO mixin into any third party).
+  - The Work references Create's PUBLIC interfaces (the block base class
+    `KineticBlock`, the rotation interface `IRotate`, `IBE`) at COMPILE TIME only,
+    via `compileOnly`; at runtime Create is supplied by the modpack. It neither
+    enters the Work's runtime classpath nor ships with the Work.
+  - Therefore Create remains entirely under its own authors' terms. This license
+    imposes no terms on Create and does not imply any endorsement of the Work by
+    Create's authors.
+
+This Work contains NO mixin injection into any third-party mod. Runtime
+interaction uses only public APIs of those mods.
+
+本模组的全部美术**都是作者用脚本从零生成的原创内容**：
+
+  · 贴图（`assets/craftmethod/textures/**/*.png`）——
+    生成器：`工具/gen_machine_tool_texture.py` 与四把刀各自的
+    `工具/gen_drill_bit_texture.py` / `gen_milling_cutter_texture.py` /
+    `gen_bending_die_texture.py` / `gen_tap_texture.py`
+    （字符画 + 调色板；调色板采样自 Create 的公开贴图，但**产物是原创像素画**）。
+
+🔴 **不手改二进制**：PNG**不手工编辑**，一律改脚本再重跑。
+这条与工程内其它链路一致。
+
+All textures in this mod are original pixel art drawn from scratch by the
+author using generator scripts in this repository. PNG files are never edited
+by hand: the script is edited and re-run instead.
+
+==============================================================================
+4. 无担保 / No Warranty
+==============================================================================
+
+本作品按「现状」提供，不附带任何明示或暗示的担保，包括但不限于对
+适销性、特定用途适用性及不侵权的担保。在任何情况下，作者均不对因
+使用或无法使用本作品而产生的任何索赔、损害或其它责任负责。
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT
+OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+==============================================================================
+5. 授权请求 / Permission Requests
+==============================================================================
+
+如需获得上述任何一项许可，请通过本模组的官方发布页面联系作者
+Wolkenadler。
+
+To request any of the permissions above, contact the author Wolkenadler
+through the mod's official distribution page.

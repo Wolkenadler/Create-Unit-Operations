@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "unit_operations:block/filter_press_top",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "unit_operations:block/filter_press_top",
+      "y": 0
+    },
+    "facing=south": {
+      "model": "unit_operations:block/filter_press_top",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "unit_operations:block/filter_press_top",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>其他 GUI · 交互模拟（2026-12-30）</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>其他 GUI · 交互模拟（2026-12-30）</h1>
+  <p class="sub">与游戏内各界面的坐标 / 槽位 / 按钮协议对齐（<code>ProcessStationScreen</code>、<code>GasMachineScreen</code>、<code>MachinePanelScreen</code> 各子类、<code>ThermalPowerScreen</code>、<code>FuelCellPlantScreen</code>、<code>SolarPvPlantScreen</code>、<code>LithographyScreen</code>、<code>ComputerMaintenanceScreen</code>、<code>ResearchTerminalScreen</code> 等）：按钮点击在右侧打印「点击 → 按钮 id → clickMenuButton → BE 动作」协议。数值状态机为演示简化，不代表服务端真实数值。</p>
+  <div class="ops" id="opsbar">
+    <div class="ops-main"><b>操作（模拟原版容器）</b>：<span>左键</span> 拿起 / 放下 / 同类合并 / 不同类交换（输出槽只出不进） · <span>右键</span> 拿半叠（向上取整）/ 放 1 个 · <span>Shift+左键</span> 快速移动（背包 ↔ 机器槽） · 悬停槽位按 <span>1–9</span> 与快捷栏交换/放入 · 悬停槽位按 <span>Q</span> 丢 1 个（<span>Shift+Q</span> 整叠） · 按住左键拖过多格<span>均分</span>（右键拖每格 1 个） · <span>双击</span> 收集同类 · 点击空白 / <span>Esc</span> 放回背包</div>
+    <div class="ops-ctl">
+      <button id="resetPageBtn" title="把当前标签页的机器状态、背包、日志恢复为初始演示状态">重置本页</button>
+      <label title="画布按整数倍缩放，保持像素清晰">缩放 <select id="zoomSel"><option value="auto">自适应</option><option value="2">x2</option><option value="3">x3</option><option value="4">x4</option></select></label>
+      <label title="WebAudio 合成的轻量点击音（离线可用）"><input type="checkbox" id="sfxChk"> 点击音效</label>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="main">
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <!-- 研究终端：定稿新研究界面（独立文档 iframe srcdoc，单文件离线内嵌；其余 40 页用上方 canvas） -->
+      <div class="research-host" id="researchHost"><iframe id="researchFrame" title="研究终端 · 定稿新研究界面"></iframe></div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>模拟状态</h2>
+        <div class="kv" id="kv"></div>
+      </div>
+      <div class="card">
+        <h2>演示工具（仅预览用，游戏里无这些按钮）</h2>
+        <div class="demo" id="demo"></div>
+        <div class="hint">模拟物品池（点一下拿在鼠标上，再点槽位放下；也可从背包 / 输入槽拿起）：</div>
+        <div class="pal" id="pal"></div>
+      </div>
+      <div class="card">
+        <h2>协议日志（模拟）</h2>
+        <div class="log" id="log"></div>
+      </div>
+      <details open>
+        <summary>本页交互说明 / 按钮协议</summary>
+        <div class="proto" id="proto"></div>
+      </details>
+    </div>
+  </div>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

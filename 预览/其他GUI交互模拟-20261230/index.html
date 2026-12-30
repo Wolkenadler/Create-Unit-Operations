@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>其他 GUI 交互模拟 · 打开说明</title>
+<style>
+  body{margin:0;background:#0f1215;color:#e8e4d8;font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:22px;color:#d9a441;margin:0 0 8px}
+  a.big{display:inline-block;margin:12px 0;background:#d6a75c;color:#0d1013;font-weight:bold;padding:10px 22px;border-radius:5px;text-decoration:none;border:1px solid #733d1e}
+  a.big:hover{background:#ecc883}
+  code{font-family:Consolas,monospace;color:#eea055}
+  li{margin:3px 0}
+  .dim{color:#8a97a3;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>其他 GUI 交互模拟（2026-12-30）</h1>
+  <p>本目录是「除终局奇观 6 台以外」的机器 GUI 交互模拟：单文件离线页面，双击即可在浏览器里点按 / 拖动 / 拿放。</p>
+  <p><a class="big" href="interactive.html">打开 interactive.html →</a></p>
+  <p class="dim">生成方式（幂等，可重复跑，第二次输出 unchanged）：</p>
+  <pre><code>python 预览/其他GUI交互模拟-20261230/gen_interactive.py</code></pre>
+  <p>文件说明：</p>
+  <ul>
+    <li><code>interactive.html</code> —— 单文件交互页（内嵌底图 / 物品贴图 / 数据 / JS）</li>
+    <li><code>gen_interactive.py</code> —— 生成器：只读 Java 源码 / lang / 配方 / 物品贴图，把 <code>template.html</code> + <code>style.css</code> + <code>app.js</code> + DATA 拼成单文件</li>
+    <li><code>template.html</code> / <code>style.css</code> / <code>app.js</code> —— 页面模板、样式与交互脚本源码</li>
+    <li><code>assets/station_*.png</code> —— 19 工位静态美术底图（由 <code>StationGuiArt.java</code> 的 ops 用 PIL 还原）</li>
+    <li>研究终端内容由生成器从 <code>预览/研究界面-20261230/</code>（定稿新研究界面：<code>index.html</code> / <code>style.css</code> / <code>app.js</code> / <code>node-icons.js</code>）读取，树数据直接由真实 <code>research_tree.json</code> + <code>zh_cn.json</code> 生成，节点图标 PNG base64 内嵌，整体作为独立文档字符串写入 <code>DATA.research.html</code>，运行时进 iframe srcdoc —— 仍是单文件离线页。</li>
+  </ul>
+  <p>覆盖：19 工位、8 台气体机（含深冷空分塔「分离控制」模态）、化学池 / 电解池、磁压机 / 分选机 / 车床 / 卧式铣床、火力发电 / 氢氧燃料电池 / 太阳能光伏电站 / 光刻机、计算柜维护、研究终端（定稿新研究界面：竖向树 / 三机分级 T0·T1·T2 / 传递归约显示边 / 直角正交走线 / 详情 / 队列 / 维护）、智能流体管道过滤、智能气体管道选气网格。</p>
+  <p class="dim">模拟口径：坐标 / 按钮协议 / 状态字按 Java 源码在浏览器 canvas 重绘；配方与物品贴图来自工程资源；数值状态机为演示用简化，不代表真实服务端数值。</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "unit_operations:lead_glass"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GGG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:v4_win_blue"
+  },
+  "show_notification": false
+}

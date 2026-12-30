@@ -1,0 +1,27 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5k_foldroof_graphite",
+      "count": 4
+    }
+  ]
+}

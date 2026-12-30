@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:reticle_10um",
+    "unit_operations:reticle_6um",
+    "unit_operations:reticle_3um",
+    "unit_operations:reticle_1um"
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>终局奇观 6 机按钮图标改版（2026-12-30）</title>
+<style>
+  body{margin:0;background:#0f1215;color:#e8e4d8;font-family:"Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+  h1{font-size:22px;margin:0 0 6px}
+  p{color:#9aa3ab;font-size:13px;line-height:1.7}
+  img{max-width:100%;border:1px solid #2a323b;border-radius:6px;background:#0d1013}
+  code{font-family:Consolas,monospace;color:#d9a441}
+  table{border-collapse:collapse;font-size:13px;margin:10px 0 20px}
+  td,th{border:1px solid #2a323b;padding:4px 8px;text-align:left}
+  th{color:#d9a441}
+</style>
+</head>
+<body><div class="wrap">
+<h1>终局奇观 6 机 · 按钮面改图标（2026-12-30）</h1>
+<p style="font-size:14px"><a href="interactive.html" style="color:#eea055;font-weight:bold">▶ 打开「GUI 交互模拟」interactive.html</a>（可点图标按钮 / 3×3 配方格 / 槽位拿放，实时看状态与协议日志）</p>
+<p>按钮面不再出现汉字：全部改用 11×11 像素点阵图标（<code>PanelIcons.java</code>，纯代码绘制，不依赖贴图）；
+悬停时才以 lang 文案显示含义。所有按钮的绘制矩形与点击命中矩形共用 <code>EndgameMachineLayout.Button</code> 的同一份坐标。</p>
+<h2>改前 / 改后对比</h2>
+<img src="buttons_before_after.png" alt="buttons before after">
+<h2>图标图例</h2>
+<img src="icons_legend.png" alt="icon legend">
+<h2>按钮协议（Screen 命中 → 按钮 id → 服务端动作）</h2>
+<table>
+<tr><th>图标 / 含义</th><th>按钮 id</th><th>服务端动作（EndgameMachineMenu → GasMachineBlockEntity）</th></tr>
+<tr><td>▶ 运行 / 启动</td><td>0</td><td>setManualPaused(false)：解除手动暂停，从原进度续跑</td></tr>
+<tr><td>⏸ 暂停</td><td>1</td><td>setManualPaused(true)：冻结推进与启动（保留进度/已扣输入）</td></tr>
+<tr><td>↺ 复位</td><td>2</td><td>resetEndgameBatch()：中止当前批次、清进度与当前配方、解除暂停（不退回已扣输入）</td></tr>
+<tr><td>齿轮 自动</td><td>3</td><td>toggleAutoSelection()：自动匹配全部配方 ↔ 只跑当前选中档</td></tr>
+<tr><td>◀ 上一档</td><td>4</td><td>cycleRecipeGroup(-1)：循环上一档</td></tr>
+<tr><td>▶ 下一档 / 切换配方</td><td>5</td><td>cycleRecipeGroup(+1)：循环下一档（聚合场仅 1 档 ⇒ 禁用）</td></tr>
+<tr><td>⬇ 取出成品</td><td>6</td><td>extractOutputsToPlayer(player)：输出槽搬进玩家背包（无成品 ⇒ 禁用）</td></tr>
+<tr><td>选档按钮 / 锻造台 3×3 格</td><td>10..18</td><td>selectRecipeGroup(i)：锁定第 i 个配方组（越界 / 非终局机一律拒绝）</td></tr>
+</table>
+<p>6 台机的配方组：聚合场 1（人工基岩）· 分子重组仪 3（星核重组/点石成金/铱兜底）· 虚空蒸馏塔 3（高温段/加热段/应急）·
+熔铸炉 2（基岩合金锭/液态下界合金）· 空间压缩工厂 6（基岩合金块/金块/铁块 × 压缩/解压）· 锻造台 9（头盔/胸甲/护腿/靴/剑/镐/斧/锹/锄）。</p>
+<p>本目录由 <code>预览/终局奇观GUI-20261230-按钮图标/gen_preview.py</code> 生成（幂等）。</p>
+</div></body></html>

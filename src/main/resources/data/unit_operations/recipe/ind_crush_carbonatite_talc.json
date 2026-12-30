@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:carbonatite"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "unit_operations:talc_powder",
+      "count": 2
+    },
+    {
+      "id": "unit_operations:talc_powder",
+      "chance": 0.25
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "H": {
+      "item": "unit_operations:v4_cabinet_steel"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "S": {
+      "item": "unit_operations:v4_screen"
+    },
+    "X": {
+      "item": "unit_operations:neodymium_metal"
+    },
+    "Y": {
+      "item": "unit_operations:ndfeb_alloy"
+    }
+  },
+  "pattern": [
+    "XHY",
+    "SPS",
+    "CYC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:machine_console_magnetic_press"
+  },
+  "show_notification": false
+}

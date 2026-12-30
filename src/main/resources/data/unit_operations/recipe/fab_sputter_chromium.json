@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "sputter",
+  "ingredients": [
+    {
+      "item": "unit_operations:cleaned_substrate"
+    },
+    {
+      "item": "unit_operations:chromium_target"
+    }
+  ],
+  "result": "unit_operations:chromed_substrate"
+}

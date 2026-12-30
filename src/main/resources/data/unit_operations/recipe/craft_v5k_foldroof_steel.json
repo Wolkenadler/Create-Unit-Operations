@@ -1,0 +1,24 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "create:zinc_ingot"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5k_foldroof_steel",
+      "count": 4
+    }
+  ]
+}

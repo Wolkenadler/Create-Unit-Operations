@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "gas_mixer",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:silane",
+        "amount": 1000
+      },
+      {
+        "gas": "unit_operations:oxygen",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:mixed_gas",
+        "amount": 2000,
+        "comp": {
+          "silane": 500,
+          "oxygen": 500
+        }
+      }
+    ]
+  },
+  "ticks": 20,
+  "fe": 400,
+  "stress": 0,
+  "heat": "—"
+}

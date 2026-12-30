@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:bastnasite"
+    }
+  ],
+  "processing_time": 220,
+  "results": [
+    {
+      "id": "unit_operations:crushed_bastnasite"
+    },
+    {
+      "id": "unit_operations:crushed_bastnasite",
+      "chance": 0.75
+    }
+  ]
+}

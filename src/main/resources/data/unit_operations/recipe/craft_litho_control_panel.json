@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "unit_operations:v4_screen"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "H": {
+      "item": "unit_operations:v4_cabinet"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "A": {
+      "item": "create:polished_rose_quartz"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "PHP",
+    "MAM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:control_panel"
+  },
+  "show_notification": false
+}

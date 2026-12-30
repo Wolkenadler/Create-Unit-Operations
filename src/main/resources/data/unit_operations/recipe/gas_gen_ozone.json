@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "ozone_generator",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:oxygen",
+        "amount": 1500
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:ozone",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 60,
+  "fe": 12000,
+  "stress": 32,
+  "heat": "—"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "g": {
+      "item": "unit_operations:cobalt_ingot"
+    },
+    "w": {
+      "item": "unit_operations:tungsten_carbide"
+    }
+  },
+  "pattern": [
+    "www",
+    "wSw",
+    "SgS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_as_anvil"
+  },
+  "show_notification": false
+}

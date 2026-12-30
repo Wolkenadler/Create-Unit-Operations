@@ -1,0 +1,35 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:nickel_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:manganese_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:hydrogen_storage_alloy",
+      "count": 4,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 100,
+  "fe_per_tick": 24,
+  "min_rpm": 0.0,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

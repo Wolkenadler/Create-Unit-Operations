@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "steam_reformer",
+  "inputs": {
+    "fluids": [
+      {
+        "fluid": "minecraft:water",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:steam",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 60,
+  "fe": 2040,
+  "stress": 0,
+  "heat": "加热"
+}

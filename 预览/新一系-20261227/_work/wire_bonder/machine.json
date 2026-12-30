@@ -1,0 +1,17 @@
+{
+ "id": "wire_bonder",
+ "zh": "键合机",
+ "en": "Wire Bonder",
+ "pitch": "贴片件 + 键合金丝：低矮门式龙门（双立柱 + 桥梁）跨过双格加热键合台，梁下滑车带着键合头与劈刀点焊（FE），小线盘挂在梁侧供金丝，热台承片。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "低矮箱式门架（两节钢立柱 + 钢桁架桥梁，高 4 格）+ 梁下滑车键合头 + 梁侧横轴金丝小线盘 + 双格钢制热台；主色石墨地台 + 象牙白搪瓷实心机壳后壁（dz:porcelain + dg 折板檐）+ 钢龙门，前左角为 dz:steel 实心钢护角，黄铜金丝与热橙只占小面积。",
+ "palette": "graphite 地台 / porcelain 搪瓷实心后壁（dz:porcelain 墙 + dg:porcelain 折板檐）/ steel 龙门·桥梁·热台·前左角实心钢护角（dz:steel）/ dark 键合头与线轴；点缀 brass 线盘一圈金丝·劈刀尖 2×2、热橙只留热台两条小热带与夹盘中心 2×2；无成片黄铜/铜。",
+ "notes": "收敛版后道三台之一：5×4×5 矮箱式 1970s 设备——y=0 石墨地台，正面一排 IN(x=0) / K(x=2 居中) / OUT(x=4) 彼此间隔 ≥2，后排 z=0 两端底座外圈格为 STRESS:W(0,0,1) / FE:E(4,0,1)；y=1 工作层：后壁搪瓷实心机壳墙（dz:porcelain）+ 两侧 kj:steel 立柱、居中双格热台、前左角 dz:steel 实心钢护角；y=2 后壁上段整面 dz:porcelain + 两侧立柱续段、梁侧横轴小线盘与键合头；y=3 钢桁架桥梁横跨 5 格 + 后墙顶五格 dg:porcelain:N 折板檐。专属签名件 3 件：热台 ht、键合头 bh、线轴 ws。去薄板修订（2026-12-27）：bf 包板后壁（y1×5 + y2×5 格）→ dz:porcelain 实心机壳，前左 mj 检修盖 (0,1,3) → dz:steel 实心钢护角，东侧 ye 百叶 (4,1,3) 删除留空（敞开工位前沿，热台/键合区正面可见），墙顶加 dg:porcelain:N 折板檐。端口位置/尺寸不变。",
+ "layout": "y=0\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nSTRESS:W dz:graphite dz:graphite dz:graphite FE:E\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nIN:S dz:graphite K:S dz:graphite OUT:S\ny=1\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nkj:steel . . . kj:steel\nkj:steel . ht ht kj:steel\ndz:steel . . . .\n. . . . .\ny=2\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\n. . . . .\nkj:steel ws bh . kj:steel\n. . . . .\n. . . . .\ny=3\ndg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N\n. . . . .\njl:steel jl:steel jl:steel jl:steel jl:steel\n. . . . .\n. . . . ."
+}

@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "bedrock_forge",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:bedrock_alloy_ingot",
+        "count": 8
+      },
+      {
+        "item": "unit_operations:iridium_ingot",
+        "count": 1
+      },
+      {
+        "item": "unit_operations:special_steel_part",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:bedrock_alloy_chestplate",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 240,
+  "fe": 96000,
+  "stress": 96,
+  "heat": "高温"
+}

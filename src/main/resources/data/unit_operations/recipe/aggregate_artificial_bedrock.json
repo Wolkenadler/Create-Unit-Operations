@@ -1,0 +1,36 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "aggregation_field",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:composite_sintered_billet",
+        "count": 2
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:liquid_netherite",
+        "amount": 1000
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:argon",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:artificial_bedrock",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 600,
+  "fe": 240000,
+  "stress": 128,
+  "heat": "高温"
+}

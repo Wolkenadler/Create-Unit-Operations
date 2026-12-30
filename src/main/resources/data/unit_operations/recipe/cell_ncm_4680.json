@@ -1,0 +1,38 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:ncm_cathode"
+    },
+    {
+      "item": "unit_operations:ncm_cathode"
+    },
+    {
+      "item": "unit_operations:silicon_carbon_anode"
+    },
+    {
+      "item": "unit_operations:silicon_carbon_anode"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "unit_operations:basalt_fiber"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "unit_operations:battery_electrolyte"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:ncm_4680_cell",
+      "count": 2
+    }
+  ],
+  "processing_time": 360
+}

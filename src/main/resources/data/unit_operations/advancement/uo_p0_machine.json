@@ -1,0 +1,68 @@
+{
+  "display": {
+    "icon": {
+      "id": "unit_operations:machine_console_leaching_vat"
+    },
+    "title": {
+      "translate": "advancements.unit_operations.uo_p0_machine.title"
+    },
+    "description": {
+      "translate": "advancements.unit_operations.uo_p0_machine.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "unit_operations:uo_bronze",
+  "criteria": {
+    "has_leaching_vat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:machine_console_leaching_vat"
+          }
+        ]
+      }
+    },
+    "has_chemistry": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:chemistry_pool_terminal"
+          }
+        ]
+      }
+    },
+    "has_electrolysis": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:electrolysis_pool_terminal"
+          }
+        ]
+      }
+    },
+    "has_arc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:machine_console_arc_furnace"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_leaching_vat",
+      "has_chemistry",
+      "has_electrolysis",
+      "has_arc"
+    ]
+  ]
+}

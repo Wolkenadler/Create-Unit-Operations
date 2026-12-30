@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "unit_operations:cobalt_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    " D ",
+    "DSD",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v4_head_blade"
+  },
+  "show_notification": false
+}

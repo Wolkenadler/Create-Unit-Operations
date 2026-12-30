@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "F": {
+      "item": "create:andesite_funnel"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "CFC",
+    "SSS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:item_input_port"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    {
+      "item": "unit_operations:cobalt_ingot"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_as_quench_tray",
+      "count": 2
+    }
+  ]
+}

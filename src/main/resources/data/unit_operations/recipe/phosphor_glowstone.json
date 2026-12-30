@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GPG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "unit_operations:rare_earth_phosphor"
+    }
+  },
+  "result": {
+    "id": "minecraft:glowstone",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "leaching_vat",
+ "zh": "选矿浸出槽",
+ "en": "Beneficiation & Leaching Vat",
+ "pitch": "橄榄灰搪瓷机座上的串联浸出槽排：西端 ld 料斗 + 专属加药给料器 rf 投料，中段 rk 浸槽与专属搅拌浸出槽 st（横跨搅拌桥 + 顶置 dy 电机）逆流洗涤，东端专属溢流堰 ov 翻堰出料经 gl 滚轮段送出；东端管阀站（zf+rg）接 FLUID_IN 补洗涤水。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FLUID_IN",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "8×3×3 低矮长槽组：橄榄灰地台（dz:olive）+ 六格连续开口浸槽排（rf-rk-rk-st-rk-ov 后接 gl 滚轮段，南北槽壁与矿浆液面 y=8 齐平）+ 西端料斗塔（ld 叠在 rf 上）+ 中段搅拌桥 st 上坐 dy 电机 + 东端管阀站（rg 给液管接后角、zf 阀在 FLUID_IN 正上方、dz:olive 端块收角）；STRESS 在西端后角，FE 在后侧底座，FLUID_IN 在东侧底座。",
+ "palette": "主色：olive 橄榄灰（dz:olive 地台与管阀支墩、3 件专属件外壳，占外露面 60% 以上）；辅色：steel 钢灰（rk 浸槽、ld 料斗、rg/zf 管阀、dy 电机）与 dark 滚轮；液色：低饱和 lchem 矿浆 L/q；无砖红、无石墨大面、无黄铜/铜/热橙。",
+ "notes": "湿法选矿浸出洗涤：碎矿/方解石经西端 ld 料斗落入 rf 加药给料器，再被推入首格 rk 浸槽；槽列自西向东依次为 rk-rk-st-rk-ov，st 横跨搅拌桥上的 dy 电机驱动矿浆搅拌，矿浆在槽内保持 y=8 液面连成一线，经 ov 溢流堰板（堰顶 y=7）翻堰进入东侧干出料槽底，落到东端 gl 滚轮段后送往 OUT；洗涤水按逆流洗涤在东端 FLUID_IN 经上方 zf 阀门补入（原 rg 给液管一格已按用户口径去掉），STRESS 从西端输入给料+搅拌传动，FE 供后侧驱动。所有接口都在 y=0 底座外圈：西侧后角 STRESS:W(0,0,0)，北侧 FE:N(5,0,0)，东侧 FLUID_IN:E(7,0,1)，南侧 IN:S(0,0,2)、K:S(3,0,2)、OUT:S(6,0,2)，两两曼哈顿距离 >= 2。",
+ "layout": "y=0\nSTRESS:W dz:olive dz:olive dz:olive dz:olive FE:N dz:olive dz:olive\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive FLUID_IN:E\nIN:S dz:olive dz:olive K:S dz:olive dz:olive OUT:S dz:olive\ny=1\n. . . . . . . .\nrf rk rk st rk ov gl:S zf:E\n. . . . . . . dz:olive\ny=2\n. . . . . . . .\nld . . dy:S . . . .\n. . . . . . . ."
+}

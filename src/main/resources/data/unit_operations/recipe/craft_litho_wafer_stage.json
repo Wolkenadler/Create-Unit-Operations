@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "K": {
+      "item": "create:shaft"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    }
+  },
+  "pattern": [
+    "SKS",
+    " C "
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:wafer_stage"
+  },
+  "show_notification": false
+}

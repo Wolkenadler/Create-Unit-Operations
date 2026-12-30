@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "G": {
+      "item": "create:polished_rose_quartz"
+    },
+    "R": {
+      "item": "createaddition:copper_wire"
+    },
+    "S": {
+      "item": "unit_operations:solder_ingot"
+    }
+  },
+  "pattern": [
+    " G ",
+    "SER",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v4_head_scan"
+  },
+  "show_notification": false
+}

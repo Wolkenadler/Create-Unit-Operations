@@ -1,0 +1,18 @@
+{
+ "id": "sintering_furnace",
+ "zh": "真空烧结炉",
+ "en": "Vacuum Sintering Furnace",
+ "pitch": "卧式箱式石墨加热真空烧结炉：砖砌厚壳炉体 + 正面手轮锁紧厚钢炉门，炉顶嵌石墨加热炉膛（石墨棒加热、料盘装坯），东侧真空管与泵站，背面气氛阀组，炉前料盘备料。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "GAS",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "横卧的砖砌厚壳炉箱（3 格宽 × 2 格高 × 2 格深，底座砌层 + 内收砖身 + 贯通腰箍连纹）压在整片砖砌地台上；正面下排居中为厚钢炉门 + 前凸圆形十字手轮（黄铜轮帽），上排居中开石墨加热炉膛口（炉顶同格凹成开口石墨炉胆，可见两条热橙加热棒与料盘坯料）；东侧真空管接泵站 + 气氛储罐 + 温控仪表盘，背面气氛阀（zf）直通炉后墙，炉前左侧地台摆一只装料盘（两块生坯）。",
+ "palette": "主色机壳：砖砌 brick（sh 耐火砖炉壳 10 格 + 整片 dz:brick 地台，占外露面 60% 以上）；辅色钢灰 steel（dr 炉门、tr 料盘、bp 真空泵站、yb 仪表盘、rg 真空管、zf 气氛阀、lq 储罐、端口）；石墨 graphite（ch 石墨加热炉膛、坯料）；功能点缀：热橙仅 ch 石墨加热棒（2px 细条），黄铜仅 dr 手轮中心 2×2 轮帽，无饰条、无警戒纹、无亮青屏。",
+ "notes": "7 宽 × 3 高 × 4 深（y=0..2），卧式低矮箱式炉。y=0 整片砖砌地台 dz:brick，全部 6 个接口嵌在外圈并朝外：前沿 IN:S(0,0,3) / K:S(3,0,3) / OUT:S(6,0,3)，西缘 STRESS:W(0,0,1)，北缘 GAS:N(2,0,0)，东缘 FE:E(6,0,0)（两两曼哈顿距离 ≥2）。y=1 炉体下段（x1..3,z1..2）：东西后墙与正面两侧为 sh，正面（z=2 行）中央 dr:S 手轮炉门（轮盘与轮缘环贴砖墙、十字辐条前凸 1–2px）；炉东侧 rg:S 真空管（x4,z2）接 bp:S 泵站（x5,z2），泵东紧靠 lq 气氛储罐（x6,z2），泵前东南角 yb:S 温控仪表（x5,z3）；炉后 x2 对位 GAS 口为 zf:E 气氛阀（z0）紧贴炉后墙；炉前西角 tr 装料盘（x0,z3，正好压 IN 口上方备料）。y=2 炉体上段/炉顶：外排与后位 sh 砖顶，正面中央 ch 石墨加热炉膛（围壁顶与砖顶齐平、炉底凹下 3px，顶面开口可见加热棒/料盘/坯料，正面炉口露两条加热棒端，背面为接线端）。整机含地台仅 3 格高，卧式稳重；无电极电弧、无石英管、无折板顶。",
+ "layout": "y=0\ndz:brick dz:brick GAS:N dz:brick dz:brick dz:brick FE:E\nSTRESS:W dz:brick dz:brick dz:brick dz:brick dz:brick dz:brick\ndz:brick dz:brick dz:brick dz:brick dz:brick dz:brick dz:brick\nIN:S dz:brick dz:brick K:S dz:brick dz:brick OUT:S\ny=1\n. . zf:E . . . .\n. sh sh sh . . .\n. sh dr:S sh rg:S bp:S lq\ntr . . . . yb:S .\ny=2\n. . . . . . .\n. sh sh sh . . .\n. sh ch sh . . .\n. . . . . . ."
+}

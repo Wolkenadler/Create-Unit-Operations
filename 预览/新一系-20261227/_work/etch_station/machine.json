@@ -1,0 +1,19 @@
+{
+ "id": "etch_station",
+ "zh": "刻蚀站",
+ "en": "Etch Station",
+ "pitch": "干法氯等离子刻蚀腔：氯气经腔顶喷淋盘入腔，射频电极在石墨八角腔体内激发等离子体，前部三格双叶气锁阀进样出样，前壁一处圆形观察镜看压暗的氯等离子。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "GAS",
+  "CONTROLLER",
+  "FLUID_IN"
+ ],
+ "signature": "八角石墨刻蚀腔（3x2x3 连纹腔筒，削角剪影，上下环箍绕腔一圈）+ 腔顶单格石墨电极(dj)与布气喷淋盘(eg) + 腔体前壁一处圆形等离子观察镜（钢法兰 + 亮钢八角压框 + 压暗的氯等离子镜）+ 前部三格连纹双叶气锁阀(eq) + 背西单只氯气瓶 + 背东单台真空泵 + 背中钢制进气箱(dz:steel)与进气阀(zf:E)；主色石墨腔体 + 钢地台/机壳，橄榄射频馈电立柱(kj:olive)，观察镜内小面积暗黄绿等离子，专属件无装饰黄铜/铜；接口全部嵌在地台外圈（东 FE、西 STRESS、北 GAS、东北角 FLUID_IN）。",
+ "palette": "主色石墨腔体(graphite) + 钢机壳/地台/观察镜/喷淋盘/气锁阀/泵/气瓶/背中进气箱(dz:steel)/进气阀(zf:E)(steel) + 橄榄射频馈电立柱(kj:olive) + 暗黄绿(lchem L/Q) 仅观察镜内一小块等离子（2×2 亮芯）+ 专属件无装饰铜/黄铜（kit 的 dz 侧面吊装孔小点为自带特征）",
+ "notes": "第三轮收敛：去掉前角两根立柱 kj、两片正面包板 bf、仪表盘 yb 与多余柜体，只留 1 只氯气瓶 + 1 台真空泵 + 1 根橄榄射频馈电立柱 kj:olive + 背面进气阀；去控制柜修订：东侧原橄榄柜体改为承托 FE 端子的橄榄射频馈电立柱 kj:olive。正面（南）自下而上：地台前沿 IN(x0)/K(x2)/OUT(x4) → 三格并排连纹气锁阀 eq:S（上下闸叶夹 2px 气锁缝）→ 其上一格圆形等离子观察镜 eo:S 贴腔体前壁；腔体 3x2x3=18 格 ec 四壁 xy 连纹拼成整座八角腔筒；腔顶立单格石墨电极 dj 与布气喷淋盘 eg:S。东侧 kj:olive 橄榄射频馈电立柱；西侧 dy:N 驱动电机；背西 lq 氯气瓶，背中 dz:steel 钢制进气箱 + 其上 zf:E 进气阀（管轴南北向接腔体北壁，GAS 口正上方），背东 bp:S 真空泵。去薄板修订（2026-12-27）：共享 kit 删去 bf 包板 / mj 检修盖 / ye 百叶窗板，本机 (2,1,0) bf:steel:N → dz:steel 实心钢进气箱、(2,2,0) mj:N → zf:E 进气阀；尺寸/端口/专属件不变。第四轮接口移到底座外圈（y=0 边格朝外）：FE:E(4,0,2) 嵌在东侧地台边格、STRESS:W(0,0,2) 嵌在西侧地台边格、GAS:N(2,0,0) 嵌在北侧地台边格（背中进气箱正下方）；原侧墙接口格留空，腔体西/东面外露。全部接口两两曼哈顿距离 >= 2。第五轮补液体入口（2026-12-30）：东北角地台边格 (4,0,0) dz → FLUID_IN:E（湿法氢氟酸刻蚀液进液口），与 GAS:N(2,0,0)/FE:E(4,0,2) 曼哈顿距离均为 2，北 GAS 继续接氩气/氯气。",
+ "layout": "y=0\ndz dz GAS:N dz FLUID_IN:E\ndz dz dz dz dz\nSTRESS:W dz dz dz FE:E\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\nlq . dz:steel . bp:S\ndy:N ec ec ec kj:olive\n. ec ec ec .\n. eq:S eq:S eq:S .\n. . . . .\ny=2\n. . zf:E . .\n. ec ec ec .\n. ec ec ec .\n. . eo:S . .\n. . . . .\ny=3\n. . . . .\n. ec ec ec .\n. ec ec ec .\n. . . . .\n. . . . .\ny=4\n. . . . .\n. . dj . .\n. . eg:S . .\n. . . . .\n. . . . ."
+}

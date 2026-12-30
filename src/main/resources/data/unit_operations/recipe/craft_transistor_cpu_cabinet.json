@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "P": {
+      "item": "create:copper_sheet"
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "S E",
+    "PCP",
+    "   "
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:transistor_cpu_cabinet"
+  },
+  "show_notification": false
+}

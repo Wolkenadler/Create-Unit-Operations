@@ -1,0 +1,14 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "inspect",
+  "ingredients": [
+    {
+      "item": "unit_operations:stripped_mask"
+    }
+  ],
+  "result": "unit_operations:inspected_mask",
+  "chance": 0.96,
+  "fail_result": "unit_operations:defective_mask",
+  "tier": 1,
+  "tier_op": "COPY"
+}

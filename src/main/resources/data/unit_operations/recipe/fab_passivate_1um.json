@@ -1,0 +1,14 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "furnace",
+  "ingredients": [
+    {
+      "item": "unit_operations:patterned_wafer_1um"
+    }
+  ],
+  "fluid": "unit_operations:oxygen",
+  "result": "unit_operations:passivated_wafer",
+  "layer": 4,
+  "tier_op": "COPY",
+  "layer_op": "NONE"
+}

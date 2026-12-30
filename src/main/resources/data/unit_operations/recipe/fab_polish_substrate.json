@@ -1,0 +1,14 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "polish",
+  "ingredients": [
+    {
+      "item": "unit_operations:fused_silica"
+    },
+    {
+      "item": "unit_operations:quartz_dust"
+    }
+  ],
+  "fluid": "minecraft:water",
+  "result": "unit_operations:fused_silica_substrate"
+}

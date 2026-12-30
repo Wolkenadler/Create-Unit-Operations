@@ -1,0 +1,95 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create:polished_rose_quartz"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "count": 1,
+      "id": "unit_operations:machine_console_inspect_station"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "unit_operations:machine_base_assembly"
+        },
+        {
+          "item": "unit_operations:v4_cabinet"
+        }
+      ],
+      "results": [
+        {
+          "id": "unit_operations:machine_base_assembly"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "unit_operations:machine_base_assembly"
+        },
+        {
+          "item": "unit_operations:v4_screen"
+        }
+      ],
+      "results": [
+        {
+          "id": "unit_operations:machine_base_assembly"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "unit_operations:machine_base_assembly"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "unit_operations:machine_base_assembly"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "unit_operations:machine_base_assembly"
+        },
+        {
+          "item": "unit_operations:control_pcb"
+        }
+      ],
+      "results": [
+        {
+          "id": "unit_operations:machine_base_assembly"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "unit_operations:machine_base_assembly"
+        }
+      ],
+      "results": [
+        {
+          "id": "unit_operations:machine_base_assembly"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "unit_operations:machine_base_assembly"
+  }
+}

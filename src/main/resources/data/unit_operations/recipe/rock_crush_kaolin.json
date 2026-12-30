@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:kaolin"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "unit_operations:refractory_clay",
+      "count": 2
+    },
+    {
+      "id": "minecraft:clay_ball",
+      "chance": 0.25
+    }
+  ]
+}

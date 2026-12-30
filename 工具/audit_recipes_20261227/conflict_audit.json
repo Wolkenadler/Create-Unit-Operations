@@ -1,0 +1,824 @@
+{
+ "meta": {
+  "recipes": 3666,
+  "uo": 886
+ },
+ "counts": {
+  "craft_shaped_shaped": 0,
+  "craft_shaped_shapeless": 0,
+  "craft_shapeless_shapeless": 0,
+  "single_input": 0,
+  "basin_subset_benign": 53,
+  "basin_equal_len_conflict": 0,
+  "machine_recipe_shadows": 0,
+  "chemistry_pool_shadows": 0,
+  "sequenced_start_overlap": 0
+ },
+ "details": {
+  "craft_shaped_shaped": [],
+  "craft_shaped_shapeless": [],
+  "craft_shapeless_shapeless": [],
+  "single_input": [],
+  "basin_subset_benign": [
+   {
+    "type": "create:mixing",
+    "a": "rock_salt_solution",
+    "a_src": "uo",
+    "a_n": 2,
+    "b": "cell_sodium_ion",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:sodium_chloride_solution"
+    ],
+    "b_out": [
+     "unit_operations:sodium_ion_cell"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_plinth",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v4_cabinet",
+    "b_src": "uo",
+    "b_n": 8,
+    "a_out": [
+     "unit_operations:v4_plinth"
+    ],
+    "b_out": [
+     "unit_operations:v4_cabinet"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_plinth",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_deck_porcelain",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_plinth"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_porcelain"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_plinth",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_truss_porcelain",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_plinth"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_porcelain"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_plinth_brick",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v4_shell_brick",
+    "b_src": "uo",
+    "b_n": 8,
+    "a_out": [
+     "unit_operations:v4_plinth_brick"
+    ],
+    "b_out": [
+     "unit_operations:v4_shell_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_plinth_brick",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5s_vd_foot",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_plinth_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5s_vd_foot"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_plinth_graphite",
+    "a_src": "uo",
+    "a_n": 6,
+    "b": "craft_v4_shell_graphite",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:v4_plinth_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v4_shell_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_plinth_olive",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v4_shell",
+    "b_src": "uo",
+    "b_n": 9,
+    "a_out": [
+     "unit_operations:v4_plinth_olive"
+    ],
+    "b_out": [
+     "unit_operations:v4_shell"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v4_plinth_brick",
+    "b_src": "uo",
+    "b_n": 5,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v4_plinth_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v4_shell_brick",
+    "b_src": "uo",
+    "b_n": 8,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v4_shell_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_column_brick",
+    "b_src": "uo",
+    "b_n": 5,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5k_column_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_deck_brick",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_foldroof_brick",
+    "b_src": "uo",
+    "b_n": 5,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5k_foldroof_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_truss_brick",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_tpu_boiler_shell",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5s_tpu_boiler_shell"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_vd_base_skirt",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5s_vd_base_skirt"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_vd_foot",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5s_vd_foot"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_brick",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_vd_plinth",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5s_vd_plinth"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v4_plinth_graphite",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v4_plinth_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v4_shell_graphite",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v4_shell_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_column_graphite",
+    "b_src": "uo",
+    "b_n": 5,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5k_column_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_deck_graphite",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_foldroof_graphite",
+    "b_src": "uo",
+    "b_n": 5,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5k_foldroof_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_truss_graphite",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_ep_cell",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5s_ep_cell"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_graphite",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_pull_chamber",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:v4_roof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5s_pull_chamber"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_olive",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_deck_olive",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_olive"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_olive"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v4_roof_olive",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_truss_olive",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v4_roof_olive"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_olive"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_column",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_truss",
+    "b_src": "uo",
+    "b_n": 5,
+    "a_out": [
+     "unit_operations:v5k_column"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_column_brick",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_truss_brick",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_column_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_column_graphite",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_truss_graphite",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_column_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_column_olive",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_truss_olive",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_column_olive"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_olive"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_column_porcelain",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_truss_porcelain",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_column_porcelain"
+    ],
+    "b_out": [
+     "unit_operations:v5k_truss_porcelain"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_deck_porcelain",
+    "a_src": "uo",
+    "a_n": 6,
+    "b": "craft_v4_cabinet",
+    "b_src": "uo",
+    "b_n": 8,
+    "a_out": [
+     "unit_operations:v5k_deck_porcelain"
+    ],
+    "b_out": [
+     "unit_operations:v4_cabinet"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_foldroof",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v4_cabinet",
+    "b_src": "uo",
+    "b_n": 8,
+    "a_out": [
+     "unit_operations:v5k_foldroof"
+    ],
+    "b_out": [
+     "unit_operations:v4_cabinet"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_foldroof",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_deck_porcelain",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_foldroof"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_porcelain"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_foldroof_brick",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_deck_brick",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_foldroof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_brick"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_foldroof_brick",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5s_tpu_boiler_shell",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_foldroof_brick"
+    ],
+    "b_out": [
+     "unit_operations:v5s_tpu_boiler_shell"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_foldroof_graphite",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_deck_graphite",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_foldroof_graphite"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_foldroof_olive",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5k_deck_olive",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5k_foldroof_olive"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck_olive"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5k_foldroof_steel",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5k_deck",
+    "b_src": "uo",
+    "b_n": 5,
+    "a_out": [
+     "unit_operations:v5k_foldroof_steel"
+    ],
+    "b_out": [
+     "unit_operations:v5k_deck"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_dcl",
+    "a_src": "uo",
+    "a_n": 6,
+    "b": "craft_litho_plinth",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:v5s_dcl"
+    ],
+    "b_out": [
+     "unit_operations:plinth"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_ep_cell",
+    "a_src": "uo",
+    "a_n": 6,
+    "b": "craft_v4_shell_graphite",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:v5s_ep_cell"
+    ],
+    "b_out": [
+     "unit_operations:v4_shell_graphite"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_ep_hood",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5s_crucible_hearth",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5s_ep_hood"
+    ],
+    "b_out": [
+     "unit_operations:v5s_crucible_hearth"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_lathe_bed",
+    "a_src": "uo",
+    "a_n": 6,
+    "b": "craft_litho_plinth",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:v5s_lathe_bed"
+    ],
+    "b_out": [
+     "unit_operations:plinth"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_pier_bearing",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_litho_plinth",
+    "b_src": "uo",
+    "b_n": 7,
+    "a_out": [
+     "unit_operations:v5s_pier_bearing"
+    ],
+    "b_out": [
+     "unit_operations:plinth"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_pier_bearing",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v4_shell",
+    "b_src": "uo",
+    "b_n": 9,
+    "a_out": [
+     "unit_operations:v5s_pier_bearing"
+    ],
+    "b_out": [
+     "unit_operations:v4_shell"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_pier_bearing",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5s_lathe_bed",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5s_pier_bearing"
+    ],
+    "b_out": [
+     "unit_operations:v5s_lathe_bed"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_pkg_crown",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5s_asher_drum",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5s_pkg_crown"
+    ],
+    "b_out": [
+     "unit_operations:v5s_asher_drum"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_pkg_crown",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5s_conv_exchanger",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5s_pkg_crown"
+    ],
+    "b_out": [
+     "unit_operations:v5s_conv_exchanger"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_sc_foot",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_sc_compression_chamber",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5s_sc_foot"
+    ],
+    "b_out": [
+     "unit_operations:v5s_sc_compression_chamber"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_sc_foot",
+    "a_src": "uo",
+    "a_n": 4,
+    "b": "craft_v5s_sc_plinth",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5s_sc_foot"
+    ],
+    "b_out": [
+     "unit_operations:v5s_sc_plinth"
+    ]
+   },
+   {
+    "type": "create:compacting",
+    "a": "craft_v5s_vd_vent",
+    "a_src": "uo",
+    "a_n": 5,
+    "b": "craft_v5s_vd_reflux_drum",
+    "b_src": "uo",
+    "b_n": 6,
+    "a_out": [
+     "unit_operations:v5s_vd_vent"
+    ],
+    "b_out": [
+     "unit_operations:v5s_vd_reflux_drum"
+    ]
+   }
+  ],
+  "basin_equal_len_conflict": [],
+  "machine_recipe_shadows": [],
+  "chemistry_pool_shadows": [],
+  "sequenced_start_overlap": []
+ }
+}

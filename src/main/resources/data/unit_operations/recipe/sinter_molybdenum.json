@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:molybdenum_powder",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:molybdenum_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 19200,
+  "stress": 48,
+  "heat": "高温"
+}

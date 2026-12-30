@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:large_vein",
+  "config": {
+    "size": 5,
+    "height": 4,
+    "richness": 0.48,
+    "min_y": 16,
+    "max_y": 32,
+    "raw_chance": 0.02,
+    "wall": {
+      "Name": "unit_operations:quartzite"
+    },
+    "raw": {
+      "Name": "unit_operations:monazite"
+    },
+    "targets": [
+      {
+        "state": {
+          "Name": "unit_operations:monazite"
+        },
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "unit_operations:monazite_replaceables"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "void_distillation_tower",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:artificial_nether_star",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "fluids": [
+      {
+        "fluid": "unit_operations:void_star_distillate",
+        "amount": 2000
+      },
+      {
+        "fluid": "unit_operations:void_residue",
+        "amount": 250
+      }
+    ]
+  },
+  "ticks": 300,
+  "fe": 48000,
+  "stress": 48,
+  "heat": "高温"
+}

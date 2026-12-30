@@ -1,0 +1,12 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "develop",
+  "ingredients": [
+    {
+      "item": "unit_operations:written_mask"
+    }
+  ],
+  "fluid": "unit_operations:sodium_hydroxide_solution",
+  "result": "unit_operations:developed_mask",
+  "tier_op": "COPY"
+}

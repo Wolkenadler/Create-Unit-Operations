@@ -1,0 +1,11 @@
+{
+ "id": "ammonia_synthesis_tower",
+ "zh": "合成氨塔",
+ "en": "Ammonia Synthesis Tower",
+ "pitch": "1970s 高压合成回路：暖瓷搪瓷粗短合成塔（换热段→催化床→封头出气口）坐在暖瓷地台上，塔侧紧贴石墨循环压缩机 + 电机，前右立仪表盘与氨分离储罐。",
+ "roles": ["ITEM_IN", "ITEM_OUT", "FE", "STRESS", "GAS", "CONTROLLER"],
+ "signature": "2×2 粗短暖瓷搪瓷圆筒合成塔（三节：换热段/催化床/封头+顶出气口）为签名剪影；主色暖瓷搪瓷，辅以钢灰法兰/石墨压机。",
+ "palette": "主色：暖瓷搪瓷（porcelain：塔壳、地台）；辅色：钢灰（法兰环、管板、地台边）/石墨蓝灰（循环压缩机机身）；点缀：铜（飞轮轮毂 2×2）。",
+ "notes": "哈伯法合成氨：N₂+H₂ 经循环压缩机送入塔底换热段，上行经催化床反应，由封头顶部出气口采出；机内电加热由 FE 供能、循环压缩机由 STRESS 驱动。全部接口嵌在 y=0 底座外圈：气体口 GAS 在底座北缘 (2,0,0) 朝北，兼作进气/出气；FE 在底座西缘 (0,0,1) 朝西；STRESS 在底座东缘 (4,0,1) 朝东（电机下方）；原西/东墙接口位补钢灰立柱 kj；仪表盘立在塔前朝南；中控台 K 在前面居中。",
+ "layout": "y=0\ndz:porcelain dz:porcelain GAS:N dz:porcelain dz:porcelain\nFE:W dz:porcelain dz:porcelain dz:porcelain STRESS:E\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nIN:S dz:porcelain K:S dz:porcelain OUT:S\ny=1\nhx:N hx:E . . .\nhx:W hx:S cp:S dy:N kj\nkj yb:S . . lq\n. . . . .\ny=2\ncb:N cb:E . . .\ncb:W cb:S . . .\n. . . . .\n. . . . .\ny=3\nsd:N sd:E . . .\nsd:W sd:S . . .\n. . . . .\n. . . . ."
+}

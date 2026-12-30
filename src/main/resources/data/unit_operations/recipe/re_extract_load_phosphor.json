@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:rare_earth_sulfate"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:p507_extractant"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "unit_operations:phosphoric_acid",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:loaded_extractant_phosphor",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 120,
+  "fe_per_tick": 0,
+  "min_rpm": 0.0,
+  "stress": 0.0
+}

@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "create:propeller"
+    }
+  },
+  "pattern": [
+    "   ",
+    "ACA",
+    "S  "
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:transistor_cooling_fan"
+  },
+  "show_notification": false
+}
