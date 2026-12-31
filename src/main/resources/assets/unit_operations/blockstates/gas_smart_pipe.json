@@ -1,0 +1,491 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_core"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "east",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "none",
+        "iso_x": "false",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "north",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "south",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "west",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub"
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "true",
+        "iso_x": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "east",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "none",
+        "iso_x": "true",
+        "up": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "north",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "south",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "west",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "true",
+        "iso_x": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "true",
+        "iso_x": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "iso_x": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "false",
+        "iso_x": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "iso_x": "true",
+        "north": "false",
+        "south": "true",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "down",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "up",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "false",
+        "iso_x": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "iso_x": "false",
+        "south": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "down",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "up",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "east": "true",
+        "iso_x": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "iso_x": "true",
+        "south": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 90,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "none",
+        "down": "false",
+        "iso_x": "false",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 180
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "none",
+        "down": "false",
+        "iso_x": "true",
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_hub",
+        "x": 180,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_down"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_north"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_south"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_east"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_west"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "up"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_up"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "up"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_rim_up"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "down"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_down"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "down"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_rim_down"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "north"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_north"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "north"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_rim_north"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "south"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_south"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "south"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_rim_south"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "east"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_east"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "east"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_rim_east"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "west"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_arm_west"
+      }
+    },
+    {
+      "when": {
+        "cap_dir": "west"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_rim_west"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "iso_x": "false"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_isolated"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "east": "false",
+        "west": "false",
+        "iso_x": "true"
+      },
+      "apply": {
+        "model": "unit_operations:block/gas_smart_pipe_isolated",
+        "y": 90
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "cvd_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:clean_wafer",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:mixed_gas",
+        "amount": 1000,
+        "comp": {
+          "silane": 500,
+          "oxygen": 500
+        }
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:oxidized_wafer",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 12000,
+  "stress": 32,
+  "heat": "加热"
+}

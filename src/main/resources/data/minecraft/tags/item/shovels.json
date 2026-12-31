@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_shovel",
+    "unit_operations:steel_shovel",
+    "unit_operations:stainless_steel_shovel",
+    "unit_operations:titanium_shovel",
+    "unit_operations:nickel_superalloy_shovel",
+    "unit_operations:special_steel_shovel",
+    "unit_operations:bedrock_alloy_shovel"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:nitrogen_dioxide",
+      "amount": 1500
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "unit_operations:nitric_acid",
+      "amount": 1000
+    }
+  ],
+  "gas_outputs": [
+    {
+      "fluid": "unit_operations:nitric_oxide",
+      "amount": 500
+    }
+  ],
+  "processing_time": 80,
+  "fe_per_tick": 40,
+  "stress": 0.0
+}

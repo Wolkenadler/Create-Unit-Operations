@@ -1,0 +1,18 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:crushed_galena"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:lead_nugget",
+      "count": 9
+    },
+    {
+      "id": "unit_operations:silver_nugget",
+      "chance": 0.15
+    }
+  ]
+}

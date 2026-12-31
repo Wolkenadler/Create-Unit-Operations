@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "void_distillation_tower",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:dragon_breath",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "minecraft:glass_bottle",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:void_breath_distillate",
+        "amount": 250
+      },
+      {
+        "fluid": "unit_operations:void_residue",
+        "amount": 100
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 16000,
+  "stress": 32,
+  "heat": "加热"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_apatite",
+  "features": "unit_operations:apatite_vein",
+  "step": "underground_ores"
+}

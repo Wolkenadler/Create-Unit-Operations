@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    },
+    "c": {
+      "item": "unit_operations:control_pcb"
+    }
+  },
+  "pattern": [
+    "SES",
+    "SWS",
+    "ScS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_fcp_inverter"
+  },
+  "show_notification": false
+}

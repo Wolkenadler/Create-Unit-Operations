@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N N",
+    "N N"
+  ],
+  "key": {
+    "N": {
+      "item": "unit_operations:bronze_ingot"
+    }
+  },
+  "result": {
+    "id": "unit_operations:bronze_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "roasting_kiln",
+ "zh": "焙烧回转窑",
+ "en": "Roasting Kiln",
+ "pitch": "卧式倾斜回转筒窑：西高东低——窑尾料斗与进料罩进矿、窑头燃烧罩供热出料，中部石墨蓝灰长筒由两只钢滚圈架在框架立柱托轮座上，筒下电机驱动。",
+ "roles": [
+  "CONTROLLER",
+  "FE",
+  "STRESS",
+  "FLUID_IN",
+  "ITEM_IN",
+  "ITEM_OUT"
+ ],
+ "signature": "长条卧式回转筒（石墨蓝灰 12px 八边形窑筒沿 X 连成 4 格整段）+ 两端各一道 16px 钢滚圈压在框架立柱托轮座上 + 西端进料罩顶一具钢料斗（窑尾高）/ 东端燃烧罩端部外凸火砖环燃烧器与侧面小观察口（窑头低）+ 筒下居中一台驱动电机；8×4×3 低卧长机。",
+ "palette": "主饰面：钢灰 steel（槽钢地台 dz:steel ×18、基座立柱 kj:steel ×2 托轮座、筒下驱动电机 dy、料斗 ld、两道滚圈 kr）；石墨蓝灰 graphite（回转筒体 kb ×4、进料罩 kf、燃烧罩 kh、罩下石墨基座 dz:graphite ×2）；小面积点缀：2 号暗橙仅燃烧器 2×2 焰心与侧面观察口 2×3 焰缝、闷砖红仅燃烧器火砖方环；无黄铜饰条、无警戒条纹。",
+ "notes": "8×4×3。y=0 槽钢地台：前沿 IN:S(x0)/K:S(x4)/OUT:S(x7) 三口互隔≥3 格；底座外圈朝外：FLUID_IN:W(0,0,0) 窑尾进液、STRESS:N(4,0,0) 背面居中、FE:E(7,0,0) 窑头供电。y=1：z=1 一排为两罩下的石墨基座 dz:graphite（x0/x7）、托轮座 kj:steel（x1/x6）、居中驱动电机 dy:S（x4）；z=0/z=2 留空（前为走道、后为端口带）。y=2：西端进料罩 kf | 滚圈 kr | 连纹筒体 kb×4 | 滚圈 kr | 东端燃烧罩 kh。y=3：料斗 ld 压在进料罩正上方（窑尾最高点）。整机高 4 格。",
+ "layout": "y=0\nFLUID_IN:W dz dz dz STRESS:N dz dz FE:E\ndz dz dz dz dz dz dz dz\nIN:S dz dz dz K:S dz dz OUT:S\ny=1\n. . . . . . . .\ndz:graphite kj:steel . . dy:S . kj:steel dz:graphite\n. . . . . . . .\ny=2\n. . . . . . . .\nkf kr kb kb kb kb kr kh\n. . . . . . . .\ny=3\n. . . . . . . .\nld . . . . . . .\n. . . . . . . ."
+}

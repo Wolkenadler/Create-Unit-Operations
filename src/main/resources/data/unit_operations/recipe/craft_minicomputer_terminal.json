@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "unit_operations:v4_screen"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "H": {
+      "item": "unit_operations:v4_cabinet_brick"
+    },
+    "M": {
+      "item": "create:electron_tube"
+    },
+    "X": {
+      "item": "unit_operations:silicon_ingot"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "PHP",
+    "MXM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:minicomputer_terminal"
+  },
+  "show_notification": false
+}

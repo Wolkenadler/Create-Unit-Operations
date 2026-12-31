@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>气体管网重置 · 方案 v2（Create 流体网络换皮版 · 2026-12-27）</title>
+<style>
+  :root{
+    --bg:#12161c; --bg2:#161c24; --card:#1b232e; --card2:#202a36; --line:#2e3b4a;
+    --ink:#dce5ee; --sub:#93a3b4; --dim:#6f7f90;
+    --amber:#e6a84a; --green:#63c06c; --blue:#6fb3e0; --red:#e0684a; --purple:#b69cff;
+    --chip:#26303d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:14px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  }
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1220px;margin:0 auto;padding:26px 18px 70px}
+  header.top{
+    border:1px solid var(--line); border-radius:12px; padding:22px 26px;
+    background:linear-gradient(135deg,#1a2430 0%,#141b23 60%,#1d1a16 100%);
+  }
+  header.top h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+  header.top .sub{color:var(--sub);font-size:13px}
+  .v2badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#3a2c14;border:1px solid #8a6a2c;color:var(--amber);font-size:12px;vertical-align:middle}
+  .tagline{margin-top:10px;color:var(--amber);font-size:13px}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .toc a{
+    display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;
+    background:var(--chip);color:var(--ink);font-size:12px
+  }
+  h2{
+    margin:34px 0 14px;font-size:19px;border-left:4px solid var(--amber);padding-left:10px;
+    letter-spacing:.3px;
+  }
+  h3{margin:22px 0 10px;font-size:15px;color:#eef3f8}
+  h4{margin:16px 0 8px;font-size:13.5px;color:var(--amber)}
+  p{margin:8px 0}
+  code,kbd{
+    font-family:Consolas,"JetBrains Mono",Menlo,monospace;font-size:12.5px;
+    background:#0f141a;border:1px solid #2a3542;border-radius:4px;padding:1px 5px;
+    color:#e7d6ad;word-break:break-all;
+  }
+  pre{
+    background:#0f141a;border:1px solid #2a3542;border-radius:8px;padding:12px 14px;
+    overflow:auto;font-family:Consolas,"JetBrains Mono",Menlo,monospace;font-size:12.5px;
+    line-height:1.55;color:#cfe0ee;
+  }
+  pre code{background:none;border:none;padding:0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .card h3{margin:0 0 6px;font-size:14px;color:var(--amber)}
+  .card p{margin:4px 0;font-size:13px;color:var(--ink)}
+  .card .k{color:var(--sub);font-size:12px}
+  .warn{border-color:#6a3a2c;background:#241814}
+  .warn h3{color:var(--red)}
+  .ok{border-color:#2e5a37;background:#16221a}
+  .ok h3{color:var(--green)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:760px}
+  th,td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  th{background:#233040;color:#f0f5fa;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even) td{background:#1a222c}
+  td.mono,th.mono{font-family:Consolas,Menlo,monospace;font-size:12px}
+  .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;border:1px solid var(--line);background:var(--chip);white-space:nowrap}
+  .pill.keep{color:var(--green);border-color:#2e5a37}
+  .pill.drop{color:var(--red);border-color:#6a3a2c}
+  .pill.new{color:var(--blue);border-color:#2e4b66}
+  .pill.mod{color:var(--amber);border-color:#6a5226}
+  .note{color:var(--sub);font-size:12px}
+  .bad{color:var(--red)}
+  .good{color:var(--green)}
+  .amber{color:var(--amber)}
+  ul,ol{margin:6px 0 6px 20px;padding:0}
+  li{margin:3px 0}
+  .flowbox{background:#0f141a;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;margin:12px 0}
+  svg{display:block;max-width:100%;height:auto}
+  .svgtext{font:12px "Microsoft YaHei","Noto Sans SC",sans-serif;fill:#dce5ee}
+  .svgsub{font:10.5px Consolas,Menlo,monospace;fill:#93a3b4}
+  .svgtitle{font:13px 600 "Microsoft YaHei",sans-serif;fill:#f2e2bd}
+  .svgline{stroke:#4d6275;stroke-width:2;fill:none;marker-end:url(#arr)}
+  .svgline2{stroke:#a87f45;stroke-width:2;fill:none;stroke-dasharray:5 4;marker-end:url(#arr2)}
+  footer{margin-top:44px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:700px){
+    .wrap{padding:14px 10px 50px}
+    header.top{padding:16px 14px}
+    header.top h1{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>气体管网重置 · 方案 <span class="v2badge">v2 · Create 流体网络换皮版</span></h1>
+  <div class="sub">机械动力：工法 · 2026-12-27 · 只读调研 + 设计交付（未改 <code>src/</code> / <code>工具/</code> / <code>memory/</code> / 其它预览目录；未碰 <code>_work/bottling_station/</code>）· v1 备份：同目录 <code>方案-v1-自建内核.md</code></div>
+  <div class="tagline">自建分压/扩散求解内核删除 → 换皮 Create 6.0.10 流体网络（只搬必要机制、全走 GAS_HANDLER 隔离）+ 智能气体管（方向 + 气种过滤）+ 空分塔通用分离 8 配方 + 灌装台第 8 台机器</div>
+  <div class="toc">
+    <a href="#s0">结论速览</a>
+    <a href="#s2">流程总图</a>
+    <a href="#s1">四表</a>
+    <a href="#s3">Create 拆解</a>
+    <a href="#s4">换皮架构</a>
+    <a href="#s5">智能气体管</a>
+    <a href="#s6">分离塔配方</a>
+    <a href="#s7">灌装台 / ItemOut</a>
+    <a href="#s8">混配器 5 条</a>
+    <a href="#s9">gas_port 换料</a>
+    <a href="#s11">研究树数字</a>
+    <a href="#s12">实施分期</a>
+    <a href="#s13">未决问题</a>
+    <a href="#s14">不动清单</a>
+  </div>
+</header>
+
+<!-- ══════════════ 0 结论速览 ══════════════ -->
+<h2 id="s0">0 · 结论速览</h2>
+<div class="cards">
+  <div class="card ok">
+    <h3>换皮口径</h3>
+    <p>删掉自建求解内核（集总体积 / 分压均衡 / 大气扩散 / 250 mB 切片），照 Create 6.0.10 流体网络<b>机制重写最小集</b>：管/阀/泵/智能管 = 无库存输运件；泵压传播 + 整段 FluidStack 搬运。</p>
+    <p class="k">不继承、不调用 Create 的 FluidTransportBehaviour / FluidPropagator / FluidNetwork（它们查 FluidHandler.BLOCK）。</p>
+  </div>
+  <div class="card ok">
+    <h3>隔离不变</h3>
+    <p>全网只查 <code>GasHandlers.GAS_HANDLER</code>（<code>GasHandler extends IFluidHandler</code> + <code>gas_composition</code> 组件）；任何气体件都不登记 <code>Capabilities.FluidHandler.BLOCK</code>。</p>
+    <p class="k">新网络源码不得出现 Create 流体网络类名。</p>
+  </div>
+  <div class="card">
+    <h3>硬伤① 天然消失</h3>
+    <p>只整段搬 <code>FluidStack</code>（<code>copyWithAmount</code> 保留组件）+ 同成分才合并（<code>isSameFluidSameComponents</code>）；不换算物种 mB 再归一。</p>
+    <p class="k">v1 的 micro-mB 修复不再需要，随旧内核删。</p>
+  </div>
+  <div class="card">
+    <h3>硬伤③ 智能气体管</h3>
+    <p>新方块 <code>gas_smart_pipe</code>：轴线两面 + 19 档过滤（18 纯气 + 混合气）。空分塔<b>单 GAS 口不改布局</b>：普通管分支 + 两根智能管（过滤=氮气 / 过滤=混合气）自动分罐；或管口直挂智能管按需选罐。</p>
+    <p class="k">v1 的 GAS2 第二口作废。</p>
+  </div>
+  <div class="card">
+    <h3>空分塔 = 通用分离塔（8 配方）</h3>
+    <p><code>cryo_air_tower</code> 吃 <code>mixed_gas 4000</code>：空气 4 条（N₂/O₂/Ar/CO₂）+ 氯碱 2 条（Cl₂/H₂）+ 电解水 2 条（O₂/H₂）。面板 6 档选气：N₂ / O₂ / Ar / CO₂ / Cl₂ / H₂。</p>
+    <p class="k">原 <code>gas_air_liquefy</code> 删除；出气罐 2×20000。</p>
+  </div>
+  <div class="card">
+    <h3>灌装台 = 第 8 台气体机器</h3>
+    <p><code>bottling_station</code>（走 <code>machine_recipe</code> + 中控台 + 研究节点）。<code>ItemOut</code> 加 <code>fluid/amount/comp</code>、<code>ItemSpec</code> 加 <code>bottle_empty</code>、mixed_gas 输出 comp 继承；配方 38 条。</p>
+    <p class="k">外形由另一子 agent 在 <code>_work/bottling_station/</code> 设计（不碰）。</p>
+  </div>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>主题</th><th>v2 结论</th></tr></thead>
+<tbody>
+<tr><td>管网内核</td><td><b>删自建内核</b>：<code>GasNetworkManager / GasSolver / GasVolumeHandler / GasPort / GasNode / GasSide / GasTransfer / SimpleGasNode / GasVolume / GasUnits / IdealGas / GasFlow / GasPressureBalance / GasPressureSource / GasValveFlow / GasPumpPorts</code>。换 <code>GasPropagator</code>（半径 16 泵压传播）+ <code>GasPipeConnection</code> + <code>GasPipeFlow</code> + <code>GasFlowSource</code> + <code>GasNetwork</code>（BFS、<code>max(1, pressure/2)</code> mB/t、整段栈均分）。</td></tr>
+<tr><td>搬的最小集合</td><td>管道连接状态机（已有 <code>GasPipeBlock</code> 保留）· 每面压力/流动/来源 · 泵压传播 · 泵 KineticBlock 写压力 · 阀 <code>ENABLED</code> 门 · 智能管过滤 · 储罐合并（已有 <code>GasTankMerge</code> 不动）· 开放端只放散。</td></tr>
+<tr><td>不搬</td><td>玻璃管 / 包壳管 / 软管滑轮 / 注液喷嘴 / 物品排液 / 锅炉 / 便携流体接口 / 世界流体交互（<code>VanillaFluidTargets</code>、倒液吸液）/ Create 的物品桶 <code>FilteringBehaviour</code> / 化学反应。</td></tr>
+<tr><td>输运件 vs 端点</td><td>输运件（<code>gas_pipe</code> / <code>gas_smart_pipe</code> / <code>gas_valve</code> / <code>gas_pump</code>）不登记 <code>GAS_HANDLER</code>、无库存；端点（<code>gas_tank</code> / <code>gas_chamber</code> / <code>machine_gas_port</code> / <code>port_extender</code>）交 <code>GAS_HANDLER</code>。</td></tr>
+<tr><td>泵 / 阀 / 收集室</td><td>泵：<code>pressure=|speed|</code>、排出面 0、应力 16 SU/RPM、手轮/转向定方向保留；阀：无阀腔、<code>ENABLED</code> 门控；收集室：删「有气就推」，改由泵抽。应力量：泵有，智能管/阀/罐无。</td></tr>
+<tr><td>开放管口</td><td>保留旧裁定（装置旁封口臂不漏、管网末端漏、装置永不漏），改为 <code>GasFlowSource.OpenEnd</code> 放散端点：只漏不吸、无泵不自漏。</td></tr>
+<tr><td>电解核实</td><td><code>chlor_alkali</code>：每循环 mixed_gas <b>1000 mB</b>，comp <code>{chlorine 500, hydrogen 500}</code>；<code>electrolysis_water</code>：每循环 mixed_gas <b>750 mB</b>（O₂ 250 + H₂ 500），comp <code>{oxygen 333, hydrogen 667}</code>（千分比）。</td></tr>
+<tr><td>分离塔 8 条</td><td>空气 4000 {780,210,9,1}：N₂ 3120+余 880 / O₂ 840+余 3160 / Ar 36+余 3964 / CO₂ 4+余 3996；氯碱 4000 {500,500}：Cl₂ 2000+H₂ 2000 / H₂ 2000+Cl₂ 2000；电解水 4000 {333,667}：O₂ 1332+H₂ 2668 / H₂ 2668+O₂ 1332。余气电解源直接写另一组分纯气。</td></tr>
+<tr><td>研究树（无灌装台节点）</td><td>分离塔 1→8：<code>machine_recipe</code> <b>17→24</b>；门禁 <b>148→155</b>、专有 <b>114→121</b>、控制台 27、芯片 7；节点/成本不变。</td></tr>
+<tr><td>研究树（+灌装台节点，推荐）</td><td>+38 条 machine_recipe + 1 控制台：门禁 <b>194</b>、专有 <b>159</b>、控制台 <b>28</b>、芯片 7；节点 35→<b>36</b>；成本待节点成本拍板。</td></tr>
+<tr><td>混配器 / 换料</td><td>5 条 <code>gas_mix_*</code> 改 <code>inputs.gases</code>（数值沿 v1）；<code>gas_port</code> 当材料 3 处替换沿 v1；<code>bottle_fluid</code> 保留且现用（灌装台放气）。</td></tr>
+<tr><td>退役 4 件</td><td><code>gas_port</code>、<code>gas_drain</code>、<code>gas_separator</code>（含滑块 UI）、<code>gas_bottle_block</code>；逐资产清理照 v1 备份 §6.1–6.3。</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══════════════ 2 流程总图 ══════════════ -->
+<h2 id="s2">2 · 目标流程总图</h2>
+<div class="flowbox">
+<svg viewBox="0 0 1180 640" role="img" aria-label="气体管网 v2 目标流程总图">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f8397"/></marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a87f45"/></marker>
+  </defs>
+
+  <!-- 大气收集机 -->
+  <rect x="24" y="28" width="280" height="92" rx="10" fill="#1b232e" stroke="#2e3b4a"/>
+  <text x="38" y="52" class="svgtitle">大气收集机 atmosphere_collector</text>
+  <text x="38" y="72" class="svgsub">gas_air_collect → mixed_gas 4000</text>
+  <text x="38" y="88" class="svgsub">comp {780,210,9,1} · 160t/2400FE/32SU</text>
+  <text x="38" y="104" class="svgsub">无输入 · 环境空气</text>
+
+  <!-- 电解池 -> 收集室 -->
+  <rect x="24" y="146" width="280" height="92" rx="10" fill="#1b232e" stroke="#2e3b4a"/>
+  <text x="38" y="170" class="svgtitle">电解池 → 气体收集室 gas_chamber</text>
+  <text x="38" y="190" class="svgsub">氯碱: mixed 1000 {Cl₂ 500, H₂ 500}</text>
+  <text x="38" y="206" class="svgsub">电解水: mixed 750 {O₂ 333, H₂ 667}</text>
+  <text x="38" y="222" class="svgsub">GasSource 整栈抽 · 罐 4000 mB</text>
+
+  <!-- 分离塔 -->
+  <rect x="390" y="54" width="340" height="184" rx="10" fill="#1c2836" stroke="#6a5226"/>
+  <text x="406" y="80" class="svgtitle">深冷通用分离塔 cryo_air_tower（不改布局）</text>
+  <text x="406" y="100" class="svgsub">单 GAS 口 · 进料 mixed_gas 4000 mB</text>
+  <text x="406" y="118" class="svgsub">面板 6 档选气: N₂ O₂ Ar CO₂ | Cl₂ H₂</text>
+  <text x="406" y="138" class="svgsub">8 条配方 · ticks 200 · fe 4000 · stress 64</text>
+  <text x="406" y="158" class="svgsub">空气 comp {780,210,9,1} → 4 条</text>
+  <text x="406" y="176" class="svgsub">氯碱 {500,500} → Cl₂ / H₂ 2 条</text>
+  <text x="406" y="194" class="svgsub">电解水 {333,667} → O₂ / H₂ 2 条</text>
+  <text x="406" y="216" class="svgsub">1 号出气罐 20000 = 纯目标气</text>
+  <text x="406" y="230" class="svgsub">2 号出气罐 20000 = 余气 / 另一组分</text>
+
+  <!-- 箭头 收集机 -> 塔 ; 收集室 -> 塔 -->
+  <path d="M304,74 C340,74 350,90 386,100" class="svgline"/>
+  <path d="M304,192 C340,192 350,170 386,160" class="svgline"/>
+
+  <!-- 普通管 -->
+  <rect x="470" y="286" width="180" height="46" rx="8" fill="#1b232e" stroke="#2e3b4a"/>
+  <text x="560" y="306" class="svgtext" text-anchor="middle">普通气体管 / 阀（可选）</text>
+  <text x="560" y="322" class="svgsub" text-anchor="middle">输运件：无库存 · 靠泵压</text>
+  <path d="M560,238 L560,282" class="svgline"/>
+  <text x="568" y="262" class="svgsub">GAS 口 (5,0,2) 单口</text>
+
+  <!-- 分支到两个智能管 -->
+  <path d="M470,309 L330,309 L330,378" class="svgline"/>
+  <path d="M650,309 L790,309 L790,378" class="svgline"/>
+
+  <!-- 智能管左 -->
+  <rect x="200" y="382" width="260" height="64" rx="8" fill="#221d14" stroke="#8a6a2c"/>
+  <text x="330" y="404" class="svgtext" text-anchor="middle">智能气体管（过滤 = 氮气）</text>
+  <text x="330" y="422" class="svgsub" text-anchor="middle">canPullFluidFrom 只放行 N₂ → 1 号罐</text>
+  <text x="330" y="438" class="svgsub" text-anchor="middle">（电解配方用对应纯气名）</text>
+
+  <!-- 智能管右 -->
+  <rect x="660" y="382" width="260" height="64" rx="8" fill="#221d14" stroke="#8a6a2c"/>
+  <text x="790" y="404" class="svgtext" text-anchor="middle">智能气体管（过滤 = 混合气）</text>
+  <text x="790" y="422" class="svgsub" text-anchor="middle">只放行 mixed_gas（任意 comp）→ 2 号罐</text>
+  <text x="790" y="438" class="svgsub" text-anchor="middle">（余气为纯气时过滤该纯气名）</text>
+
+  <!-- 目的 -->
+  <path d="M260,446 L260,500" class="svgline"/>
+  <path d="M400,446 L400,500" class="svgline"/>
+  <path d="M720,446 L720,500" class="svgline"/>
+  <path d="M860,446 L860,500" class="svgline"/>
+  <rect x="160" y="504" width="200" height="52" rx="8" fill="#16221a" stroke="#2e5a37"/>
+  <text x="260" y="524" class="svgsub" text-anchor="middle">储气罐 gas_tank / 用户机器</text>
+  <text x="260" y="540" class="svgsub" text-anchor="middle">合成氨 · 臭氧 · CVD · 混配器</text>
+  <rect x="372" y="504" width="180" height="52" rx="8" fill="#16221a" stroke="#2e5a37"/>
+  <text x="462" y="524" class="svgsub" text-anchor="middle">灌装台 bottling_station</text>
+  <text x="462" y="540" class="svgsub" text-anchor="middle">第 8 台气体机器（灌瓶/放气）</text>
+  <rect x="600" y="504" width="180" height="52" rx="8" fill="#1b232e" stroke="#2e3b4a"/>
+  <text x="690" y="524" class="svgsub" text-anchor="middle">储气罐 / 放空 / 回用</text>
+  <text x="690" y="540" class="svgsub" text-anchor="middle">（余气泵推到开放端即放散）</text>
+  <rect x="800" y="504" width="160" height="52" rx="8" fill="#1b232e" stroke="#2e3b4a"/>
+  <text x="880" y="524" class="svgsub" text-anchor="middle">port_extender</text>
+  <text x="880" y="540" class="svgsub" text-anchor="middle">端点转发（兼容）</text>
+
+  <!-- 右下面板：网络规则 -->
+  <rect x="966" y="28" width="192" height="356" rx="10" fill="#161c24" stroke="#2e3b4a"/>
+  <text x="980" y="52" class="svgtitle">管网规则（换皮）</text>
+  <text x="980" y="74" class="svgsub">· 泵 · 应力 16 SU/RPM</text>
+  <text x="980" y="92" class="svgsub">· 吸入面 pressure=|rpm|</text>
+  <text x="980" y="110" class="svgsub">· 限速 max(1, p/2) mB/t</text>
+  <text x="980" y="128" class="svgsub">· 泵压半径 16 格</text>
+  <text x="980" y="150" class="svgsub">· 阀 ENABLED 门控</text>
+  <text x="980" y="168" class="svgsub">· 智能管 19 档过滤</text>
+  <text x="980" y="186" class="svgsub">· 整段 FluidStack 搬运</text>
+  <text x="980" y="204" class="svgsub">· 同流同组件才合并</text>
+  <text x="980" y="222" class="svgsub">· 异流同管 = 清流不混</text>
+  <text x="980" y="240" class="svgsub">· 无泵不流</text>
+  <text x="980" y="258" class="svgsub">· 装置永不外漏</text>
+  <text x="980" y="276" class="svgsub">· 开放端只放散不吸</text>
+  <text x="980" y="298" class="svgsub">· 管/阀/泵/智能管</text>
+  <text x="980" y="314" class="svgsub">  不登记 GAS_HANDLER</text>
+  <text x="980" y="336" class="svgsub">· 端点交 GAS_HANDLER</text>
+  <text x="980" y="352" class="svgsub">  tank / chamber /</text>
+  <text x="980" y="368" class="svgsub">  machine_gas_port / extender</text>
+
+  <!-- 注释 -->
+  <text x="24" y="606" class="svgsub">※ 一根管同一时刻只承载一种流：1 号罐有气时优先出 1 号罐，抽空后自动轮到 2 号罐（1 号支路要有去处，否则会堵住轮到余气）。</text>
+  <text x="24" y="624" class="svgsub">※ 备选：GAS 口直接挂一根智能管，面板切过滤（选「混合气」只抽 2 号罐、选纯气只抽 1 号罐）。</text>
+</svg>
+</div>
+
+<!-- ══════════════ 1 现状四表 ══════════════ -->
+<h2 id="s1">1 · 现状四表（换皮口径）</h2>
+
+<h3>1.1 保留（不退役；标「改」的见 1.3）</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>件 / id</th><th>类 / BE</th><th>v2 定位</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>gas_pipe</code></td><td><code>GasPipeBlock</code> / <code>GasPipeBlockEntity</code></td><td><span class="pill mod">输运件 · 改 BE</span></td><td>方块/模型/blockstate/贴图/合成/配方引用不动；BE：删 1000 mB 缓冲 + 自建交换/放空 ticker，改无库存 + 每面 <code>GasPipeConnection</code>；不登记 <code>GAS_HANDLER</code>。</td></tr>
+<tr><td><code>gas_valve</code></td><td><code>GasValveBlock</code> / <code>GasValveBlockEntity</code></td><td><span class="pill mod">输运件 · 改 BE</span></td><td>模型/<code>ENABLED</code>/红石 tick 不动；删阀腔/能力/推拉 tick；轴向输运 + <code>canPullFluidFrom = ENABLED && super</code>。</td></tr>
+<tr><td><code>gas_pump</code></td><td><code>GasPumpBlock</code>(KineticBlock) / <code>GasPumpBlockEntity</code></td><td><span class="pill mod">输运件+压力源</span></td><td>模型状态（FACING / AXIS_ALONG_FIRST_COORDINATE / LIT / REVERSED）、手轮、转向定方向、应力 16 SU/RPM 保留；BE 改 Create 式压力泵；撤 <code>GAS_HANDLER</code>。</td></tr>
+<tr><td><code>gas_tank</code></td><td><code>GasTankBlock</code> / <code>GasTankBlockEntity</code> / <code>GasTankMerge</code> / <code>GasTankCapacity</code></td><td><span class="pill keep">端点 · 不动</span></td><td>已照 Create ConnectivityHandler（1..3 方形底、高 ≤32 棱柱、4000/格、同气同组件才合并 <code>sameGasAs</code>）；全 6 面交 <code>GAS_HANDLER</code>。</td></tr>
+<tr><td><code>gas_chamber</code></td><td><code>GasChamberBlock</code> / <code>GasChamberBlockEntity</code></td><td><span class="pill mod">端点 · 小改</span></td><td>4000 mB 罐、顶面能力、上下抽池气（<code>GasSource</code> 整栈）保留；<b>删 <code>GasPressureSource</code></b>（不再有气就推）；建议删右键灌瓶。</td></tr>
+<tr><td><code>machine_gas_port</code></td><td><code>MachineReservedPortBlock</code> / <code>ModBlockCapabilities</code></td><td><span class="pill keep">端点 · 不动</span></td><td>分派机制不变；<b>不加 GAS2</b>（v1 作废）。<code>GasPortHandler.fill</code>→进气罐、<code>drain</code>→出气罐、<code>drain(FluidStack)</code> 按 <code>isSameFluidSameComponents</code> 选罐。</td></tr>
+<tr><td><code>port_extender</code></td><td><code>PortExtenderBlock/BlockEntity</code> / <code>ModBlockCapabilities</code> / <code>PortExtenderChain</code></td><td><span class="pill keep">端点转发 · 不动</span></td><td>转发宿主 <code>GasPortHandler</code> 到 5 面；不按罐拆分（不能独自解硬伤③），但过滤式 <code>drain(FluidStack)</code> 照常生效；不误判为输运件。</td></tr>
+<tr><td>便携气瓶物品 <code>gas_bottle</code></td><td><code>ModItems.GAS_BOTTLE</code> → 普通 <code>GasBottleItem extends Item</code> / <code>GasBottleFluidHandler</code> / <code>FLUID_CONTENT</code></td><td><span class="pill keep">物品</span></td><td><code>SimpleFluidContent</code> 源码现核 = 完整 <code>FluidStack.OPTIONAL_CODEC/STREAM_CODEC</code>（成分随瓶走）。</td></tr>
+<tr><td>7+1 台气体机器 + 中控台</td><td><code>ModGasMachines</code> / <code>GasMachineConsoleBlock</code> / <code>GasMachineSpecs</code></td><td><span class="pill mod">端点 · 改</span></td><td>进气 2×4000、出气 2×4000（分离塔 2×20000）；<code>KNOWN_MACHINES</code> 7→8。</td></tr>
+<tr><td>18 物种 + <code>mixed_gas</code></td><td><code>GasSpeciesRegistry</code> / <code>GasSpecies</code> / <code>ModFluids</code>（<code>GasComposition</code>）</td><td><span class="pill keep">不动</span></td><td><code>fromAmounts</code> 最大余数法只在配方产物/称重处。</td></tr>
+<tr><td>纯类 <code>GasVenting</code> / <code>GasConnection</code></td><td><code>block/GasVenting</code>、<code>block/GasConnection</code></td><td><span class="pill mod">保留 · 改口径</span></td><td>Venting 判据继续用于新网络开放端；Connection 扩「输运件 + <code>canHaveFlowToward</code>」。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.2 退役（彻底删；逐资产清单见 v1 备份 §6.1–6.3）</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>件 / id</th><th>删除对象</th><th>自测 / 脚本</th></tr></thead>
+<tbody>
+<tr><td><code>gas_port</code></td><td><code>GasPortBlock / GasPortBlockEntity</code> + <code>ModGasPipe</code> PORT 项 + 资产/lang + <code>craft_gas_port</code>；换料 2 处</td><td>自测 29/24/28/32/34/58/62/63/73/74/142；<code>check_gas_isolation/venting/facing/dark_cavity/interactions</code></td></tr>
+<tr><td><code>gas_drain</code></td><td><code>GasDrainBlock / GasDrainPort / GasDrainBlockEntity / ModGasDrain / GasDrainRenderer</code> + 资产 + <code>craft_gas_drain</code></td><td>自测 31 / 72 整组删；24/30/59/71/77/78/89/90</td></tr>
+<tr><td><code>gas_separator</code></td><td><code>GasSeparatorBlock/BlockEntity / ModGasSeparator / Screen/Renderer/Menu / GasMachineBlock / GasShapes / GasSeparation</code>（数学→<code>GasMixture</code>）+ <code>separator_gases</code> tag + 手册页</td><td>自测 26/40/87/93/75/109…；<code>check_gas_separator*.py</code>、<code>check_separator_uv.py</code> 退役</td></tr>
+<tr><td><code>gas_bottle_block</code></td><td><code>GasBottleBlock/BlockEntity / ModGasBottleBlock / GasBottleRenderer</code> + 资产/<code>craft_gas_bottle_block</code>；保留 <code>models/block/gas_bottle_block.json</code></td><td>自测 32/62/68/41/59；<code>check_bottle_*.py</code> 不改路径即通过</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.3 改造（要点）</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>对象</th><th>改动</th></tr></thead>
+<tbody>
+<tr><td><code>GasPipeBlockEntity</code> / <code>GasValveBlockEntity</code> / <code>GasPumpBlockEntity</code> / <code>GasChamberBlockEntity</code></td><td>四件改输运件/删压力源（详见 §4.2 / §4.3）；<code>GasPipeBlock</code> 只改 <code>GasConnection</code> 口径 + 放置/移除触发 <code>GasPropagator</code>。</td></tr>
+<tr><td><code>GasConnection</code> / <code>GasKinetics</code> / <code>ModGasPipe</code> / <code>ModGasBlocks</code> / <code>ModGasPump</code></td><td>连接判据扩输运件 + <code>canHaveFlowToward</code>；GasKinetics 留 <code>STRESS_IMPACT/litFor/lampBlockLight/reversedFor</code>，删 <code>drive*/step*/P_MAX</code>；撤输运件 <code>GAS_HANDLER</code> 登记；注册 <code>gas_smart_pipe</code>。</td></tr>
+<tr><td><code>GasMachineBlockEntity</code> / <code>GasMachineMenu</code> / <code>GasMachineScreen</code> / <code>GasMachineBalance</code></td><td><code>sepTarget</code> + <code>DATA_SEP_TARGET=16</code>（<code>DATA_COUNT</code> 16→17）；候选按首输出过滤；6 档选气 UI；出气罐 20000；<code>KNOWN_MACHINES</code> 加 <code>bottling_station</code>；灌装台交付（carriedGas）。</td></tr>
+<tr><td><code>recipe/MachineRecipe</code></td><td><code>ItemOut</code> 加 <code>fluid/amount/comp</code>；<code>ItemSpec</code> 加 <code>bottle_empty</code>；<code>outputs.gases</code> 的 <code>mixed_gas</code> 可无 comp（输入含 mixed_gas 满瓶）；<code>itemOutputStacks(carrier)</code>；validate/CODEC/STREAM 同步。</td></tr>
+<tr><td>数据 / 研究树 / 手册 / 工具</td><td><code>gas_mix_*</code> 5 条；<code>cryo</code> 删 1 加 8；<code>craft_machine_console_gas_mixer</code> / <code>craft_machine_gas_port</code> 换料；研究树统计/描述/新节点；手册分离器页→灌装台页；脚本见 §4.4。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.4 新增</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>对象</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>新网络引擎（<code>gas/network/</code>，自写）</td><td><code>GasTransportBlock</code> / <code>GasTransportState</code> / <code>GasPipeConnection</code> / <code>GasPipeFlow</code> / <code>GasFlowSource</code>(Handler/OpenEnd/Blocked/OtherPipe) / <code>GasNetwork</code>（重写） / <code>GasPropagator</code>（<code>GAS_PUMP_RANGE=16</code>） / <code>GasFlowCollision</code></td></tr>
+<tr><td>智能气体管 <code>gas_smart_pipe</code></td><td><code>GasSmartPipeBlock/BlockEntity</code> / <code>GasSmartPipeShapes</code> / <code>GasSmartPipeFilter</code> / <code>GasSmartPipeFilterMenu/Screen</code> / <code>ModGasSmartPipe</code> / <code>GasSmartPipeInteraction</code> + 1 张新贴图 + blockstate(axis) / model / item / loot / lang / <code>craft_gas_smart_pipe</code> + 检查脚本</td></tr>
+<tr><td>分离塔选气纯类 <code>SeparationTargets</code></td><td>6 目标 [N₂,O₂,Ar,CO₂,Cl₂,H₂]、8 配方 id、<code>isSeparator</code>、<code>gasId/nameKey/chipColor</code>、<code>recipeMatchesTarget</code>、数值常量</td></tr>
+<tr><td>8 条分离配方</td><td>空气 4（沿 v1：<code>gas_cryo_extract_{nitrogen,oxygen,argon,carbon_dioxide}</code>）+ 电解 4（<code>gas_cryo_extract_{chlorine,hydrogen,oxygen_water,hydrogen_water}</code>）</td></tr>
+<tr><td>灌装台（第 8 台）<code>bottling_station</code></td><td>多方块 + 中控台（按 <code>_work/bottling_station</code> 设计）+ 38 条 <code>machine_recipe</code> + 研究节点（建议）+ 手册页 + JEI + 配方生成器</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══════════════ 3 Create 拆解 ══════════════ -->
+<h2 id="s3">3 · Create 6.0.10 流体网络拆解（javap 现核）</h2>
+<p class="note">核对对象：<code>libs/create-1.21.1-6.0.10.jar</code>（= 工程根 <code>[机械动力] create-1.21.1-6.0.10.jar</code>），<code>javap -c -p</code> 逐方法读字节码。</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Create 类</th><th>核到的关键事实</th><th>气体换皮含义</th></tr></thead>
+<tbody>
+<tr><td><code>FluidPipeBlock</code></td><td>extends <code>PipeBlock</code> + SimpleWaterloggedBlock/IWrenchableWithBracket/IBE/EncasableBlock；六向布尔 + <code>WATERLOGGED</code>；<code>isPipe</code> = <code>instanceof FluidPipeBlock</code>；<code>canConnectTo</code>：邻格 <code>hasFluidCapability</code>（<b>查 <code>Capabilities.FluidHandler.BLOCK</code></b>）/ VanillaFluidTargets / 邻格 <code>FluidTransportBehaviour.canHaveFlowToward</code> / 是管；扳手换玻璃/包壳管。</td><td>不继承（继承即同网）；<code>GasPipeBlock</code> 已有六臂+waterlogged，只改 <code>GasConnection</code> 判据；不搬玻璃/包壳。</td></tr>
+<tr><td><code>FluidPipeBlockEntity</code> + <code>StandardPipeFluidTransportBehaviour</code></td><td>BE 加 <code>FluidTransportBehaviour</code>；<code>canHaveFlowToward</code> = 是管且该面布尔 true；rim 附件负责视觉。</td><td><code>GasPipeBlockEntity</code> = <code>GasTransportState</code>；<code>canHaveFlowToward</code> = 臂 true 或 <code>CAP_DIR==side</code>。</td></tr>
+<tr><td><code>StraightPipeBlockEntity</code> + <code>StraightPipeFluidTransportBehaviour</code></td><td><code>canHaveFlowToward</code> = <code>AXIS</code> 与面同轴。</td><td>智能管/阀共用轴向模式。</td></tr>
+<tr><td><code>SmartFluidPipeBlock</code></td><td>extends FaceAttachedHorizontalDirectionalBlock；状态 <code>FACE</code>(AttachFace)+<code>FACING</code>+<code>WATERLOGGED</code>；<code>getPipeAxis</code> = FACE==WALL ? Y : FACING.getAxis()；<code>prefersConnectionTo</code> 选放置轴。</td><td><code>gas_smart_pipe</code> 简化为 <code>axis ∈ {x,y,z}</code> + <code>WATERLOGGED</code>。</td></tr>
+<tr><td><code>SmartFluidPipeBlockEntity</code> + <code>SmartPipeBehaviour</code></td><td><code>FilteringBehaviour.forFluids()</code>（物品过滤）+ 回调 <code>onFilterChanged → FluidPropagator.propagateChangedPipe</code>；<code>canPullFluidFrom(stack,state,side)</code> = <code>stack.isEmpty() ‖ (filter!=null && filter.test(stack))</code> → 父类 true；<code>canHaveFlowToward</code> = 是智能管且同轴。</td><td><b>语义</b>：双向、只放行过滤匹配流体；方向由泵压决定。不搬物品桶过滤 → 自存 <code>FilterGas</code>（字符串流体 id / 空）+ <code>FluidChoiceScreen</code> 列表菜单（照 <code>SmartPipeFilterMenu</code>）。</td></tr>
+<tr><td><code>FluidPropagator</code></td><td><code>propagateChangedPipe</code>：BFS 半径 <code>getPumpRange()</code>（默认 16），沿 <code>getPipeConnections = canHaveFlowToward</code> 的面；逐格 <code>wipePressure()</code>；遇 <code>PumpBlockEntity</code>（轴对齐）记入集合 → <code>updatePipesOnSide</code>；<code>isOpenEnd</code>：对面不是运输件/泵/可供流原版块且非实心/FAN_TRANSPARENT；<code>hasFluidCapability</code> 查 <code>FluidHandler.BLOCK</code>。</td><td>自写 <code>GasPropagator</code>：半径 <code>GAS_PUMP_RANGE=16</code>；<code>hasGasCapability</code> 查 <code>GasHandlers.GAS_HANDLER</code>；开放端用 <code>GasVenting</code> 判据；不搬世界流体块。</td></tr>
+<tr><td><code>PipeConnection</code> / <code>PipeConnection$Flow</code></td><td>每面：<code>side</code>、<code>pressure: Couple&lt;Float&gt;</code>(in/out)、<code>source: Optional&lt;FlowSource&gt;</code>、<code>flow: Optional&lt;Flow{fluid: FluidStack, inbound, complete, progress}&gt;</code>、<code>network</code>；<code>getProvidedFluid()</code> 返回「完整且入向」的流；<code>manageSource/manageFlows/determineSource/comparePressure/addPressure/wipePressure/flipFlowsIfPressureReversed/serializeNBT</code>。</td><td>自写 <code>GasPipeConnection</code> + <code>GasPipeFlow</code>（持 <code>FluidStack</code> 带组件）；粒子可省。</td></tr>
+<tr><td><code>FlowSource</code> + <code>FlowSource$FluidHandler</code></td><td><code>provideFluid(Predicate)</code>：先 <code>drain(1, SIMULATE)</code> 过谓词即返回；否则<b>遍历 <code>getTanks()</code></b>：<code>getFluidInTank(i)</code> 非空且过谓词 → <code>copy+setAmount(1)</code> → <code>drain(stack, SIMULATE)</code> 返回（<b>智能管选 2 号罐的机制</b>）；<code>manageSource</code> 用 <code>BlockCapabilityCache</code> 查 <code>FluidHandler.BLOCK</code>；<code>isEndpoint=true</code>。</td><td>自写 <code>GasFlowSource.Handler</code> 查 <code>GasHandlers.GAS_HANDLER</code>；<b>逐字保留两步 + 遍历罐</b>；<code>OpenEnd</code> 只放散。</td></tr>
+<tr><td><code>FluidNetwork</code></td><td><code>tick()</code>：≤ <code>CYCLES_PER_TICK = 16</code> 轮 BFS；条件含 <code>isSameFluidSameComponents(flow.fluid, this.fluid)</code>；<code>transferSpeed = (int) max(1f, pressure.get(true) / 2f)</code>（mB/t）；BFS 收集 <code>source.isEndpoint()</code> 为 targets；从源 <code>drain(copyStackWithAmount(fi, transferSpeed))</code>（无指定流则 <code>drain(transferSpeed)</code> 比对同组件）；目标按 <code>amount/n</code>（余数逐个 +1）<code>fill</code>；有 40 tick keepAlive/PortableFluidInterface 分支（不搬）。</td><td>重写为 <code>GasNetwork</code>：同构 + 整段 <code>FluidStack</code>，不做物种 mB 换算；限速默认照 Create（可加倍率）。</td></tr>
+<tr><td><code>FluidTransportBehaviour</code></td><td>每 tick 相位 <code>WAIT_FOR_PUMPS → FLIP_FLOWS → IDLE</code>；各连接 <code>manageSource/flipFlows</code>；收集 <code>getProvidedFluid()</code>：不同流 ⇒ <code>FluidReactions.handlePipeFlowCollision</code>；每连接 <code>manageFlows(..., 谓词 = canPullFluidFrom(stack,state,conn.side))</code>；<code>tickFlowProgress</code>。</td><td>自写 <code>GasTransportState</code>（BE 字段，不是 Create Behaviour）：同相位/顺序；碰撞 ⇒ <code>GasFlowCollision</code> 清流不混（气留源罐）。</td></tr>
+<tr><td><code>PumpBlockEntity</code> / <code>PumpFluidTransferBehaviour</code></td><td>BE extends <code>KineticBlockEntity</code>；<code>PumpBlock</code> extends <code>DirectionalKineticBlock</code>（<code>FACING</code> 出气面）；行为 <code>tick</code>：对每连接 <code>pulling = isPullingOnSide(isFront(side))</code>，<code>pressure.set(pulling, abs(speed))</code>、<code>pressure.set(!pulling, 0f)</code>；<code>onSpeedChanged → updatePressureChange</code>；<code>distributePressureTo</code>：<code>speed=abs(speed)</code>，<code>searchForEndpointRecursively</code> 找端点，<code>p = speed / max(1, endpoints.size()-1)</code>，逐个 <code>addPressure(face, flag, p)</code>。</td><td><code>gas_pump</code> 改造：保留 Kinetics/状态/手轮/转向/应力；BE 改压力式 + 端点搜索分压；<code>isPullingOnSide</code> 按 <code>inletFace()</code> 动态口径。</td></tr>
+<tr><td><code>FluidValveBlockEntity</code> / <code>ValvePipeBehaviour</code></td><td>阀 BE extends <code>KineticBlockEntity</code>；<code>ValvePipeBehaviour extends StraightPipeFluidTransportBehaviour</code>：<code>canHaveFlowToward</code> = 同轴；<code>canPullFluidFrom(stack,state,side)</code> = <code>ENABLED && super</code>；<code>FluidValveBlock</code> extends <code>DirectionalAxisKineticBlock</code>，<code>ENABLED</code> 属性。</td><td><code>gas_valve</code> 保持非动能（红石 <code>ENABLED</code> + 手轮）；BE 改轴向输运 + 门控；变化 → 重传播。不做动能阀。</td></tr>
+<tr><td><code>FluidTankBlockEntity</code> / <code>SmartFluidTank</code> / <code>ConnectivityHandler</code></td><td><code>getTotalTankSize = w*w*h</code>；<code>getMaxSize=3</code>；<code>getCapacityMultiplier = fluidTankCapacity(默认 8 桶) × 1000</code>；<code>getMaxHeight</code> 默认 32；<code>updateConnectivity → ConnectivityHandler.formMulti</code>（棱柱合并，超限溢出 drain）；控制器单只 <code>FluidTank</code>。</td><td><code>gas_tank</code> 已移植（<code>GasTankMerge</code> + <code>sameGasAs</code> 同流同组件才合并，4000/格）；不重写，只当端点。</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="panel">
+<h4>隔离结论：为什么只搬机制、不搬 Create 类</h4>
+<ol>
+<li><code>FluidPropagator.hasFluidCapability</code> 与 <code>FlowSource.FluidHandler.manageSource</code> 都只认 <code>Capabilities.FluidHandler.BLOCK</code> ⇒ Create 的输运件/网络看不见只登记 <code>GasHandlers.GAS_HANDLER</code> 的端点。</li>
+<li><code>FluidTransportBehaviour extends BlockEntityBehaviour</code>，构造要求 Create <code>SmartBlockEntity</code>；我们的管/阀/泵 BE 是普通 <code>BlockEntity</code> / <code>KineticBlockEntity</code>。</li>
+<li>若为复用把气体端点登记 <code>Capabilities.FluidHandler.BLOCK</code> ⇒ Create 的铜管/泵立刻接上气体（「串线」回归）。</li>
+</ol>
+<p class="good">⇒ 换皮 = 在 <code>gas/network/</code> 里照机制重写最小代码，全部只查 <code>GasHandlers.GAS_HANDLER</code>；Create 侧一行不改。</p>
+</div>
+
+<!-- ══════════════ 4 换皮架构 ══════════════ -->
+<h2 id="s4">4 · 换皮架构（只搬必要的）</h2>
+<h3>4.1 逐机制搬运表</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>#</th><th>Create 机制</th><th>气体对应</th><th>处置</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>FluidPipeBlock</code> 六臂连接状态机 / waterlogged / 扳手 / 形状</td><td>现有 <code>GasPipeBlock</code></td><td><span class="pill keep">保留 · 改判据</span></td><td>已有，模型/碰撞/blockstate 逐像素不变。</td></tr>
+<tr><td>2</td><td>玻璃管 / 包壳管 / 扳手换皮</td><td>—</td><td><span class="pill drop">不搬</span></td><td>只要必要机制；管自带内腔模型。</td></tr>
+<tr><td>3</td><td><code>FluidTransportBehaviour</code></td><td>新 <code>GasTransportState</code>（组合进 BE）</td><td><span class="pill new">新建</span></td><td>无库存核心：每面连接、相位、manageFlows、碰撞、NBT。</td></tr>
+<tr><td>4</td><td><code>PipeConnection</code> / <code>Flow</code></td><td>新 <code>GasPipeConnection</code> / <code>GasPipeFlow</code></td><td><span class="pill new">新建</span></td><td>压力 + Flow（FluidStack 带组件）+ source/network。</td></tr>
+<tr><td>5</td><td><code>FlowSource</code>（Handler / OpenEndedPipe / Blocked / OtherPipe）</td><td>新 <code>GasFlowSource</code>（Handler / OpenEnd / Blocked / OtherPipe）</td><td><span class="pill new">新建</span></td><td>端点走 <code>GAS_HANDLER</code>；<code>provideFluid(Predicate)</code> 遍历罐；OpenEnd 只放散。</td></tr>
+<tr><td>6</td><td><code>FluidPropagator</code></td><td>新 <code>GasPropagator</code></td><td><span class="pill new">新建</span></td><td>事件驱动泵压传播（16 格）、开放端、reset。</td></tr>
+<tr><td>7</td><td><code>FluidNetwork</code></td><td><code>GasNetwork</code>（重写同名类）</td><td><span class="pill mod">重写</span></td><td>BFS + 端点 + <code>max(1,p/2)</code>；不搬 PortableFluidInterface / 世界交互。</td></tr>
+<tr><td>8</td><td><code>PumpBlockEntity</code> / <code>PumpFluidTransferBehaviour</code></td><td>现有 <code>gas_pump</code></td><td><span class="pill mod">改造现有</span></td><td>保留 KineticBlock/模型/手轮/转向/应力；BE 改压力式。</td></tr>
+<tr><td>9</td><td><code>FluidValveBlockEntity</code> / <code>ValvePipeBehaviour</code></td><td>现有 <code>gas_valve</code></td><td><span class="pill mod">改造现有</span></td><td><code>ENABLED</code> 红石保留；BE 改轴向输运 + 门控。</td></tr>
+<tr><td>10</td><td><code>SmartFluidPipeBlock/BlockEntity</code> / <code>FilteringBehaviour.forFluids</code></td><td>新 <code>gas_smart_pipe</code></td><td><span class="pill new">新建 · 换 UI</span></td><td>过滤 = 自存 19 档气体清单（无桶）。</td></tr>
+<tr><td>11</td><td><code>FluidTankBlockEntity</code> + ConnectivityHandler</td><td>现有 <code>gas_tank</code>（<code>GasTankMerge</code>）</td><td><span class="pill keep">保留（已移植）</span></td><td>合并/容量/同气规则已有；当端点。</td></tr>
+<tr><td>12</td><td><code>OpenEndedPipe</code>（世界吸/倒液）</td><td><code>GasFlowSource.OpenEnd</code>（只放散）</td><td><span class="pill mod">最小化</span></td><td>留「管口漏气不憋泵、装置不漏」；不做世界流体交互。</td></tr>
+<tr><td>13</td><td><code>FluidReactions</code> 管道碰撞反应</td><td><code>GasFlowCollision</code>（不同流不同组件 ⇒ 清流）</td><td><span class="pill mod">最小化</span></td><td>守住硬伤①；不生成新物质。</td></tr>
+<tr><td>14</td><td>软管滑轮 / Spout / ItemDrain / Boiler / PortableFluidInterface / GlassFluidPipe / EncasedPipe</td><td>—</td><td><span class="pill drop">不搬</span></td><td>无关或把液体/物品交互带进来。</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="panel">
+<h4>4.2 新网络运行模型（实现要点）</h4>
+<ol>
+<li><b>输运件</b>（共同接口 <code>GasTransportBlock</code>）：<code>GasPipeBlock</code>（臂 true 或 <code>CAP_DIR==side</code>；<code>canPullFluidFrom</code> 恒 true）· <code>GasSmartPipeBlock</code>（轴向两面；过滤）· <code>GasValveBlock</code>（轴向两面；<code>ENABLED && super</code>）· <code>GasPumpBlock</code>（进气/出气两面）。</li>
+<li><b>每 tick（服务端）</b>：相位 <code>WAIT_FOR_PUMPS → FLIP_FLOWS → IDLE</code>；每连接 <code>manageSource</code>（开放端 → <code>OpenEnd</code>；邻格暴露 <code>GAS_HANDLER</code> → <code>Handler</code>；邻格输运件可通 → <code>OtherPipe</code>；否则 <code>Blocked</code>）；<code>flipFlowsIfPressureReversed</code>；收集 <code>getProvidedFluid()</code>：不同流 ⇒ 碰撞清流 + <code>resetAffectedFluidNetworks</code>；<code>manageFlows(predicate = canPullFluidFrom)</code>；<code>tickFlowProgress</code>。</li>
+<li><b>压力传播（事件驱动）</b>：放置/移除/邻居变化/阀开关/过滤改动/泵速度变化 ⇒ <code>GasPropagator.propagateChangedPipe</code>：BFS ≤16 格、逐格 <code>wipePressure</code>、收集泵；泵 <code>updatePipesOnSide</code> → <code>searchForEndpointRecursively</code> → <code>p = |speed| / max(1, 端点数−1)</code> → <code>addPressure</code>。泵每 tick：吸入面 <code>pressure=|speed|</code>、排出面 0；手轮关或取整转速 0 ⇒ 两面 0；<code>reversed</code> 只翻 <code>inletFace()</code>。</li>
+<li><b>搬运</b>：<code>GasNetwork.tick()</code>：≤16 轮 BFS；<code>transferSpeed = (int) max(1f, pressure.get(true)/2f)</code>；源 <code>drain(copyStackWithAmount(fi, transferSpeed))</code>（按 <code>isSameFluidSameComponents</code> 选罐）；targets 均分（余数 +1）；<code>OpenEnd.fill</code> 返回量 = 放散；先 SIMULATE 后 EXECUTE；守恒 = 源 drain 之和 = 目标 fill 之和。</li>
+<li><b>性能</b>：每输运件 BE 每 tick 常数级连接扫描（同 Create 管）；泵压只在结构/参数变化时 BFS；无每 5 刻六邻扫描、无全局网络管理器、无每格 1000 mB 跨格同步。</li>
+</ol>
+</div>
+
+<div class="panel">
+<h4>4.3 端点接入</h4>
+<div class="tablewrap"><table>
+<thead><tr><th>件</th><th>角色</th><th><code>GAS_HANDLER</code> 登记</th></tr></thead>
+<tbody>
+<tr><td><code>gas_tank</code></td><td>端点</td><td>保留（controller 账本，全 6 面）</td></tr>
+<tr><td><code>gas_chamber</code></td><td>端点</td><td>保留（仅顶面/管口面）</td></tr>
+<tr><td><code>machine_gas_port</code>（7+1 台机器）</td><td>端点</td><td>保留（<code>gasHandlerOfMachineGasPort</code> → <code>GasPortHandler</code>）</td></tr>
+<tr><td><code>port_extender</code></td><td>端点转发</td><td>保留（转发宿主 <code>GasPortHandler</code>）</td></tr>
+<tr><td><code>gas_pipe</code> / <code>gas_smart_pipe</code> / <code>gas_valve</code> / <code>gas_pump</code></td><td><b>输运件</b></td><td><b>不登记</b>（撤 <code>ModGasPipe</code>/<code>ModGasBlocks</code>/<code>ModGasPump</code> provider）；连接判据改 <code>GasConnection</code>（输运件 + <code>canHaveFlowToward</code>）</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<h3>4.4 删除旧内核清单 + 自测 / 脚本影响</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>删除文件（旧自建内核）</th><th>说明</th><th>自测组引用</th></tr></thead>
+<tbody>
+<tr><td class="mono">gas/network/GasNetworkManager.java</td><td>集总体积 / 网络管理器</td><td>无直接引用（0）</td></tr>
+<tr><td class="mono">gas/network/GasSolver.java</td><td>solvePair / solveAtmosphere / solvePump</td><td><b>96</b>（11）</td></tr>
+<tr><td class="mono">gas/network/GasVolumeHandler.java</td><td>GasVolume 的 IFluidHandler 适配</td><td>无（0）</td></tr>
+<tr><td class="mono">gas/network/GasPort.java · GasNode.java · GasSide.java · GasTransfer.java · SimpleGasNode.java</td><td>求解器端口/节点/转移</td><td><b>96</b></td></tr>
+<tr><td class="mono">gas/network/GasNetwork.java（旧）</td><td>旧集总纯类；同名重写为新 GasNetwork</td><td>96</td></tr>
+<tr><td class="mono">gas/thermo/GasVolume.java · GasUnits.java · IdealGas.java</td><td>物种 mB 体积/压力/单位</td><td><b>96 / 95</b></td></tr>
+<tr><td class="mono">block/GasFlow.java</td><td>势差 moveAmount / drivenMove</td><td><b>70</b>(26) · 66(18) · 74(9) · 72(7) · 71(6) · 61(3)</td></tr>
+<tr><td class="mono">block/GasPressureBalance.java</td><td>SOURCE_PRESSURE / DRIVE_PERMILLE / ...</td><td><b>59</b>(16) · 61(15) · 58(3) · 60 · 78</td></tr>
+<tr><td class="mono">blockentity/GasPressureSource.java</td><td>压力源接口</td><td><b>59</b>(10) · 58(2) · 61(2) · 70(2) · 60</td></tr>
+<tr><td class="mono">block/GasValveFlow.java</td><td>阀腔开合容量</td><td><b>71</b>(13) · 70(1)</td></tr>
+<tr><td class="mono">block/GasPumpPorts.java</td><td>泵六面能力/端口数学</td><td><b>28</b>(10)</td></tr>
+<tr><td class="mono">GasKinetics 的 driveFor/drivePermilleFor/stepFor/stepCapFor/P_MAX</td><td>驱动千分比 / 步长</td><td>70 · 61 · 78 · 85 · 60 · 77</td></tr>
+<tr><td class="mono">GasPipeBlockEntity / GasValveBlockEntity / GasPumpBlockEntity 旧方法 + STRUCTURAL_PORT</td><td>缓冲/推拉/阀腔/pushThrough/GasHandler 实现</td><td>28 · 29 · 34 · 60 · 61 · 65 · 66 · 70 · 71 · 74 · 78 · 79 · 80 · 85 · 91 · 94 · 96</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>自测组号</th><th>v2 处置</th></tr></thead>
+<tbody>
+<tr><td>28 / 29</td><td>泵=输运件（两面可流/4 面不可，删 <code>GasPumpPorts</code>）；管去掉「登记 GAS_HANDLER」断言，保留模型/blockstate，加输运件判定。</td></tr>
+<tr><td>58 / 59 / 60 / 61 / 70 / 78 / 85</td><td>删驱动势/千分比/压力源旧断言；改泵压/限速/转向纯函数断言（可新增 <code>GasPumpPressure</code> 纯类）。</td></tr>
+<tr><td>66</td><td>重写为「整段搬 + 同成分合并 + 异成分碰撞清流 + 无库存」。</td></tr>
+<tr><td>71</td><td>重写：阀=输运件、<code>ENABLED</code> 门、开关断/通、变化重传播。</td></tr>
+<tr><td>74 / 79 / 80</td><td>保留 <code>GasVenting</code> 判据断言（装置旁封口臂不漏、管网末端漏）；删 gas_port 段；加 <code>OpenEnd</code> 只漏不吸断言。</td></tr>
+<tr><td>95</td><td>删体积/单位断言；留 <code>GasSpeciesRegistry</code> 物种数/空气 comp。</td></tr>
+<tr><td>96</td><td>整组重写为新 <code>GasNetwork</code> 纯规则（限速/均分/守恒/同成分/碰撞/不漂移 harness）。</td></tr>
+<tr><td>136</td><td>核对 port_extender 能力转发仍绿；不误判为输运件。</td></tr>
+<tr><td>31 / 32 / 40 / 72 / 87 / 26 / 75 / 93 / 109…</td><td>退役 4 件照 v1 §6.4 处置。</td></tr>
+<tr><td>138 / 141 / 142 / 144 / 145 / 148 / 149</td><td>按 §6 / §7 / §11 更新（配方数、选气、ItemOut/ItemSpec、KNOWN_MACHINES 8、DATA_COUNT 17）。</td></tr>
+<tr><td><b>新组 150+</b></td><td>新网络纯规则、智能管 19 档、<code>SeparationTargets</code> 8 配方、ItemOut/ItemSpec、灌装台 38 配方、4000 空气过网不漂移。</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>工具脚本</th><th>影响</th></tr></thead>
+<tbody>
+<tr><td><code>check_gas_isolation.py</code></td><td>改 C7a 成员表（加 smart pipe/新网络类）；新判据：新网络 &amp; 智能管源码不得出现 <code>Capabilities.FluidHandler</code> / <code>FluidPropagator</code> / <code>FluidTransportBehaviour</code> / <code>FluidNetwork</code>；输运件不得登记 <code>GAS_HANDLER</code></td></tr>
+<tr><td><code>check_gas_kinetics.py</code></td><td>重写：harness 去掉 GasFlow/GasPressureBalance/GasSeparation；测保留项 + 新泵压纯函数</td></tr>
+<tr><td><code>check_gas_venting.py</code></td><td>#11 锚点改 <code>GasFlowSource.OpenEnd</code> / <code>GasVenting.openEndDrains</code>；删 V3 gas_port；#10 不变</td></tr>
+<tr><td><code>check_gas_pump_faces.py</code></td><td>退役 / 重写（泵不再登记能力）</td></tr>
+<tr><td><code>check_gas_pump_motion/arrow/reverse.py</code></td><td>资产/状态不变应绿；引用 <code>GasPumpPorts</code>/<code>GasKinetics.drive*</code> 处同步改</td></tr>
+<tr><td><code>check_valve_goggle.py</code></td><td>改：阀无腔读数（留开/关/红石）</td></tr>
+<tr><td><code>check_gas_pipe_uv/zfight.py</code></td><td>应绿；新增 <code>check_gas_smart_pipe_filter.py</code>（axis 3 变体、模型/贴图/UV、19 档 lang、菜单接线、过滤纯函数、隔离）</td></tr>
+<tr><td><code>check_gas_separator*.py</code> / <code>check_separator_uv.py</code> / <code>gen_separator*.py</code></td><td>退役（v1）</td></tr>
+<tr><td><code>check_mixed_gas.py</code></td><td>保留；追加「管道不重算成分」纯判据</td></tr>
+<tr><td><code>check_smart_pipe_filter.py</code></td><td>针对 Create 智能流体管（4 种液体桶），不动</td></tr>
+<tr><td><code>gen_gas_smart_pipe.py</code>（新）</td><td>生成 blockstate/model/item/loot/贴图（自有贴图）</td></tr>
+<tr><td><code>gen_v5_machine_specs.py</code> / <code>gen_blueprint_gas.py</code></td><td>加第 8 台 <code>bottling_station</code>（待另一 agent 的 machine.json）</td></tr>
+<tr><td><code>gen_research_tree.py</code> / <code>research_tree_data.py</code></td><td>统计元组与节点（§11）</td></tr>
+<tr><td><code>gen_manual_book.py</code> / 核验类脚本</td><td>分离器页→灌装台页；删/加资产后重跑</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="panel">
+<h4>4.5 混合气成分（<code>gas_composition</code>）在新网络里的搬运 / 合并 / 拆分</h4>
+<ol>
+<li><b>整段搬运</b>：网络搬运单元是 <code>FluidStack</code>；<code>copyWithAmount</code> 原样保留 <code>gas_composition</code> 数据组件；<code>SimpleFluidContent</code> 源码现核为完整 FluidStack 编解码。</li>
+<li><b>同成分才合并</b>：NeoForge <code>FluidTank.fill</code> 逐字要求 <code>isSameFluidSameComponents</code>；进气/出气罐、储气罐、收集室、气瓶全是 FluidTank / FluidHandlerItemStack。</li>
+<li><b>网络单选流</b>：<code>GasNetwork</code> 一次只搬一种 <code>this.fluid</code>；同格同时出现两种不同流 ⇒ 碰撞清流（不混合、不损耗，气留在源罐）。</li>
+<li><b>智能管只放行/拦截</b>：按流体 id 判断，<code>mixed_gas</code> 放行任意成分。</li>
+<li><b>泵/阀/管不切片、不归一</b>：250 mB 只是流量大小，comp 不变。</li>
+</ol>
+<p><b>硬伤① 结论</b>：旧内核「250 mB 切片 → 物种整数 mB → <code>fromAmounts</code> 归一」路径整体删除 ⇒ 漂移天然消失；<b>旧 micro-mB 修复（GasVolume ×1000）不再需要</b>。残留的千分比运算只在配方边界：<code>planGasConsume/planGasOutputs</code>（按成分扣纯物种，最大余数法）、配方 <code>comp</code> 常量、电解池每循环归一、灌装台 <code>mixed_gas</code> 瓶继承实际消耗栈。建议新增离线不变量：4000 mB 空气按 250/16 mB 切片过网，comp 恒 780/210/9/1、总 mB 精确 4000、两罐合并成功。</p>
+</div>
+
+<div class="panel">
+<h4>4.6 开放管口 / 大气边界（推荐）</h4>
+<ul>
+<li>保留旧裁定：装管单口接<b>装置</b> ⇒ 封口臂不漏；管接<b>管</b>（管网末端/孤立管）⇒ 真开放端；<b>装置永不外漏</b>（<code>GasVenting</code> 判据原样复用）。</li>
+<li>实现：<code>GasFlowSource.OpenEnd</code> 端点：目标 <code>fill</code> 返回 <code>amount</code>（接受即放散，可加粒子/音效）；源 <code>drain</code> 恒 EMPTY（<b>不吸大气</b>；吸气归 <code>atmosphere_collector</code>）。</li>
+<li>管道无库存 ⇒ 无泵不自漏；泵把气推到开放端才在那里散去（观感：开口端消散、不憋泵）。</li>
+<li>不搬 Create 的 OpenEndedPipe 世界吸液/倒液/炼药锅。</li>
+</ul>
+</div>
+
+<div class="panel">
+<h4>4.7 应力 / 动能</h4>
+<ul>
+<li><b>gas_pump</b>：<code>KineticBlock</code> + <code>KineticBlockEntity</code>，<code>calculateStressApplied() = GasKinetics.STRESS_IMPACT = 16.0 SU/RPM</code>；转速 → 压力；转速 0 ⇒ 不流；<code>LIT</code> / <code>REVERSED</code> 状态保留。</li>
+<li><b>gas_valve / gas_smart_pipe / gas_tank / gas_chamber / machine_gas_port / port_extender</b>：无应力、无动能（阀不做动能阀）。</li>
+</ul>
+</div>
+
+<!-- ══════════════ 5 智能气体管 ══════════════ -->
+<h2 id="s5">5 · 智能气体管 <code>gas_smart_pipe</code> 规格</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>项</th><th>设计</th></tr></thead>
+<tbody>
+<tr><td>方块 id</td><td><code>unit_operations:gas_smart_pipe</code>（独立方块，不塞进 gas_pipe 状态）</td></tr>
+<tr><td>方块类</td><td><code>GasSmartPipeBlock extends Block implements EntityBlock, SimpleWaterloggedBlock, IWrenchable</code>；状态 <code>AXIS = BlockStateProperties.AXIS</code>（x/y/z）+ <code>WATERLOGGED</code>；默认 <code>AXIS=Z</code></td></tr>
+<tr><td>形状</td><td>直管：轴臂 <code>(6,6,0)-(10,10,16)</code>（按轴旋转）+ 管芯 <code>(6,6,6)-(10,10,10)</code>；<code>GasSmartPipeShapes</code> 纯类离线测；<code>noOcclusion</code></td></tr>
+<tr><td>放置 / 扳手</td><td>点击邻格是气体输运件或交出 <code>GAS_HANDLER</code> 的端点 ⇒ <code>axis = 点击面轴</code>；否则玩家朝向水平轴；<code>onWrenched</code> 旋转轴并触发 <code>GasPropagator.propagateChangedPipe</code></td></tr>
+<tr><td>BE</td><td><code>GasSmartPipeBlockEntity extends BlockEntity implements IHaveGoggleInformation, Clearable</code>：<code>GasTransportState transport</code> + <code>String filterGas = ""</code>（NBT <code>FilterGas</code>：流体全名或空）；<code>canHaveFlowToward = side.getAxis()==AXIS</code>；<code>canPullFluidFrom = GasSmartPipeFilter.matches(filterGas, stack)</code>；<code>setFilterGas</code> → <code>setChanged/sync</code> + 服务端 <code>propagateChangedPipe</code></td></tr>
+<tr><td>注册</td><td><code>bootstrap/ModGasSmartPipe.java</code>：BLOCKS/ITEMS/BE_TYPES + register；<b>无能力登记</b>（输运件不交 GAS_HANDLER）</td></tr>
+<tr><td>资产</td><td><code>blockstates/gas_smart_pipe.json</code>（3 变体 axis=x/y/z）· <code>models/block/gas_smart_pipe.json</code> · <code>models/item/gas_smart_pipe.json</code> · <b>1 张新贴图</b> <code>textures/block/gas_smart_pipe.png</code>（钢灰管身 + 黄铜过滤卡箍；自有贴图）· loot · <code>mineable/pickaxe</code> · lang（block/item/tooltip/gui）· <code>craft_gas_smart_pipe.json</code>（只用保留件，如 gas_pipe + 黄铜板 + gas_valve）</td></tr>
+<tr><td>过滤档（19 档）</td><td>0 = 无（全部放行）；1..18 = <code>GasSpeciesRegistry</code> 顺序的 18 纯气（chlorine, hydrogen, oxygen, nitrogen, argon, carbon_dioxide, sulfur_dioxide, sulfur_trioxide, ammonia, carbon_monoxide, steam, nitric_oxide, nitrogen_dioxide, hydrogen_chloride, trichlorosilane, silane, ozone, hydrogen_sulfide）；19 = <code>unit_operations:mixed_gas</code>（混合气 · 任意成分）。气名复用 <code>fluid_type.unit_operations.*</code></td></tr>
+<tr><td>匹配规则（纯函数）</td><td><code>matches(filterGas, stack)</code>：空栈 ⇒ true；过滤空 ⇒ true；过滤=mixed_gas ⇒ fluidId==mixed_gas（任意 comp）；过滤=纯气 S ⇒ fluidId==S（<b>精确按流体类型</b>，不把含 S 的混合气放行，保证空分塔分罐）</td></tr>
+<tr><td>方向语义</td><td>轴线两面可通；流向由泵压决定（双向过滤，不是止回阀）；过滤在两侧都生效；护目镜显示「过滤：无 / 气名 / 混合气」</td></tr>
+<tr><td>过滤 UI</td><td>复用 <code>FluidChoiceScreen</code> + <code>FluidChoiceTarget</code> + <code>FluidChoiceTrack</code>：<code>GasSmartPipeFilterMenu</code>（19 项；<code>selectedIndex</code> 服务端读 BE、客户端读 DataSlot；<code>clickMenuButton/select</code> → <code>be.setFilterGas</code>）；<code>ModMenus</code> 注册 + <code>openGasSmartPipeFilter</code>；<code>ClientSetup</code> 注册 Screen</td></tr>
+<tr><td>交互</td><td><code>GasSmartPipeInteraction</code>（<code>PlayerInteractEvent.RightClickBlock</code>）：只主手 → 必须潜行 → 持扳手让路 → BE 是 <code>GasSmartPipeBlockEntity</code> → 两端 cancel+SUCCESS，服务端 openMenu（照 <code>SmartPipeFilterInteraction</code> 闸门顺序）</td></tr>
+<tr><td>不采用</td><td>Create 的 <code>FilteringBehaviour.forFluids()</code>（只认物品桶；18 种气没有桶）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="panel">
+<h4>5.4 硬伤③：空分塔单 GAS 口分罐（不改布局）</h4>
+<p><b>机制</b>：<code>FlowSource.provideFluid(Predicate)</code> 先 <code>drain(1, SIMULATE)</code>；不过谓词则<b>遍历所有罐</b>挑第一个过谓词的，再 <code>copy+setAmount(1)</code> 交给 <code>drain(FluidStack, SIMULATE)</code>（字节码现核）。<code>GasPortHandler.drain(int)</code> 先抽 1 号罐，<code>drain(FluidStack)</code> 逐罐 <code>isSameFluidSameComponents</code> 匹配 ⇒ 过滤=氮气 取 1 号罐（N₂）；过滤=混合气：<code>drain(1)</code> 得 N₂ 不过、遍历罐 2 号罐 mixed_gas 过 ⇒ 取 2 号罐。</p>
+<pre><code>cryo_air_tower GAS 口(5,0,2)
+      │
+  普通气体管 ──(可选)gas_valve──┬── 智能气体管[过滤=目标纯气] ──▶ 储气罐 / 用户机器 / 灌装台
+                               └── 智能气体管[过滤=混合气 或 余气纯气] ──▶ 储气罐 / 放空 / 回用</code></pre>
+<ul>
+<li><b>方案 A（推荐，自动分流）</b>：GAS 口接普通管（谓词恒 true，先取 1 号罐）→ 分支两根智能管（各过滤一种）。一根管同一时刻只载一种流：1 号罐有气时优先 N₂，抽空后自动轮到 2 号罐余气 ⇒ <b>1 号罐支路必须接到有空间的地方</b>（储气罐/用户/开放放散），否则 2 号罐余气会滞留（20000 缓冲可撑很久，状态 WAITING_OUTPUT）。电解源余气是另一组分纯气：过滤用该纯气名（如目标 Cl₂ → 余气 H₂ → 过滤「氢气」）。</li>
+<li><b>方案 B（单管按需选罐）</b>：GAS 口直接挂一根智能管：过滤「混合气」只抽 2 号罐（1 号罐 N₂ 留着）；过滤纯气只抽 1 号罐；面板切过滤换罐。不能同时出两路。</li>
+<li><b>不推荐</b>：v1 的 GAS2 第二口（改布局/蓝图/生成器/自测）；GUI 罐选择开关（频繁切）。</li>
+<li><b>port_extender 兼容</b>：转发同一个 <code>GasPortHandler</code> 到 5 面；不按罐拆分（不能单独解③），但 <code>drain(FluidStack)</code> 照常工作 ⇒ 在它外侧接方案 A/B 等价生效；新网络把它当普通端点（交 GAS_HANDLER），不需改代码，只确认不被误判为输运件。</li>
+</ul>
+</div>
+
+<!-- ══════════════ 6 分离塔配方 ══════════════ -->
+<h2 id="s6">6 · 空分塔 = 通用分离塔：配方与选气</h2>
+<h3>6.1 电解池实际混合气（核实）</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>来源</th><th>配方 JSON / 类</th><th>阳极</th><th>阴极</th><th>每循环总气量</th><th>comp（千分比）</th></tr></thead>
+<tbody>
+<tr><td>氯碱</td><td><code>chlor_alkali.json</code>（electrolysis_gas）→ <code>ElectrolysisCellBlockEntity.finishGasOperation</code> / <code>ElectrolysisGasBalance.compositionOf</code></td><td>chlorine 500</td><td>hydrogen 500</td><td><b>1000 mB</b></td><td><code>{chlorine 500, hydrogen 500}</code></td></tr>
+<tr><td>电解水</td><td><code>electrolysis_water.json</code></td><td>oxygen 250</td><td>hydrogen 500</td><td><b>750 mB</b></td><td><code>{oxygen 333, hydrogen 667}</code></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">用户提示的「O₂ 333 / H₂ 667」是千分比 comp；每循环实际 mB 是 O₂ 250 + H₂ 500 = 750。池内积气罐 4000 mB（<code>ElectrolysisGasBalance.GAS_TANK_CAPACITY</code>），收集室 4000 mB 整栈抽，可攒满 4000 mB 同成分批次（氯碱 4 循环 / 电解水 6 循环）。</p>
+
+<h3>6.2 8 条配方数值表（统一 <code>ticks 200 · fe 4000 · stress 64 · heat "—"</code>；进料 <code>mixed_gas 4000</code>）</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>配方 id</th><th>面板档</th><th>输入 comp</th><th>纯气出（1 号罐）</th><th>余气 / 另一组分（2 号罐）</th><th>余气 comp / 说明</th></tr></thead>
+<tbody>
+<tr><td class="mono">gas_cryo_extract_nitrogen</td><td>N₂</td><td>{nitrogen 780, oxygen 210, argon 9, carbon_dioxide 1}</td><td><code>nitrogen 3120</code></td><td><code>mixed_gas 880</code></td><td>{oxygen 955, argon 41, carbon_dioxide 4} · Σ1000</td></tr>
+<tr><td class="mono">gas_cryo_extract_oxygen</td><td>O₂</td><td>同上（空气）</td><td><code>oxygen 840</code></td><td><code>mixed_gas 3160</code></td><td>{nitrogen 987, argon 12, carbon_dioxide 1} · Σ1000</td></tr>
+<tr><td class="mono">gas_cryo_extract_argon</td><td>Ar</td><td>同上（空气）</td><td><code>argon 36</code></td><td><code>mixed_gas 3964</code></td><td>{nitrogen 787, oxygen 212, carbon_dioxide 1} · Σ1000</td></tr>
+<tr><td class="mono">gas_cryo_extract_carbon_dioxide</td><td>CO₂</td><td>同上（空气）</td><td><code>carbon_dioxide 4</code></td><td><code>mixed_gas 3996</code></td><td>{nitrogen 781, oxygen 210, argon 9} · Σ1000</td></tr>
+<tr><td class="mono">gas_cryo_extract_chlorine</td><td>Cl₂</td><td>{chlorine 500, hydrogen 500}（氯碱）</td><td><code>chlorine 2000</code></td><td><code>hydrogen 2000</code>（纯气）</td><td>2000+2000=4000 ✓</td></tr>
+<tr><td class="mono">gas_cryo_extract_hydrogen</td><td>H₂</td><td>{chlorine 500, hydrogen 500}（氯碱）</td><td><code>hydrogen 2000</code></td><td><code>chlorine 2000</code>（纯气）</td><td>2000+2000=4000 ✓</td></tr>
+<tr><td class="mono">gas_cryo_extract_oxygen_water</td><td>O₂</td><td>{oxygen 333, hydrogen 667}（电解水）</td><td><code>oxygen 1332</code></td><td><code>hydrogen 2668</code>（纯气）</td><td>1332+2668=4000 ✓（333‰/667‰）</td></tr>
+<tr><td class="mono">gas_cryo_extract_hydrogen_water</td><td>H₂</td><td>{oxygen 333, hydrogen 667}（电解水）</td><td><code>hydrogen 2668</code></td><td><code>oxygen 1332</code>（纯气）</td><td>2668+1332=4000 ✓（667‰/333‰）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">公式 <code>extracted = floor(4000 × permille_target / 1000)</code>；空气余气由 <code>GasMixture.permilleAfterExtraction</code>（最大余数法）归一；电解两组分余气 = 另一组分纯气（推荐写法；备选 <code>mixed_gas 1000‰ {hydrogen 1000}</code>）。空气 4 条总 mB 精确守恒（分物种显示层 ≤2 mB 舍入，同 v1）；电解 4 条两个组分精确。</p>
+
+<pre><code>{
+  "type": "unit_operations:machine_recipe",
+  "machine": "cryo_air_tower",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:mixed_gas",
+        "amount": 4000,
+        "comp": { "chlorine": 500, "hydrogen": 500 }
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      { "gas": "unit_operations:chlorine", "amount": 2000 },
+      { "gas": "unit_operations:hydrogen", "amount": 2000 }
+    ]
+  },
+  "ticks": 200,
+  "fe": 4000,
+  "stress": 64,
+  "heat": "—"
+}</code></pre>
+
+<h3>6.3 选气 UI / BE / 配置</h3>
+<ul>
+<li><b>纯类 <code>SeparationTargets</code></b>：6 目标 <code>["nitrogen","oxygen","argon","carbon_dioxide","chlorine","hydrogen"]</code>；<code>isSeparator(machineId)</code> = <code>"cryo_air_tower"</code>；<code>gasId/nameKey/chipColor</code>；<code>recipeIds()</code> 8 条常量表；<code>recipeMatchesTarget(recipe, i)</code> = <code>gasOutputs[0].gasId == gasId(i)</code>。</li>
+<li><b>BE</b>：<code>sepTarget</code>（NBT <code>SepTarget</code>）+ <code>DATA_SEP_TARGET = 16</code>（<code>DATA_COUNT</code> 16→17）；<code>tryStartRecipe</code> 对分离塔只保留 <code>recipeMatchesTarget</code> 候选；正在跑的批次不改，下一批生效。</li>
+<li><b>Menu</b>：<code>getSepTarget() / getMachineId() / getOutGasCapacity()</code>；<code>clickMenuButton(0..5)</code> → <code>be.setSepTarget(id)</code>（仅分离塔）。</li>
+<li><b>Screen</b>：分离塔画 6 片选气片（建议上行空气 N₂/O₂/Ar/CO₂ 四片 44×11，下行电解 Cl₂/H₂ 两片）；<code>mouseClicked</code> 换算面板逻辑坐标命中 → <code>handleInventoryButtonClick(containerId, i)</code>；<code>MachinePanelScreen.toLogicalX/Y</code> 改 protected。</li>
+<li><b>硬伤②（纯氯 / 纯氧来源）</b>：氯碱混合气进分离塔选 Cl₂ → 纯氯 2000 mB/批（同时余气纯氢 2000）；电解水选 O₂/H₂ 同理；工位严格按纯气匹配无需改，v1 的「工位成分化 / 化学池拆分 / 电解池双出口」都作废。</li>
+<li><b>罐容</b>：出气罐 2×20000（<code>CRYO_OUTPUT_GAS_TANK_CAPACITY</code>，<code>outputCapacityFor</code>）；进气 2×4000；其余机器不变。≤32767 可进 ContainerData short。</li>
+<li><b>原 <code>gas_air_liquefy</code></b> 删除；<code>atmosphere_collector</code> / <code>gas_air_collect</code> 不动；研究树节点解锁自动按 <code>machine</code> 归属 8 条；节点描述更新（通用分离塔 + 6 档选气）。</li>
+</ul>
+
+<!-- ══════════════ 7 灌装台 ══════════════ -->
+<h2 id="s7">7 · 灌装台（第 8 台气体机器）与 MachineRecipe 最小扩展</h2>
+<div class="panel">
+<ul>
+<li><b>定位</b>：<code>bottling_station</code>（机器 id；中控台 <code>machine_console_bottling_station</code>）；多方块/端口/尺寸/FE/应力由另一子 agent 的 <code>_work/bottling_station/</code> 设计（本方案不碰该目录）；实装时等 <code>machine.json</code> 落地后跑 <code>gen_v5_machine_specs.py</code> / <code>gen_blueprint_gas.py</code>。</li>
+<li><b>GasMachineBalance</b>：<code>BOTTLING_STATION</code> / <code>CONSOLE_BOTTLING_STATION</code> 常量；<code>KNOWN_MACHINES</code> 7→<b>8</b>；<code>machineIdForBlockPath</code> / <code>consoleIdForMachine</code> 加分支；<code>bottle_fluid</code> / <code>BOTTLE_FLUID_CAPACITY</code> / <code>bottleFluidMatches</code> 保留且现用（放气配方）。</li>
+<li><b>罐</b>：进气 2×4000、出气 2×4000；物品输入/输出槽若干（按设计）。</li>
+</ul>
+</div>
+
+<h3>7.2 ItemOut 扩展（满瓶 = 带气体组件的输出物品）</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>字段（全部可选）</th><th>类型</th><th>缺省</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><code>fluid</code></td><td>string（18 物种或 <code>unit_operations:mixed_gas</code>）</td><td>无</td><td>给输出物品写 <code>FLUID_CONTENT</code> = <code>SimpleFluidContent.copyOf(FluidStack)</code>（满瓶）</td></tr>
+<tr><td><code>amount</code></td><td>int mB（1..1000）</td><td>1000</td><td>写入量（气瓶容量 1000）</td></tr>
+<tr><td><code>comp</code></td><td>map&lt;string,int&gt;（千分比）</td><td>无</td><td>仅 <code>fluid == mixed_gas</code>；不写 = <b>从输入继承</b>（实际消耗的整段栈）</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>约束：<code>fluid</code> 只允许配 <code>itemId == unit_operations:gas_bottle</code>；<code>fluid</code> 必须是已知气体或 <code>mixed_gas</code>；<code>comp</code> 只能配 <code>mixed_gas</code>（和 1000、键已知物种，复用 <code>validateComposition</code>）。</li>
+<li><b>ItemSpec 扩展</b>：可选布尔 <code>bottle_empty</code>（JSON <code>"bottle_empty": true</code>）：只认 <code>gas_bottle</code> 且 <code>FLUID_CONTENT</code> 为空/不存在；只能配具体 <code>item</code>（不能 tag、不能与 <code>bottle_fluid</code> 同写）。防「满瓶被当空瓶吃掉」。</li>
+<li><b>GasSpec 校验放宽（仅一处）</b>：<code>outputs.gases</code> 的 <code>mixed_gas</code> 允许无 <code>comp</code>，但要求 <code>inputs.items</code> 有 <code>bottle_fluid == unit_operations:mixed_gas</code> 的满瓶（放气，成分继承瓶）。</li>
+<li><b>MachineRecipe</b>：<code>ItemOut</code> 加三字段（2 参构造委托兼容）；<code>itemOutputStacks(FluidStack carriedMixed)</code> 重载（无参委托 EMPTY）；<code>itemOutNeedsCarrier()</code>；validate/CODEC/STREAM_CODEC 同步。</li>
+<li><b>BE（GasMachineBlockEntity）</b>：新字段 <code>carriedGas</code>（NBT <code>CarriedGas</code>，随批发）：放气时在 <code>consumeAll</code> 读匹配 <code>bottle_fluid=mixed_gas</code> 的输入瓶 <code>FLUID_CONTENT</code>；灌装时读进气罐里匹配该配方的 <code>mixed_gas</code> 栈；<code>tryDeliver</code>/<code>canFitOutputsForRecipe</code> 用 <code>itemOutputStacks(carriedGas)</code>，并对无 comp 的 <code>mixed_gas</code> 气体输出用 <code>GasAmount(MIXED_GAS_ID, amount, compositionOf(carriedGas))</code> 参与 <code>planGasOutputs</code>；交付/中断清 <code>carriedGas</code>；<code>itemKey</code> 已含 <code>stack.getComponents().hashCode()</code>、<code>placeItems</code> 用 <code>isSameItemSameComponents</code>（满瓶/空瓶不叠）。</li>
+<li>匹配顺序：灌装 = 2 条目（空瓶 + 气体），放气 = 1 条目（满瓶）⇒ 条目多优先天然先试灌装；<code>bottle_empty</code> 与 <code>bottle_fluid</code> 互斥。</li>
+</ul>
+
+<h4>JSON 草案（4 类）</h4>
+<pre><code>// 纯气灌装（fill）：空瓶 + 纯气 1000 → 满瓶
+{ "type": "unit_operations:machine_recipe", "machine": "bottling_station",
+  "inputs": { "items": [ { "item": "unit_operations:gas_bottle", "bottle_empty": true } ],
+              "gases": [ { "gas": "unit_operations:chlorine", "amount": 1000 } ] },
+  "outputs": { "items": [ { "id": "unit_operations:gas_bottle", "count": 1,
+                            "fluid": "unit_operations:chlorine", "amount": 1000 } ] },
+  "ticks": 40, "fe": 200, "stress": 0, "heat": "—" }
+
+// 纯气放气（drain）：满瓶 → 空瓶 + 纯气进管网
+{ "type": "unit_operations:machine_recipe", "machine": "bottling_station",
+  "inputs": { "items": [ { "item": "unit_operations:gas_bottle",
+                           "bottle_fluid": "unit_operations:chlorine" } ] },
+  "outputs": { "items": [ { "id": "unit_operations:gas_bottle", "count": 1 } ],
+               "gases": [ { "gas": "unit_operations:chlorine", "amount": 1000 } ] },
+  "ticks": 40, "fe": 200, "stress": 0, "heat": "—" }
+
+// 混合气灌装（fill，任意成分）：输出不写 comp = 继承实际消耗栈
+{ "type": "unit_operations:machine_recipe", "machine": "bottling_station",
+  "inputs": { "items": [ { "item": "unit_operations:gas_bottle", "bottle_empty": true } ],
+              "gases": [ { "gas": "unit_operations:mixed_gas", "amount": 1000 } ] },
+  "outputs": { "items": [ { "id": "unit_operations:gas_bottle", "count": 1,
+                            "fluid": "unit_operations:mixed_gas", "amount": 1000 } ] },
+  "ticks": 40, "fe": 200, "stress": 0, "heat": "—" }
+
+// 混合气放气（drain，任意成分）：输出 mixed_gas 不写 comp = 从瓶继承
+{ "type": "unit_operations:machine_recipe", "machine": "bottling_station",
+  "inputs": { "items": [ { "item": "unit_operations:gas_bottle",
+                           "bottle_fluid": "unit_operations:mixed_gas" } ] },
+  "outputs": { "items": [ { "id": "unit_operations:gas_bottle", "count": 1 } ],
+               "gases": [ { "gas": "unit_operations:mixed_gas", "amount": 1000 } ] },
+  "ticks": 40, "fe": 200, "stress": 0, "heat": "—" }</code></pre>
+
+<h4>配方条数（共 38 条）</h4>
+<div class="tablewrap">
+<table>
+<thead><tr><th>类别</th><th>条数</th><th>id 建议</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>纯气灌装</td><td class="num">18</td><td><code>gas_bottle_fill_&lt;species&gt;</code></td><td>空瓶 + 纯气 1000 → 满瓶</td></tr>
+<tr><td>纯气放气</td><td class="num">18</td><td><code>gas_bottle_drain_&lt;species&gt;</code></td><td>满瓶 → 空瓶 + 纯气 1000</td></tr>
+<tr><td>混合气灌装</td><td class="num">1</td><td><code>gas_bottle_fill_mixed_gas</code></td><td>任意成分继承</td></tr>
+<tr><td>混合气放气</td><td class="num">1</td><td><code>gas_bottle_drain_mixed_gas</code></td><td>任意成分继承</td></tr>
+<tr><td><b>合计</b></td><td class="num"><b>38</b></td><td>—</td><td>18 纯气 ×2 + mixed_gas ×2；全部 <code>machine: bottling_station</code></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">纯气 = <code>GasSpeciesRegistry</code> 18 物种；新增物种补 2 条（建议生成器 <code>gen_gas_bottling_recipes.py</code>）。注：<code>GasMachineCategory</code> 已能显示带 <code>FLUID_CONTENT</code> 的瓶（JEI 第 244 行）。</p>
+
+<!-- ══════════════ 8 混配器 ══════════════ -->
+<h2 id="s8">8 · 混配器 5 条配方改后表（沿 v1）</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>配方 id</th><th>原输入（气瓶）</th><th>改后 <code>inputs.gases</code></th><th><code>outputs.gases</code></th></tr></thead>
+<tbody>
+<tr><td class="mono">gas_mix_ammonia_feed</td><td>N₂×1 + H₂×3</td><td>nitrogen 1000 + hydrogen 3000</td><td>mixed_gas 4000 {nitrogen 250, hydrogen 750}</td></tr>
+<tr><td class="mono">gas_mix_co2_h2</td><td>CO₂×1 + H₂×3</td><td>carbon_dioxide 1000 + hydrogen 3000</td><td>mixed_gas 4000 {carbon_dioxide 250, hydrogen 750}</td></tr>
+<tr><td class="mono">gas_mix_sin_precursor</td><td>SiH₄×1 + NH₃×3</td><td>silane 1000 + ammonia 3000</td><td>mixed_gas 4000 {silane 250, ammonia 750}</td></tr>
+<tr><td class="mono">gas_mix_sio2_precursor</td><td>SiH₄×1 + O₂×1</td><td>silane 1000 + oxygen 1000</td><td>mixed_gas 2000 {silane 500, oxygen 500}</td></tr>
+<tr><td class="mono">gas_mix_syngas_h2_co</td><td>CO×1 + H₂×2</td><td>carbon_monoxide 1000 + hydrogen 2000</td><td>mixed_gas 3000 {carbon_monoxide 333, hydrogen 667}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">节拍不变：<code>ticks 20 · fe 400 · stress 0 · heat "—"</code>；<code>inputs.items</code> 清空；每条恰 2 种气单种 ≤3000 ⇒ 2×4000 进气罐够用；总量守恒同 v1。</p>
+
+<!-- ══════════════ 9 gas_port 换料 ══════════════ -->
+<h2 id="s9">9 · <code>gas_port</code> 作材料 3 处替换（沿 v1）</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>配方文件</th><th>原用途</th><th>替换为</th></tr></thead>
+<tbody>
+<tr><td><code>craft_machine_console_gas_mixer.json</code></td><td>key A = <code>unit_operations:gas_port</code> ×2</td><td><code>unit_operations:gas_valve</code></td></tr>
+<tr><td><code>craft_machine_gas_port.json</code></td><td>key G = <code>unit_operations:gas_port</code></td><td><code>unit_operations:gas_pipe</code></td></tr>
+<tr><td><code>craft_gas_port.json</code></td><td>自身合成配方</td><td><b>整文件删除</b></td></tr>
+<tr><td><code>craft_v5s_*.json</code></td><td>grep 只引用 <code>gas_pipe / gas_valve / gas_bottle</code>（保留件）</td><td>不改</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ══════════════ 11 研究树数字 ══════════════ -->
+<h2 id="s11">11 · 研究树与门禁数字重算</h2>
+<p class="note">当前 <code>machine_recipe</code> 共 17 条（脚本核过：ammonia 1 / atmosphere 1 / cryo 1 / cvd 4 / gas_mixer 5 / ozone 1 / steam 4）；现状门禁 148 = 专有 114 + 控制台 27 + 芯片 7。</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>方案</th><th>分离塔配方</th><th>machine_recipe 合计</th><th>门禁合计</th><th>专有 uo</th><th>控制台</th><th>芯片</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>现状</td><td class="num">1</td><td class="num">17</td><td class="num">148</td><td class="num">114</td><td class="num">27</td><td class="num">7</td><td>—</td></tr>
+<tr><td>v1（仅空气 4 条）</td><td class="num">4</td><td class="num">20</td><td class="num">151</td><td class="num">117</td><td class="num">27</td><td class="num">7</td><td>旧 v1</td></tr>
+<tr><td>只加 2 条电解（每源 1 条）</td><td class="num">6</td><td class="num">22</td><td class="num">153</td><td class="num">119</td><td class="num">27</td><td class="num">7</td><td>无法同时选 Cl₂/H₂，不推荐</td></tr>
+<tr><td><b>推荐：空气 4 + 电解 4</b></td><td class="num"><b>8</b></td><td class="num"><b>24</b></td><td class="num"><b>155</b></td><td class="num"><b>121</b></td><td class="num">27</td><td class="num">7</td><td>无灌装台节点时</td></tr>
+<tr><td><b>+ 灌装台节点（推荐）</b></td><td class="num">8</td><td class="num"><b>62</b></td><td class="num"><b>194</b></td><td class="num"><b>159</b></td><td class="num"><b>28</b></td><td class="num">7</td><td>节点 35→36；<code>194 = 159 + 28 + 7</code> ✓</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>用户问的「17→23」不对：删 1 条后按新增条数加 —— 新增 4 → 20；新增 6 → 22；新增 8 → <b>24</b>。</li>
+<li>同步项：<code>gen_research_tree.py</code> 注释与统计断言（<code>(148,114,27,7)</code> → <code>(155,121,27,7)</code> 或 <code>(194,159,28,7)</code>）；<code>research_tree_data.py</code>（cryo 描述、gas_mixer 中心料=气体阀门、bottling 新节点：id/名称/分支/rank/前置/成本/描述/控制台映射/描述 lang）；<code>zh_cn/en_us</code> 与 <code>research_tree.json</code> 逐字同步；自测 138（节点/边/门禁/专有/控制台/芯片/锁定数/成本合计 264 卡 · 304,000 FE · 2,580 s 需加灌装台节点成本）与 144/145；自测 141/142 的 <code>KNOWN_MACHINES.size()==7</code>→8、<code>DATA_COUNT</code> 16→17。</li>
+</ul>
+
+<!-- ══════════════ 12 分期 ══════════════ -->
+<h2 id="s12">12 · 实施分期与风险</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>期</th><th>内容</th><th>判据</th></tr></thead>
+<tbody>
+<tr><td><b>P0 拍板</b></td><td>① 分离塔 8 条配方（不是 6）；② 电解余气写纯气（推荐）还是 mixed_gas 1000‰；③ 灌装台进研究树 + 节点成本；④ 无泵不流动（删收集室自推）；⑤ 输运件撤 GAS_HANDLER；⑥ 开放端只放散不吸、保留旧判据；⑦ 智能管精确按流体类型；⑧ 碰撞清流不混；⑨ 泵流量 Create 口径 vs 倍率；⑩ 灌装台从混合气抽纯是否禁止；⑪ <code>gas_chamber</code> 灌瓶删；⑫ pickaxe 标签。</td><td>拍板记录写入本文件/交接</td></tr>
+<tr><td><b>P1 新网络纯类</b></td><td>新建 <code>GasPipeFlow / GasFlowCollision / GasSmartPipeFilter / SeparationTargets / GasMixture</code>；纯 harness：整段搬运不漂移、同成分合并、碰撞清流、限速/均分/守恒、智能管 19 档、分离塔 8 配方；新自测组 150+（不动旧件）</td><td>新纯断言全绿；旧自测未动全绿</td></tr>
+<tr><td><b>P2 输运层换皮</b></td><td>写 <code>GasTransportState / GasPipeConnection / GasFlowSource / GasPropagator / 新 GasNetwork</code>；改 pipe/valve/pump/chamber BE、GasConnection、GasKinetics、ModGas* 能力；删旧内核（§4.4）；更新自测 28/29/58–61/66/70/71/74/78–80/85/95/96/136 与 check 脚本</td><td>自测 + 脚本绿；<code>check_gas_isolation</code> 新判据绿</td></tr>
+<tr><td><b>P3 智能气体管</b></td><td><code>ModGasSmartPipe</code> + Block/BE/Shapes/Filter/Menu/Screen/Interaction + 资产（1 新贴图）+ 合成 + 创造栏 + <code>check_gas_smart_pipe_filter.py</code> + 自测新组</td><td>资产/语言检查绿；实机单口分罐、过滤切换、护目镜</td></tr>
+<tr><td><b>P4 通用分离塔</b></td><td>删 <code>gas_air_liquefy</code>；加 8 条配方；<code>SeparationTargets</code>；BE <code>sepTarget/DATA_SEP_TARGET</code>；Menu/Screen 6 档；20000 罐容；lang；蓝图不动</td><td>8 条 validate 通过；自测 141/142/148/149 更新后绿；JEI 8 条</td></tr>
+<tr><td><b>P5 混配器 + 退役 4 件</b></td><td>5 条 <code>gas_mix_*</code>；换料 2 处；删 4 件 + <code>GasSeparation</code> 语义/手册/脚本/资产；<code>GAS_BOTTLE</code> 改普通物品；删 chamber 灌瓶</td><td>按 v1 §6.4/6.5 更新后全绿</td></tr>
+<tr><td><b>P6 灌装台第 8 台</b></td><td>（等 <code>_work/bottling_station</code> 定稿）<code>ItemOut/ItemSpec</code> 扩展 + CODEC/STREAM/validate + <code>itemOutputStacks(carrier)</code>；BE <code>carriedGas</code>；<code>KNOWN_MACHINES</code> 8；38 条配方；Specs/蓝图/中控台/合成/JEI/手册/研究节点</td><td>新自测组（fill/drain、空瓶/满瓶互斥、继承、输出槽）；生成器/检查绿</td></tr>
+<tr><td><b>P7 收尾</b></td><td>全量 check + 自测 + 构建（实装者跑 gradle）；清理旧工具；指南/护目镜文案；<code>_pycache</code></td><td>全绿</td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel">
+<h4>风险</h4>
+<ol>
+<li><b>新网络边界情况多</b>（压力反转、流 complete 标志、源空、目标满）：照 Create 状态机逐条移植 + 纯 harness + 游戏内最小场景（单泵-单管-单罐；泵-智能管-罐；两源一汇；碰撞）。</li>
+<li><b>泵流量口径变化</b>：旧自建泵 32 RPM ≈ 50 mB/t 上限；Create 口径 <code>max(1, |rpm|/2)</code> 在 32 RPM = 16 mB/t（约慢 3 倍）；可加 <code>GasNetwork</code> 倍率常量或保持原值，需平衡拍板。</li>
+<li><b>单口「1 号罐优先」</b>：1 号罐支路堵死时 2 号罐余气排不出；用大罐/放散/用户消化，或用方案 B 手动切过滤；需护目镜/手册提示。</li>
+<li><b>自测/脚本硬编码面大</b>：旧内核在 96/95/70/66/59/61/71/74/79/80/85/28 等组都有引用，按组逐改、每期全量编译。</li>
+<li><b>ItemOut/ItemSpec 扩展</b>牵动 <code>MachineRecipe</code> 的 CODEC/STREAM/validate/JEI/自测 142；旧配方缺省行为必须不变。</li>
+<li><b>bottling_station 设计未定稿</b>：id/尺寸/端口/FE/应力/节点成本待另一子 agent 产物对齐。</li>
+<li><b>输运件撤 GAS_HANDLER</b>：确认外部无依赖；<code>gas_chamber.pullFrom</code> 返回 null 即不抽，无需特判。</li>
+<li><b>异成分碰撞</b>表现为清流/不流而非混合：护目镜/手册说明。</li>
+</ol>
+</div>
+
+<!-- ══════════════ 13 未决问题 ══════════════ -->
+<h2 id="s13">13 · 未决问题（需拍板）</h2>
+<ol>
+<li><b>分离塔配方数</b>：推荐 8 条（空气 4 + 氯碱 2 + 电解水 2 ⇒ machine_recipe 17→24、门禁 155、专有 121，无灌装台节点时）；6 条会牺牲每源一个目标；4 条（v1）无法分离电解源。</li>
+<li><b>电解源余气形态</b>：推荐另一组分纯气（Cl₂/H₂ 各 2000；O₂ 1332 / H₂ 2668）；备选 <code>mixed_gas 1000‰</code>。</li>
+<li><b>灌装台研究节点</b>：是否进研究树（推荐进：节点 36，门禁 194 / 专有 159 / 控制台 28）；需定节点成本/前置/描述/文案。</li>
+<li><b>无泵不流动</b>：推荐照 Create 删收集室「有气就推」；是否要给收集室/某些源留「自带微压」？</li>
+<li><b>输运件撤 GAS_HANDLER</b>：确认管/阀/泵/智能管不交 <code>GAS_HANDLER</code>（端点才交）无外部依赖。</li>
+<li><b>开放管口</b>：推荐只放散 + 不吸大气 + 无泵不自漏；旧判据（封口臂不漏/管末端漏/装置不漏）保留？是否要开口管吸大气？</li>
+<li><b>智能管过滤口径</b>：推荐纯气名精确匹配 + 混合气任意 comp；是否加「纯气过滤也放行含该成分混合气」开关？是否需要单向止回阀？</li>
+<li><b>碰撞行为</b>：推荐清流不混不损耗；是否要粒子/音效提示？</li>
+<li><b>泵流量</b>：Create 口径 <code>max(1, pressure/2)</code>（32 RPM ≈ 16 mB/t）还是加倍率保持旧体感（≈50 mB/t）？</li>
+<li><b>灌装台进气混合气</b>：沿用 <code>planGasConsume</code> 允许从混合气抽纯灌瓶，还是对灌装台加「纯气灌装只认纯气罐」？</li>
+<li><b>机器显示名</b>：<code>cryo_air_tower</code> 保留「深冷空分塔」还是改「深冷分离塔/通用分离塔」；节点标题/文案。</li>
+<li><b>bottling_station 设计对齐</b>：机器 id、端口数、FE/应力、<code>machine.json</code> 落地时间；中控台合成材料（别用 gas_port）。</li>
+<li><b><code>gas_chamber</code> 右键灌瓶</b>：推荐删。</li>
+<li><b>pickaxe 标签</b>：是否顺手补保留气体件 + <code>gas_smart_pipe</code> + <code>bottling_station</code>。</li>
+<li><b><code>gas_mixer</code> 美术「气瓶台架」</b>：配方不再吃气瓶，模型/说明是否改（可选）。</li>
+<li><b>泵压纯类</b>：是否新增 <code>GasPumpPressure</code> 承载 Create 泵压公式供离线断言（推荐）。</li>
+</ol>
+
+<!-- ══════════════ 14 不动清单 ══════════════ -->
+<h2 id="s14">14 · 明确不动的清单</h2>
+<ul>
+<li><b>Create 侧</b>：一个类不改、不继承 <code>FluidPipeBlock/FluidTransportBehaviour/FluidPropagator/FluidNetwork/PipeConnection/FlowSource/PumpBlockEntity/FluidValveBlockEntity/FluidTankBlockEntity</code>；不登记 <code>Capabilities.FluidHandler.BLOCK</code>。</li>
+<li><b><code>GasHandlers / GasHandler</code></b>：能力对象、适配器 <code>of</code> 不变。</li>
+<li><b>18 物种 / GasSpeciesRegistry / ModFluids / mixed_gas + gas_composition / GasComposition</b>：不动。</li>
+<li><b><code>gas_tank</code> 全套（Block/Entity/Merge/Capacity/资产/配方）</b>：不动（端点接入由能力查询自动完成）。</li>
+<li><b><code>machine_gas_port</code>、<code>ModMachineReservedPorts</code>、<code>port_extender</code></b>：不动（不加 GAS2）。</li>
+<li><b><code>gas_pipe</code> 方块层资产、<code>gas_valve</code>/<code>gas_pump</code> 模型/状态/贴图/合成</b>：不动（BE 重写）。</li>
+<li><b>7 台机器其余 11 条配方数值</b>、<b>7 台蓝图/中控台/Specs</b>：不动（bottling 另加）。</li>
+<li><b>便携气瓶 <code>gas_bottle</code></b>（物品本体/组件/提示/标签/创造栏/Handler）：不动，仅底座物品类按 v1 改普通 Item。</li>
+<li><b>其它工位/化学池/电解池/研究/计算机/光刻</b>：不动（除 v1 退役牵连与 chamber 灌瓶）。</li>
+</ul>
+
+<footer>
+气体管网重置 · 方案 v2（Create 流体网络换皮版）· 2026-12-27 · 只读调研 + 设计交付 · 文本版：同目录 <code>方案.md</code> · v1 备份：<code>方案-v1-自建内核.md</code><br>
+核对来源：<code>libs/create-1.21.1-6.0.10.jar</code>（javap 字节码）· <code>build/moddev/artifacts/neoforge-21.1.250-sources.jar</code>（SimpleFluidContent / FluidTank 源码）· 工作区 <code>src/main/java/com/rog/unit_operations/**</code>
+</footer>
+
+</div>
+</body>
+</html>

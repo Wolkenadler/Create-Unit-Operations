@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "V": {
+      "item": "unit_operations:gas_valve"
+    }
+  },
+  "pattern": [
+    "SFS",
+    "SVS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_fcp_separator"
+  },
+  "show_notification": false
+}

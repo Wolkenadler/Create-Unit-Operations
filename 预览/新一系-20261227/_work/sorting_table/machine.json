@@ -1,0 +1,17 @@
+{
+ "id": "sorting_table",
+ "zh": "分选摇床",
+ "en": "Sorting Table",
+ "pitch": "成品分选：应力驱动来复条摇床 + 厚钢扫描门架识别 + 前右分流拨板出料",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "正面中轴一座厚钢「扫描门架」（3px 立柱 + 顶梁 + 梁下扫描头），跨在 2×2 钢摇床面（三条 2px 宽钢来复条）与东侧出料斗之间；后左偏心激振箱 + 电机；前左摇床面南延至进料角、前右分流拨板",
+ "palette": "主饰面：钢 steel 摇床面/门架/偏心箱/拨板/料斗、石墨 graphite 地台；点缀：铜只留联轴芯与活塞杆端各 2×2、门架正面一处 2×2 低饱和小绿灯，无亮绿/警戒斜纹/成片黄铜。",
+ "notes": "成品从正面西端 IN 入 → 2×2 来复条摇床（应力经后左偏心激振箱驱动）→ 扫描门架识别 → 出料斗 → 前右分流拨板按扫描结果分拣 → 正面东端 OUT；FE/STRESS 在 y=0 底座外圈：FE:W(0,0,1) 在西缘（紧邻后左偏心激振箱 ec）、STRESS:E(4,0,1) 在东缘，所有接口两两间距 ≥ 2。第三轮：来复条加厚到 2px 并改钢色、去掉亮绿指示灯（仅门架正面一处低饱和小块）、去掉滚轮段 gl，贴图每面 3–5 色。去控制柜修订：前左 olive 操作柜改为来复条摇床面 sd（摇床西列南延一格至进料角）。 接口移到底座修订（2026-12-27 用户口径）：FE 从 (4,1,0) 移到 (0,0,1):W、STRESS 从 (4,1,2) 移到 (4,0,1):E；原 (4,1,0) 补 bf:porcelain:N 接成 3 格搪瓷后墙（x=2..4 连纹）、原 (4,1,2) 补 kj:steel 东缘立柱。 用户口径修订（2026-12-27）：去掉后墙 3 格暖瓷搪瓷包板 bf:porcelain:N（y=1 z=0 x=2..4 改空），不再有暖瓷色。",
+ "layout": "y=0\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nFE:W dz:graphite dz:graphite dz:graphite STRESS:E\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nIN:S dz:graphite K:S dz:graphite OUT:S\ny=1\nec:W dy:N . . .\nsd sd sg:S . .\nsd sd sg:S ld kj:steel\nsd . . . dv:E\n"
+}

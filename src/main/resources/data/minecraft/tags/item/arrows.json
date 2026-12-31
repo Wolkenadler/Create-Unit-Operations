@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:armor_piercing_arrow",
+    "unit_operations:incendiary_arrow",
+    "unit_operations:blast_arrow",
+    "unit_operations:flare_arrow"
+  ]
+}

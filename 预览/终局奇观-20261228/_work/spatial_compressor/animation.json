@@ -1,0 +1,59 @@
+{
+ "fx": [
+  {
+   "img": "main",
+   "x": 0.466,
+   "y": 0.288,
+   "w": 0.078,
+   "h": 0.054,
+   "type": "glow",
+   "color": "#9aeee6",
+   "speed": 1.6,
+   "opacity": 0.85
+  },
+  {
+   "img": "main",
+   "x": 0.34,
+   "y": 0.424,
+   "w": 0.32,
+   "h": 0.068,
+   "type": "pulse",
+   "color": "#2fd6c0",
+   "speed": 1.2,
+   "opacity": 0.7
+  },
+  {
+   "img": "main",
+   "x": 0.335,
+   "y": 0.565,
+   "w": 0.33,
+   "h": 0.105,
+   "type": "pulse",
+   "color": "#2fd6c0",
+   "speed": 1.1,
+   "opacity": 0.6
+  },
+  {
+   "img": "back",
+   "x": 0.345,
+   "y": 0.593,
+   "w": 0.052,
+   "h": 0.034,
+   "type": "steam",
+   "color": "#c58fe8",
+   "speed": 0.8,
+   "opacity": 0.55
+  },
+  {
+   "img": "back",
+   "x": 0.33,
+   "y": 0.425,
+   "w": 0.34,
+   "h": 0.088,
+   "type": "pulse",
+   "color": "#2fd6c0",
+   "speed": 1.2,
+   "opacity": 0.7
+  }
+ ]
+}

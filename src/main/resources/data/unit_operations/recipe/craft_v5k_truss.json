@@ -1,0 +1,27 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "create:zinc_ingot"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5k_truss",
+      "count": 4
+    }
+  ]
+}

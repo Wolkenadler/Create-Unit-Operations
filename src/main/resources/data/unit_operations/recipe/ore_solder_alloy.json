@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:tin_ingot"
+    },
+    {
+      "item": "unit_operations:lead_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:solder_ingot",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

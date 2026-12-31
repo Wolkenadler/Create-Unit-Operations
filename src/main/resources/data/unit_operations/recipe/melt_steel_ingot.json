@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:high_purity_iron_ingot"
+    },
+    {
+      "item": "unit_operations:high_purity_iron_ingot"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:steel_ingot",
+      "count": 2
+    }
+  ],
+  "processing_time": 160
+}

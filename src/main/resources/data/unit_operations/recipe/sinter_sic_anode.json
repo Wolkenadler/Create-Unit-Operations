@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:silicon_ingot"
+      },
+      {
+        "item": "unit_operations:graphite_powder",
+        "count": 2
+      },
+      {
+        "item": "unit_operations:coal_tar_pitch"
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:silicon_carbon_anode",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 240,
+  "fe": 32000,
+  "stress": 64,
+  "heat": "高温"
+}

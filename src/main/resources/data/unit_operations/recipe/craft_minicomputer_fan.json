@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "X": {
+      "item": "unit_operations:electrolytic_copper"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "AXA",
+    "SPS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:minicomputer_fan"
+  },
+  "show_notification": false
+}

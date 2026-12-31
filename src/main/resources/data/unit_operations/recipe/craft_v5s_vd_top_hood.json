@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "R": {
+      "item": "unit_operations:refractory_clay"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "SQS",
+    "SRS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_vd_top_hood"
+  },
+  "show_notification": false
+}

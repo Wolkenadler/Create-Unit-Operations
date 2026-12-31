@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "H": {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "HQH",
+    "SCS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_bf_infusion_hatch"
+  },
+  "show_notification": false
+}

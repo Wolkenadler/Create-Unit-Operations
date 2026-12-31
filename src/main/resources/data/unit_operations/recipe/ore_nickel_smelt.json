@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 120,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "unit_operations:crushed_nickel"
+  },
+  "result": {
+    "id": "unit_operations:nickel_ingot",
+    "count": 1
+  }
+}

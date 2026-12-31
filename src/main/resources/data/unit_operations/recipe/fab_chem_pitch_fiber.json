@@ -1,0 +1,22 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:coal_tar_pitch"
+      },
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:pitch_fiber",
+      "count": 2,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 120,
+  "fe_per_tick": 0,
+  "stress": 16.0,
+  "heat_requirement": "heated"
+}

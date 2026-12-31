@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_helmet",
+    "unit_operations:steel_helmet",
+    "unit_operations:stainless_steel_helmet",
+    "unit_operations:titanium_helmet",
+    "unit_operations:nickel_superalloy_helmet",
+    "unit_operations:special_steel_helmet",
+    "unit_operations:bedrock_alloy_helmet"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "unit_operations:tin_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:bronze_ingot",
+      "count": 4
+    }
+  ],
+  "processing_time": 120
+}

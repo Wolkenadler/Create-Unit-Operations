@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "unit_operations:high_purity_quartz"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "unit_operations:quartz_dust"
+    }
+  ],
+  "result": {
+    "id": "unit_operations:hand_polished_substrate",
+    "count": 1
+  }
+}

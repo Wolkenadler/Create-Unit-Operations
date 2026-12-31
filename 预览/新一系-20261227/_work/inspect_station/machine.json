@@ -1,0 +1,17 @@
+{
+ "id": "inspect_station",
+ "zh": "检测站",
+ "en": "Inspect Station",
+ "pitch": "光学检测站：双立柱桥式龙门悬吊显微检测头，下方敞开载台用低饱和扫描光检查晶圆图形缺陷。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "双立柱桥式光学龙门：porcelain 框架立柱 kj 托起五格通长石墨工字悬臂 arm（底面一条低饱和扫描带，顶面低矮走线槽）+ 悬吊阶梯显微检测头 obj（石墨三色 + 底面一圈低饱和绿环）+ 下方敞开载台 stg（玻璃载片 + 暗晶圆 + 小面积扫描绿带 + 前沿两个千分尺头）；后方为暖瓷色实心机壳后墙（dz:porcelain + dg 折板檐）。",
+ "palette": "主色 porcelain（龙门立柱 kj / 实心机壳后墙 dz:porcelain 与 dg:porcelain 折板檐）与石墨 graphite（悬臂 arm / 显微镜头 obj）＋ 钢色地台 dz 与敞开载台 stg；黄铜 B 只留在载台前沿两只千分尺头（小面积）；低饱和扫描绿（lchem l）只出现在载片晶圆带、镜头底面环和悬臂底面扫描带；无亮绿/亮铜饰条。",
+ "notes": "5×4×4：底层整片地台 dz 连纹平台，前沿 z=3 一排 IN:S(x=0) / K:S(x=2) / OUT:S(x=4)，彼此隔一格；z=0 后墙 y=1..2 为 5 列 dz:porcelain 实心机壳 + y=3 五格 dg:porcelain:N 折板檐；z=1 两侧地台外圈 STRESS:W(0,0,1) / FE:E(4,0,1)；z=2 检测工位：双 porcelain kj 立柱 + 敞开载台 stg + 悬吊 obj；y=3 通长石墨 arm:S 悬臂。去薄板修订（2026-12-27）：bf 包板后墙（y1×4 + y2×4 格）→ dz:porcelain 实心机壳，ye 百叶两格（x=4）→ dz:porcelain 补成整片五列墙，墙顶加 dg:porcelain:N 折板檐；内仓 mj 检修盖 (3,1,1) 删除留空（敞开工位）。端口位置/尺寸不变。",
+ "layout": "y=0\ndz dz dz dz dz\nSTRESS:W dz dz dz FE:E\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\n. . . . .\nkj:porcelain . stg:S . kj:porcelain\n. . . . .\ny=2\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\n. . . . .\nkj:porcelain . obj:S . kj:porcelain\n. . . . .\ny=3\ndg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N\n. . . . .\narm:S arm:S arm:S arm:S arm:S\n. . . . ."
+}

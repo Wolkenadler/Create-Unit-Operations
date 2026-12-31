@@ -1,0 +1,18 @@
+{
+  "id": "cvd_furnace",
+  "zh": "气相沉积炉",
+  "en": "CVD Furnace",
+  "pitch": "卧式石英管化学气相沉积炉：前置三温区发光石英炉管（西端装片炉门 / 东端进气端盖+进气阀），下承钢制加热套带、后部尾气排气罩。",
+  "roles": [
+    "ITEM_IN",
+    "ITEM_OUT",
+    "FE",
+    "STRESS",
+    "GAS",
+    "CONTROLLER"
+  ],
+  "signature": "石墨蓝灰稳重实心机壳 + 正面上腰横贯的三温区石英炉管（热橙发热区） + 下方钢制加热套带 + 炉顶折叠屋面与后部阶梯排气罩。",
+  "palette": "主色石墨蓝灰机壳（dz:graphite 实心壳块、dg:graphite 折板顶，>60% 外露面）；辅色钢灰（dz:steel 机座、jr 加热套、端口）；功能点缀：石英米白炉管 + 小面积热橙发热区 + 进气嘴小面积黄铜。",
+  "notes": "5×4×5 矮胖卧式炉。y=0 钢地台机座 + 前沿端口（IN/K/OUT）；y=1 石墨实心围壳 + 芯座 + 正面上腰 3 格钢制加热套带（jr）；y=2 横贯正面的石英炉管（qd 装片炉门 | qt×3 | qi 进气端盖），管后石墨实心壁，东墙自后向前依次 仪表盘 / 进气阀 zf / 端盖；y=3 折叠折板顶（石墨），加热区上方（第二排中格）为 ex 尾气排气罩。全部接口嵌在 y=0 底座外圈：前沿 IN/K/OUT + 底座外圈 STRESS 西缘 (0,0,1)、FE 东缘 (4,0,2)、GAS 东缘 (4,0,0)；原 bf 包板格与 ye 百叶均改为 dz:graphite 实心壳块，所有接口两两曼哈顿距离 ≥2。",
+  "layout": "y=0\ndz:steel dz:steel dz:steel dz:steel GAS:E\nSTRESS:W dz:steel dz:steel dz:steel dz:steel\ndz:steel dz:steel dz:steel dz:steel FE:E\ndz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel K:S dz:steel OUT:S\ny=1\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\ndz:graphite jr jr jr dz:graphite\ny=2\ndz:graphite dz:graphite dz:graphite dz:graphite yb:E\ndz:graphite . . . dz:graphite\ndz:graphite . . dz:graphite dz:graphite\ndz:graphite dz:graphite dz:graphite dz:graphite zf:E\nqd qt qt qt qi\ny=3\ndg:graphite dg:graphite dg:graphite dg:graphite dg:graphite\ndg:graphite:S dg:graphite:S ex dg:graphite:S dg:graphite:S\ndg:graphite dg:graphite dg:graphite dg:graphite dg:graphite\ndg:graphite:S dg:graphite:S dg:graphite:S dg:graphite:S dg:graphite:S\ndg:graphite dg:graphite dg:graphite dg:graphite dg:graphite"
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_sword",
+    "unit_operations:steel_sword",
+    "unit_operations:stainless_steel_sword",
+    "unit_operations:titanium_sword",
+    "unit_operations:nickel_superalloy_sword",
+    "unit_operations:special_steel_sword",
+    "unit_operations:bedrock_alloy_sword",
+    "unit_operations:bedrock_alloy_tang_dao"
+  ]
+}

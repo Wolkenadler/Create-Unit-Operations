@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "QGQ"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:v4_win_quartz"
+  },
+  "show_notification": false
+}

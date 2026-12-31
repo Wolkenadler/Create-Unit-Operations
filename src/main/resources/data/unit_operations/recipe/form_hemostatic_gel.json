@@ -1,0 +1,39 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:sodium_alginate"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:hemostatic_gel",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 160,
+  "fe_per_tick": 40,
+  "stress": 16.0
+}

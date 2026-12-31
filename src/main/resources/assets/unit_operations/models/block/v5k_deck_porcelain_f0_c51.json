@@ -1,0 +1,83 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "unit_operations:block/v5k_deck_porcelain_north_m03",
+    "north": "unit_operations:block/v5k_deck_porcelain_north_m03",
+    "south": "unit_operations:block/v5k_deck_porcelain_south_m03",
+    "east": "unit_operations:block/v5k_deck_porcelain_east_m15",
+    "west": "unit_operations:block/v5k_deck_porcelain_west_m15",
+    "up": "unit_operations:block/v5k_deck_porcelain_up_m03",
+    "down": "unit_operations:block/v5k_deck_porcelain_down"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

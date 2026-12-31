@@ -1,0 +1,27 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "minecraft:green_dye"
+    },
+    {
+      "item": "unit_operations:basalt_fiber"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5k_foldroof_olive",
+      "count": 4
+    }
+  ]
+}

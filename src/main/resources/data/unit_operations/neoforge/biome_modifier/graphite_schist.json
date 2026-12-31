@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "unit_operations:graphite_schist",
+  "step": "local_modifications"
+}

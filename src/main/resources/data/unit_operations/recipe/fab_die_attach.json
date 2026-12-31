@@ -1,0 +1,17 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "die_attach",
+  "ingredients": [
+    {
+      "item": "unit_operations:diced_die"
+    },
+    {
+      "item": "unit_operations:die_attach"
+    },
+    {
+      "item": "unit_operations:lead_frame"
+    }
+  ],
+  "result": "unit_operations:die_attached",
+  "tier_op": "COPY"
+}

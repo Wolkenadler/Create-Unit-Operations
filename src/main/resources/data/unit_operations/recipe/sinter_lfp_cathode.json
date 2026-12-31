@@ -1,0 +1,33 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:iron_phosphate",
+        "count": 2
+      },
+      {
+        "item": "unit_operations:lithium_carbonate"
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:lfp_cathode",
+        "count": 2
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:carbon_dioxide",
+        "amount": 500
+      }
+    ]
+  },
+  "ticks": 240,
+  "fe": 28800,
+  "stress": 64,
+  "heat": "高温"
+}

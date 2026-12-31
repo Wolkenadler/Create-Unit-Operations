@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "fermenter",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:cocoa_beans",
+        "count": 4
+      },
+      {
+        "item": "unit_operations:ethanol",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:caffeine_extract",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 3200,
+  "stress": 0,
+  "heat": "加热"
+}

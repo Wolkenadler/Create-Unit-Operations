@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:echo_shard"
+    },
+    "R": {
+      "item": "unit_operations:relic_scroll"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "HH ",
+    "TRT",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:binding_book"
+  },
+  "show_notification": false
+}

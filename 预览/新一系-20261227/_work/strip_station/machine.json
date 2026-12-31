@@ -1,0 +1,18 @@
+{
+ "id": "strip_station",
+ "zh": "去胶站",
+ "en": "Strip Station",
+ "pitch": "卧式管式灰化炉：槽钢地台上的暖瓷搪瓷鼓筒腔，FE 辉光 + 氧气烧掉残留光刻胶（2026-12-27 用户口径：删去等离子观察窗与第四层顶上的气路歧管）。",
+ "roles": [
+  "CONTROLLER",
+  "FE",
+  "STRESS",
+  "GAS",
+  "ITEM_IN",
+  "ITEM_OUT"
+ ],
+ "signature": "6 宽低机座上的卧式暖瓷搪瓷鼓筒（4×2×3 连续八角筒身 + 深灰箍带），机身降到 6×3×4。",
+ "palette": "暖瓷搪瓷鼓筒（porcelain）为主色 + 钢地台/立柱/母排/泵站（steel）+ 鼓筒箍带用深暖瓷灰（porcelain d/e）；无装饰黄铜/铜，无观察窗暖色。",
+ "notes": "第三轮收敛：去掉顶部末端阀（zf 由 2 减到 1）与歧管上的铜口/侧表/前后嘴，观察窗去掉黄铜锁扣并压暗等离子。气体自 y=0 底座北缘 GAS:N(1,0,0) 进气 → 顶部歧管：rg:S(0,3,1) → 截止阀 zf:S(1,3,1) → 双格氧气歧管 om(2,3,1)(3,3,1) → 管段 rg:S(4,3,1) 注入鼓筒；FE:W 自 y=0 底座西缘 (0,0,1) 进线 → kj:steel 走线立柱(y=1) → mp:S 母排(y=2) 馈入鼓筒西端；STRESS:E 自 y=0 底座东缘 (5,0,1) 进线 → kj:steel 泵座立柱(y=1) → 东侧真空泵 bp:S(y=2) 抽走尾气。前壁观察窗 pv:S 正对腔内等离子区。整机 6×4×4 低矮稳重。 接口移到底座修订（2026-12-27 用户口径）：FE 从 (0,1,1) 移到 (0,0,1):W（原格补 kj:steel 立柱承托 mp 母排）；STRESS 从 (5,1,1) 移到 (5,0,1):E（原格补 kj:steel 立柱承托 bp 泵）；GAS 从 (0,3,1) 移到 (1,0,0):N（原格补 rg:S 管段，顶部歧管向西补齐成 rg-zf-om-om-rg 一整排）。 用户口径修订（2026-12-27）：删去前壁等离子观察窗 pv（专属件 plasma_eye，(2,1,3) 格改空），专属件剩 hc/om 两件。 用户口径修订（2026-12-27）：删去前壁等离子观察窗 pv（plasma_eye）与整个第四层 y=3 的顶部氧气歧管路（rg/zf/om/rg），机器降为 6×3×4；专属件只剩 hc 灰化腔筒（om 一并删除）。",
+ "layout": "y=0\ndz GAS:N dz dz dz dz\nFE:W dz dz dz dz STRESS:E\ndz dz dz dz dz dz\nIN:S dz K:S dz dz OUT:S\ny=1\n. hc hc hc hc .\nkj:steel hc hc hc hc kj:steel\n. hc hc hc hc .\n. . . . . .\ny=2\n. hc hc hc hc .\nmp:S hc hc hc hc bp:S\n. hc hc hc hc .\n. . . . . ."
+}

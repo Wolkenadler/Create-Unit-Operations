@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:electron_tube"
+    }
+  },
+  "pattern": [
+    "   ",
+    "BCB",
+    "S  "
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:transistor_tape_drive"
+  },
+  "show_notification": false
+}

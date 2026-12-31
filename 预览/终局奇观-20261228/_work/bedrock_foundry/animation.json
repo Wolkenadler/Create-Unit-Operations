@@ -1,0 +1,9 @@
+{
+ "fx": [
+  {"img": "main", "x": 0.158, "y": 0.221, "w": 0.270, "h": 0.182, "type": "glow", "color": "#eeb63c", "speed": 1.2, "opacity": 0.55},
+  {"img": "main", "x": 0.209, "y": 0.428, "w": 0.038, "h": 0.048, "type": "flicker", "color": "#e8853a", "speed": 2.0, "opacity": 0.75},
+  {"img": "main", "x": 0.412, "y": 0.487, "w": 0.190, "h": 0.145, "type": "glow", "color": "#eeb63c", "speed": 1.6, "opacity": 0.75},
+  {"img": "main", "x": 0.320, "y": 0.135, "w": 0.090, "h": 0.070, "type": "steam", "color": "#d8cfc4", "speed": 0.5, "opacity": 0.5},
+  {"img": "back", "x": 0.109, "y": 0.442, "w": 0.226, "h": 0.150, "type": "glow", "color": "#eeb63c", "speed": 1.2, "opacity": 0.5}
+ ]
+}

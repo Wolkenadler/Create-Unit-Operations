@@ -1,0 +1,31 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:methanol"
+      },
+      "count": 2
+    }
+  ],
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:carbon_monoxide",
+      "amount": 1000
+    },
+    {
+      "fluid": "unit_operations:oxygen",
+      "amount": 500
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "unit_operations:dimethyl_carbonate",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 120,
+  "fe_per_tick": 32,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "create:electron_tube"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "X": {
+      "item": "unit_operations:silicon_ingot"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "CXC",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:computer_cabinet_cpu"
+  },
+  "show_notification": false
+}

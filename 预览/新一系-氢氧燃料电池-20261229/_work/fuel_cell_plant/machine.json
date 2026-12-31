@@ -1,0 +1,23 @@
+{
+ "id": "fuel_cell_plant",
+ "zh": "氢氧燃料电池发电机组",
+ "en": "Hydrogen-Oxygen Fuel Cell Power Plant",
+ "size": [
+  7,
+  3,
+  4
+ ],
+ "pitch": "7×3×4 统一暖瓷满铺平面底座 + 开放设备氢氧燃料电池电站（正面朝南）：H₂ + O₂ → 水 + 电（PEMFC 质子交换膜燃料电池）——y=0 底层 7×4 = 28 格全部实铺、统一 dz:porcelain（连纹成一整块平面地基，不留空气洞）；y=1 开放设备层：后墙气源侧 . cp:N h2:N fh:N o2:N dy .（H₂ 循环压缩机 cp / H₂ 缓冲罐 h2 / 增湿配气器 fh / O₂ 缓冲罐 o2 / 压缩机电机 dy），中排 bp . fw:N fs:N mp fi:N .（泵站 bp / 气水分离器 fw / 电堆下段 fs / 母排 mp / 逆变柜 fi），前排 rd:N 板式散热器 (1,1,2) 与 dc:N 直流汇流箱 (6,1,2)；y=2 顶部设备：后墙 tc:N 储罐顶帽 (2,2,0) / wt:S 副产水储罐 (3,2,0) / pr:N 调压器 (4,2,0)，中排 ex:N 排气放空筒 (2,2,1) / fu:N 电堆上段 (3,2,1)，前排 cf:N 空冷散热风扇 (1,2,2)（落在 rd 顶出风筒上）。无 dg（0 格）、不封顶；15 件专属件各只用 1 格、无同款重复堆叠。非空气 46 / 84（54.8%，空气 38）；满功率 16,384 FE/t（2× 火电 8,192），FE 缓冲 128,000，清洁无烟。",
+ "roles": [
+  "CONTROLLER",
+  "GAS",
+  "GAS",
+  "FLUID_OUT",
+  "FE",
+  "STRESS"
+ ],
+ "signature": "7×3×4（x0..6 / y0..2，正面 z=3 朝南；非空气 46 / 84 = 54.8%、空气 38 / 45.2%，dg 0 格）。y=0 满铺平面底座（28 格全部实格、统一 dz:porcelain）：前边轨 z=3（FLUID_OUT (0,0,3) · dz:porcelain · dz:porcelain · K (3,0,3) · dz:porcelain · dz:porcelain · FE (6,0,3)）、后边轨 z=0（dz:porcelain · GAS_H2 (1,0,0) · dz:porcelain · dz:porcelain · dz:porcelain · GAS_O2 (5,0,0) · dz:porcelain）、中间 z=1 / z=2 两排同饰面铺满（共 22 格 dz:porcelain + 6 接口 / 中控），暖瓷连纹成一整块平面、不留空气洞；dz 只铺 y=0。y=1 设备层（12 格）：后墙 z=0（cp:N · h2:N · fh:N · o2:N · dy）——H₂ 循环压缩机 cp、H₂ 缓冲罐 h2（压在 GAS_H2 上方）、增湿配气器 fh、O₂ 缓冲罐 o2（压在 GAS_O2 上方）、压缩机电机 dy；中排 z=1（bp · 空气 · fw:N · fs:N · mp · fi:N · 空气）——bp 泵站（0,1,1）压在 STRESS 口上、(1,1,1) 空气缝、fw 气水分离器（2,1,1，东短管接 fs 西短管）、中央 fs 电堆下段（3,1,1）、mp 铜母排（4,1,1）、fi 逆变柜（5,1,1）；前排 z=2：(1,1,2) rd:N 板式散热器、(6,1,2) dc:N 直流汇流箱。y=2 顶部设备层（6 格）：(2,2,0) tc:N 储罐顶帽（落在 h2 顶）、(3,2,0) wt:S 副产水储罐（落在 fh 顶、水位窗朝北）、(4,2,0) pr:N 调压器（落在 o2 顶）、(2,2,1) ex:N 排气放空筒（落在 fw 顶部放空短管上）、(3,2,1) fu:N 电堆上段（与 fs 组成 2 格高中央堆塔）、(1,2,2) cf:N 空冷散热风扇（落在 rd 顶部出风筒上）；其余全空——开放设备、不封顶。全部 15 件专属件各 1 格、通用件仅 dz 22 + bp 1 + mp 1 + dy 1，无任何同款重复堆叠。",
+ "palette": "主色：暖瓷白（porcelain：y=0 满铺平面底座 dz:porcelain 22 格整片连纹、fi 逆变柜暖瓷柜体）；辅色：钢灰（steel：燃料电池堆 fs / fu 钢端板与叠片芯、增湿配气器 fh、气水分离器 fw、H₂ 缓冲罐 h2、O₂ 缓冲罐 o2、空冷散热风扇 cf、储罐顶帽 tc、板式散热器 rd、调压器 pr、排气放空筒 ex、副产水储罐 wt、直流汇流箱 dc、氢气循环压缩机 cp、泵站 bp、电机 dy、母排 mp）；点缀：紫铜（电堆铜集流板与东侧母排耳、mp 三根铜排、fi 铜母排接线板与电缆格兰头、fw 排水塞与手轮阀、h2 / o2 安全阀接管与手轮、cf 轮毂与电缆格兰头、rd 集管与放水阀、pr 出口弯管与手轮、ex 取样口、wt 排水阀与出水法兰、dc 汇流排与格兰头、cp 蜗壳轮毂、tc 放空旁路、fu 顶部铜极座）+ 蓝青玻璃（fw 水位观察窗、wt 蓝青水位观察窗、fi 显示屏与状态灯、fs 西侧观察窗、fh 双筒观察口）+ 氢青（H₂ 罐 / 筒识别带）/ 氧蓝（O₂ 罐 / 筒识别带）。",
+ "notes": "唯一新机器 fuel_cell_plant（氢氧燃料电池发电机组 · 从 0 重制；P3 r5 建议由 fuel_cell_power 节点解锁）：只吃 H₂ + O₂（2:1 化学计量）产 FE + 水，不烧煤油、无烟囱；满功率 16,384 FE/t（= 1,024 电堆单元/t × 16 FE），FE 缓冲 128,000 FE 经 machine_fe_port 输出；H₂/O₂ 气口各一格（两格都叫 machine_gas_port，按端口格号区分 H₂ / O₂），FLUID_OUT 出副产水（minecraft:water，可回送电解池闭环）；STRESS 128 SU 驱动循环泵 / 压缩机 / 冷却水泵。15 件专属件（每件只在布局用 1 格，无同款重复堆叠）：核心 5 件 v5s_fcp_stack / v5s_fcp_stack_top / v5s_fcp_humidifier / v5s_fcp_separator / v5s_fcp_inverter（fs / fu / fh / fw / fi）；缓冲 / 冷却 4 件 v5s_fcp_h2_tank / v5s_fcp_o2_tank / v5s_fcp_cooling_fan / v5s_fcp_tank_cap（h2 / o2 / cf / tc）；本次新增 6 件 v5s_fcp_radiator 板式散热器（rd）/ v5s_fcp_regulator 调压器（pr）/ v5s_fcp_exhaust 排气放空筒（ex）/ v5s_fcp_water_tank 副产水储罐（wt）/ v5s_fcp_dc_box 直流汇流箱（dc）/ v5s_fcp_compressor 氢气循环压缩机（cp）；通用件仅 dz / bp / mp / dy；旧一代专属件全部弃用，不复用盒表 / 贴图 / 文字。形态：统一暖瓷满铺平面底座（y=0 7×4 = 28 格全部实铺：22 格 dz:porcelain 连纹 + 6 接口 / 中控）+ 开放设备（y=1 12 格、y=2 6 格，不封顶、dg 0 格），尺寸 7×3×4，非空气 46 / 84 = 54.8%；专属件按 parts.py「南面 = 正面」建模，:N 正面朝南（不旋转），wt:S 副产水储罐转 180° 使水位窗朝北（背面可见）。净能量回报：电解水 500 mB 水 + 6,400 FE → 500 H₂ + 250 O₂（12.8 FE/mB H₂）；本机 500 H₂ + 250 O₂ → 4,000 FE + 500 水（8 FE/mB H₂，往返效率 62.5%）。BE：FuelCellPlantBlockEntity（H₂ 32,000 mB / O₂ 16,000 mB / 水 32,000 mB / FE 128,000 FE；满功率 H₂ 2,048 mB/t + O₂ 1,024 mB/t → 水 2,048 mB/t + 16,384 FE/t；≈409.6 台电解池 / ≥16 路气泵）。设计预览 · 尚未实装。",
+ "layout": "y=0\ndz:porcelain GAS_H2:N dz:porcelain dz:porcelain dz:porcelain GAS_O2:N dz:porcelain\nSTRESS:W dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nFLUID_OUT:S dz:porcelain dz:porcelain K:S dz:porcelain dz:porcelain FE:S\ny=1\n. cp:N h2:N fh:N o2:N dy .\nbp . fw:N fs:N mp fi:N .\n. rd:N . . . . dc:N\n. . . . . . .\ny=2\n. . tc:N wt:S pr:N . .\n. . ex:N fu:N . . .\n. cf:N . . . . .\n. . . . . . .\n"
+}

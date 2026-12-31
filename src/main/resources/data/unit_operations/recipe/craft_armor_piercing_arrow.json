@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "M": {
+      "item": "unit_operations:steel_ingot"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AMA",
+    "AAA"
+  ],
+  "result": {
+    "count": 8,
+    "id": "unit_operations:armor_piercing_arrow"
+  },
+  "show_notification": false
+}

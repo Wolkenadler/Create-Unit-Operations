@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "unit_operations:wheat_protein"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:spicy_protein_strip",
+      "count": 2
+    }
+  ],
+  "processing_time": 80
+}

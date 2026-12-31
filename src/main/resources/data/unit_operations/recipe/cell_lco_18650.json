@@ -1,0 +1,38 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:lco_cathode"
+    },
+    {
+      "item": "unit_operations:lco_cathode"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "unit_operations:basalt_fiber"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "unit_operations:battery_electrolyte"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:lco_18650_cell",
+      "count": 2
+    }
+  ],
+  "processing_time": 260
+}

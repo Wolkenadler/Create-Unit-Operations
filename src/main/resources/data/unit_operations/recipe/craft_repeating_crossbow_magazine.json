@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "S": {
+      "item": "unit_operations:magazine_spring"
+    },
+    "#": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "I#I",
+    " S ",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:repeating_crossbow_magazine"
+  },
+  "show_notification": false
+}

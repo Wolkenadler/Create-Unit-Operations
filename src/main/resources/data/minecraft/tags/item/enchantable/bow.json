@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:steel_compound_bow",
+    "unit_operations:carbon_fiber_compound_bow",
+    "unit_operations:stainless_steel_compound_bow",
+    "unit_operations:titanium_compound_bow",
+    "unit_operations:special_steel_compound_bow"
+  ]
+}

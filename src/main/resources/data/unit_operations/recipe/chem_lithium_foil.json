@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:lithium_carbonate"
+      },
+      "count": 2
+    }
+  ],
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:hydrogen",
+      "amount": 1500
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:lithium_foil",
+      "count": 2,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 200,
+  "fe_per_tick": 64,
+  "stress": 0.0,
+  "heat_requirement": "superheated"
+}

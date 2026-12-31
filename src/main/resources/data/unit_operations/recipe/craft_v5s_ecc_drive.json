@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SKS",
+    "SSS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_ecc_drive"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:galena"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "unit_operations:crushed_galena"
+    },
+    {
+      "id": "unit_operations:crushed_galena",
+      "chance": 1.0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "unit_operations:v4_screen"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "P": {
+      "item": "create:electron_tube"
+    },
+    "H": {
+      "item": "unit_operations:v4_cabinet_brick"
+    },
+    "M": {
+      "item": "create:copper_sheet"
+    },
+    "A": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "PHP",
+    "MAM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:transistor_computer_terminal"
+  },
+  "show_notification": false
+}

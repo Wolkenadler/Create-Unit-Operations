@@ -1,0 +1,29 @@
+{
+  "generator": "gen_advanced_materials.py",
+  "files": [
+    "src/main/resources/assets/unit_operations/models/item/borosilicate_glass.json",
+    "src/main/resources/assets/unit_operations/models/item/molybdenum_ingot.json",
+    "src/main/resources/assets/unit_operations/models/item/molybdenum_oxide.json",
+    "src/main/resources/assets/unit_operations/models/item/molybdenum_powder.json",
+    "src/main/resources/assets/unit_operations/models/item/nickel_superalloy_ingot.json",
+    "src/main/resources/assets/unit_operations/models/item/titanium_ingot.json",
+    "src/main/resources/assets/unit_operations/models/item/titanium_sponge.json",
+    "src/main/resources/assets/unit_operations/models/item/tungsten_ingot.json",
+    "src/main/resources/assets/unit_operations/models/item/tungsten_oxide.json",
+    "src/main/resources/assets/unit_operations/models/item/tungsten_powder.json",
+    "src/main/resources/assets/unit_operations/textures/item/borosilicate_glass.png",
+    "src/main/resources/assets/unit_operations/textures/item/molybdenum_ingot.png",
+    "src/main/resources/assets/unit_operations/textures/item/molybdenum_oxide.png",
+    "src/main/resources/assets/unit_operations/textures/item/molybdenum_powder.png",
+    "src/main/resources/assets/unit_operations/textures/item/nickel_superalloy_ingot.png",
+    "src/main/resources/assets/unit_operations/textures/item/titanium_ingot.png",
+    "src/main/resources/assets/unit_operations/textures/item/titanium_sponge.png",
+    "src/main/resources/assets/unit_operations/textures/item/tungsten_ingot.png",
+    "src/main/resources/assets/unit_operations/textures/item/tungsten_oxide.png",
+    "src/main/resources/assets/unit_operations/textures/item/tungsten_powder.png",
+    "预览/矿石-资产/item/molybdenum_ingot.png",
+    "预览/矿石-资产/item/nickel_superalloy_ingot.png",
+    "预览/矿石-资产/item/titanium_ingot.png",
+    "预览/矿石-资产/item/tungsten_ingot.png"
+  ]
+}

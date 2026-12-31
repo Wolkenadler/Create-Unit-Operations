@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "S S",
+    "SAS",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:milling_cutter"
+  },
+  "show_notification": false
+}

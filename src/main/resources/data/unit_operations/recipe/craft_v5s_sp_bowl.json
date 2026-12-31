@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "S S",
+    "SSS",
+    "SKS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_sp_bowl"
+  },
+  "show_notification": false
+}

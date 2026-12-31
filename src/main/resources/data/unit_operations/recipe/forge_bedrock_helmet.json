@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    },
+    "W": {
+      "item": "unit_operations:tungsten_carbide"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "M": {
+      "item": "unit_operations:alloy_trim"
+    },
+    "L": {
+      "item": "unit_operations:leather_wrap"
+    },
+    "V": {
+      "item": "unit_operations:star_rivet"
+    }
+  },
+  "pattern": [
+    "  M M  ",
+    " IIIII ",
+    " S W S ",
+    " V L V ",
+    "  M M  ",
+    "  V V  ",
+    "       "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:bedrock_alloy_helmet"
+  },
+  "show_notification": false
+}

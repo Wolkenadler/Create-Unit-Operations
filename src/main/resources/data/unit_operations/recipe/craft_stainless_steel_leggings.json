@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "N N",
+    "N N"
+  ],
+  "key": {
+    "N": {
+      "item": "unit_operations:stainless_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "unit_operations:stainless_steel_leggings",
+    "count": 1
+  }
+}

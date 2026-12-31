@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "title": "化学反应池 chemistry_pool 重做 / 基础结构方块优化预览",
+    "status": "方案 / 待拍板（仅预览；未实装）",
+    "date": "2026-12-30",
+    "task_id": "task-27",
+    "timeline_tree": "tree-48437cdfdd27e5e4",
+    "scope": "只写 预览/化学反应池-重做-20261230/；未改 src/工具/既有预览/蓝图/配方；未启动/激活 GUI；未运行会写 src 的生成器；未跑构建/自测/游戏；未 commit",
+    "user_request": "化学反应池你再安排一个去重新做一版机器吧，或者优化换基础结构方块也行，目前的基础方块是砖类的"
+  },
+  "current": {
+    "machine_id": "chemistry_pool",
+    "zh": "化学反应池",
+    "terminal": "chemistry_pool_terminal（薄荷/鼠尾草绿搪瓷，R2 clean 贴图主体色 #8fa58c）",
+    "spec": {
+      "size": [
+        7,
+        4,
+        4
+      ],
+      "cells_total": 112,
+      "non_air": 57,
+      "model_boxes": 109,
+      "geometry_components": 1,
+      "controller_pos": [
+        3,
+        0,
+        3
+      ],
+      "controller_facing": "south",
+      "authored_machine_facing": "south(2)",
+      "evidence": "src/main/java/com/rog/unit_operations/multiblock/MachineSpecsLibrary.java build_chemistry_pool() 行 262-377；render_stats.json = 57/109/1 与当前 summary 一致"
+    },
+    "blueprint": {
+      "path": "src/main/resources/assets/unit_operations/schematics/化学反应池蓝图.nbt",
+      "size": [
+        7,
+        4,
+        4
+      ],
+      "blocks": 57,
+      "palette_states": 35,
+      "block_counts": {
+        "unit_operations:v5k_deck_brick": 33,
+        "unit_operations:v5k_foldroof_brick": 7,
+        "unit_operations:machine_fluid_port": 2,
+        "unit_operations:v5k_vat": 2,
+        "unit_operations:v5s_chem_weir": 2,
+        "create:blaze_burner": 1,
+        "unit_operations:chemistry_pool_terminal": 1,
+        "unit_operations:item_input_port": 1,
+        "unit_operations:item_output_port": 1,
+        "unit_operations:machine_fe_port": 1,
+        "unit_operations:machine_gas_port": 1,
+        "unit_operations:machine_stress_port": 1,
+        "unit_operations:v5k_hopper": 1,
+        "unit_operations:v5k_tank": 1,
+        "unit_operations:v5s_chem_agiv": 1,
+        "unit_operations:v5s_chem_hood": 1
+      },
+      "decode_evidence": "gzip+nbt 只读解码（工具/gen_blueprint_machines.decode_entry + gen_ponder_schematic.decode）；57 blocks / palette 35"
+    },
+    "base_bricks": {
+      "total": 40,
+      "ratio_of_non_air": "40/57 = 70.2%",
+      "cells": {
+        "floor_y0_non_port": 19,
+        "back_wall_y1_z0": 7,
+        "back_wall_y2_z0": 7,
+        "foldroof_y3_z0": 7
+      },
+      "blocks": [
+        {
+          "id": "unit_operations:v5k_deck_brick",
+          "zh": "砖砌地台饰件",
+          "count": 33,
+          "geometry": "kit deck：整格 16³ 立方；_t_dz 槽钢地台纹样（顶面十字沟槽+四定位格；四侧同图为槽钢截面+黄铜吊装耳 B2）仅换 brick 色板",
+          "asset_files": {
+            "textures_png": 81,
+            "models_block_json": 65,
+            "blockstate": 1,
+            "item_model": 1,
+            "recipe": 1,
+            "lang_keys": 4
+          },
+          "recipe": "create:compacting heated：iron_sheet×2 + copper_sheet + acid_resistant_brick×2 + cast_stone → 4",
+          "research_gated": false
+        },
+        {
+          "id": "unit_operations:v5k_foldroof_brick",
+          "zh": "砖砌折板顶饰件",
+          "count": 7,
+          "geometry": "kit foldroof：4 段阶梯折板（沿 Z 逐级抬高 3/5/7/9px，5 形状含转角）；_t_dg 折板纹 + 黄铜铆点 B2 仅换 brick 色板",
+          "asset_files": {
+            "textures_png": 105,
+            "models_block_json": 81,
+            "blockstate": 1,
+            "item_model": 1,
+            "recipe": 1,
+            "lang_keys": 4
+          },
+          "recipe": "create:compacting heated：iron_sheet + copper_sheet + acid_resistant_brick×2 + cast_stone → 4",
+          "research_gated": false
+        }
+      ],
+      "why_brick": "2026-12-28 第 3 批整改（工具/audit_recipes_20261227/batch3_changes.md）：为解 C-01 科研入口死锁，把 chemistry_pool 机壳由 porcelain（暖瓷）换成 brick；同批把晶体管计算机机柜 v4_cabinet→v4_cabinet_brick。porcelain 饰面配方要 borosilicate_glass + boric_acid + gypsum，而 boric_acid 仅由 chem_pool_boric_acid（chemistry_pool）产出、gypsum 产出自 chem_co2_calcite / chem_hydrofluoric_acid / chem_phosphoric_acid / chem_pool_filter_cake_recover（均 chemistry_pool 或同池配方）⇒ 拿 porcelain 修化学池本身会自锁。",
+      "replacement_candidates_existing": {
+        "v5k_deck": "钢灰地台饰件（deck 基色 steel）；配方 zinc_ingot + cast_stone + iron_sheet×2 + copper_sheet，无科研锁",
+        "v5k_deck_olive": "军绿地台饰件；配方 cast_stone + green_dye + basalt_fiber + iron_sheet×2 + copper_sheet；basalt_fiber 来自粉碎 cast_stone（ind_crush_cast_stone_fiber），cast_stone 来自 4 玄武岩加热压实（ind_cast_stone），无科研锁",
+        "v5k_foldroof_steel": "钢灰折板顶饰件；配方 zinc_ingot + cast_stone + iron_sheet + copper_sheet，无科研锁",
+        "v5k_foldroof_olive": "军绿折板顶饰件；配方 cast_stone + green_dye + basalt_fiber + iron_sheet + copper_sheet，无科研锁",
+        "v5k_deck_porcelain / v5k_foldroof": "暖瓷（porcelain）饰面：配方含 borosilicate_glass + boric_acid + gypsum ⇒ 依赖化学池产物，用于化学池蓝图会重演 C-01 死锁（本次不推荐）"
+      },
+      "brick_still_used_elsewhere": [
+        "bottling_station：v5k_deck_brick 19 + v5k_foldroof_brick 5（UnitOperationsSelfTest 第 152 组）",
+        "sintering_furnace：v5k_deck_brick 22（UnitOperationsSelfTest 第 155 组）",
+        "GasMachineSpecs.java / MetallurgyMachineSpecs.java / EndgameMachineSpecs.java 也有 v5k_deck_brick / v5k_foldroof_brick 引用 ⇒ 旧方块不能删，本预览也不动它们"
+      ]
+    },
+    "roles": [
+      {
+        "role": "CONTROLLER",
+        "pos": [
+          3,
+          0,
+          3
+        ],
+        "facing": "S",
+        "block": "unit_operations:chemistry_pool_terminal",
+        "note": "前沿居中；authoredMachineFacing=2(S)"
+      },
+      {
+        "role": "ITEM_IN",
+        "pos": [
+          1,
+          0,
+          3
+        ],
+        "facing": "S",
+        "block": "unit_operations:item_input_port",
+        "note": "前沿左"
+      },
+      {
+        "role": "ITEM_OUT",
+        "pos": [
+          5,
+          0,
+          3
+        ],
+        "facing": "S",
+        "block": "unit_operations:item_output_port",
+        "note": "前沿右"
+      },
+      {
+        "role": "FE",
+        "pos": [
+          2,
+          0,
+          0
+        ],
+        "facing": "N",
+        "block": "unit_operations:machine_fe_port",
+        "note": "北边底座外圈"
+      },
+      {
+        "role": "STRESS",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "facing": "W",
+        "block": "unit_operations:machine_stress_port",
+        "note": "西北角底座外圈"
+      },
+      {
+        "role": "FLUID_OUT",
+        "pos": [
+          4,
+          0,
+          0
+        ],
+        "facing": "N",
+        "block": "unit_operations:machine_fluid_port",
+        "note": "北边底座外圈"
+      },
+      {
+        "role": "FLUID_IN",
+        "pos": [
+          0,
+          0,
+          2
+        ],
+        "facing": "W",
+        "block": "unit_operations:machine_fluid_port",
+        "note": "西边底座外圈"
+      },
+      {
+        "role": "GAS",
+        "pos": [
+          6,
+          0,
+          0
+        ],
+        "facing": "N",
+        "block": "unit_operations:machine_gas_port",
+        "note": "东北角底座外圈"
+      },
+      {
+        "role": "HEAT",
+        "pos": [
+          6,
+          0,
+          2
+        ],
+        "facing": "U",
+        "block": "create:blaze_burner",
+        "note": "热槽 rk(6,1,2) 正下方"
+      }
+    ],
+    "non_base_shell": [
+      {
+        "block": "unit_operations:v5k_tank",
+        "token": "lq",
+        "count": 1,
+        "pos": [
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "zh": "立式储罐"
+      },
+      {
+        "block": "unit_operations:v5k_hopper",
+        "token": "ld",
+        "count": 1,
+        "pos": [
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "zh": "落料斗"
+      },
+      {
+        "block": "unit_operations:v5k_vat",
+        "token": "rk",
+        "count": 2,
+        "pos": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            6,
+            1,
+            2
+          ]
+        ],
+        "zh": "浸槽"
+      },
+      {
+        "block": "unit_operations:v5s_chem_weir",
+        "token": "wr",
+        "count": 2,
+        "pos": [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            5,
+            1,
+            2
+          ]
+        ],
+        "zh": "阶梯溢流堰（专属件）"
+      },
+      {
+        "block": "unit_operations:v5s_chem_agiv",
+        "token": "ag",
+        "count": 1,
+        "pos": [
+          [
+            4,
+            1,
+            2
+          ]
+        ],
+        "zh": "搅拌反应槽（专属件）"
+      },
+      {
+        "block": "unit_operations:v5s_chem_hood",
+        "token": "fh",
+        "count": 1,
+        "pos": [
+          [
+            6,
+            2,
+            1
+          ]
+        ],
+        "zh": "酸雾集气罩（专属件）"
+      }
+    ],
+    "existing_previews": [
+      {
+        "path": "预览/新一系-20261227/_work/chemistry_pool/design.md",
+        "note": "v5 设计说明（第三轮 porcelain → 2026-12-28 补“饰面换砖修订”）"
+      },
+      {
+        "path": "预览/新一系-20261227/_work/chemistry_pool/machine.json",
+        "note": "当前布局真值：brick 版（dz:brick ×33 / dg:brick:S ×7）；render.py 当前读它"
+      },
+      {
+        "path": "预览/新一系-20261227/_work/chemistry_pool/out/chemistry_pool_main.png / _back.png",
+        "note": "仍是 porcelain 旧稿渲染（早于换砖修订，不反映现网 brick）"
+      },
+      {
+        "path": "预览/新一系-20261227/index.html",
+        "note": "chemistry_pool 卡片文字/图片仍是 porcelain 旧稿（仅记录，未改）"
+      },
+      {
+        "path": "预览/池子/、预览/池子3d/",
+        "note": "旧第四代以前的单方块池体设计稿（64×64 图集、旧 chemistry_pool 方块/bbmodel；旧方块 2026-12-26 已删）；与当前 v5 池列无关"
+      },
+      {
+        "path": "预览/池终端贴图重置-R2-20261230/",
+        "note": "chemistry_pool_terminal 新 clean 贴图设计（主体 #8fa58c 鼠尾草绿搪瓷；青绿反应液 #45b8a4 / 黄铜 / 琥珀）；本预览的 sage 色板与之对齐"
+      },
+      {
+        "path": "预览/新一系-20261227/_shared/render.py + kit.py",
+        "note": "本次只读复用：validate / validate_special / render_cells；未改源文件"
+      }
+    ],
+    "renderer_notes": [
+      "既有 _work/.../out/*.png 是 porcelain 旧稿；本目录用 _shared/render.py 按 machine.json（brick）重新渲染 current_front/back.png，作为公平基线。",
+      "render.py 的 tok_kind 当前要求 facing=\"4\" 专属件 token 带朝向后缀（如 wr:N），但 machine.json 布局写了不带后缀的 wr/ag/fh；本次只在内存中补 :N（=生成器默认 face=0 north）后校验/渲染，未改源文件。",
+      "render.py 的 validate_special 对现有专属件 v5s_chem_agiv 报 north/south 与 east/west 雷同（2026-12-29 23:58 版的更严审计；既有问题，非本次引入）；本次新增专属件全部通过同审计（无雷同面、3–7 色、无孤立像素、盒连通、无悬空）。",
+      "中控台格在渲染时换用了 src 中真实 console_term/chemistry_pool_terminal_clean_{front,back,side,top,bottom}.png（render.py 默认用旧 v4_console_* 通用贴图）。"
+    ]
+  },
+  "design_language": {
+    "baseline": "Create + 1970s 搪瓷；耐腐蚀化学工业感；极简 3–7 色/面、无孤立噪点、无乱撒铆钉；结构件 16³ 实心整块，不薄板；接口全部放 y=0 底座外圈朝外、两两曼哈顿距离 ≥2",
+    "chemistry_vs_electrolysis": "电解池 = 石墨蓝灰主色 + 冷蓝电解液 + 石墨电极 + 整流柜 + 顶置 GC 集气室（5 宽小池）；化学反应池应走暖/搪瓷 + 酸黄绿液 + 长条池列 + 挥发/集气/洗涤，避免与电解池共用石墨冷灰语言",
+    "terminal_color": "chemistry_pool_terminal clean：主体 #8fa58c 鼠尾草绿搪瓷、反应液 #45b8a4 / #2a7f74、黄铜 + 琥珀加料/表针、炭黑腔；本预览 B3 sage 色板即围绕 #8fa58c 设计；B2 的 olive 现有色板为灰绿系（#7e8375…），同族但更灰",
+    "current_problem": "砖类不是专门的耐酸砖结构件，而是通用钢地台/折板顶套 brick 色板：地台仍是十字沟槽+4 定位格+槽钢截面+黄铜吊耳，折板顶仍带黄铜铆点；大面红棕砖 40/57 格（70.2%）读起来像‘砖砌机房/木柜’，且与砖砌电弧炉、火力发电站、部分气体机撞材质；与鼠尾草绿终端不同色系。"
+  },
+  "candidates": {
+    "B1": {
+      "name": "B1 全钢灰（纯换现有饰面）",
+      "kind": "B 保留布局/端口，只换基础结构方块",
+      "mapping": {
+        "floor_19": "v5k_deck",
+        "wall_14": "v5k_deck",
+        "roof_7": "v5k_foldroof_steel"
+      },
+      "new_blocks": 0,
+      "new_textures": 0,
+      "new_recipes": 0,
+      "layout_changed": false,
+      "port_or_size_changed": false,
+      "non_air": 57,
+      "boxes": 109,
+      "geometry_components": 1,
+      "render": {
+        "front": "renders/b1_steel_front.png",
+        "back": "renders/b1_steel_back.png"
+      },
+      "materials": "钢灰槽钢地台 33 + 钢灰折板顶 7；池列/专属件/终端保持原样",
+      "pros": [
+        "改动最小：零新方块、零新贴图、零新配方；只改 machine.json + 重生成 spec/蓝图",
+        "全部现有 steel 饰面配方无科研锁（锌锭 + 铸石）",
+        "去掉砖红大面，中性工业感统一"
+      ],
+      "cons": [
+        "整机偏单一钢灰，1970s 搪瓷/化学识别弱",
+        "与其它钢灰机器（如晶圆/真空设备）区分度一般",
+        "背墙大面仍是 2 格高实心钢壳，剪影不变"
+      ],
+      "audit": {
+        "render_validate": "OK（0 errs，57 实格，109 盒，几何分量 1）"
+      }
+    },
+    "B2": {
+      "name": "B2 钢地台 + 鼠尾草/军绿搪瓷背墙与折板顶（推荐 · 最少改动）",
+      "kind": "B 保留布局/端口，只换基础结构方块",
+      "recommended": true,
+      "mapping": {
+        "floor_19": "v5k_deck",
+        "wall_14": "v5k_deck_olive",
+        "roof_7": "v5k_foldroof_olive"
+      },
+      "new_blocks": 0,
+      "new_textures": 0,
+      "new_recipes": 0,
+      "layout_changed": false,
+      "port_or_size_changed": false,
+      "non_air": 57,
+      "boxes": 109,
+      "geometry_components": 1,
+      "render": {
+        "front": "renders/b2_olive_mix_front.png",
+        "back": "renders/b2_olive_mix_back.png"
+      },
+      "materials": "钢灰槽钢地台 19（钢灰 steel）+ 军绿/鼠尾草搪瓷背墙 14 + 同色折板顶 7；池列钢件 + 酸黄绿液保持，终端鼠尾草绿呼应",
+      "pros": [
+        "零新方块/贴图/配方：直接复用已实装 v5k_deck / v5k_deck_olive / v5k_foldroof_olive",
+        "olive 配方（铸石 + 绿染料 + 玄武岩纤维）不依赖化学池产物、无科研锁；不会重演 C-01",
+        "保留背墙+折板顶原剪影（识别度与蓝图骨架不变），砖红大面全部去掉，整体转向绿灰搪瓷 + 钢，和 terminal 鼠尾草绿同色系，和电解池的石墨冷灰拉开",
+        "改动链与 2026-12-28 换砖修订完全同构：machine.json → gen_v5_machine_specs → gen_blueprint_machines → 自测"
+      ],
+      "cons": [
+        "现有 olive 色板官方名“军绿”，比终端 clean 主体 #8fa58c 更灰/低饱和；若要求精确同色需 B3",
+        "剪影仍是“长条池列 + 2 格高背墙 + 折板顶”，不是全新机器造型",
+        "标准模式新 spec 只认新 id 时，旧存档里的 brick 池子会成型失败（可选加 acceptedIds 旧 id 兼容）"
+      ],
+      "audit": {
+        "render_validate": "OK（0 errs，57 实格，109 盒，几何分量 1）"
+      }
+    },
+    "B3": {
+      "name": "B3 钢地台 + 新饰面「鼠尾草搪瓷 sage」背墙/顶（可选升级）",
+      "kind": "B 保留布局/端口，新增 1 种饰面",
+      "mapping": {
+        "floor_19": "v5k_deck",
+        "wall_14": "v5k_deck_sage（新增）",
+        "roof_7": "v5k_foldroof_sage（新增）"
+      },
+      "new_blocks": 4,
+      "new_textures": "auto (24 faces × conn masks)",
+      "new_recipes": "4（待配方审计）",
+      "layout_changed": false,
+      "port_or_size_changed": false,
+      "non_air": 57,
+      "boxes": 109,
+      "geometry_components": 1,
+      "render": {
+        "front": "renders/b3_sage_preview_front.png",
+        "back": "renders/b3_sage_preview_back.png"
+      },
+      "materials": "钢灰槽钢地台 19 + 新增 sage 色板（e #3d4e44 / d #4a5d52 / m #6f8577 / k #7b9284 / l #879f90 / h #97af9f / H #a7c0af）背墙 14 + 折板顶 7；预览合成色板，未落位",
+      "pros": [
+        "最贴 1970s 鼠尾草搪瓷 + 终端 #8fa58c 主体色；比现有 olive 更绿更亮，化学搪瓷识别最强",
+        "若把 sage 加入 kit 饰面，deck/column/truss/foldroof 四件自动各得一套同色变体，后续其它机器可复用",
+        "保留布局/端口/蓝图骨架；只是配色升级"
+      ],
+      "cons": [
+        "需新增饰面到 kit.py FINISHES + v4_textures_v5 PAL + gen_v5_blocks_assets/recipes/自测计数（35→39 个 v5k）；新增 4 个方块 id 与 4 条配方",
+        "配方必须避开化学池产物并过 de-dup/配审计；新增文本/贴图/模型/blockstate 量比 B2 大",
+        "本预览只验证了 deck/foldroof 的 sage 贴图审计与 3D 渲染，其余 column/truss 未出图"
+      ],
+      "audit": {
+        "render_validate": "OK（0 errs；sage 色板为内存注入预览）"
+      },
+      "landing_notes": [
+        "kit.py: FINISHES + PAL['sage']（或 v4_textures_v5.PAL 注入）；kit.raw_faces 缓存按 fin 自动生效",
+        "工具/v4_textures_v5.py: PAL['sage']",
+        "工具/gen_v5_blocks_assets.py: FINS_ZH/EN 加 sage 名称、数量断言（v5k 35→39）",
+        "工具/gen_v5_recipes.py: FIN_ADD['sage'] + FIN_PARTS 饰面列表",
+        "工具/gen_v5_shapes.py: 断言 v5k 数量/ID 列表（自动随 FINISHES 扩展）",
+        "v5_textures.py / check_* / UnitOperationsSelfTest 中 v5k 数量、名称、饰面列表断言全部复核并更新",
+        "machine.json layout + 重生成 spec/蓝图 + 构建自测（待用户确认后执行）"
+      ]
+    },
+    "A1": {
+      "name": "A1 整机重做①：搪瓷反应釜 + 酸雾洗涤塔 + 钢走道管桥（1970s 搪瓷化工厂）",
+      "kind": "A 整机重做",
+      "recommended": false,
+      "style": "鼠尾草搪瓷反应釜（2 格高）+ 钢制洗涤塔（3 格高）+ 钢走道/栏杆/工艺管桥 + 钢柱列 + 保留五格池列与酸雾罩；去砖墙/砖折板顶，开放屋顶剪影",
+      "layout": "7×4×4，全部 9 端口/控制器坐标沿用原布局；新增 6 个专属件（chem_rx_b/chem_rx_t/chem_scr_b/chem_scr_m/chem_scr_t/chem_walk）",
+      "new_special_parts": [
+        {
+          "pid": "chem_rx_b",
+          "token": "rx_b",
+          "zh": "搪瓷反应釜·下段",
+          "boxes": 5,
+          "pos": [
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pid": "chem_rx_t",
+          "token": "rx_t",
+          "zh": "搪瓷反应釜·上段",
+          "boxes": 7,
+          "pos": [
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "pid": "chem_scr_b",
+          "token": "scr_b",
+          "zh": "酸雾洗涤塔·基座",
+          "boxes": 2,
+          "pos": [
+            [
+              6,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "pid": "chem_scr_m",
+          "token": "scr_m",
+          "zh": "酸雾洗涤塔·中段",
+          "boxes": 2,
+          "pos": [
+            [
+              6,
+              2,
+              0
+            ]
+          ],
+          "note": "南向侧接口接酸雾罩 fh 北颈"
+        },
+        {
+          "pid": "chem_scr_t",
+          "token": "scr_t",
+          "zh": "酸雾洗涤塔·塔冠",
+          "boxes": 3,
+          "pos": [
+            [
+              6,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "pid": "chem_walk",
+          "token": "walk",
+          "zh": "钢走道管桥",
+          "boxes": 4,
+          "pos": [
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              5,
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "reused_kit": [
+        "dz:steel ×19",
+        "kj:steel ×2",
+        "rg ×1",
+        "zf ×1",
+        "yb ×1",
+        "lq ×1",
+        "rk ×2",
+        "ld ×1",
+        "wr ×2",
+        "ag ×1",
+        "fh ×1"
+      ],
+      "non_air": 50,
+      "boxes": 135,
+      "geometry_components": 1,
+      "ports_unchanged": true,
+      "size_unchanged": true,
+      "spec_changes": "机器仍 7×4×4、9 角色坐标/朝向不变，BE/玩法逻辑不需要改；shell 格方块 id 大量更换（去砖类 40 格 → 新专属件 11 格 + dz:steel 19 + kit 件 20），需新增 6 个 v5s 方块/6 条配方并重生成 V5Shapes/资源/规格/蓝图；旧存档已建砖池需 acceptedIds 兼容或重建",
+      "render": {
+        "front": "renders/a1_enamel_reactor_front.png",
+        "back": "renders/a1_enamel_reactor_back.png",
+        "top": "renders/a1_enamel_reactor_top.png"
+      },
+      "pros": [
+        "剪影彻底改变：从‘砖砌机房’变成‘反应釜+洗涤塔+走道’的湿法化工工段，识别度最高",
+        "与终端鼠尾草绿搪瓷、青绿反应液同色系；与电解池的石墨冷灰/电极/GC 彻底拉开",
+        "端口/尺寸/玩法完全不变，只变外观与成型方块 id"
+      ],
+      "cons": [
+        "新增 6 个专属件 + 6 条配方 + 贴图/模型/blockstate，落地工作量与自测改动最大",
+        "非空气格 57→50；拆除/替换旧 brick 池更彻底，旧存档不兼容（除非双 id）",
+        "新增部件 3D 造型/贴图为预览绘制，需按 Blockbench/生成链规程落位并实机校色"
+      ],
+      "audit": {
+        "render_validate": "OK（0 errs，50 实格，135 盒，几何分量 1）",
+        "special_parts": "新增 6 件全部通过 validate_special（无雷同面、3–7 色、无孤立像素、盒连通无悬空）"
+      }
+    },
+    "A2": {
+      "name": "A2 整机重做②：敞篷重钢酸洗线（钢柱列 + 贯通箱梁/酸雾主管 + 烟囱）",
+      "kind": "A 整机重做",
+      "recommended": false,
+      "style": "重工业钢板语言：钢柱列（4 柱）+ 电机/阀门/泵站 + 贯通重钢箱梁与暖白搪瓷酸雾主管（琥珀安全边）+ 东北角 2 格高方烟囱 + 保留五格池列与酸雾罩；无背墙无屋顶的敞开龙门剪影",
+      "layout": "7×4×4，全部 9 端口/控制器坐标沿用；新增 3 个专属件（chem_spine/chem_stk_m/chem_stk_t）",
+      "new_special_parts": [
+        {
+          "pid": "chem_spine",
+          "token": "spine",
+          "zh": "重钢箱梁走道+酸雾主管",
+          "boxes": 4,
+          "pos": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              2,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              5,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "pid": "chem_stk_m",
+          "token": "stk_m",
+          "zh": "重钢排气烟囱·中段",
+          "boxes": 4,
+          "pos": [
+            [
+              6,
+              2,
+              0
+            ]
+          ],
+          "note": "南向接口接 fh；西向接口接主管"
+        },
+        {
+          "pid": "chem_stk_t",
+          "token": "stk_t",
+          "zh": "重钢排气烟囱·顶段",
+          "boxes": 3,
+          "pos": [
+            [
+              6,
+              3,
+              0
+            ]
+          ]
+        }
+      ],
+      "reused_kit": [
+        "dz:steel ×19",
+        "kj:steel ×4",
+        "dy ×1",
+        "zf ×1",
+        "bp ×1",
+        "yb ×1",
+        "lq ×1",
+        "rk ×2",
+        "ld ×1",
+        "wr ×2",
+        "ag ×1",
+        "fh ×1"
+      ],
+      "non_air": 52,
+      "boxes": 157,
+      "geometry_components": 1,
+      "ports_unchanged": true,
+      "size_unchanged": true,
+      "spec_changes": "同 A1：端口/尺寸/玩法不变；新增 3 个 v5s 方块/3 条配方并重生成资源/规格/蓝图；旧存档兼容同上可选",
+      "render": {
+        "front": "renders/a2_steel_pickling_front.png",
+        "back": "renders/a2_steel_pickling_back.png",
+        "top": "renders/a2_steel_pickling_top.png"
+      },
+      "pros": [
+        "重工业钢板语言最直白（箱梁+主管+烟囱），与搪瓷/砖砌机器区分强",
+        "只新增 3 个专属件，A 方向里落地最轻",
+        "端口/尺寸/玩法不变；钢件全部复用现有 kit 饰面，无新饰面/配方锁"
+      ],
+      "cons": [
+        "色系仍以钢灰为主，1970s 搪瓷/化学色彩弱于 A1（只靠主管暖白+琥珀边点睛）",
+        "非空气格 57→52；仍要新增 3 件/3 配方/资源/规格/蓝图/自测",
+        "箱梁跨 0..5 共 6 格，局部显得挑出；造型/贴图为预览稿，需实机校色"
+      ],
+      "audit": {
+        "render_validate": "OK（0 errs，52 实格，157 盒，几何分量 1）",
+        "special_parts": "新增 3 件全部通过 validate_special（无雷同面、3–7 色、无孤立像素、盒连通无悬空）"
+      }
+    }
+  },
+  "mapping_B": {
+    "table": [
+      {
+        "zone": "y=0 地台（非端口格）",
+        "count": 19,
+        "current": "v5k_deck_brick",
+        "B1": "v5k_deck",
+        "B2": "v5k_deck",
+        "B3": "v5k_deck",
+        "note": "整片槽钢地台；9 个端口/控制器/热源格不动"
+      },
+      {
+        "zone": "y=1,z=0 背墙下排",
+        "count": 7,
+        "current": "v5k_deck_brick",
+        "B1": "v5k_deck",
+        "B2": "v5k_deck_olive",
+        "B3": "v5k_deck_sage（新增）",
+        "note": "与上排并成 7×2 背墙；B2 用现有 olive 饰面"
+      },
+      {
+        "zone": "y=2,z=0 背墙上排",
+        "count": 7,
+        "current": "v5k_deck_brick",
+        "B1": "v5k_deck",
+        "B2": "v5k_deck_olive",
+        "B3": "v5k_deck_sage（新增）",
+        "note": "集气罩 fh 北颈仍贴东端 (6,2,0)"
+      },
+      {
+        "zone": "y=3,z=0 折板顶",
+        "count": 7,
+        "current": "v5k_foldroof_brick",
+        "B1": "v5k_foldroof_steel",
+        "B2": "v5k_foldroof_olive",
+        "B3": "v5k_foldroof_sage（新增）",
+        "note": "facing=S(2) 直段 7 格连纹"
+      }
+    ],
+    "totals": {
+      "current_brick_cells": 40,
+      "floor": 19,
+      "wall": 14,
+      "roof": 7
+    },
+    "summary": {
+      "B1": "33 格 → v5k_deck（19 地台 + 14 背墙）；7 格 → v5k_foldroof_steel",
+      "B2": "19 地台 → v5k_deck；14 背墙 → v5k_deck_olive；7 折板顶 → v5k_foldroof_olive（推荐）",
+      "B3": "19 地台 → v5k_deck；14 背墙 → v5k_deck_sage（新）；7 折板顶 → v5k_foldroof_sage（新）"
+    },
+    "impact": {
+      "blueprint": "三种 B 都必须重生成 化学反应池蓝图.nbt（block id 变了；预计仍 57 blocks，palette 状态数由生成器输出决定）。当前 57 blocks / palette 35 是换材前实测值。",
+      "existing_worlds": "BlueprintInstaller 在客户端启动时同名覆盖实例 schematics/ 下的 .nbt（非 exists 守卫）⇒ 新蓝图会替换旧蓝图。已建好的旧机器若用新 spec 只认新 id，会在下次校验时失配/停转；MachineCell.acceptedIds 已支持 1–3 个 id，可选在 spec 中为受影响格加入旧 brick id（需小改 gen_v5_machine_specs 输出）以兼容旧存档；否则需拆改重建。",
+      "recipes": "B1/B2 复用现有 v5k_deck / v5k_deck_olive / v5k_foldroof_steel / v5k_foldroof_olive 合成配方；brick 配方留给其它机器继续用。B3 需新增 sage 饰面 4 条配方（待配方审计，不得依赖化学池产物）。",
+      "genuine_brick_blocks_kept": "v5k_deck_brick / v5k_foldroof_brick 与其它机器（灌装台、真空烧结炉、气体机、冶金机、终局机）仍引用，不能删 id 或删资源。"
+    }
+  },
+  "recommendation": {
+    "direction": "B（保留当前布局/端口，只换基础结构方块）",
+    "pick": "B2：钢地台 19 × v5k_deck + 背墙 14 × v5k_deck_olive + 折板顶 7 × v5k_foldroof_olive",
+    "why": [
+      "用户的核心不满是‘砖类基础方块’且系统里已有更合适的现成钢/搪瓷饰面；B2 只需 3 组映射，零新方块、零新贴图、零新配方，回滚成本最低。",
+      "保持 7×4×4、9 角色坐标与朝向、57 格/109 盒、BE/玩法/研究树/配方统计完全不变；不会引入新机制风险。",
+      "olive 配方（铸石 + 绿染料 + 玄武岩纤维）不依赖化学池产物、无科研锁；避开 porcelain 的自锁。",
+      "观感上把 70.2% 的砖红大面换成绿灰搪瓷背墙/顶 + 钢灰地台，与鼠尾草绿终端（#8fa58c）同色系，与电解池的石墨冷灰拉开；同时保留‘长条池列 + 折板顶’签名剪影。",
+      "落地链与 2026-12-28 的 ‘porcelain→brick’ 修订完全同构（machine.json → gen_v5_machine_specs → gen_blueprint_machines → 构建自测），有现成先例可复用。"
+    ],
+    "upgrade_paths": [
+      "若想要更贴近终端 #8fa58c 的饱和度：B3 新增 sage 饰面（多 4 个方块/4 条配方 + 生成链/自测计数改动）。",
+      "若觉得换饰面还不够、想要化工厂反应工段剪影：A1（新增 6 专属件，端口/尺寸不变）；更重型工业钢板语言选 A2（新增 3 专属件）。"
+    ]
+  },
+  "landing_plan_B2_minimal": [
+    {
+      "step": 1,
+      "file": "预览/新一系-20261227/_work/chemistry_pool/machine.json",
+      "change": "layout：y=0 非端口 dz→dz:steel（19）；y=1/y=2 z=0 dz:brick→dz:olive（14）；y=3 dg:brick:S→dg:olive:S（7）；signature/palette/notes 同步改搪瓷/钢口径；design.md 补 B2 修订（并修正过时的 porcelain 段）"
+    },
+    {
+      "step": 2,
+      "file": "工具/gen_v5_machine_specs.py（运行）",
+      "change": "python 工具/gen_v5_machine_specs.py → 重生成 MachineSpecsLibrary.java；只 build_chemistry_pool() 变化：19× v5k_deck(dz:steel facing 0) / 14× v5k_deck_olive(facing 0) / 7× v5k_foldroof_olive(facing S=2)；角色/坐标不动；自带读回+幂等自检"
+    },
+    {
+      "step": 3,
+      "file": "工具/gen_blueprint_machines.py（运行）",
+      "change": "python 工具/gen_blueprint_machines.py → 只 化学反应池蓝图.nbt 变化（57 blocks；palette 状态数由生成器给出）；verify_nbt 校验通过"
+    },
+    {
+      "step": 4,
+      "file": "src/main/java/.../dev/UnitOperationsSelfTest.java + check_*（复核）",
+      "change": "现有 selftest 未找到 chemistry_pool 绑定 brick 的断言（brick 计数断言属于 bottling_station / sintering_furnace 等，勿混改）；仍须跑 bash 工具/构建并自证.sh 并确认 0 失败；如 check_blockstates / check_blueprint_installer / 新一系 index 重出脚本有 chemistry_pool 硬编码再同步"
+    },
+    {
+      "step": 5,
+      "file": "（可选）存档兼容",
+      "change": "扩展 gen_v5_machine_specs：受影响 40 格输出 new MachineCell(new String[]{新id, 旧brick id}, ...)；gen_blueprint_machines 对多 id 写 first id；需复跑自测。若不扩展，旧 brick 池子在新 jar 下失效，需拆改重建"
+    },
+    {
+      "step": 6,
+      "file": "（可选）预览同步",
+      "change": "重出 预览/新一系-20261227/_work/chemistry_pool/out/*.png 与 index.html 卡片（现仍 porcelain 旧稿），结束后再用本目录或新目录出确认图"
+    },
+    {
+      "step": 7,
+      "file": "构建 / 部署 / 实机",
+      "change": "经用户确认后：bash 工具/构建并自证.sh →（授权）部署.sh → 重启游戏静音验收；本次未做"
+    }
+  ],
+  "A_landing_common": [
+    "均保持 7×4×4 与 9 个端口/控制器坐标、朝向不变 ⇒ 无需改 GUI/端口能力/配方体系/BE 逻辑；只需换 shell 方块 id 与资源。",
+    "需把 _tools/designs.py 中的专属件几何/贴图落位到 预览/新一系-20261227/_work/chemistry_pool/parts.py（遵循项目 Blockbench/生成链规程）与 machine.json 层图；新增 6（A1）或 3（A2）个 v5s_ 方块。",
+    "需在 工具/gen_v5_recipes.py 为新增专属件补配方（3×3 mechanical_crafting 或 compacting heated，避开自锁与配方重复，通过配方审计）。",
+    "依次重生成 V5Shapes.java / v5 资源（blockstates/models/textures/lang/loot）/ 配方 / MachineSpecsLibrary.java / 化学反应池蓝图.nbt，更新 v5 数量断言与自测，再构建自证、部署（授权后）。",
+    "旧存档兼容同 B 方案：可选 acceptedIds 双 id，或接受旧池拆改重建。"
+  ],
+  "pending_decisions": [
+    "方向拍板：B（保布局换基础方块，推荐）还是 A（整机重做）？",
+    "若 B：选 B2（钢地台 + 现有 olive 搪瓷背墙/顶，推荐）、B1（全钢灰，最中性）、还是 B3（新增 sage 饰面，最贴终端色但多 4 方块/4 配方）？",
+    "是否要保留旧存档里 brick 化学池的兼容（spec acceptedIds 同时接受旧 v5k_deck_brick / v5k_foldroof_brick；需小改 gen_v5_machine_specs）？",
+    "若 A：A1（搪瓷反应釜+洗涤塔，新增 6 件）还是 A2（重钢酸洗线，新增 3 件）？是否接受非空气格 57→50/52、新增方块 id 与配方？",
+    "是否允许在落地时新增方块 id / 新饰面（B3/A 组）？需要先过配方 de-dup 审计与自测数字更新。",
+    "落地后是否同步刷新 预览/新一系-20261227 的 chemistry_pool 旧稿（当前 index/out 图仍 porcelain），以及是否授权构建/部署/重启实机验收？"
+  ],
+  "unverified": [
+    "全部候选均为预览方案：未改 src/工具/既有预览/蓝图/配方；未运行会写 src 的生成器；未构建/自测/部署；未进游戏，实机外观、亮度、连纹、碰撞/选中盒、中控台交互与成型表现均未验证。",
+    "B1/B2/B3 的新蓝图 palette 状态数、生成器读回结果未运行，数字待执行时生成器输出。",
+    "B3 sage 色板、A1/A2 专属件贴图均为本目录合成预览（16×16，经 render.py 校验 3–7 色/无孤立像素/无雷同面），最终落位需按资产生成链重出并实机校色。",
+    "A 组新增专属件的合成配方、是否与现有配方重复、造价平衡尚未设计与审计。",
+    "render.py 既有问题（不阻塞预览）：tok_kind 对无后缀专属件 token 报非法（本次内存补 :N）；validate_special 对既有 chem_agiv 报 north/south 与 east/west 雷同（2026-12-29 更严审计版本，非本次引入）。未改 render.py。",
+    "既有 预览/新一系-20261227/_work/chemistry_pool/out/*.png 与 index.html 仍是 porcelain 旧稿，与当前真值 brick 不一致；本次未改旧预览，只在 新目录重渲染当前 brick 基线。"
+  ],
+  "files": {
+    "index": "index.html",
+    "design": "design.md",
+    "report": "report.json",
+    "contact_sheet": "contact_sheet.png",
+    "textures_sheet": "textures_sheet.png",
+    "renders": [
+      "_explore_b2_sheet.png",
+      "_explore_b_sheet.png",
+      "a1_enamel_reactor_back.png",
+      "a1_enamel_reactor_front.png",
+      "a1_enamel_reactor_top.png",
+      "a2_steel_pickling_back.png",
+      "a2_steel_pickling_front.png",
+      "a2_steel_pickling_top.png",
+      "b1_steel_back.png",
+      "b1_steel_front.png",
+      "b2_olive_mix_back.png",
+      "b2_olive_mix_front.png",
+      "b3_sage_preview_back.png",
+      "b3_sage_preview_front.png",
+      "current_back.png",
+      "current_front.png",
+      "exp2_steelwall_olivewall_oliveroof_front.png",
+      "exp2_steelwall_sageroof_front.png",
+      "exp2_steelwall_sagewall_sageroof_front.png",
+      "exp2_steelwall_sagewall_steelroof_front.png",
+      "exp_olive_all_front.png",
+      "exp_olivefloor_steelwall_front.png",
+      "exp_steel_all_front.png",
+      "exp_steel_brickwall_brickroof_front.png",
+      "exp_steel_brickwall_front.png",
+      "exp_steel_olivewall_oliveroof_front.png",
+      "exp_steel_olivewall_steelroof_front.png",
+      "exp_steel_porcelain_front.png",
+      "probe_a1_back.png",
+      "probe_a1_front.png",
+      "probe_a2_back.png",
+      "probe_a2_front.png"
+    ],
+    "textures": [
+      "chem_rx_b_east.png",
+      "chem_rx_b_north.png",
+      "chem_rx_b_south.png",
+      "chem_rx_t_north.png",
+      "chem_rx_t_south.png",
+      "chem_scr_b_east.png",
+      "chem_scr_b_south.png",
+      "chem_scr_m_east.png",
+      "chem_scr_m_south.png",
+      "chem_scr_t_south.png",
+      "chem_scr_t_west.png",
+      "chem_spine_north.png",
+      "chem_spine_south.png",
+      "chem_spine_west.png",
+      "chem_stk_m_north.png",
+      "chem_stk_m_south.png",
+      "chem_stk_t_south.png",
+      "chem_stk_t_up.png",
+      "chem_walk_north.png",
+      "chem_walk_south.png",
+      "chem_walk_up.png",
+      "cur_deck_brick_north.png",
+      "cur_deck_brick_up.png",
+      "cur_foldroof_brick_north.png",
+      "cur_foldroof_brick_up.png",
+      "deck_olive_north.png",
+      "deck_olive_up.png",
+      "deck_sage_north.png",
+      "deck_sage_up.png",
+      "deck_steel_north.png",
+      "deck_steel_up.png",
+      "foldroof_olive_north.png",
+      "foldroof_olive_up.png",
+      "foldroof_sage_north.png",
+      "foldroof_sage_up.png",
+      "foldroof_steel_north.png",
+      "foldroof_steel_up.png"
+    ],
+    "scripts": [
+      "_tools/render_lib.py",
+      "_tools/designs.py",
+      "_tools/render_final.py",
+      "_tools/make_textures.py",
+      "_tools/make_contact_sheet.py",
+      "_tools/build_report.py",
+      "_tools/build_preview.py"
+    ]
+  }
+}

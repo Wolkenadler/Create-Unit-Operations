@@ -1,0 +1,39 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:oxygen",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:oxygen_carrier",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 120,
+  "fe_per_tick": 32,
+  "stress": 16.0
+}

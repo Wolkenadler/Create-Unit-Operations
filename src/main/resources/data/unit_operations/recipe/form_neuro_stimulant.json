@@ -1,0 +1,40 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:caffeine_extract"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:neuro_stimulant",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 120,
+  "fe_per_tick": 40,
+  "stress": 16.0,
+  "heat_requirement": "heated"
+}

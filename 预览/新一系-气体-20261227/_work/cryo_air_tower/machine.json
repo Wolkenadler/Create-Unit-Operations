@@ -1,0 +1,18 @@
+{
+ "id": "cryo_air_tower",
+ "zh": "深冷空分塔",
+ "en": "Cryo Air Separation Tower",
+ "pitch": "1970s 深冷空分冷箱机组：暖瓷搪瓷冷箱（带检修门）为主体，箱顶立粗短精馏塔节，右侧压缩机 + 翅片换热排，从空气制取空气配比混合气。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "GAS",
+  "CONTROLLER"
+ ],
+ "signature": "暖瓷搪瓷 4×4×2 实心冷箱（dz:porcelain 机壳 + 包角立柱 + 检修门）+ 折板顶环 + 2×2×2 粗短法兰精馏塔节；右前 32×32 石墨翅片铜管换热排 + 电机/压缩机撬座",
+ "palette": "主色：搪瓷米白（冷箱实心机壳 dz:porcelain / 包角 / 门 + 折板顶）；辅色：钢灰（塔节、立柱、地台）、石墨蓝灰（翅片换热排）；铜只作换热管细线（fex 6.6%、全部专属件 1.7% 像素），无霓虹/热橙/警戒色（dz 侧面吊装孔小点为 kit 自带）",
+ "notes": "无物品原料输入（空气免费取气），物品口按角色要求设在前沿两端。空气由压缩机（bp:N 东侧吸气）从环境取气、立式翅片排降温后进冷箱，冷箱内精馏塔节冷凝精馏，全部接口嵌在 y=0 底座外圈：FE 在底座西缘 (0,0,1) 朝西；STRESS 在底座东缘后角 (5,0,0) 朝东；GAS 在底座东缘 (5,0,2) 朝东。原西墙 FE 位补实心冷箱机壳，原东墙 STRESS 位补 kj 立柱。去薄板修订（2026-12-27）：共享 kit 删去 bf 包板 / mj 检修盖 / ye 百叶窗板，冷箱四面墙 13 格 bf:porcelain → dz:porcelain 实心搪瓷机壳、西墙上部 2 格 ye:W → dz:porcelain 实心机壳（进风百叶取消，空气由压缩机直接取气）；包角 cbe 与检修门 cbd 仍嵌在实心机壳转角/南墙中；尺寸/端口/专属件/贴图不变。",
+ "layout": "y=0\ndz:steel dz:steel dz:steel dz:steel dz:steel STRESS:E\nFE:W dz:steel dz:steel dz:steel dz:steel dz:steel\ndz:steel dz:steel dz:steel dz:steel dz:steel GAS:E\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel K:S dz:steel dz:steel OUT:S\ny=1\ncbe:W dz:porcelain dz:porcelain cbe:N . kj\ndz:porcelain kj:steel kj:steel dz:porcelain dy:S bp:N\ndz:porcelain kj:steel kj:steel dz:porcelain . fex:E\ncbe:S cbd:S dz:porcelain cbe:E . fex:E\n. . . yb:S . .\ny=2\ncbe:W dz:porcelain dz:porcelain cbe:N . .\ndz:porcelain kj:steel kj:steel dz:porcelain . .\ndz:porcelain kj:steel kj:steel dz:porcelain . fex:E\ncbe:S dz:porcelain dz:porcelain cbe:E . fex:E\n. . . . . .\ny=3\ndg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N . .\ndg:porcelain:W dcl dcl dg:porcelain:E . .\ndg:porcelain:W dcl dcl dg:porcelain:E . .\ndg:porcelain:S dg:porcelain:S dg:porcelain:S dg:porcelain:S . .\n. . . . . .\ny=4\n. . . . . .\n. dcl dcl . . .\n. dcl dcl . . .\n. . . . . .\n. . . . . ."
+}

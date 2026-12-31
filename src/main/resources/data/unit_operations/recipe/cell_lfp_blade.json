@@ -1,0 +1,35 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:lfp_cathode"
+    },
+    {
+      "item": "unit_operations:lfp_cathode"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "unit_operations:basalt_fiber"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "unit_operations:battery_electrolyte"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:lfp_blade_cell",
+      "count": 2
+    }
+  ],
+  "processing_time": 320
+}

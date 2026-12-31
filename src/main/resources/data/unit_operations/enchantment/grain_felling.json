@@ -1,0 +1,36 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.unit_operations.grain_felling"
+  },
+  "effects": {},
+  "exclusive_set": "minecraft:silk_touch",
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": [
+    "minecraft:wooden_axe",
+    "minecraft:stone_axe",
+    "minecraft:iron_axe",
+    "minecraft:golden_axe",
+    "minecraft:diamond_axe",
+    "minecraft:netherite_axe",
+    "unit_operations:bronze_axe",
+    "unit_operations:steel_axe",
+    "unit_operations:stainless_steel_axe",
+    "unit_operations:titanium_axe",
+    "unit_operations:nickel_superalloy_axe",
+    "unit_operations:special_steel_axe",
+    "unit_operations:bedrock_alloy_axe"
+  ],
+  "weight": 2
+}

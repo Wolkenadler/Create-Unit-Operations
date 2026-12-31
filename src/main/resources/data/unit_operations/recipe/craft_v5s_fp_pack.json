@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "unit_operations:graphite_powder"
+    },
+    "H": {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "unit_operations:cast_stone"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "DTD",
+    "SHS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_fp_pack"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "spatial_compressor",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:bedrock_alloy_ingot",
+        "count": 9
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:void_breath_distillate",
+        "amount": 100
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:bedrock_alloy_block",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 36000,
+  "stress": 48,
+  "heat": "—"
+}

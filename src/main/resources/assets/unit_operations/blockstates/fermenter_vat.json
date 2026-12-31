@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c00"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c01"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c02"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c03"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c04"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c05"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c06"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c07"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c08"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c09"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c10"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c11"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c12"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c13"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c14"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c15"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c00"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c01"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c02"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c03"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c04"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c05"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c06"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c07"
+    },
+    "cd=false,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c08"
+    },
+    "cd=false,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c09"
+    },
+    "cd=false,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c10"
+    },
+    "cd=false,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c11"
+    },
+    "cd=false,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c12"
+    },
+    "cd=false,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c13"
+    },
+    "cd=false,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c14"
+    },
+    "cd=false,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c15"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c00"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c01"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c02"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c03"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c04"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c05"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c06"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c07"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c08"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c09"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c10"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c11"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c12"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c13"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c14"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=false,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c15"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c00"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c01"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c02"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c03"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c04"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c05"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c06"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=false": {
+      "model": "unit_operations:block/fermenter_vat_c07"
+    },
+    "cd=true,ce=false,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c08"
+    },
+    "cd=true,ce=false,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c09"
+    },
+    "cd=true,ce=false,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c10"
+    },
+    "cd=true,ce=false,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c11"
+    },
+    "cd=true,ce=true,cn=false,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c12"
+    },
+    "cd=true,ce=true,cn=true,cs=false,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c13"
+    },
+    "cd=true,ce=true,cn=false,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c14"
+    },
+    "cd=true,ce=true,cn=true,cs=true,cu=true,cw=true": {
+      "model": "unit_operations:block/fermenter_vat_c15"
+    }
+  }
+}

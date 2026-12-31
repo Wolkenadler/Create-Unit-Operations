@@ -1,0 +1,14 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "mold",
+  "ingredients": [
+    {
+      "item": "unit_operations:bonded_die"
+    },
+    {
+      "item": "unit_operations:molding_compound"
+    }
+  ],
+  "result": "unit_operations:molded_chip",
+  "tier_op": "COPY"
+}

@@ -1,0 +1,246 @@
+[
+ {
+  "key": "cassiterite",
+  "name": "锡石",
+  "cat": "金属",
+  "prod": "unit_operations:tin_ingot",
+  "prod_zh": "锡锭",
+  "crushed": 2.0,
+  "crushed_items": {
+   "锡石粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_cassiterite",
+  "refine_out": "refined_cassiterite",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 1.0,
+  "recover_n": 1.0,
+  "total_ref": 6.0,
+  "total_direct": 3.0
+ },
+ {
+  "key": "galena",
+  "name": "方铅矿",
+  "cat": "金属",
+  "prod": "unit_operations:lead_ingot",
+  "prod_zh": "铅锭",
+  "crushed": 2.0,
+  "crushed_items": {
+   "方铅矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_galena",
+  "refine_out": "refined_galena",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 1.0,
+  "recover_n": 1.0,
+  "total_ref": 6.0,
+  "total_direct": 3.0
+ },
+ {
+  "key": "nickel",
+  "name": "镍矿",
+  "cat": "金属",
+  "prod": "unit_operations:nickel_ingot",
+  "prod_zh": "镍锭",
+  "crushed": 2.0,
+  "crushed_items": {
+   "镍矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_nickel",
+  "refine_out": "refined_nickel",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 1.0,
+  "recover_n": 1.0,
+  "total_ref": 6.0,
+  "total_direct": 3.0
+ },
+ {
+  "key": "manganese",
+  "name": "锰矿",
+  "cat": "金属",
+  "prod": "unit_operations:manganese_ingot",
+  "prod_zh": "锰锭",
+  "crushed": 2.0,
+  "crushed_items": {
+   "锰矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_manganese",
+  "refine_out": "refined_manganese",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 1.0,
+  "recover_n": 1.0,
+  "total_ref": 6.0,
+  "total_direct": 3.0
+ },
+ {
+  "key": "cobalt",
+  "name": "钴矿",
+  "cat": "金属",
+  "prod": "unit_operations:cobalt_ingot",
+  "prod_zh": "钴锭",
+  "crushed": 2.0,
+  "crushed_items": {
+   "钴矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_cobalt",
+  "refine_out": "refined_cobalt",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 1.0,
+  "recover_n": 1.0,
+  "total_ref": 6.0,
+  "total_direct": 3.0
+ },
+ {
+  "key": "fluorite",
+  "name": "萤石",
+  "cat": "非金属",
+  "prod": "unit_operations:fluorite_dust",
+  "prod_zh": "萤石粉",
+  "crushed": 2.5,
+  "crushed_items": {
+   "萤石粗矿": 2.5
+  },
+  "crush_by": {
+   "minecraft:calcite": 0.25
+  },
+  "refine_in": "crushed_fluorite",
+  "refine_out": "refined_fluorite",
+  "smelt": 4.0,
+  "smelt_by": {},
+  "slag_n": 0,
+  "recover_n": 0,
+  "total_ref": 10.0,
+  "total_direct": 4.0
+ },
+ {
+  "key": "borax",
+  "name": "硼砂",
+  "cat": "非金属",
+  "prod": "unit_operations:borax_dust",
+  "prod_zh": "硼砂",
+  "crushed": 2.5,
+  "crushed_items": {
+   "硼砂粗矿": 2.5
+  },
+  "crush_by": {},
+  "refine_in": "crushed_borax",
+  "refine_out": "refined_borax",
+  "smelt": 4.0,
+  "smelt_by": {},
+  "slag_n": 0,
+  "recover_n": 0,
+  "total_ref": 10.0,
+  "total_direct": 4.0
+ },
+ {
+  "key": "apatite",
+  "name": "磷灰石",
+  "cat": "非金属",
+  "prod": "unit_operations:phosphate_rock",
+  "prod_zh": "磷矿石",
+  "crushed": 2.5,
+  "crushed_items": {
+   "磷灰石粗矿": 2.5
+  },
+  "crush_by": {
+   "萤石粉": 0.15
+  },
+  "refine_in": "crushed_apatite",
+  "refine_out": "refined_apatite",
+  "smelt": 4.0,
+  "smelt_by": {},
+  "slag_n": 0,
+  "recover_n": 0,
+  "total_ref": 10.0,
+  "total_direct": 4.0
+ },
+ {
+  "key": "pyrite",
+  "name": "硫铁矿",
+  "cat": "中间品",
+  "prod": "unit_operations:sulfur_dust",
+  "prod_zh": "硫粉",
+  "crushed": 2.0,
+  "crushed_items": {
+   "硫铁矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_pyrite",
+  "refine_out": "refined_pyrite",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 0,
+  "recover_n": 0,
+  "total_ref": 4.0,
+  "total_direct": 2.0
+ },
+ {
+  "key": "ilmenite",
+  "name": "钛铁矿",
+  "cat": "中间品",
+  "prod": "unit_operations:titanium_dioxide",
+  "prod_zh": "二氧化钛",
+  "crushed": 2.0,
+  "crushed_items": {
+   "钛铁矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_ilmenite",
+  "refine_out": "refined_ilmenite",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 0,
+  "recover_n": 0,
+  "total_ref": 4.0,
+  "total_direct": 2.0
+ },
+ {
+  "key": "molybdenite",
+  "name": "辉钼矿",
+  "cat": "中间品",
+  "prod": "unit_operations:molybdenum_concentrate",
+  "prod_zh": "钼精矿",
+  "crushed": 2.0,
+  "crushed_items": {
+   "辉钼矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_molybdenite",
+  "refine_out": "refined_molybdenite",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 0,
+  "recover_n": 0,
+  "total_ref": 4.0,
+  "total_direct": 2.0
+ },
+ {
+  "key": "wolframite",
+  "name": "钨锰铁矿",
+  "cat": "中间品",
+  "prod": "unit_operations:tungsten_concentrate",
+  "prod_zh": "钨精矿",
+  "crushed": 2.0,
+  "crushed_items": {
+   "钨锰铁矿粗矿": 2.0
+  },
+  "crush_by": {},
+  "refine_in": "crushed_wolframite",
+  "refine_out": "refined_wolframite",
+  "smelt": 2.0,
+  "smelt_by": {},
+  "slag_n": 0,
+  "recover_n": 0,
+  "total_ref": 4.0,
+  "total_direct": 2.0
+ }
+]

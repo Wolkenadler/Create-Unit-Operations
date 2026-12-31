@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "unit_operations:compound_bow_pulley"
+    },
+    "L": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:leather"
+    },
+    "F": {
+      "item": "unit_operations:stainless_steel_bow_frame"
+    },
+    "B": {
+      "item": "unit_operations:bowstring"
+    }
+  },
+  "pattern": [
+    "LPL",
+    "GFB",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:stainless_steel_compound_bow"
+  },
+  "show_notification": false
+}

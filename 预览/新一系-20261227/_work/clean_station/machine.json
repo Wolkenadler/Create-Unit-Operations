@@ -1,0 +1,18 @@
+{
+ "id": "clean_station",
+ "zh": "清洗站",
+ "en": "Clean Station",
+ "pitch": "湿法超声水洗台：长条开槽不锈钢槽（纯水）里浸洗，槽顶一排喷淋横管自背部护墙悬挑冲淋，槽西端超声振板打散颗粒，槽东端提篮沥水后由右侧立式纯水罐供水；背部钢护墙 + 整体钢色机壳。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER",
+  "FLUID_IN"
+ ],
+ "signature": "钢灰主色不锈钢湿台（steel 地台 + 两格高实心钢护墙（dz:steel ×8 壳块 + 两端 kj:steel 立柱 ×4 收边） + 钢槽/端箱/喷淋排/提篮）：三格连纹开槽浸槽（可见液面）+ 槽西端超声振板端箱（南端三只亮钢振头圆盘）+ 三格连纹跨槽喷淋横管（两只钢喷嘴）+ 东端低饱和蓝灰晶圆沥水提篮。",
+ "palette": "主色：steel 钢灰（dz 地台、dz 实心护墙、kj 立柱、rk 槽、lq 罐、专属件 sg/jp/lj 全部钢色 ramp）；辅色：低饱和蓝灰 gblue（仅 lj 晶圆架），液色 lchem（rk 槽液面）；无黄铜/铜/霓虹。",
+ "notes": "湿法水洗站：前沿左端进片、居中中控台、右端出片（三口两两隔开）；y=0 底座外圈接电/轴/液：西边格 STRESS:W(0,0,0) 朝西、北边格 FE:N(2,0,0) 朝北、东边格 FLUID_IN:E(5,0,0) 朝东（朝 lq 立式纯水罐一侧）。槽为三格连纹 rk 长槽，槽上方三格连纹 jp 喷淋排自背部护墙悬挑供液；背部 y=1/y=2 两排实心钢护墙（每排 dz:steel ×4 + 两端 kj:steel 立柱，共 6 格宽）连成整片钢墙，无两色拼接。第三轮：地台改 steel、上墙带改 steel、振头/喷嘴/提篮去黄铜。接口移到底座修订：原 y=1 侧墙 STRESS/FLUID_IN 与 y=2 背墙 FE 全部移到 y=0 底座外圈边格朝外，背墙两排补成完整 6 格宽连续钢墙。去薄板修订（2026-12-27）：kit 删去 bf 包板，两排 12 格 bf:steel:S 改为 8 格 dz:steel 实心壳块 + 4 格 kj:steel 墙端立柱（上下两段各一列，收住实心护墙两端），jp 喷淋排仍挂在 (1..3,2,0) 的 dz 实心护墙南面。",
+ "layout": "y=0\nSTRESS:W dz:steel FE:N dz:steel dz:steel FLUID_IN:E\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel K:S dz:steel dz:steel OUT:S\ny=1\nkj:steel dz:steel dz:steel dz:steel dz:steel kj:steel\nsg rk rk rk lj lq\n. . . . . .\ny=2\nkj:steel dz:steel dz:steel dz:steel dz:steel kj:steel\n. jp jp jp . .\n. . . . . ."
+}

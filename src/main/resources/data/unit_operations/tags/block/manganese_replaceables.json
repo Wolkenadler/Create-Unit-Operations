@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "unit_operations:graphite_schist",
+    "unit_operations:quartzite"
+  ]
+}

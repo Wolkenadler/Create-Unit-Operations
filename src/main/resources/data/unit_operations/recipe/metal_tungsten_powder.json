@@ -1,0 +1,19 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    { "ingredient": { "item": "unit_operations:tungsten_oxide" }, "count": 1 }
+  ],
+  "gas_inputs": [
+    { "fluid": "unit_operations:hydrogen", "amount": 3000 }
+  ],
+  "item_outputs": [
+    { "id": "unit_operations:tungsten_powder", "count": 1, "chance": 1.0 }
+  ],
+  "fluid_outputs": [
+    { "fluid": "minecraft:water", "amount": 3000 }
+  ],
+  "processing_time": 100,
+  "fe_per_tick": 0,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

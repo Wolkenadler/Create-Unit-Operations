@@ -1,0 +1,17 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:crushed_wolframite"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:tungsten_concentrate"
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.25
+    }
+  ]
+}

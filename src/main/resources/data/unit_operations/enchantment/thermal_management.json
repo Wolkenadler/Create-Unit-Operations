@@ -1,0 +1,36 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.unit_operations.thermal_management"
+  },
+  "effects": {},
+  "exclusive_set": "minecraft:efficiency",
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": [
+    "minecraft:wooden_pickaxe",
+    "minecraft:stone_pickaxe",
+    "minecraft:iron_pickaxe",
+    "minecraft:golden_pickaxe",
+    "minecraft:diamond_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "unit_operations:bronze_pickaxe",
+    "unit_operations:steel_pickaxe",
+    "unit_operations:stainless_steel_pickaxe",
+    "unit_operations:titanium_pickaxe",
+    "unit_operations:nickel_superalloy_pickaxe",
+    "unit_operations:special_steel_pickaxe",
+    "unit_operations:bedrock_alloy_pickaxe"
+  ],
+  "weight": 2
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_hoe",
+    "unit_operations:steel_hoe",
+    "unit_operations:stainless_steel_hoe",
+    "unit_operations:titanium_hoe",
+    "unit_operations:nickel_superalloy_hoe",
+    "unit_operations:special_steel_hoe",
+    "unit_operations:bedrock_alloy_hoe"
+  ]
+}

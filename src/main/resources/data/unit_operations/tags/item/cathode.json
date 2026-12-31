@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:copper_cathode",
+    "unit_operations:graphite_electrode"
+  ]
+}

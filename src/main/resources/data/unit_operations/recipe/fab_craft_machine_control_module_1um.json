@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GPG",
+    " C "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "C": {
+      "item": "unit_operations:chip_1um"
+    }
+  },
+  "result": {
+    "id": "unit_operations:machine_control_module_1um",
+    "count": 1
+  }
+}

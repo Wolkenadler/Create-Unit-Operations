@@ -1,0 +1,1789 @@
+{
+ "meta": {
+  "format_version": "3.2",
+  "model_format": "java_block",
+  "box_uv": false
+ },
+ "name": "electrolysis_pool",
+ "parent": "block/block",
+ "ambientocclusion": true,
+ "front_gui_light": false,
+ "resolution": {
+  "width": 64,
+  "height": 64
+ },
+ "elements": [
+  {
+   "name": "池壁·北",
+   "from": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    15.0,
+    2.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    8.5,
+    1.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      16.0,
+      0.0,
+      32.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      32.0,
+      48.0,
+      34.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "fb09825a-9205-439d-a11a-815f1ba2c28f"
+  },
+  {
+   "name": "池壁·南",
+   "from": [
+    0.0,
+    2.0,
+    14.0
+   ],
+   "to": [
+    16.0,
+    15.0,
+    16.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    8.5,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16.0,
+      0.0,
+      32.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      34.0,
+      48.0,
+      36.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "53196828-3584-4c68-a03c-6b0a57389578"
+  },
+  {
+   "name": "池壁·西",
+   "from": [
+    0.0,
+    2.0,
+    2.0
+   ],
+   "to": [
+    2.0,
+    15.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    1.0,
+    8.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      18.0,
+      0.0,
+      30.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.0,
+      0.0,
+      14.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      36.0,
+      34.0,
+      48.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "1d9696ff-617f-4898-b456-6d35fafbc7b3"
+  },
+  {
+   "name": "池壁·东",
+   "from": [
+    14.0,
+    2.0,
+    2.0
+   ],
+   "to": [
+    16.0,
+    15.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    15.0,
+    8.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      2.0,
+      0.0,
+      14.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      18.0,
+      0.0,
+      30.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      34.0,
+      36.0,
+      36.0,
+      48.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "46905979-e082-47f0-8759-d3070ab32b86"
+  },
+  {
+   "name": "池口沿·北",
+   "from": [
+    0.0,
+    15.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    2.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    8.0,
+    15.5,
+    1.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      2.0,
+      48.0,
+      4.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "a1ef31b8-f948-44c2-8822-e1744f8d59d3"
+  },
+  {
+   "name": "池口沿·南",
+   "from": [
+    0.0,
+    15.0,
+    14.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    8.0,
+    15.5,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      2.0,
+      48.0,
+      4.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "410340a1-c52b-43b0-a63f-7c29c25099ca"
+  },
+  {
+   "name": "池口沿·西",
+   "from": [
+    0.0,
+    15.0,
+    2.0
+   ],
+   "to": [
+    2.0,
+    16.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    1.0,
+    15.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      4.0,
+      34.0,
+      16.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "dbdc8ddf-3b52-4561-aba7-e0a49c55b216"
+  },
+  {
+   "name": "池口沿·东",
+   "from": [
+    14.0,
+    15.0,
+    2.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    15.0,
+    15.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      4.0,
+      34.0,
+      16.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "31cb9bf4-3f51-401c-9a13-397f1bc29966"
+  },
+  {
+   "name": "池底",
+   "from": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    4.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    3.0,
+    8.0
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      48.0,
+      0.0,
+      60.0,
+      12.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "86b6a551-492c-42d0-9c77-7c142cfdb212"
+  },
+  {
+   "name": "基座",
+   "from": [
+    2.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    2.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    1.0,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      0.0,
+      18.0,
+      12.0,
+      30.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "c3be396f-2199-4d77-8afb-77fc749c77cd"
+  },
+  {
+   "name": "绝缘子·西甲",
+   "from": [
+    0.55,
+    16.0,
+    3.0
+   ],
+   "to": [
+    1.45,
+    17.0,
+    5.0
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    1.0,
+    16.5,
+    4.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      48.0,
+      19.0,
+      49.0,
+      20.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "ab25556b-b6d3-49cb-8980-7f1746271504"
+  },
+  {
+   "name": "绝缘子帽·西甲",
+   "from": [
+    0.75,
+    17.0,
+    3.2
+   ],
+   "to": [
+    1.25,
+    17.6,
+    4.8
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    1.0,
+    17.3,
+    4.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "a2958e57-6371-4795-9b4e-3352d875b17e"
+  },
+  {
+   "name": "绝缘子·西乙",
+   "from": [
+    0.55,
+    16.0,
+    9.0
+   ],
+   "to": [
+    1.45,
+    17.0,
+    11.0
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    1.0,
+    16.5,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      48.0,
+      19.0,
+      49.0,
+      20.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "57deae7a-c854-49ed-b290-221e453c5be2"
+  },
+  {
+   "name": "绝缘子帽·西乙",
+   "from": [
+    0.75,
+    17.0,
+    9.2
+   ],
+   "to": [
+    1.25,
+    17.6,
+    10.8
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    1.0,
+    17.3,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "db4f20e5-3c90-409b-8c28-ddd4b330d12a"
+  },
+  {
+   "name": "绝缘子·东甲",
+   "from": [
+    14.55,
+    16.0,
+    3.0
+   ],
+   "to": [
+    15.45,
+    17.0,
+    5.0
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    15.0,
+    16.5,
+    4.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      48.0,
+      19.0,
+      49.0,
+      20.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "9c277e47-8928-4d14-81c9-f150b5140210"
+  },
+  {
+   "name": "绝缘子帽·东甲",
+   "from": [
+    14.75,
+    17.0,
+    3.2
+   ],
+   "to": [
+    15.25,
+    17.6,
+    4.8
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    15.0,
+    17.3,
+    4.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "fc7ee4d8-ab85-4aad-ae19-2c2d81ab72b6"
+  },
+  {
+   "name": "绝缘子·东乙",
+   "from": [
+    14.55,
+    16.0,
+    9.0
+   ],
+   "to": [
+    15.45,
+    17.0,
+    11.0
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    15.0,
+    16.5,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      48.0,
+      19.0,
+      49.0,
+      20.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "e544b7cb-3b80-40f8-8def-a167ca7ca50b"
+  },
+  {
+   "name": "绝缘子帽·东乙",
+   "from": [
+    14.75,
+    17.0,
+    9.2
+   ],
+   "to": [
+    15.25,
+    17.6,
+    10.8
+   ],
+   "autouv": 0,
+   "color": 5,
+   "locked": false,
+   "origin": [
+    15.0,
+    17.3,
+    10.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      48.0,
+      16.0,
+      49.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      49.0,
+      18.0,
+      50.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      48.0,
+      17.0,
+      49.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      48.0,
+      18.0,
+      49.0,
+      19.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "d35bafa4-c4c0-4da0-8a35-a182e5bf13f6"
+  },
+  {
+   "name": "母排·西",
+   "from": [
+    0.25,
+    17.6,
+    2.0
+   ],
+   "to": [
+    1.75,
+    18.6,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 4,
+   "locked": false,
+   "origin": [
+    1.0,
+    18.1,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32.0,
+      19.0,
+      44.0,
+      20.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      18.0,
+      44.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "d32b108c-17f0-4dbf-b898-976b3e3fbead"
+  },
+  {
+   "name": "母排·东",
+   "from": [
+    14.25,
+    17.6,
+    2.0
+   ],
+   "to": [
+    15.75,
+    18.6,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 4,
+   "locked": false,
+   "origin": [
+    15.0,
+    18.1,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32.0,
+      19.0,
+      44.0,
+      20.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      18.0,
+      44.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      17.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "b8a48215-1b9e-476b-9e33-4db5b1d0d540"
+  },
+  {
+   "name": "端子·西甲",
+   "from": [
+    0.05,
+    18.62,
+    4.0
+   ],
+   "to": [
+    1.95,
+    19.82,
+    6.0
+   ],
+   "autouv": 0,
+   "color": 6,
+   "locked": false,
+   "origin": [
+    1.0,
+    19.22,
+    5.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      32.0,
+      2.0,
+      33.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      2.0,
+      34.0,
+      4.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      33.0,
+      2.0,
+      34.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      34.0,
+      2.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      0.0,
+      35.0,
+      2.0,
+      36.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      0.0,
+      36.0,
+      2.0,
+      37.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "4e26d7a0-5afe-4c29-aa05-30a0b9cc346d"
+  },
+  {
+   "name": "端子·西乙",
+   "from": [
+    0.05,
+    18.62,
+    10.0
+   ],
+   "to": [
+    1.95,
+    19.82,
+    12.0
+   ],
+   "autouv": 0,
+   "color": 6,
+   "locked": false,
+   "origin": [
+    1.0,
+    19.22,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      32.0,
+      2.0,
+      33.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      2.0,
+      34.0,
+      4.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      33.0,
+      2.0,
+      34.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      34.0,
+      2.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      0.0,
+      35.0,
+      2.0,
+      36.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      0.0,
+      36.0,
+      2.0,
+      37.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "57f6eed9-f061-460a-a6ae-ed8db54b2792"
+  },
+  {
+   "name": "端子·东甲",
+   "from": [
+    14.05,
+    18.62,
+    4.0
+   ],
+   "to": [
+    15.95,
+    19.82,
+    6.0
+   ],
+   "autouv": 0,
+   "color": 6,
+   "locked": false,
+   "origin": [
+    15.0,
+    19.22,
+    5.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      32.0,
+      2.0,
+      33.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      2.0,
+      34.0,
+      4.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      33.0,
+      2.0,
+      34.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      34.0,
+      2.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      0.0,
+      35.0,
+      2.0,
+      36.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      0.0,
+      36.0,
+      2.0,
+      37.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "d3ae95a0-1d64-4718-a366-71bf33b3dd5e"
+  },
+  {
+   "name": "端子·东乙",
+   "from": [
+    14.05,
+    18.62,
+    10.0
+   ],
+   "to": [
+    15.95,
+    19.82,
+    12.0
+   ],
+   "autouv": 0,
+   "color": 6,
+   "locked": false,
+   "origin": [
+    15.0,
+    19.22,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      32.0,
+      2.0,
+      33.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      2.0,
+      34.0,
+      4.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      33.0,
+      2.0,
+      34.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      34.0,
+      2.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      0.0,
+      35.0,
+      2.0,
+      36.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      0.0,
+      36.0,
+      2.0,
+      37.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "7b7afbc1-123d-4c05-8f8d-57f8fae40c76"
+  },
+  {
+   "name": "安全红灯",
+   "from": [
+    7.4,
+    11.5,
+    -0.15
+   ],
+   "to": [
+    8.6,
+    12.7,
+    0.2
+   ],
+   "autouv": 0,
+   "color": 7,
+   "locked": false,
+   "origin": [
+    8.0,
+    12.1,
+    0.025
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16.0,
+      32.0,
+      17.0,
+      33.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      17.0,
+      33.0,
+      18.0,
+      34.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      16.0,
+      33.0,
+      17.0,
+      34.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      16.0,
+      34.0,
+      17.0,
+      35.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      16.0,
+      35.0,
+      17.0,
+      36.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "447eed69-47d0-4344-a52e-b08ed5c9d05d"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "池体",
+   "uuid": "ee614eed-3ea1-460c-b866-7dcb776405c9",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "fb09825a-9205-439d-a11a-815f1ba2c28f",
+    "53196828-3584-4c68-a03c-6b0a57389578",
+    "1d9696ff-617f-4898-b456-6d35fafbc7b3",
+    "46905979-e082-47f0-8759-d3070ab32b86",
+    "86b6a551-492c-42d0-9c77-7c142cfdb212",
+    "c3be396f-2199-4d77-8afb-77fc749c77cd"
+   ]
+  },
+  {
+   "name": "池口",
+   "uuid": "1fe9297e-57ed-419d-bd7f-ffab81ac4e6a",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "a1ef31b8-f948-44c2-8822-e1744f8d59d3",
+    "410340a1-c52b-43b0-a63f-7c29c25099ca",
+    "dbdc8ddf-3b52-4561-aba7-e0a49c55b216",
+    "31cb9bf4-3f51-401c-9a13-397f1bc29966"
+   ]
+  },
+  {
+   "name": "母排",
+   "uuid": "a199822d-e6c7-40d9-8983-60c019dc610c",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "d32b108c-17f0-4dbf-b898-976b3e3fbead",
+    "b8a48215-1b9e-476b-9e33-4db5b1d0d540"
+   ]
+  },
+  {
+   "name": "绝缘子",
+   "uuid": "90cf3844-d9e3-4c8c-9204-cddf5b4920bc",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "ab25556b-b6d3-49cb-8980-7f1746271504",
+    "a2958e57-6371-4795-9b4e-3352d875b17e",
+    "57deae7a-c854-49ed-b290-221e453c5be2",
+    "db4f20e5-3c90-409b-8c28-ddd4b330d12a",
+    "9c277e47-8928-4d14-81c9-f150b5140210",
+    "fc7ee4d8-ab85-4aad-ae19-2c2d81ab72b6",
+    "e544b7cb-3b80-40f8-8def-a167ca7ca50b",
+    "d35bafa4-c4c0-4da0-8a35-a182e5bf13f6"
+   ]
+  },
+  {
+   "name": "接线端子",
+   "uuid": "0653de67-37c9-4683-8006-3076a924e0d0",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "4e26d7a0-5afe-4c29-aa05-30a0b9cc346d",
+    "57f6eed9-f061-460a-a6ae-ed8db54b2792",
+    "d3ae95a0-1d64-4718-a366-71bf33b3dd5e",
+    "7b7afbc1-123d-4c05-8f8d-57f8fae40c76"
+   ]
+  },
+  {
+   "name": "指示灯",
+   "uuid": "49f8fcf4-638c-4680-8695-f9f24a170ba4",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "447eed69-47d0-4344-a52e-b08ed5c9d05d"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "path": "electrolysis_pool.png",
+   "name": "electrolysis_pool.png",
+   "folder": "block",
+   "namespace": "unit_operations",
+   "id": "0",
+   "particle": true,
+   "mode": "bitmap",
+   "saved": true,
+   "uuid": "0cf54354-7111-4e2e-ac9d-1a3686d7a52d",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADgUlEQVR42u1aT0hUQRz+VpcI0rTdLZY10UzFMkShJMouHbx1EILAPweL9BIhdBDBEkMCoyAiCL0Eugqdii7hRSI7VBCJaYFSSf5JaHczdyUJajvN4+363ts385t1d3U+WL79ie+9+X3zzW/mzaxjLbQQBQHHT9RRLkdHWRRV3hxMrUSE+OLEOun5jpn341EAKCwqQyS8ipzcfFv8M/QDANBwvhUAUFpShNVfYe3G+Xm5lnEgGNIEoODenAM3e67Z+t8bvXc3/c3JvkTCq1wcD31ydmKGs7f9NAEaWrTkPG4XAsGQIV+90mp4vSYA61EqEvV8fDw5OSnluR63y5LNoAmwz7Wf64FmgvE6obq6WliE6ZmPMUPKygFmyIIk5OflcsWyQXZAPL70XIiJS3ofW95ItAbIgqgDTAX4d9q1JTUgbR1QWv9QqCGpcgLZAdRZIFED7DZoyx2w8n0JALC0uICCg4W22UwEHpYJs3k+ETQHsKTscjrBaIVnF5umwaXFBa440+E0SmgniZCFHY4dL4Bz1+6cmDV5Iv6zEYm5wbMnw8IP94+MwjE2iBrB62s8QOe7NzQBWEJvX7+yxUaQ9UaXEgf09Q9wXdDd2W76Znas8ihXzDD/dR7Fh4qF2EcUwFF+uCjKs6MSL0DtyTrS6+yZ8LSWDANP/Lf+Es0B7Mv9B4+EVlr+kVFSA0R7Xi9CWfkRzM1+EmIndQw1NzWSHMCSEGV9MiKxY2jwFmlXkg0B0RqwOPYUVb69mFpeE+KKti6SA6QJIOoA14dxkgPP3RlKj4UQ61FenlpeI7HXV0z6ZLwDLo++lDMLyHCASA0QHfuMJ148p60DqA6Y/fyN1ICMrwHNTY1az/KyjBpAhZoFZM8CvPG2cABlOUx1QEVbF/1liHKD6949CGc74d/IBsC/49vd2Y6+/gFhjqz/pgsguk8fCIbQUZCnJS+65c2SEYmpAmRZJWcnGX3yItD3qEgMGfsB8Q4IBEMY7qkEALT0zpierhid8iTj0MMKSXMAzzDQf0QcQOGkOEDfk1b1QVZvp2UN8LhdSTnETMsagAwG2QGJjpWtWIZDUl4DTtXWRI0qut1YRh1IeQ2IT8ZuvC1qAHMAZRrM6Bog8ssOmUmrGqBqgKoBKa0BDp/3QEYvhKB+IaIEUAIoAZQASgAlgBJACaAEUAIoAZQASgAlAC/+AwiFWVaxCDfiAAAAAElFTkSuQmCC"
+  }
+ ]
+}

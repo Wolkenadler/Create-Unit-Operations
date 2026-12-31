@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_pyrite",
+  "features": "unit_operations:pyrite",
+  "step": "underground_ores"
+}

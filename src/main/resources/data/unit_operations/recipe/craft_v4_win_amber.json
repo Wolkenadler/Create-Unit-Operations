@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:orange_dye"
+    },
+    "G": {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GDG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:v4_win_amber"
+  },
+  "show_notification": false
+}

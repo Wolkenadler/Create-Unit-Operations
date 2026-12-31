@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:crushed_cassiterite",
+    "unit_operations:crushed_galena",
+    "unit_operations:crushed_pyrite",
+    "unit_operations:crushed_nickel",
+    "unit_operations:crushed_wolframite",
+    "unit_operations:crushed_ilmenite",
+    "unit_operations:crushed_manganese",
+    "unit_operations:crushed_cobalt",
+    "unit_operations:crushed_molybdenite"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "unit_operations:crushed_cassiterite"
+  },
+  "result": {
+    "id": "unit_operations:tin_ingot",
+    "count": 1
+  }
+}

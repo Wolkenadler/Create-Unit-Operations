@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "fermenter",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:wheat",
+        "count": 2
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "minecraft:water",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:wheat_protein",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 2400,
+  "stress": 0,
+  "heat": "加热"
+}

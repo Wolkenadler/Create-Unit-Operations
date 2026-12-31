@@ -1,0 +1,23 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:coal_tar_pitch"
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:hard_carbon",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 12000,
+  "stress": 24,
+  "heat": "高温"
+}

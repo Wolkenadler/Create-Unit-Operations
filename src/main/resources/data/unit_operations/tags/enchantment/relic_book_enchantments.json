@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:ballistic_calibration",
+    "unit_operations:steadfast",
+    "unit_operations:finecraft",
+    "unit_operations:enrichment",
+    "unit_operations:long_flight",
+    "unit_operations:magnet",
+    "unit_operations:overpressure_feed",
+    "unit_operations:shock_warhead",
+    "unit_operations:emergency_shield",
+    "unit_operations:grain_felling",
+    "unit_operations:thermal_management",
+    "unit_operations:self_loading",
+    "unit_operations:vector_thruster",
+    "unit_operations:dragon_breath_imbue",
+    "unit_operations:wither_siphon",
+    "unit_operations:withering_touch",
+    "unit_operations:sculk_silence",
+    "unit_operations:sculk_sonic"
+  ]
+}

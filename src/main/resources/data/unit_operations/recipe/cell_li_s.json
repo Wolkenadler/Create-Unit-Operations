@@ -1,0 +1,47 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:sulfur_carbon_cathode"
+    },
+    {
+      "item": "unit_operations:sulfur_carbon_cathode"
+    },
+    {
+      "item": "unit_operations:sulfur_carbon_cathode"
+    },
+    {
+      "item": "unit_operations:lithium_foil"
+    },
+    {
+      "item": "unit_operations:lithium_foil"
+    },
+    {
+      "item": "unit_operations:lithium_foil"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "unit_operations:aluminum_foil"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "item": "unit_operations:carbon_carbon"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1500,
+      "fluid": "unit_operations:battery_electrolyte"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:li_s_cell",
+      "count": 2
+    }
+  ],
+  "processing_time": 480
+}

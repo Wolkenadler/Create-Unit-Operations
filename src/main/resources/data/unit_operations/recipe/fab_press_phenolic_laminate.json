@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:cured_prepreg"
+    },
+    {
+      "item": "unit_operations:cured_prepreg"
+    },
+    {
+      "item": "unit_operations:novolak_resin"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:phenolic_laminate",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

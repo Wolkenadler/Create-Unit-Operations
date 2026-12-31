@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,light=0": {
+      "model": "unit_operations:block/computer_cabinet_cpu",
+      "y": 0
+    },
+    "facing=north,light=1": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light1",
+      "y": 0
+    },
+    "facing=north,light=2": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light2",
+      "y": 0
+    },
+    "facing=east,light=0": {
+      "model": "unit_operations:block/computer_cabinet_cpu",
+      "y": 90
+    },
+    "facing=east,light=1": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light1",
+      "y": 90
+    },
+    "facing=east,light=2": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light2",
+      "y": 90
+    },
+    "facing=south,light=0": {
+      "model": "unit_operations:block/computer_cabinet_cpu",
+      "y": 180
+    },
+    "facing=south,light=1": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light1",
+      "y": 180
+    },
+    "facing=south,light=2": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light2",
+      "y": 180
+    },
+    "facing=west,light=0": {
+      "model": "unit_operations:block/computer_cabinet_cpu",
+      "y": 270
+    },
+    "facing=west,light=1": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light1",
+      "y": 270
+    },
+    "facing=west,light=2": {
+      "model": "unit_operations:block/computer_cabinet_cpu_light2",
+      "y": 270
+    }
+  }
+}

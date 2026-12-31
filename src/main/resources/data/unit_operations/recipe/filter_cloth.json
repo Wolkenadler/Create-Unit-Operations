@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "pattern": [
+    "SSS",
+    " W ",
+    "SS "
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:filter_cloth"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    },
+    "C": {
+      "item": "unit_operations:carbon_carbon"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "M": {
+      "item": "unit_operations:alloy_trim"
+    },
+    "L": {
+      "item": "unit_operations:leather_wrap"
+    },
+    "V": {
+      "item": "unit_operations:star_rivet"
+    }
+  },
+  "pattern": [
+    " MIIIM ",
+    "II   II",
+    "S  C  S",
+    " V   V ",
+    " L   L ",
+    " M   M ",
+    " V   V "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:bedrock_alloy_leggings"
+  },
+  "show_notification": false
+}

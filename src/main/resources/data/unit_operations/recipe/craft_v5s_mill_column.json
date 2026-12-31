@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:andesite_alloy"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_mill_column",
+      "count": 2
+    }
+  ]
+}

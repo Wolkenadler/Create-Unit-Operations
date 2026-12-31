@@ -1,0 +1,16 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "arc",
+  "ingredients": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "result": "unit_operations:silicon_ingot"
+}

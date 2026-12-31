@@ -1,0 +1,17 @@
+{
+  "id": "sputter_station",
+  "zh": "溅射镀膜站",
+  "en": "Sputter Station",
+  "pitch": "卧式钢壳真空腔 + 顶置低矮磁控铬靶头 + 暗蓝圆形观察镜：把 Cr / CrOx 靶材溅射到基板上",
+  "roles": [
+    "ITEM_IN",
+    "ITEM_OUT",
+    "FE",
+    "STRESS",
+    "CONTROLLER"
+  ],
+  "signature": "3 宽×3 高×2 深钢灰卧式真空腔（上下两道环箍 + 竖向加强筋，直接坐在槽钢地台上）+ 顶置低矮磁控靶头 + 正面圆形暗蓝观察镜；正面四格暖瓷搪瓷实心护板裙（dz:porcelain）+ 观察镜下暖瓷搪瓷闸门座（dz:porcelain），东侧泵站/闸阀，西侧阴极馈电柱（母排→FE→石墨电极 dj），前右两节滚轮出料台。",
+  "palette": "主色钢灰 steel（真空腔壳 + 箍带 + 靶盘 + 底座）+ 搪瓷 porcelain（正面实心护板裙 dz:porcelain + 闸门座）+ graphite（石墨电极 dj，小面积）+ 紫铜只作靶盘细背环与 2×2 馈电块（功能件）；观察镜为压暗的 gblue 深蓝玻璃。",
+  "notes": "第三轮收敛：去掉正面的操作屏、仪表盘 yb、检修盖 mj:S 与两节基板导轨 hl，背面检修盖改为整片腔壳，去掉东侧回接管段 rg；腔壳主色由石墨改为钢灰（与刻蚀站石墨腔、去胶站暖瓷鼓筒拉开色相）。正面只留暖瓷实心护板裙 dz:porcelain + 居中一格暖瓷闸门座 dz:porcelain（进样闸门位）+ 其上圆形观察镜 vp:S。布局 5 宽×5 高×4 深：腔体 vc 落在 y=0 槽钢地台上（y=1..3，x=1..3、z=0..1 共 18 格）；正面：四格暖瓷搪瓷实心护板裙 dz:porcelain ×4（x=0..3），其上一格暖瓷闸门座 dz:porcelain 与腔体正面的圆形观察镜 vp:S；前沿 K 居中、IN/OUT 分置两端。东侧：泵站 bp:E（y=1）→ 正上方闸阀 zf:S（y=2）抱腔体东壁，泵站旁 kj:steel 立柱，STRESS:E 在 y=0 底座外圈 (4,0,1)；西侧阴极馈电柱：FE:W 在 y=0 底座外圈 (0,0,1) 进线 → mp:S 母排（y=1）→ zf:S 法兰阀/馈通（y=2，法兰贴腔壁、手轮朝上）→ dj 石墨电极（y=3）；顶面只在腔顶前中置一台低矮磁控靶头 mt:S；前右两节滚轮出料台 gl:S 叠在 OUT 上方；去控制柜修订：前左原 olive 柜体并入整片暖瓷护板裙。去薄板修订（2026-12-27）：共享 kit 删去 bf 包板 / mj 检修盖 / ye 百叶窗板，本机正面 4 格 bf:porcelain:S → dz:porcelain 实心搪瓷护板裙、(2,2,2) mj:S → dz:porcelain 实心搪瓷闸门座；尺寸/端口/专属件不变。 接口移到底座修订（2026-12-27 用户口径）：STRESS 从 (4,1,1) 移到 (4,0,1):E（原格补 kj:steel 立柱）；FE 从 (0,2,1) 移到 (0,0,1):W（原格补 zf:S 法兰阀，一端法兰贴腔体西壁、上端接手轮并承托 dj 石墨电极）。",
+  "layout": "y=0\ndz:steel dz:steel dz:steel dz:steel dz:steel\nFE:W dz:steel dz:steel dz:steel STRESS:E\ndz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel K:S dz:steel OUT:S\ny=1\n. vc vc vc bp:E\nmp:S vc vc vc kj:steel\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain .\n. . . gl:S gl:S\ny=2\n. vc vc vc zf:S\nzf:S vc vc vc .\n. . dz:porcelain . .\n. . . . .\ny=3\n. vc vc vc .\ndj vc vc vc .\n. . vp:S . .\n. . . . .\ny=4\n. . . . .\n. . mt:S . .\n. . . . .\n. . . . .\n"
+}

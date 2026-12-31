@@ -1,0 +1,25 @@
+{
+  "generator": "gen_purified_materials.py",
+  "files": [
+    "src/main/resources/assets/unit_operations/models/item/high_purity_copper_ingot.json",
+    "src/main/resources/assets/unit_operations/models/item/high_purity_iron_ingot.json",
+    "src/main/resources/assets/unit_operations/models/item/high_purity_zinc_ingot.json",
+    "src/main/resources/assets/unit_operations/models/item/iron_slag.json",
+    "src/main/resources/assets/unit_operations/models/item/sponge_iron.json",
+    "src/main/resources/assets/unit_operations/models/item/zinc_oxide.json",
+    "src/main/resources/assets/unit_operations/textures/item/high_purity_copper_ingot.png",
+    "src/main/resources/assets/unit_operations/textures/item/high_purity_iron_ingot.png",
+    "src/main/resources/assets/unit_operations/textures/item/high_purity_zinc_ingot.png",
+    "src/main/resources/assets/unit_operations/textures/item/iron_slag.png",
+    "src/main/resources/assets/unit_operations/textures/item/sponge_iron.png",
+    "src/main/resources/assets/unit_operations/textures/item/zinc_oxide.png",
+    "预览/矿石-资产/item/high_purity_copper_ingot.png",
+    "预览/矿石-资产/item/high_purity_iron_ingot.png",
+    "预览/矿石-资产/item/high_purity_zinc_ingot.png",
+    "预览/矿石-资产/item/iron_slag.png",
+    "预览/矿石-资产/item/sponge_iron.png",
+    "预览/矿石-资产/item/zinc_oxide.png",
+    "预览/矿石-资产/ore-purified-6x.png",
+    "预览/矿石-资产/ore-purified-report.md"
+  ]
+}

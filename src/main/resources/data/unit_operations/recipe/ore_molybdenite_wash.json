@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:crushed_molybdenite"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:molybdenum_concentrate"
+    }
+  ]
+}

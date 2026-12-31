@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_halite",
+  "features": "unit_operations:halite",
+  "step": "local_modifications"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "BCB",
+    " K "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "unit_operations:bedrock_alloy_block"
+    },
+    "C": {
+      "item": "unit_operations:control_pcb"
+    },
+    "K": {
+      "item": "unit_operations:chip_1um"
+    }
+  },
+  "result": {
+    "id": "unit_operations:self_check_shield_module",
+    "count": 1
+  }
+}

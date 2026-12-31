@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "unit_operations:crushed_pyrite"
+  },
+  "result": {
+    "id": "unit_operations:sulfur_dust",
+    "count": 1
+  }
+}

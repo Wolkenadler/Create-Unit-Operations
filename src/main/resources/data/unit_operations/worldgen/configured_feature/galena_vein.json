@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:large_vein",
+  "config": {
+    "size": 7,
+    "height": 5,
+    "richness": 0.525,
+    "min_y": -24,
+    "max_y": -8,
+    "raw_chance": 0.02,
+    "wall": {
+      "Name": "minecraft:tuff"
+    },
+    "raw": {
+      "Name": "unit_operations:galena"
+    },
+    "targets": [
+      {
+        "state": {
+          "Name": "unit_operations:galena"
+        },
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "unit_operations:galena_replaceables"
+        }
+      }
+    ]
+  }
+}

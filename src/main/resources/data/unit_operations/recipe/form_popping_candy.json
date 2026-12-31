@@ -1,0 +1,27 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 2
+    }
+  ],
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:carbon_dioxide",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:popping_candy",
+      "count": 2,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 40,
+  "fe_per_tick": 8,
+  "stress": 8.0
+}

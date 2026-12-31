@@ -1,0 +1,2658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>芯片链写实重制</title>
+<meta name="description" content="机械动力：工法 · 芯片链写实重制：19 个通用单方块工位、两台多方块竖炉、6 大掩膜工序、四档制程与两台竖炉的物理模拟。">
+<style>
+  /* ── 设计令牌：深色工业风，黄铜 = 应力，冷蓝 = FE ───────────────────── */
+  :root{
+    --bg:#141414;
+    --bg2:#191715;
+    --panel:#1d1b18;
+    --panel2:#232019;
+    --line:#35302a;
+    --line2:#4a4338;
+    --fg:#ece7de;
+    --dim:#a49d91;
+    --mute:#7b756b;
+    --brass:#c58a3a;
+    --orange:#e08a3c;
+    --fe:#4a86c8;
+    --fe-soft:#8ab4e6;
+    --ok:#8fd6a0;
+    --warn:#e0b48a;
+    --bad:#d97b6c;
+    --grid:rgba(197,138,58,.045);
+    --shadow:0 18px 40px rgba(0,0,0,.38);
+    --radius:12px;
+    --sans:"Noto Sans SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    --mono:"Space Grotesk","Consolas","Courier New",monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg,var(--grid) 1px, transparent 1px) 0 0/32px 32px,
+      var(--bg);
+    color:var(--fg);
+    font:15px/1.7 var(--sans);
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none!important}
+  img{max-width:100%}
+  a{color:var(--brass)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  h1,h2,h3{text-wrap:balance}
+  code{font:12px/1.4 var(--mono);color:var(--ok);background:#12100e;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+  .wrap{width:100%;max-width:1280px;margin:0 auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ── 吸顶导航 ─────────────────────────────────────────────────────────── */
+  body::before{
+    content:"";position:fixed;inset:0 0 auto;z-index:65;
+    height:env(safe-area-inset-top, 0px);
+    background:rgba(20,20,20,.94);
+  }
+  .nav{
+    position:sticky;top:env(safe-area-inset-top, 0px);z-index:60;
+    background:rgba(20,20,20,.94);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(12px);
+    margin-bottom:0;
+  }
+  .nav-inner{
+    max-width:1280px;margin:0 auto;
+    display:flex;gap:2px;align-items:center;
+    overflow-x:auto;scrollbar-width:none;
+    padding:7px 2px;
+  }
+  .nav-inner::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:none;color:var(--dim);text-decoration:none;
+    font-size:12.5px;padding:6px 10px;border-radius:7px;
+    white-space:nowrap;
+  }
+  .nav a:hover{color:var(--fg);background:#241f18}
+  .nav a.active{color:var(--brass);background:#241f18;font-weight:700}
+  .nav .nav-brand{
+    color:var(--brass);font:700 12px var(--mono);letter-spacing:.08em;
+    padding-right:10px;margin-right:4px;border-right:1px solid var(--line);
+  }
+
+  /* ── 顶部 ─────────────────────────────────────────────────────────────── */
+  .hero{padding:46px 0 34px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+  h1{
+    font:700 clamp(34px,5.2vw,58px)/1.1 var(--sans);
+    letter-spacing:-.02em;margin:12px 0 12px;
+  }
+  .hero-sub{color:var(--dim);font-size:16px;max-width:860px;margin:0}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:5px 11px;font-size:12px;color:var(--dim);background:#1b1916;
+  }
+  .badge b{color:var(--fg);font-family:var(--mono);font-weight:600}
+  .badge.ok{color:var(--ok);border-color:#2d4a34;background:#17201a}
+  .badge.warn{color:var(--warn);border-color:#5a3a24;background:#241a12}
+  .badge.kinetic{color:#e0b06a;border-color:#5a4524;background:#221c12}
+  .badge.energy{color:var(--fe-soft);border-color:#27486a;background:#141d28}
+  .badge.hybrid{color:#c9b6ff;border-color:#4a3a6a;background:#1d1728}
+
+  /* ── 分节 ─────────────────────────────────────────────────────────────── */
+  section{padding:38px 0 10px;border-top:1px solid var(--line);scroll-margin-top:58px}
+  section:first-of-type{border-top:none}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin-bottom:8px}
+  .sec-num{font:700 12px var(--mono);letter-spacing:.12em;color:var(--brass);white-space:nowrap}
+  h2{font:700 clamp(24px,3.2vw,36px)/1.2 var(--sans);margin:0}
+  .lead{color:var(--dim);max-width:880px;margin:8px 0 18px;font-size:14px}
+  .note{
+    border-left:3px solid var(--brass);background:#201a13;
+    padding:10px 14px;border-radius:0 8px 8px 0;
+    color:#d8cdbc;font-size:13px;margin:14px 0;
+  }
+  .note.warn{border-left-color:var(--warn);background:#241a12;color:#e2d5c2}
+  .note strong{color:var(--fg)}
+  .subhead{font:600 15px var(--sans);color:var(--brass);margin:22px 0 4px}
+
+  /* ── 流程图 ───────────────────────────────────────────────────────────── */
+  .flow-box{
+    background:#191715;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin:14px 0;
+  }
+  .flow-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 13px var(--sans);color:var(--brass)}
+  .flow-title span{font:500 11px var(--mono);color:var(--mute);letter-spacing:.06em}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;line-height:1.35}
+  .flow-node{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:#211e1a;border-radius:8px;
+    padding:4px 8px;font-size:12px;color:var(--fg);max-width:100%;
+  }
+  .flow-node img{width:18px;height:18px;image-rendering:pixelated;flex:none}
+  .flow-node b{font-weight:600}
+  .flow-node small{display:block;font-size:10px;color:var(--dim);font-weight:400}
+  .flow-node.station{
+    flex-direction:column;align-items:flex-start;gap:0;
+    padding:5px 9px;border-left:3px solid var(--line2);
+  }
+  .flow-node.station.kinetic{border-left-color:var(--brass)}
+  .flow-node.station.energy{border-left-color:var(--fe)}
+  .flow-node.station.hybrid{border-left-color:#8a6fc8}
+  .flow-node.station b{font-weight:700}
+  .flow-arrow{color:var(--brass);font-family:var(--mono);font-size:13px;opacity:.85}
+  .plus{color:var(--mute);font-size:12px}
+  .loop-callout{
+    flex-basis:100%;display:flex;gap:12px;align-items:flex-start;
+    background:#231a10;border:1px solid #4a3520;border-radius:10px;
+    padding:11px 14px;margin:7px 0;color:#e2d5c2;font-size:12.5px;
+  }
+  .loop-icon{font-size:22px;line-height:1;color:var(--orange)}
+  .loop-tiers{color:var(--warn);font-family:var(--mono);font-size:11.5px;margin-top:2px}
+  .flow-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11.5px;color:var(--mute)}
+  .flow-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .flow-legend .k{background:var(--brass)}
+  .flow-legend .e{background:var(--fe)}
+
+  /* ── 3D 场景 ──────────────────────────────────────────────────────────── */
+  .scene-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);margin:16px 0 20px;
+  }
+  .scene-head{
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    align-items:center;padding:11px 15px;border-bottom:1px solid var(--line);
+    background:#1a1815;
+  }
+  .scene-title{font:600 13px var(--sans);color:var(--fg)}
+  .scene-title span{font:500 11px var(--mono);color:var(--mute);margin-left:8px}
+  .scene-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .legend{display:flex;gap:10px;font-size:11.5px;color:var(--dim)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .legend .k{background:var(--brass)}
+  .legend .e{background:var(--fe)}
+  .scene-reset{
+    appearance:none;background:#242019;color:var(--dim);border:1px solid var(--line);
+    border-radius:7px;padding:4px 9px;font:11.5px var(--sans);cursor:pointer;
+  }
+  .scene-reset:hover{color:var(--fg);border-color:var(--line2)}
+  .scene{
+    position:relative;height:420px;width:100%;background:#141414;
+    outline:none;
+  }
+  .scene canvas{display:block;width:100%;height:100%}
+  .scene-hint{
+    position:absolute;left:12px;bottom:9px;z-index:2;font-size:10.5px;color:#736d63;
+    pointer-events:none;background:rgba(20,20,20,.55);padding:2px 6px;border-radius:4px;
+  }
+  @media (max-width:720px){
+    .scene{height:300px}
+  }
+
+  /* ── 站点卡片 ─────────────────────────────────────────────────────────── */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:11px;margin:14px 0 4px}
+  .station-card{
+    background:#1b1916;border:1px solid var(--line);border-radius:10px;
+    padding:13px 14px 12px;border-top:3px solid var(--line2);
+    transition:border-color .18s, transform .18s, background .18s;
+    min-width:0;
+  }
+  .station-card.kinetic{border-top-color:var(--brass)}
+  .station-card.energy{border-top-color:var(--fe)}
+  .station-card.hybrid{border-top-color:#8a6fc8}
+  .station-card:hover{background:#201d18;border-color:var(--line2)}
+  .station-card.flash{outline:2px solid var(--brass);outline-offset:2px;background:#241f18}
+  .sc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sc-num{font:700 10.5px var(--mono);color:var(--mute)}
+  .sc-top h3{font:600 15.5px var(--sans);margin:0;flex:1;min-width:0}
+  .pill{
+    display:inline-flex;align-items:center;border-radius:999px;
+    padding:1px 8px;font-size:10.5px;font-weight:600;white-space:nowrap;
+  }
+  .pill.kinetic{color:#e0b06a;background:#241d12;border:1px solid #4a3a20}
+  .pill.energy{color:var(--fe-soft);background:#141e2a;border:1px solid #24425f}
+  .pill.hybrid{color:#c9b6ff;background:#1d1728;border:1px solid #4a3a6a}
+  .pill.existing{color:var(--dim);background:#1a1815;border:1px solid var(--line)}
+  .sc-io{display:flex;gap:8px;font-size:12.5px;margin:6px 0;color:var(--dim)}
+  .sc-io .k{flex:none;width:16px;color:var(--brass);font-weight:700}
+  .sc-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mute);margin-top:7px}
+  .sc-note{font-size:11.8px;line-height:1.65;color:var(--dim);margin:7px 0 8px}
+  .station-card code{font-size:10.5px;color:#7f8b78;background:#12100e;padding:1px 5px}
+
+  /* ── 表格 ─────────────────────────────────────────────────────────────── */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:#181614;min-width:0;max-width:100%}
+  .grid-2 > *{min-width:0}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}
+  th,td{padding:9px 13px;text-align:left;border-bottom:1px solid #2a2621;vertical-align:top}
+  th{color:var(--brass);font:600 11.5px var(--sans);letter-spacing:.04em;background:#1b1815;white-space:nowrap}
+  td{color:var(--dim)}
+  tr:last-child td{border-bottom:none}
+  td b{color:var(--fg);font-weight:600}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--fg)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media (max-width:820px){.grid-2{grid-template-columns:1fr}}
+
+  /* ── 物品图鉴 ─────────────────────────────────────────────────────────── */
+  .gallery-group{margin:20px 0 4px}
+  .gallery-group h3{font:600 13px var(--sans);color:var(--brass);margin:0 0 8px;letter-spacing:.03em}
+  .group-count{font:500 10.5px var(--mono);color:var(--mute);margin-left:4px}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+  .item-tile{
+    appearance:none;position:relative;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-start;gap:5px;
+    background:#1b1916;border:1px solid var(--line);border-radius:9px;
+    padding:10px 5px 8px;color:var(--dim);font:11px/1.35 var(--sans);
+    cursor:pointer;text-align:center;min-width:0;
+    transition:border-color .16s, background .16s, transform .16s;
+  }
+  .item-tile:hover{border-color:var(--brass);background:#221e18;color:var(--fg);transform:translateY(-1px)}
+  .item-tile img{width:32px;height:32px;image-rendering:pixelated;flex:none}
+  .item-name{display:block;max-width:100%;overflow-wrap:anywhere}
+  .carry-badge{
+    position:absolute;top:4px;right:4px;font-size:9px;color:var(--mute);
+    border:1px solid var(--line);border-radius:4px;padding:0 3px;background:#12100e;
+  }
+  .item-tile.carry{border-style:dashed}
+  .carry-group{margin-top:26px;padding-top:18px;border-top:1px dashed var(--line)}
+
+  /* ── 物品弹窗 ─────────────────────────────────────────────────────────── */
+  .item-modal{
+    position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.76);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .item-modal .box{
+    background:var(--panel);border:1px solid var(--line2);border-radius:14px;
+    padding:24px 26px;width:100%;max-width:360px;text-align:center;
+    box-shadow:var(--shadow);position:relative;
+  }
+  .item-modal img{width:128px;height:128px;image-rendering:pixelated;margin:8px auto 12px;display:block}
+  .im-name{font:700 18px var(--sans);margin:0 0 4px}
+  .im-id{font:12px var(--mono);color:var(--ok);word-break:break-all}
+  .im-group{font-size:11.5px;color:var(--mute);margin-top:6px}
+  .im-close{
+    position:absolute;top:8px;right:10px;appearance:none;background:none;
+    border:none;color:var(--dim);font-size:22px;line-height:1;cursor:pointer;padding:4px;
+  }
+  .im-close:hover{color:var(--fg)}
+
+  /* ── 悬停提示 ─────────────────────────────────────────────────────────── */
+  .tip{
+    position:fixed;z-index:300;pointer-events:none;
+    background:#12100e;border:1px solid var(--line2);border-radius:8px;
+    padding:8px 10px;font-size:11.5px;line-height:1.55;color:var(--dim);
+    max-width:270px;box-shadow:0 10px 24px rgba(0,0,0,.45);
+  }
+  .tip strong{display:block;color:var(--fg);font-size:13px;margin-bottom:2px}
+  .tip .tip-power{display:inline-block;font-size:10.5px;font-weight:700;margin-bottom:4px}
+  .tip .tip-power.kinetic{color:#e0b06a}
+  .tip .tip-power.energy{color:var(--fe-soft)}
+  .tip .tip-power.hybrid{color:#c9b6ff}
+  .tip .tip-row{display:flex;gap:6px}
+  .tip .tip-k{color:var(--brass);flex:none}
+
+  /* ── 直写站 GUI 模拟 ──────────────────────────────────────────────────── */
+  .gui-stage{
+    display:flex;justify-content:center;padding:18px 0 6px;
+  }
+  .mc-panel{
+    width:100%;max-width:640px;background:#c6c6c6;color:#404040;
+    border:4px solid;border-color:#ffffff #555555 #555555 #ffffff;
+    border-radius:5px;padding:12px 14px 14px;
+    box-shadow:0 16px 36px rgba(0,0,0,.45);
+    font-family:var(--sans);
+  }
+  .mc-title{font:700 13px var(--sans);color:#404040;margin:0 0 10px;letter-spacing:.02em}
+  .mc-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .mc-col{min-width:0}
+  .mc-col:first-child{flex:0 0 auto}
+  .mc-center{flex:1 1 190px;min-width:170px}
+  .mc-col.right{flex:0 0 auto;margin-left:auto}
+  @media (max-width:620px){
+    .mc-col.right{margin-left:0}
+    .mc-bars{flex-direction:row}
+  }
+  .mc-sub{font-size:11px;color:#555;margin-bottom:4px;font-weight:700}
+  .mc-slot-grid{display:grid;grid-template-columns:repeat(3,34px);gap:2px}
+  .mc-slot-grid.two{grid-template-columns:repeat(2,34px)}
+  .mc-slot{
+    width:34px;height:34px;background:#8b8b8b;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .mc-slot img{width:26px;height:26px;image-rendering:pixelated}
+  .mc-readout{font-size:11px;color:#404040;margin-top:5px;line-height:1.45}
+  .mc-dim{color:#6c6c6c}
+  .mc-tier-row{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;width:150px}
+  .mc-tier{
+    appearance:none;min-height:22px;background:#8b8b8b;color:#404040;
+    border:2px solid;border-color:#ffffff #555555 #555555 #ffffff;
+    font:11px var(--sans);padding:3px 5px;cursor:pointer;text-align:center;
+    white-space:nowrap;
+  }
+  .mc-tier:hover{background:#9a9a9a}
+  .mc-tier.selected{box-shadow:0 0 0 2px #ffcc33;font-weight:700;color:#2a2a2a}
+  .mc-tier.locked{
+    background:#7d7d7d;color:#666;cursor:not-allowed;
+    border-color:#a8a8a8 #454545 #454545 #a8a8a8;
+  }
+  .mc-progress{
+    height:18px;background:#8b8b8b;position:relative;overflow:hidden;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;
+  }
+  .mc-progress .fill{height:100%;background:#3fbf6f}
+  .mc-progress span{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font:700 10.5px var(--sans);color:#1f2a21;
+  }
+  .mc-hint{font-size:10.5px;color:#666;margin-top:3px}
+  .mc-take{
+    appearance:none;margin-top:12px;width:100%;min-height:24px;
+    background:#8b8b8b;color:#404040;border:2px solid;
+    border-color:#ffffff #555555 #555555 #ffffff;
+    font:11.5px var(--sans);cursor:pointer;padding:3px 8px;
+  }
+  .mc-take:hover{background:#9a9a9a}
+  .mc-note{font-size:10.5px;line-height:1.5;color:#545454;margin-top:12px}
+  .mc-chip-wrap{display:flex;gap:8px;align-items:flex-start;margin-top:8px;max-width:240px}
+  .mc-chip-frame{padding:2px;box-shadow:0 0 0 2px #c9a24a;flex:none}
+  .mc-chip-slot{
+    width:40px;height:40px;background:#8b8b8b;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mc-chip-slot img{width:32px;height:32px;image-rendering:pixelated}
+  .mc-chip-info{min-width:0}
+  .mc-chip-name{font-size:11px;line-height:1.4;color:#404040}
+  .mc-dura{
+    height:8px;background:#2b2b2b;margin:4px 0;width:150px;max-width:100%;
+    border:1px solid #373737;
+  }
+  .mc-dura>div{height:100%;background:#6fbfef}
+  .mc-selected-tier{font-size:11px;color:#404040;font-weight:700}
+  .mc-bars{display:flex;gap:6px;margin-top:8px}
+  .mc-bar{
+    width:16px;height:64px;background:#2b2b2b;position:relative;overflow:hidden;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mc-bar>div{position:absolute;left:0;right:0;bottom:0}
+  .mc-bar.tank>div{background:#3f76e4}
+  .mc-bar.energy>div{background:#e0b33f}
+  .mc-bar img{position:relative;z-index:1;width:12px;height:12px;image-rendering:pixelated;opacity:.7}
+  .mc-inv-label{font-size:10.5px;color:#555;margin:12px 0 4px;text-align:center}
+  .mc-inv{display:grid;grid-template-columns:repeat(9,34px);gap:2px;justify-content:center}
+  .mc-inv .mc-slot{width:34px;height:34px}
+  .mc-inv.hotbar{margin-top:4px}
+  @media (max-width:620px){
+    .mc-inv{grid-template-columns:repeat(9,30px)}
+    .mc-inv .mc-slot{width:30px;height:30px}
+  }
+  .gui-caption{text-align:center;font-size:11px;color:var(--mute);margin-top:6px}
+  .gui-note{
+    max-width:640px;margin:12px auto 0;font-size:12px;color:var(--dim);
+    border-left:3px solid var(--warn);background:#221a12;padding:9px 12px;border-radius:0 8px 8px 0;
+  }
+
+  /* ── 两种竖炉：整机 3D / 物理模拟 / 交互卡 ─────────────────────────────── */
+  .scene.tall{height:560px}
+  @media (max-width:720px){.scene.tall{height:420px}}
+  .furnace-readout{
+    display:flex;flex-wrap:wrap;gap:5px 18px;align-items:center;
+    padding:9px 15px 11px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--mute);background:#181614;
+  }
+  .furnace-readout b{color:var(--fg)}
+  .furnace-readout .part-name{color:var(--brass);font-weight:600}
+  .fconsole-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));
+    gap:14px;margin:16px 0 6px;
+  }
+  .fconsole{
+    background:#c6c6c6;color:#404040;
+    border:4px solid;border-color:#ffffff #555555 #555555 #ffffff;
+    border-radius:5px;padding:12px 14px 13px;
+    font-family:var(--sans);min-width:0;
+    box-shadow:0 14px 30px rgba(0,0,0,.4);
+  }
+  .fc-title{
+    display:flex;justify-content:space-between;gap:8px;align-items:baseline;
+    font:700 13px var(--sans);color:#404040;margin:0 0 8px;letter-spacing:.01em;
+  }
+  .fc-title span:last-child{font:500 10.5px var(--mono);color:#666;white-space:nowrap}
+  .fc-readout{font-size:11px;line-height:1.45;color:#404040;margin:0 0 5px}
+  .fc-readout b{color:#2a2a2a}
+  .fc-base{color:#6c6c6c;font-size:10.5px}
+  .fc-barrow{display:flex;align-items:center;gap:6px;margin:5px 0}
+  .fc-barrow .lab{flex:none;width:30px;font-size:11px;color:#555;font-weight:700}
+  .fc-bar{
+    position:relative;flex:1 1 auto;min-width:0;height:14px;background:#2b2b2b;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;overflow:hidden;
+  }
+  .fc-bar .band{position:absolute;top:0;bottom:0;background:#8fd6a0;opacity:.94}
+  .fc-bar .needle{
+    position:absolute;top:-2px;bottom:-2px;width:3px;background:#ececec;
+    box-shadow:0 0 0 1px #3a3a3a;z-index:3;
+  }
+  .fc-bar .fill{position:absolute;top:0;bottom:0;left:0;background:#d9b44a}
+  .fc-bar.ring .fill{background:#d2663a}
+  .fc-bar.purity .fill{background:#3fbf6f}
+  .fc-bar.length .fill{background:#c58a3a}
+  .fc-bar.melt .fill{background:#3f76e4}
+  .fc-bar.maint .fill{background:#d2663a}
+  .fc-bar em{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font:700 10px var(--sans);font-style:normal;color:#101010;z-index:4;
+    text-shadow:0 0 2px rgba(255,255,255,.35);
+  }
+  .fc-rpmrow{display:flex;align-items:center;gap:8px;margin:7px 0 0;font-size:10.5px;color:#555}
+  .fc-rpmrow .lab{flex:none;width:30px;font-weight:700;font-size:11px}
+  .fs-rpm{width:92px;flex:none;accent-color:#5a5a5a;cursor:pointer}
+  .fc-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:9px 0 0}
+  .fc-btn{
+    appearance:none;background:#8b8b8b;color:#404040;border:2px solid;
+    border-color:#ffffff #555555 #555555 #ffffff;
+    font:11px var(--sans);padding:3px 8px;cursor:pointer;white-space:nowrap;
+  }
+  .fc-btn:hover{background:#9a9a9a}
+  .fc-btn:disabled{opacity:.42;cursor:not-allowed}
+  .fc-btn:disabled:hover{background:#8b8b8b}
+  .fc-btn.turn.on{box-shadow:0 0 0 2px #ffcc33;font-weight:700;color:#2a2a2a}
+  .fc-btn.act{background:#b9a98a}
+  .fc-btn.demo{background:#b9a98a}
+  .fc-struct{
+    display:inline-flex;align-items:center;gap:4px;font:600 10.5px var(--sans);
+    padding:2px 7px;border-radius:999px;border:1px solid;white-space:nowrap;
+  }
+  .fc-struct.formed{color:#2e7d32;background:#d9f2dd;border-color:#8fbf97}
+  .fc-struct.missing{color:#b3261e;background:#f6d9d6;border-color:#d39b96}
+  .fc-stalk{display:flex;align-items:center;gap:10px;margin:8px 0 0}
+  .stalk-track{
+    position:relative;flex:none;width:18px;height:82px;background:#2b2b2b;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;overflow:hidden;
+  }
+  .stalk-rod{
+    position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#9a9a9a;
+  }
+  .stalk-crystal{
+    position:absolute;left:50%;bottom:0;width:8px;height:0;margin-left:-4px;
+    background:#7fc8e8;box-shadow:0 0 4px rgba(127,200,232,.75);
+  }
+  .fc-slots{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;font-size:11px;color:#404040}
+  .fc-slotgroup{display:flex;align-items:center;gap:4px}
+  .fc-slotlabel{font-weight:700;color:#555}
+  .fc-slot{
+    width:26px;height:26px;background:#8b8b8b;
+    border:2px solid;border-color:#373737 #ffffff #ffffff #373737;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .fc-slot img{width:20px;height:20px;image-rendering:pixelated}
+  .fc-note{
+    font-size:10.5px;line-height:1.55;color:#545454;margin-top:8px;
+    border-top:1px dashed #9a9a9a;padding-top:6px;
+  }
+  .fc-flash{color:#2e7d32;font-weight:700}
+  .fc-flash.bad{color:#b3261e}
+  .sc-link{font-size:11.5px;margin:7px 0 0}
+  .sc-link a{color:var(--brass);text-decoration:none;border-bottom:1px dashed #6b4a22}
+  .sc-link a:hover{color:var(--orange);border-bottom-color:var(--orange)}
+  .gesture-flow{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+  .gesture-row{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;font-size:12px}
+  .gesture-row .gk{
+    flex:none;min-width:112px;color:var(--brass);font-weight:600;
+  }
+  .gesture-row .gv{color:var(--dim);min-width:0}
+  .gesture-row .gv b{color:var(--fg);font-weight:600}
+
+  /* ── 手搓链 ───────────────────────────────────────────────────────────── */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:14px 0}
+  .step-card{
+    background:#1b1916;border:1px solid var(--line);border-radius:10px;
+    padding:13px 14px;min-width:0;
+  }
+  .step-head{display:flex;align-items:center;gap:8px}
+  .step-num{font:700 11px var(--mono);color:var(--brass)}
+  .step-head h3{font:600 14px var(--sans);margin:0}
+  .step-ing-row{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 6px}
+  .step-ing{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#211e1a;border:1px solid var(--line);border-radius:6px;
+    padding:2px 6px;font-size:10.5px;color:var(--dim);
+  }
+  .step-ing img{width:20px;height:20px;image-rendering:pixelated}
+  .step-arrow{color:var(--brass);font-family:var(--mono);font-size:12px;margin:2px 0}
+  .step-out{
+    display:flex;align-items:center;gap:7px;
+    font:600 12px var(--sans);color:var(--fg);margin:4px 0 6px;
+  }
+  .step-out img{width:30px;height:30px;image-rendering:pixelated}
+  .step-card p{font-size:11.5px;line-height:1.6;color:var(--dim);margin:0}
+
+  /* ── 芯片用途卡片 ─────────────────────────────────────────────────────── */
+  .uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+  .use-card{
+    background:#1b1916;border:1px solid var(--line);border-radius:10px;
+    padding:14px;min-width:0;
+  }
+  .use-icon img{width:40px;height:40px;image-rendering:pixelated}
+  .use-card h3{font:600 14px var(--sans);margin:7px 0 5px}
+  .use-card p{font-size:11.8px;line-height:1.6;color:var(--dim);margin:0 0 7px}
+  .use-card code{font-size:10.5px}
+
+  /* ── 页脚 ─────────────────────────────────────────────────────────────── */
+  .footer{
+    border-top:1px solid var(--line);margin-top:44px;
+    padding:22px 0 48px;color:var(--mute);font-size:11.8px;line-height:1.7;
+  }
+  .footer b{color:var(--dim)}
+  .footer .foot-mark{font-family:var(--mono);color:var(--brass);letter-spacing:.06em}
+
+  @media (max-width:720px){
+    body{font-size:14px}
+    .hero{padding:34px 0 26px}
+    .badges{gap:6px}
+    .badge{font-size:11px}
+    section{padding:30px 0 8px}
+    .cards{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+    .mc-panel{padding:10px}
+    .mc-slot-grid{grid-template-columns:repeat(3,30px)}
+    .mc-slot-grid.two{grid-template-columns:repeat(2,30px)}
+    .mc-slot{width:30px;height:30px}
+    .mc-slot-grid.two .mc-slot{width:30px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="页面导航">
+  <div class="nav-inner">
+    <span class="nav-brand">CHIP&nbsp;CHAIN</span>
+    <a href="#overview">产线总览</a>
+    <a href="#upstream">上游 3D</a>
+    <a href="#furnaces">两种竖炉</a>
+    <a href="#frontend">前段循环</a>
+    <a href="#mask">掩膜线</a>
+    <a href="#backend">后道</a>
+    <a href="#items">物品图鉴</a>
+    <a href="#gui">直写 GUI</a>
+    <a href="#tiers">档位/良品率</a>
+    <a href="#handcraft">首块手搓</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">1970s 写实制程 · 通用单方块工位</div>
+  <h1>机械动力：工法 · 芯片链写实重制</h1>
+  <p class="hero-sub">从石英到 1μm 芯片，19 个通用单方块工位 + 两台多方块竖炉 + 6 大掩膜工序。多数站只吃一种动力：要转的接应力，要电/束/等离子的接 FE；两台竖炉例外——<b>FE 加热 + Create 轴驱动</b>双接口，缺任一路就停。</p>
+  <div class="badges">
+    <span class="badge"><b>19</b> 站</span>
+    <span class="badge"><b>2</b> 台多方块竖炉</span>
+    <span class="badge"><b>4</b> 档制程</span>
+    <span class="badge ok"><b>__SELFTEST_BADGE__</b> 断言 / <b>0</b> 失败</span>
+    <span class="badge warn">⚠ 未实机验证</span>
+    <span class="badge kinetic">🔧 应力 = 铜色</span>
+    <span class="badge energy">⚡ FE = 冷蓝</span>
+    <span class="badge hybrid">⚡ FE + 🔧 应力 = 紫（两台竖炉）</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 01 产线总览 ─────────────────────────────────────────────────────── -->
+  <section id="overview">
+    <div class="sec-head"><span class="sec-num">01</span><h2>产线总览</h2></div>
+    <p class="lead">一条完整链，先看物料怎么走。方框是物品，色条是工位；铜色左边条 = 应力，蓝色左边条 = FE，紫色 = 两台竖炉的 FE + 应力双接口。三张图分别是：主链、前道循环、掩膜线。</p>
+
+    <div class="flow-box">
+      <div class="flow-title">主链 <span>石英 → 硅片 → 图案化晶圆 → 裸片 → 芯片</span></div>
+      <div class="flow" aria-label="芯片主链流程图">
+        __FLOW_MAIN__
+      </div>
+      <div class="flow-legend">
+        <span><i class="k"></i>应力工位（KINETIC）</span>
+        <span><i class="e"></i>FE 工位（ENERGY）</span>
+        <span><i style="background:#8a6fc8"></i>双动力竖炉（FE + 应力）</span>
+        <span>层数未满时，图案化晶圆回到涂胶站再走一遍；层数由档位决定。</span>
+      </div>
+    </div>
+
+    <div class="flow-box">
+      <div class="flow-title">掩膜线 <span>石英块 → 掩模版_tier（6 大工序，复用同一批工位）</span></div>
+      <div class="flow" aria-label="掩膜线流程图">
+        __FLOW_MASK__
+      </div>
+      <div class="flow-legend">
+        <span>首块 10μm 掩模版必须走纯手搓 4 步（见第 09 节）；机器量产的 10μm 走上面整条线。</span>
+      </div>
+    </div>
+
+    <div class="note"><strong>读法：</strong>一条链不是一条 JSON 配方，而是传送带上物理工位的顺序。每站 = 一个 <code>StationKind</code> + 一个方块 id + 一套模型/动画；工位之间用 Create 传送带串起来。</div>
+  </section>
+
+  <!-- 02 上游 3D ───────────────────────────────────────────────────────── -->
+  <section id="upstream">
+    <div class="sec-head"><span class="sec-num">02</span><h2>上游 3D · 7 站</h2></div>
+    <p class="lead">石英 → 冶金硅 → 高纯多晶硅 → 单晶硅锭 → 硅片 → 抛光 → 清洗 → 氧化。方块几何直接读 <code>models/block/*.json</code> 的 elements 与图集 UV；运动件单独加载 <code>_motion</code> 并在 JS 里做近似动画。</p>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <div class="scene-title">上游工位线 <span>arc_furnace → … → furnace_station</span></div>
+        <div class="scene-tools">
+          <div class="legend"><span><i class="k"></i>应力</span><span><i class="e"></i>FE</span></div>
+          <button class="scene-reset" type="button" data-scene="upstream">复位视角</button>
+        </div>
+      </div>
+      <div class="scene" id="scene-upstream" role="img" aria-label="上游 7 个工位的 3D 预览：电弧炉、区域熔炼炉、直拉单晶炉、切片机、抛光机、清洗站、高温炉">
+        <div class="scene-hint">拖动旋转 · 滚轮缩放 · 悬停看站名/动力 · 点击定位到下方卡片</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      __UP_CARDS__
+    </div>
+  </section>
+
+  <!-- 03 两种竖炉 ─────────────────────────────────────────────────────── -->
+  <section id="furnaces">
+    <div class="sec-head"><span class="sec-num">03</span><h2>两种竖炉 · 多方块整机 + 物理模拟</h2></div>
+    <p class="lead">区域熔炼炉 <code>5×3×3</code>（45 格，横躺隧道）与直拉单晶炉 <code>3×3×6</code>（54 格，竖塔）并排。几何直接读两份 <code>Layout.java</code> 的逐格表（与蓝图 <code>zone_refiner_5x3x3.nbt</code> / <code>crystal_puller_3x3x6.nbt</code> 同源），每个方块按 <code>models/block/&lt;id&gt;.json</code> 的盒子 / UV / 图集渲染。控制器柜在正面左下角 <code>(0,1,0)</code>；两台炉都是<b>双动力</b>，两路端口都在<b>基座</b>：<b>FE 底座端口</b>是 <code>furnace_power_port</code>，嵌在基座 <code>(0,0,0)</code>（控制器正下方），蓝色端子板朝整机正面；<b>应力端口</b>是 <code>furnace_stress_port</code>，同为基座结构格、蓝图包含 —— 区域炉在 <code>(4,0,0)</code>、直拉炉在 <code>(2,0,0)</code>，正面铜色 <code>4×4</code> 轴孔接 Create 轴，转速由端口方块 BE 转交控制器（控制器本身不再带轴口）。轴一转且 FE 不断，左炉熔区环沿横管左右走、右炉绞盘把籽晶杆往上提；缺轴或缺电都停。排气烟囱仍是<b>外挂件</b>：不占 45 格结构，预览里用琥珀色线框画在区域炉<b>屋顶顶部 (4,3,1)</b> 并标注「顶部排气烟囱」；底座法兰坐在末端顶梁上、筒身垂直向上，蓝图不含它，粘贴后在顶部另放 1 个 <code>exhaust_stack</code>，不参与成型。</p>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <div class="scene-title">两台整机 <span>zone_refiner 5×3×3 横躺隧道 · crystal_puller 3×3×6 竖塔</span></div>
+        <div class="scene-tools">
+          <div class="legend"><span><i class="k"></i>双动力竖炉（FE + 应力）</span><span><i class="k"></i>结构件</span><span><i class="k"></i>基座字母：区域 <b>F P P P T</b> · 直拉 <b>F G T</b>（F=furnace_power_port，P=firebrick_base，G=graphite_base）</span><span><i class="k"></i>T = furnace_stress_port（底座应力端口，大写；直拉顶盖的小写 t 是 steel_beam、S 是 steel_shell）</span><span><i class="k"></i>顶部排气烟囱（外挂件）</span></div>
+          <button class="scene-reset" type="button" data-scene="furnaces">复位视角</button>
+        </div>
+      </div>
+      <div class="scene tall" id="scene-furnaces" role="img" aria-label="区域熔炼炉 5×3×3 横躺隧道与直拉单晶炉 3×3×6 竖塔的 3D 整机预览">
+        <div class="scene-hint">拖动旋转 · 滚轮缩放 · 悬停/点击结构件看名称 · 左熔区环沿横管左右走 / 右籽晶杆旋转上提（接轴才动）</div>
+      </div>
+      <div class="furnace-readout" id="furnace-part-readout">
+        <span>悬停结构件：<span class="part-name">把鼠标移到任意方块上</span></span>
+        <span>控制器柜：<b>区域熔炼炉</b> / <b>直拉单晶炉</b>（正面左下角，离地一层）</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">两台竖炉的逐格计数</caption>
+        <thead><tr><th>机器</th><th>动力</th><th>总格</th><th>必需方块</th><th>必需空气</th><th>自由格</th><th>忽略格</th><th>方向格（含控制器）</th></tr></thead>
+        <tbody>
+          __FURNACE_FACTS__
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">物理模拟（HTML/CSS）</h3>
+    <p class="lead">两台炉是 FE 加热 + 应力运动的「会动的机器」：拖转速滑杆模拟传动轴，点「转动」开始；基座的 FE 端子按 64 FE/t 常驻供热，缺轴或缺电都停。左侧区域炉的熔区环沿横管 x=1..4 往返，走满 3 个道次后停在控制器端，必须点「切端头」才出高纯硅；右侧直拉炉的绞盘把籽晶杆往上提，晶体长度到 100 或熔体耗尽后点「收获」。数值逐条对应 <code>思路-两种竖炉-物理化重做.md</code> §2.2 / §3.2；面板每 20 刻推进一步。</p>
+    <div class="fconsole-grid">
+      __FURNACE_CONSOLES__
+    </div>
+    <div class="note"><strong>数值口径（§2.2 / §3.2）：</strong>转速窗口 <b>32–64 RPM</b>；区域炉每道次窗口内纯度 +<b>0.34</b>、窗口外 +<b>0.17</b>（× (1 − 0.1×维护)），3 道次，纯度 <b>≥0.60</b> 出高纯硅、<b>≥0.90</b> 额外 +1，维护每道次 +1（维护 5 时 3 道次约 0.51 必失败）。直拉炉 1 锭 = <b>4</b> 格熔体、每 <b>25</b> 长度耗 1 格，拉速 <b>0.25 × (rpm/32)</b> 单位/刻，长度上限 <b>100</b>、低于 <b>40</b> 算失败；窗口内品质每刻 +0.005 × (1 − 0.08×维护)、窗口外 −0.02，品质 <b>≥0.40</b> 出单晶锭、<b>≥0.80</b> 额外产出，每收获一根维护 +1。两炉都是 FE 加热 + 应力运动双接口（轴 / 电缺一即停），不再有温控 / 调速 / 模式按钮，只剩接轴、接电、装料和机身上的手动步骤。</div>
+
+    <h3 class="subhead">手势</h3>
+    <div class="gesture-flow">
+      <div class="gesture-row"><span class="gk">接轴</span><span class="gv">接<b>基座结构格</b>的 <b>furnace_stress_port</b> 正面铜色 <b>4×4 轴孔</b>（区域炉 <code>(4,0,0)</code> / 直拉炉 <code>(2,0,0)</code>，与 FE <code>(0,0,0)</code> 同在底盘），转速窗口 <b>32–64 RPM</b>；断轴立刻停，环 / 杆不再动</span></div>
+      <div class="gesture-row"><span class="gk">右键 + 输入物</span><span class="gv"><b>区域炉：</b>装入冶金硅锭 &nbsp;·&nbsp; <b>直拉炉：</b>装入高纯多晶硅锭 / 籽晶</span></div>
+      <div class="gesture-row"><span class="gk">空手右键</span><span class="gv">打开只读状态面板（区域炉：熔区 / 道次 / 纯度；直拉炉：晶长 / 熔体 / 品质）</span></div>
+      <div class="gesture-row"><span class="gk">右键斧</span><span class="gv"><b>区域炉：</b>切端头（<code>zoneReady</code> 时；控制器或 <code>heating_coil</code>，斧扣 1 点耐久）&nbsp;·&nbsp; <b>直拉炉：</b>——</span></div>
+      <div class="gesture-row"><span class="gk">右键铲</span><span class="gv"><b>区域炉：</b>清渣（<code>heating_coil</code>；维护归 0，铲扣 1 点耐久）&nbsp;·&nbsp; <b>直拉炉：</b>——</span></div>
+      <div class="gesture-row"><span class="gk">右键坩埚</span><span class="gv"><b>直拉炉：</b>换新坩埚（控制器或 <code>crucible</code>；维护归 0，消耗 1 个）&nbsp;·&nbsp; 生长中 + 高纯硅：补 4 格熔体</span></div>
+      <div class="gesture-row"><span class="gk">右键提拉腔 / 潜行空手</span><span class="gv"><b>直拉炉：</b>收获（<code>bouleReady</code> 时出单晶锭并返还籽晶）&nbsp;·&nbsp; <b>区域炉：</b>潜行空手快速取输出</span></div>
+      <div class="gesture-row"><span class="gk">扳手（不潜行）</span><span class="gv">结构验证 / 报缺（相对控制器的 (dx,dy,dz) + 期望件）</span></div>
+      <div class="gesture-row"><span class="gk">扳手（潜行）</span><span class="gv">拆解：退回未成型，结构件与控制器都保留</span></div>
+      <div class="gesture-row"><span class="gk">传送带 / 置物台</span><span class="gv">输入 / 输出槽照常；未成型时物品 PASS / 留在台上，但可以先装料、先接轴</span></div>
+    </div>
+
+    <h3 class="subhead">交互卡片</h3>
+    <div class="cards">
+      <article class="station-card kinetic" id="fcard-zone-load">
+        <div class="sc-top"><span class="sc-num">Z1</span><h3>区域炉 · 装料</h3><span class="pill kinetic">右键 / 传送带</span></div>
+        <p class="sc-note">右键控制器放入 <b>冶金硅锭</b>；也可走传送带或控制器正下方的置物台。未成型也能先装料、先接轴，最后一件结构件放对才自动成型。</p>
+      </article>
+      <article class="station-card kinetic" id="fcard-zone-control">
+        <div class="sc-top"><span class="sc-num">Z2</span><h3>区域炉 · 转动</h3><span class="pill kinetic">32–64 RPM</span></div>
+        <p class="sc-note">轴一转，熔区环沿横管 x=1..4 往返走；每回到控制器端算 1 个道次，3 个道次完成一批。窗口内每道次纯度 +0.34、窗口外 +0.17（× (1 − 0.1×维护)）。不接轴 / 缺料 / 未成型时环不动。</p>
+      </article>
+      <article class="station-card kinetic" id="fcard-zone-maint">
+        <div class="sc-top"><span class="sc-num">Z3</span><h3>区域炉 · 切端头</h3><span class="pill kinetic">斧 / zoneReady</span></div>
+        <p class="sc-note">第 3 道次走完环停在控制器端，机器不会自己出货。手持斧右键控制器或 <code>heating_coil</code> 切端头：纯度 ≥0.60 出 <b>高纯多晶硅锭</b>，否则返还冶金硅锭；≥0.90 额外 +1。斧扣 1 点耐久，切完复位。</p>
+      </article>
+      <article class="station-card kinetic" id="fcard-zone-harvest">
+        <div class="sc-top"><span class="sc-num">Z4</span><h3>区域炉 · 清渣</h3><span class="pill kinetic">铲 / 维护 0..5</span></div>
+        <p class="sc-note">每完成一个道次维护 +1（0..5），每点维护让纯度增量 −10%；维护 5 时 3 道次只到约 0.51，必失败。手持铲子右键 <code>heating_coil</code> 清渣：维护归 0，铲子扣 1 点耐久。</p>
+      </article>
+
+      <article class="station-card kinetic" id="fcard-crystal-load">
+        <div class="sc-top"><span class="sc-num">C1</span><h3>直拉炉 · 装料</h3><span class="pill kinetic">右键 / 传送带</span></div>
+        <p class="sc-note">右键控制器放入 <b>籽晶 + 高纯多晶硅锭</b>。1 个锭 = <b>4 格熔体</b>，每 25 长度耗 1 格，正好拉满 100。中心柱从下往上是坩埚 → 颈部 → 提拉腔 → 顶盖。</p>
+      </article>
+      <article class="station-card kinetic" id="fcard-crystal-control">
+        <div class="sc-top"><span class="sc-num">C2</span><h3>直拉炉 · 提拉</h3><span class="pill kinetic">32–64 RPM</span></div>
+        <p class="sc-note">轴一转，绞盘带着籽晶杆旋转上提，晶体在提拉腔里变长。拉速 0.25 × (rpm/32) 单位/刻，32 RPM 时 400 刻拉满 100。窗口内品质每刻 +0.005 × (1 − 0.08×维护)，窗口外 −0.02。</p>
+      </article>
+      <article class="station-card kinetic" id="fcard-crystal-maint">
+        <div class="sc-top"><span class="sc-num">C3</span><h3>直拉炉 · 收获</h3><span class="pill kinetic">提拉腔 / ready</span></div>
+        <p class="sc-note">熔体耗尽或长度到 100 → 晶体停在腔里等玩家。空手右键 <code>pull_chamber</code>（或潜行空手控制器）收获：品质 ≥0.40 且长度 ≥40 出 <b>单晶硅锭</b> + 返还籽晶；≥0.80 额外产出。失败返还高纯硅 + 籽晶，不吞料。</p>
+      </article>
+      <article class="station-card kinetic" id="fcard-crystal-harvest">
+        <div class="sc-top"><span class="sc-num">C4</span><h3>直拉炉 · 补料 / 换坩埚</h3><span class="pill kinetic">坩埚 0..5</span></div>
+        <p class="sc-note">生长中右键坩埚或控制器 + 高纯多晶硅锭 → 熔体 +4 格（消耗 1 个锭）；不补料只能拉 1 根。每收获一根坩埚磨损 +1（0..5），每点拖慢品质增长；手持 <code>unit_operations:crucible</code> 右键控制器或坩埚换新：维护归 0，消耗 1 个。</p>
+      </article>
+    </div>
+
+    <div class="note warn"><strong>未实机验证：</strong>本页是整机几何 + 物理模拟数值的离线预览；BER 熔区环 / 籽晶杆在光影下的自发光、切端 / 补料 / 收获 / 清渣的抢键顺序、蓝图粘贴后的成型判定，以及传送带 / 置物台与结构件交互的路由仍需进游戏确认。</div>
+  </section>
+
+  <!-- 04 前段循环 ─────────────────────────────────────────────────────── -->
+  <section id="frontend">
+    <div class="sec-head"><span class="sec-num">04</span><h2>前段循环 3D · 五站一轮</h2></div>
+    <p class="lead">涂胶 → 光刻（既有）→ 显影 → 刻蚀 → 去胶/检测。每做完一层，若还没到该档层数，图案化晶圆回到涂胶站再走一遍。四档层数：10μm×1 / 6μm×2 / 3μm×3 / 1μm×4。</p>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <div class="scene-title">前道光刻循环 <span>spin_coater → 光刻机（既有）→ develop → etch → strip</span></div>
+        <div class="scene-tools">
+          <div class="legend"><span><i class="k"></i>应力</span><span><i class="e"></i>FE</span></div>
+          <button class="scene-reset" type="button" data-scene="frontend">复位视角</button>
+        </div>
+      </div>
+      <div class="scene" id="scene-frontend" role="img" aria-label="前段循环 3D 预览：涂胶站、既有光刻机、显影站、刻蚀站、去胶站，以及回到涂胶的环形箭头">
+        <div class="scene-hint">橙色环 = 层数未到，回涂胶；10μm×1 / 6μm×2 / 3μm×3 / 1μm×4</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      __FRONT_CARDS__
+    </div>
+
+    <div class="grid-2">
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">四档层数与去胶检测良品率</caption>
+          <thead><tr><th>tier</th><th>μm</th><th>层数</th><th>去胶+检测良品率</th></tr></thead>
+          <tbody>
+            <tr><td class="num">0</td><td class="num">10</td><td class="num">1</td><td class="num">0.98</td></tr>
+            <tr><td class="num">1</td><td class="num">6</td><td class="num">2</td><td class="num">0.96</td></tr>
+            <tr><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">0.94</td></tr>
+            <tr><td class="num">3</td><td class="num">1</td><td class="num">4</td><td class="num">0.92</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">每多一层就多走一遍曝光 → 显影 → 刻蚀 → 去胶；档位在曝光那一步由掩模版定死，后三步不换档。检测失败产出 <code>defective_wafer</code>。</div>
+    </div>
+  </section>
+
+  <!-- 05 掩膜线 3D ────────────────────────────────────────────────────── -->
+  <section id="mask">
+    <div class="sec-head"><span class="sec-num">05</span><h2>掩膜线 3D · 6 大工序</h2></div>
+    <p class="lead">基板 → 镀铬 → 涂胶 → 直写 → 显影/刻蚀/去胶 → 检测/贴膜。9 个落点，复用上游与前段的同一批工位；直写站旁边单独标出芯片槽。</p>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <div class="scene-title">掩膜工位线 <span>clean → sputter → spin → mask_writer → develop → etch → strip → inspect → pellicle</span></div>
+        <div class="scene-tools">
+          <div class="legend"><span><i class="k"></i>应力</span><span><i class="e"></i>FE</span></div>
+          <button class="scene-reset" type="button" data-scene="mask">复位视角</button>
+        </div>
+      </div>
+      <div class="scene" id="scene-mask" role="img" aria-label="掩膜线 9 个工位的 3D 预览，电子束直写站旁标出芯片槽与首块手搓掩模版门控">
+        <div class="scene-hint">直写站旁：芯片槽（10μm 芯片 / 空槽）与首块手搓门控</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      __MASK_CARDS__
+    </div>
+
+    <div class="note warn"><strong>芯片槽门控：</strong>空槽只能写 10μm；10μm 芯片解锁 10μm + 6μm；6μm 芯片解锁到 3μm；3μm / 1μm 芯片解锁全部。每产出一块掩模版扣 1 点芯片耐久（100 点）。</div>
+  </section>
+
+  <!-- 06 后道 3D ──────────────────────────────────────────────────────── -->
+  <section id="backend">
+    <div class="sec-head"><span class="sec-num">06</span><h2>后道 3D · 5 站</h2></div>
+    <p class="lead">钝化晶圆 → 划片 → 贴片 → 键合 → 塑封 → 测试。划片机与上游是同一台方块；塑封机的方块 id 仍是 <code>package_station</code>，语义已改为 MOLD。</p>
+
+    <div class="scene-card">
+      <div class="scene-head">
+        <div class="scene-title">后道工位线 <span>wafer_saw → die_attacher → wire_bonder → package_station → tester</span></div>
+        <div class="scene-tools">
+          <div class="legend"><span><i class="k"></i>应力</span><span><i class="e"></i>FE</span></div>
+          <button class="scene-reset" type="button" data-scene="backend">复位视角</button>
+        </div>
+      </div>
+      <div class="scene" id="scene-backend" role="img" aria-label="后道 5 个工位的 3D 预览：划片机、贴片机、键合机、塑封机、测试机">
+        <div class="scene-hint">划片 ×4/6/8/12 · 测试良品率 0.98/0.95/0.90/0.85</div>
+      </div>
+    </div>
+
+    <div class="cards">
+      __BACK_CARDS__
+    </div>
+  </section>
+
+  <!-- 07 物品图鉴 ──────────────────────────────────────────────────────── -->
+  <section id="items">
+    <div class="sec-head"><span class="sec-num">07</span><h2>物品图鉴</h2></div>
+    <p class="lead">59 件新物品按用途分组；下面是沿用件（既有芯片 / 掩模版 / 晶圆与旧材料）。全部使用真实 16×16 贴图，悬停看名称与 id，点击放大。标“沿用”的没有换贴图。</p>
+    <div id="gallery">
+      __GALLERY__
+    </div>
+  </section>
+
+  <!-- 08 直写站 GUI 模拟 ───────────────────────────────────────────────── -->
+  <section id="gui">
+    <div class="sec-head"><span class="sec-num">08</span><h2>直写站 GUI 模拟</h2></div>
+    <p class="lead">按 <code>ProcessStationScreen</code> 的 240×236 布局做的静态模拟：6 输入 + 2 输出 + 芯片槽 + 流体/FE 竖条 + 进度条 + “取出全部产物”。配色沿用原版面板的黄铜/灰，不做花哨网页。</p>
+    <div class="gui-stage">
+      __GUI__
+    </div>
+    <div class="gui-caption">静态 HTML/CSS 模拟，不是实际 GUI 截图；按钮只演示已解锁档位的选中态。</div>
+    <div class="gui-note"><strong>死锁修正：</strong>设计稿原表 10μm 芯片只解锁 10μm 会死锁，实装改为解锁下一档。10μm 芯片 ⇒ 10μm 与 6μm 已解锁；6μm ⇒ 10/6/3；3μm / 1μm ⇒ 全部。</div>
+  </section>
+
+  <!-- 09 档位 / 良品率 / 芯片用途 ─────────────────────────────────────── -->
+  <section id="tiers">
+    <div class="sec-head"><span class="sec-num">09</span><h2>档位 / 良品率 / 芯片用途</h2></div>
+    <p class="lead">芯片槽决定直写站能写哪几档；档位决定层数、每片裸片数与两道良品率。1μm 芯片是 4 层 × 低良品率 × 12 裸片的结果，极其珍贵。</p>
+
+    <div class="grid-2">
+      <div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">直写站芯片槽可用制程</caption>
+            <thead><tr><th>插槽芯片</th><th>可用制程</th></tr></thead>
+            <tbody>
+              <tr><td><b>空</b></td><td>10μm</td></tr>
+              <tr><td><b>10μm 芯片</b></td><td>10 / 6μm</td></tr>
+              <tr><td><b>6μm 芯片</b></td><td>10 / 6 / 3μm</td></tr>
+              <tr><td><b>3μm 芯片</b></td><td>全部</td></tr>
+              <tr><td><b>1μm 芯片</b></td><td>全部</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">表里的“可用制程”是<b>已解锁档位</b>；默认选中最高可写档，也可以在 GUI 里往下选。</div>
+      </div>
+      <div>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">四档层数、裸片数与良品率</caption>
+            <thead><tr><th>tier</th><th>μm</th><th>层数</th><th>每片裸片</th><th>去胶检测</th><th>测试</th></tr></thead>
+            <tbody>
+              <tr><td class="num">0</td><td class="num">10</td><td class="num">1</td><td class="num">4</td><td class="num">0.98</td><td class="num">0.98</td></tr>
+              <tr><td class="num">1</td><td class="num">6</td><td class="num">2</td><td class="num">6</td><td class="num">0.96</td><td class="num">0.95</td></tr>
+              <tr><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">8</td><td class="num">0.94</td><td class="num">0.90</td></tr>
+              <tr><td class="num">3</td><td class="num">1</td><td class="num">4</td><td class="num">12</td><td class="num">0.92</td><td class="num">0.85</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">两道良品率分开：去胶+检测看“图形有没有坏”，成品测试看“封装后电性能过不过”。</div>
+      </div>
+    </div>
+
+    <h3 style="font:600 15px var(--sans);color:var(--brass);margin:22px 0 4px">芯片用途</h3>
+    <div class="uses">
+      __USES__
+    </div>
+  </section>
+
+  <!-- 10 首块手搓 ─────────────────────────────────────────────────────── -->
+  <section id="handcraft">
+    <div class="sec-head"><span class="sec-num">10</span><h2>首块 10μm 掩模版手搓链</h2></div>
+    <p class="lead">Bootstrap 的起点。只走合成台，不允许任何机器配方；<code>mask_writer</code> 本体配方消耗它（Create 机械合成），之后空槽机器才能量产 10μm 掩模版。</p>
+
+    <div class="steps">
+      __HANDCRAFT__
+    </div>
+
+    <div class="note warn"><strong>只走合成台：</strong><code>high_purity_quartz</code> / <code>hand_polished_substrate</code> / <code>hand_coated_blank</code> 三件中间物不允许出现在任何工位配方里；最终仍产出沿用件 <code>reticle_10um</code>。机器量产的 10μm 掩模版走第 04 节整条掩膜线。</div>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <p><b>本页为结构/外观预览；GUI 点击、BER 动画、传送带加工、流体双输入尚未实机验证。</b></p>
+  <p>数值口径：<code>StationBalance</code> / <code>LithographyProcess</code> / <code>FabProcess</code>；模型与贴图直接读 <code>src/main/resources/assets/unit_operations/</code>。生成器：<span class="foot-mark">工具/gen_chip_chain_preview_full.py</span>。</p>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+
+<div class="item-modal" id="item-modal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="im-name">
+    <button class="im-close" type="button" aria-label="关闭">×</button>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="" id="im-img">
+    <h3 class="im-name" id="im-name">物品</h3>
+    <div class="im-id" id="im-id"></div>
+    <div class="im-group" id="im-group"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  const TEX = __TEX__;
+  const MODELS = __MODELS__;
+  const SCENES = __SCENES__;
+  const FURNACES = __FURNACES__;
+  const PART_NAMES = __PART_NAMES__;
+  const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SHADOWS = window.innerWidth > 720;   // 手机上关掉阴影，保住 4 个场景的帧率
+
+  // ── 图集材质（每张图集一份，所有面共用；UV 写在几何体里）──────────────
+  const ATLAS = {};
+  function initAtlases(){
+    const loader = new THREE.TextureLoader();
+    const sources = {fab:TEX.atlas_fab, proc:TEX.atlas_proc, litho:TEX.atlas_litho,
+                     up:TEX.atlas_up, front:TEX.atlas_front,
+                     mask:TEX.atlas_mask, back:TEX.atlas_back,
+                     furnace_controller:TEX.atlas_furnace_controller,
+                     heating_coil:TEX.atlas_heating_coil,
+                     crucible:TEX.atlas_crucible,
+                     pull_chamber:TEX.atlas_pull_chamber,
+                     top_cap:TEX.atlas_top_cap,
+                     firebrick_base:TEX.atlas_firebrick_base,
+                     firebrick_wall:TEX.atlas_firebrick_wall,
+                     iron_post:TEX.atlas_iron_post,
+                     iron_beam:TEX.atlas_iron_beam,
+                     heat_window:TEX.atlas_heat_window,
+                     heat_window_mica:TEX.atlas_heat_window_mica,
+                     exhaust_stack:TEX.atlas_exhaust_stack,
+                     winch_cap:TEX.atlas_winch_cap,
+                     graphite_base:TEX.atlas_graphite_base,
+                     steel_post:TEX.atlas_steel_post,
+                     steel_beam:TEX.atlas_steel_beam,
+                     mica_window:TEX.atlas_mica_window,
+                     mica_window_mica:TEX.atlas_mica_window_mica,
+                     crystal_heater:TEX.atlas_crystal_heater,
+                     steel_shell:TEX.atlas_steel_shell,
+                     shaft:TEX.atlas_shaft,
+                     shaft_end:TEX.atlas_shaft_end,
+                     bearing:TEX.atlas_bearing};
+    for (const key of Object.keys(sources)){
+      if (!sources[key]) continue;
+      const t = loader.load(sources[key]);
+      t.magFilter = THREE.NearestFilter;
+      t.minFilter = THREE.NearestFilter;
+      t.encoding = THREE.sRGBEncoding;
+      t.wrapS = THREE.ClampToEdgeWrapping;
+      t.wrapT = THREE.ClampToEdgeWrapping;
+      ATLAS[key] = new THREE.MeshStandardMaterial({map:t, roughness:0.82, metalness:0.06});
+    }
+  }
+
+  // ── 贴图精灵（3D 里的传送带物品）────────────────────────────────────
+  const SPRITE_MAT = {};
+  function spriteMaterial(key){
+    if (SPRITE_MAT[key]) return SPRITE_MAT[key];
+    const src = TEX[key];
+    if (!src) return null;
+    const t = new THREE.TextureLoader().load(src);
+    t.magFilter = THREE.NearestFilter;
+    t.minFilter = THREE.NearestFilter;
+    t.encoding = THREE.sRGBEncoding;
+    SPRITE_MAT[key] = new THREE.SpriteMaterial({map:t, transparent:true, depthWrite:false});
+    return SPRITE_MAT[key];
+  }
+  function sprite(key, scale, x, y, z){
+    const mat = spriteMaterial(key);
+    if (!mat) return null;
+    const m = new THREE.Sprite(mat);
+    m.scale.set(scale, scale, 1);
+    m.position.set(x, y, z);
+    return m;
+  }
+
+  // ── 文字精灵 ─────────────────────────────────────────────────────────
+  function canvasSprite(lines, opts){
+    const o = opts || {};
+    const w = o.w || 640;
+    const h = o.h || 180;
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d");
+    g.clearRect(0, 0, w, h);
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    const lineH = h / (lines.length + 0.4);
+    lines.forEach(function(line, i){
+      g.font = (line.bold === false ? "500 " : "700 ") + (line.size || 44) + 'px "Noto Sans SC","Microsoft YaHei",sans-serif';
+      g.fillStyle = line.color || "#ece7de";
+      g.fillText(line.text, w / 2, lineH * (i + 0.7));
+    });
+    const t = new THREE.CanvasTexture(c);
+    t.minFilter = THREE.LinearFilter;
+    t.encoding = THREE.sRGBEncoding;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map:t, transparent:true, depthWrite:false, depthTest:false
+    }));
+    sp.scale.set((o.scaleX || 2.4), (o.scaleY || 0.68), 1);
+    sp.renderOrder = 30;
+    return sp;
+  }
+
+  function stationLabel(def){
+    const accent = def.power === "ENERGY" ? "#8ab4e6"
+      : (def.power === "HYBRID" ? "#c9b6ff" : "#e0b06a");
+    // 3D 画布里不用 emoji，避免部分机器的 canvas 字体缺字；HTML 里仍用 🔧 / ⚡。
+    const sub = (def.power === "HYBRID" ? "FE + 应力"
+        : (def.power === "ENERGY" ? "FE" : "应力"))
+      + (def.anim && def.anim !== "—" ? " · " + def.anim : "");
+    return canvasSprite(
+      [{text:def.cn, size:44, color:"#ece7de"},
+       {text:sub, size:28, color:accent, bold:false}],
+      {w:640, h:180, scaleX:2.5, scaleY:0.7}
+    );
+  }
+
+  // ── 盒子 / 圆柱工具 ──────────────────────────────────────────────────
+  function box(w, h, d, material, x, y, z){
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
+  function cyl(r, h, material, x, y, z){
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 20), material);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    return m;
+  }
+
+  // 端口侧别 → 绕 Y 的模型局部旋转（与 Java StationShaftRenderer.portSideAngle 同口径）。
+  function portSideAngle(side){
+    return side === "RIGHT" ? Math.PI : side === "BACK" ? Math.PI / 2 : 0;
+  }
+
+  // ── 真实模型：elements + 图集 UV（不 clone 材质，UV 写进几何体）──────
+  function buildModel(model, x, y, z){
+    const g = new THREE.Group();
+    g.position.set(x || 0, y || 0, z || 0);
+    if (!model || !model.elements) return g;
+    const material = ATLAS[model.atlas] || ATLAS.fab;
+    if (!material) return g;
+
+    // MC 模型的 x/z 在 0..1；先平移到以方块中心为原点，再整体转 180°，
+    // 这样站点就正好落在给定的 x 上，不会被转到左边一格。
+    const inner = new THREE.Group();
+    inner.position.set(-0.5, 0, -0.5);
+    g.add(inner);
+
+    for (const e of model.elements){
+      const x1 = e.from[0] / 16, y1 = e.from[1] / 16, z1 = e.from[2] / 16;
+      const x2 = e.to[0] / 16,   y2 = e.to[1] / 16,   z2 = e.to[2] / 16;
+      const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, cz = (z1 + z2) / 2;
+      const eg = new THREE.Group();
+      eg.position.set(cx, cy, cz);
+      if (e.name) eg.name = e.name;
+
+      for (const face of Object.keys(e.faces || {})){
+        const uv = (e.faces[face] && e.faces[face].uv) || [0, 0, 16, 16];
+        const u0 = uv[0] / 16, u1 = uv[2] / 16;
+        const v0 = 1 - uv[3] / 16, v1 = 1 - uv[1] / 16;
+
+        let w, h, px = 0, py = 0, pz = 0, rx = 0, ry = 0;
+        if (face === "north" || face === "south"){
+          w = x2 - x1; h = y2 - y1;
+          pz = (face === "north" ? -(z2 - z1) / 2 : (z2 - z1) / 2);
+          ry = (face === "north" ? Math.PI : 0);
+        } else if (face === "east" || face === "west"){
+          w = z2 - z1; h = y2 - y1;
+          px = (face === "east" ? (x2 - x1) / 2 : -(x2 - x1) / 2);
+          ry = (face === "east" ? Math.PI / 2 : -Math.PI / 2);
+        } else {
+          w = x2 - x1; h = z2 - z1;
+          py = (face === "up" ? (y2 - y1) / 2 : -(y2 - y1) / 2);
+          rx = (face === "up" ? -Math.PI / 2 : Math.PI / 2);
+        }
+
+        const geo = new THREE.PlaneGeometry(w, h);
+        const uvAttr = geo.attributes.uv;
+        for (let i = 0; i < uvAttr.count; i++){
+          const ou = uvAttr.getX(i), ov = uvAttr.getY(i);
+          uvAttr.setXY(i, u0 + ou * (u1 - u0), v0 + ov * (v1 - v0));
+        }
+        uvAttr.needsUpdate = true;
+
+        // 传动轴模型：轴承座/螺栓用 Create 安山机壳，轴向面用 axis、端面用 axis_top。
+        const isShaftEnd = model.atlas === "shaft"
+          && (face === "east" || face === "west");
+        const faceMat = (e.tex === "bearing" && ATLAS.bearing)
+          ? ATLAS.bearing
+          : (isShaftEnd ? (ATLAS[model.atlas_end] || material) : material);
+        const mesh = new THREE.Mesh(geo, faceMat);
+        mesh.position.set(px, py, pz);
+        mesh.rotation.set(rx, ry, 0);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        eg.add(mesh);
+      }
+      inner.add(eg);
+    }
+    g.rotation.y = Math.PI;   // 正面朝 +Z（相机这一侧）
+    return g;
+  }
+
+  // ── 既有光刻机：用 lithography_parts 的拼装件堆一台 ──────────────────
+  function buildLitho(){
+    const g = new THREE.Group();
+    const parts = [
+      ["plinth", 0, 0, 0],
+      ["wafer_stage", 0, 1, 0],
+      ["lens_barrel", 0, 2, 0],
+      ["source_chamber", 0, 3, 0],
+      ["control_panel", 1.08, 1, 0.8],
+      ["fe_port", -1.08, 1, 0.8]
+    ];
+    for (const p of parts){
+      if (!MODELS[p[0]]) continue;
+      const m = buildModel(MODELS[p[0]], p[1], p[2], p[3]);
+      g.add(m);
+    }
+    return g;
+  }
+
+  // ── 两种竖炉：逐格整机（每个方块仍按 models/block/<id>.json 的盒子 + UV）──
+  //   45+54 格若每面一个 Mesh 会有 ~2500 个 draw call；这里把一个模型的
+  //   所有面合并成一个 BufferGeometry，整机只剩 99 个 Mesh。
+  function mergedBlockGeometry(model, includeName, excludeName){
+    if (!model || !model.elements) return null;
+    const geos = [];
+    for (const e of model.elements){
+      if (includeName && e.name !== includeName) continue;
+      if (excludeName && e.name === excludeName) continue;
+      const x1 = e.from[0] / 16, y1 = e.from[1] / 16, z1 = e.from[2] / 16;
+      const x2 = e.to[0] / 16,   y2 = e.to[1] / 16,   z2 = e.to[2] / 16;
+      const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, cz = (z1 + z2) / 2;
+      for (const face of Object.keys(e.faces || {})){
+        const uv = (e.faces[face] && e.faces[face].uv) || [0, 0, 16, 16];
+        const u0 = uv[0] / 16, u1 = uv[2] / 16;
+        const v0 = 1 - uv[3] / 16, v1 = 1 - uv[1] / 16;
+
+        let w, h, px = 0, py = 0, pz = 0, rx = 0, ry = 0;
+        if (face === "north" || face === "south"){
+          w = x2 - x1; h = y2 - y1;
+          pz = (face === "north" ? -(z2 - z1) / 2 : (z2 - z1) / 2);
+          ry = (face === "north" ? Math.PI : 0);
+        } else if (face === "east" || face === "west"){
+          w = z2 - z1; h = y2 - y1;
+          px = (face === "east" ? (x2 - x1) / 2 : -(x2 - x1) / 2);
+          ry = (face === "east" ? Math.PI / 2 : -Math.PI / 2);
+        } else {
+          w = x2 - x1; h = z2 - z1;
+          py = (face === "up" ? (y2 - y1) / 2 : -(y2 - y1) / 2);
+          rx = (face === "up" ? -Math.PI / 2 : Math.PI / 2);
+        }
+
+        const geo = new THREE.PlaneGeometry(w, h);
+        const uvAttr = geo.attributes.uv;
+        for (let i = 0; i < uvAttr.count; i++){
+          const ou = uvAttr.getX(i), ov = uvAttr.getY(i);
+          uvAttr.setXY(i, u0 + ou * (u1 - u0), v0 + ov * (v1 - v0));
+        }
+        uvAttr.needsUpdate = true;
+
+        // 复刻 buildModel 的 inner(-0.5,0,-0.5) + g.rotation.y = PI，
+        // 但把变换烘进顶点：方块以自身中心为原点，north 面朝 +Z（相机）。
+        const local = new THREE.Vector3(cx + px - 0.5, cy + py, cz + pz - 0.5);
+        local.applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+        const quat = new THREE.Quaternion()
+          .setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI)
+          .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, 0)));
+        geo.applyMatrix4(new THREE.Matrix4().compose(
+          local, quat, new THREE.Vector3(1, 1, 1)));
+        geos.push(geo);
+      }
+    }
+    if (!geos.length) return null;
+
+    const flat = geos.map(function(g){ return g.index ? g.toNonIndexed() : g; });
+    let verts = 0;
+    flat.forEach(function(g){ verts += g.attributes.position.count; });
+    const pos = new Float32Array(verts * 3);
+    const nor = new Float32Array(verts * 3);
+    const uvs = new Float32Array(verts * 2);
+    let off = 0;
+    flat.forEach(function(g){
+      pos.set(g.attributes.position.array, off * 3);
+      nor.set(g.attributes.normal.array, off * 3);
+      uvs.set(g.attributes.uv.array, off * 2);
+      off += g.attributes.position.count;
+    });
+    const out = new THREE.BufferGeometry();
+    out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+    out.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+    return out;
+  }
+
+  function buildFurnaceCell(model, x, y, z, materialOverride){
+    const geo = mergedBlockGeometry(model);
+    if (!geo) return null;
+    let mat = materialOverride || ATLAS[model.atlas] || ATLAS.fab;
+    if (!mat) return null;
+    // 提拉腔四面是薄壁：预览里做成半透明，才能看见里面的籽晶杆。
+    if (!materialOverride && model.atlas === "pull_chamber"){
+      mat = mat.clone();
+      mat.transparent = true;
+      mat.opacity = 0.48;
+      mat.depthWrite = false;
+    }
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = SHADOWS;
+    mesh.receiveShadow = SHADOWS;
+    return mesh;
+  }
+
+  function buildFurnace(def, ox){
+    const g = new THREE.Group();
+    g.position.set(ox, 0, 0);
+    const cellMeshes = [];
+
+    for (const c of def.cells){
+      const model = MODELS[c.id];
+      if (!model) continue;
+      const px = c.x - (def.size[0] - 1) / 2, py = c.y, pz = (def.size[2] - 1) / 2 - c.z;
+      // 观察窗拆成「框 + 云母/玻璃」两件：窗片单独半透明，熔区环 / 籽晶杆 / 坩埚辉光
+      // 才能从正面窗口看见。几何仍来自同一个模型 JSON。
+      // 🔸 2026-11-22：heat_window 与旧 viewport 同一套处理；元素名按 pane / glass / mica
+      //    依次找，ART 若没用这些名字就整块渲染（宁可不少件，也不要 continue 掉整格）。
+      if (c.id === "viewport" || c.id === "heat_window" || c.id === "mica_window"){
+        let paneName = null;
+        const paneNames = ["pane", "glass", "mica"];
+        for (let k = 0; k < paneNames.length && !paneName; k++){
+          for (let e = 0; e < (model.elements || []).length; e++){
+            if (model.elements[e].name === paneNames[k]){ paneName = paneNames[k]; break; }
+          }
+        }
+        if (paneName){
+          const frameGeo = mergedBlockGeometry(model, null, paneName);
+          const paneGeo = mergedBlockGeometry(model, paneName);
+          const frameMat = ATLAS[model.atlas] || ATLAS.litho || ATLAS.fab;
+          if (frameGeo && frameMat){
+            const frame = new THREE.Mesh(frameGeo, frameMat);
+            frame.position.set(px, py, pz);
+            frame.castShadow = SHADOWS;
+            frame.receiveShadow = SHADOWS;
+            frame.userData.part = PART_NAMES[c.id] || c.id;
+            frame.userData.partId = c.id;
+            g.add(frame);
+            cellMeshes.push(frame);
+          }
+          if (paneGeo && frameMat){
+            // heat_window 有独立的暖云母贴图；直拉炉 mica_window 用冷云母整块贴图；
+            // 旧 viewport 仍用框材质压到 0.22。
+            const mica = c.id === "heat_window" ? ATLAS.heat_window_mica
+                       : c.id === "mica_window" ? (ATLAS.mica_window_mica || ATLAS.mica_window)
+                       : null;
+            const paneMat = mica ? mica.clone() : frameMat.clone();
+            paneMat.transparent = true;
+            paneMat.opacity = mica ? 0.60 : 0.22;
+            paneMat.depthWrite = false;
+            if (mica && c.id === "heat_window"){
+              paneMat.emissive = new THREE.Color(0x5a1a00);
+              paneMat.emissiveIntensity = 0.55;
+            }
+            const pane = new THREE.Mesh(paneGeo, paneMat);
+            pane.position.set(px, py, pz);
+            pane.userData.part = PART_NAMES[c.id] || c.id;
+            pane.userData.partId = c.id;
+            g.add(pane);
+            cellMeshes.push(pane);
+          }
+          continue;
+        }
+      }
+      const mesh = buildFurnaceCell(model, px, py, pz);
+      if (!mesh) continue;
+      mesh.userData.part = PART_NAMES[c.id] || c.id;
+      mesh.userData.partId = c.id;
+      g.add(mesh);
+      cellMeshes.push(mesh);
+
+      // 2026-11-22 端口定案：FE 底座端口在基座 (0,0,0)、应力端口在基座
+      // (4,0,0)/(2,0,0)，两者都是 cells 里的结构格，按蓝图 facing=north
+      // 正常渲染（不做任何额外绕 Y 旋转）；标签钉在各自那一格。
+      if (c.id === "furnace_power_port"){
+        const feLabel = canvasSprite(
+          [{text:"FE 底座端口（蓝色端子板）", size:38, color:"#6fa8dc"},
+           {text:"基座 (0,0,0) 正面 · 64 FE/t", size:22, color:"#cfc6b8", bold:false}],
+          {w:900, h:170, scaleX:3.05, scaleY:0.58}
+        );
+        feLabel.position.set(px + 0.5, py + 1.55, pz + 0.5);
+        feLabel.userData.part = "FE 底座端口（蓝色端子板）";
+        feLabel.userData.partId = "furnace_power_port";
+        g.add(feLabel);
+        cellMeshes.push(feLabel);
+      }
+      if (c.id === "furnace_stress_port"){
+        // 铜色 accent / 高亮保留，但网格本身按 facing=north 正常摆放：
+        // 区域炉 (4,0,0) / 直拉炉 (2,0,0)，4×4 轴孔朝整机正面。
+        const outline = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(1.01, 1.01, 1.01)),
+          new THREE.LineBasicMaterial({color:0xd08a3e, transparent:true, opacity:0.62})
+        );
+        outline.position.set(px + 0.5, py + 0.5, pz + 0.5);
+        outline.userData.part = "应力底座端口（铜色 4×4 轴孔）";
+        outline.userData.partId = c.id;
+        g.add(outline);
+        cellMeshes.push(outline);
+
+        const stressLabel = canvasSprite(
+          [{text:"应力底座端口（铜色 4×4 轴孔）", size:38, color:"#d08a3e"},
+           {text:"基座正面 · 接 Create 轴", size:22, color:"#cfc6b8", bold:false}],
+          {w:1000, h:170, scaleX:3.25, scaleY:0.58}
+        );
+        stressLabel.position.set(px + 0.5, py + 1.55, pz + 0.5);
+        stressLabel.userData.part = "应力底座端口（铜色 4×4 轴孔）";
+        stressLabel.userData.partId = c.id;
+        g.add(stressLabel);
+        cellMeshes.push(stressLabel);
+      }
+    }
+
+    // 外挂件（2026-11-22）：现在只剩区域炉的排气烟囱 —— 不占结构格，画在
+    // 屋顶顶部 (4,3,1)（开口向上）。应力端口已改为基座结构格（走上面的
+    // cells），不再走 extras。用琥珀色线框 + 浮标点明烟囱是「另放 1 个」的外挂件。
+    (def.extras || []).forEach(function(c){
+      const model = MODELS[c.id];
+      if (!model) return;
+      const px = c.x - (def.size[0] - 1) / 2, py = c.y, pz = (def.size[2] - 1) / 2 - c.z;
+      const mesh = buildFurnaceCell(model, px, py, pz);
+      if (!mesh) return;
+      mesh.userData.part = c.label || PART_NAMES[c.id] || c.id;
+      mesh.userData.partId = c.id;
+      g.add(mesh);
+      cellMeshes.push(mesh);
+
+      const accent = 0xe0b06a;
+      const accentCss = "#e0b06a";
+      const outline = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(1.01, 1.01, 1.01)),
+        new THREE.LineBasicMaterial({color:accent, transparent:true, opacity:0.62})
+      );
+      outline.position.set(px + 0.5, py + 0.5, pz + 0.5);
+      outline.userData.part = c.label || PART_NAMES[c.id] || c.id;
+      outline.userData.partId = c.id;
+      g.add(outline);
+      cellMeshes.push(outline);
+
+      const label = canvasSprite(
+        [{text:c.label || PART_NAMES[c.id] || c.id, size:44, color:accentCss},
+         {text:c.note || "不参与结构成型", size:23, color:"#cfc6b8", bold:false}],
+        {w:960, h:190, scaleX:3.4, scaleY:0.67}
+      );
+      label.position.set(px + 0.5, py + 1.62, pz + 0.5);
+      label.userData.part = c.label || PART_NAMES[c.id] || c.id;
+      label.userData.partId = c.id;
+      g.add(label);
+      cellMeshes.push(label);
+    });
+
+    const motion = {};
+    if (def.key === "zone_refiner"){
+      const mm = MODELS.zone_refiner_motion;
+      if (mm && ATLAS.fab){
+        const mat = ATLAS.fab.clone();
+        mat.emissive = new THREE.Color(0xff5a1a);
+        mat.emissiveIntensity = 1.5;
+        // 区域炉是横躺隧道：环模型在 XZ 平面（绕 Y），先绕 Z 转 90° 让环孔沿 X，
+        // 再放到 authored (x=1..4, y=1, z=1) 的管轴上。pivot 放在格中心，
+        // 模型网格相对 pivot 偏移 -0.5，旋转才不会甩出去。
+        const pivot = new THREE.Group();
+        const ring = buildFurnaceCell(mm, -0.5, -0.5, -0.5, mat);
+        if (ring){
+          ring.userData.part = "熔区环（BER 动画）";
+          ring.userData.partId = "zone_refiner_motion";
+          pivot.add(ring);
+          pivot.rotation.z = Math.PI / 2;
+          pivot.position.set(-0.5, 1.5, 0.5);
+          g.add(pivot);
+          motion.ring = pivot;
+          const glow = new THREE.Mesh(
+            new THREE.TorusGeometry(0.36, 0.05, 8, 32),
+            new THREE.MeshBasicMaterial({color:0xff7a2a, transparent:true, opacity:0.85})
+          );
+          glow.rotation.x = Math.PI / 2;
+          glow.position.set(0.5, 0.56, 0.5);
+          ring.add(glow);
+          motion.glow = glow;
+        }
+      }
+      // 管轴中段（authored x=2.5, y=1.5, z=1）一盏暖光。
+      const light = new THREE.PointLight(0xff6a2a, 1.8, 5.5, 2);
+      light.position.set(0.5, 1.6, 0.5);
+      g.add(light);
+      motion.light = light;
+    }
+
+    if (def.key === "crystal_puller"){
+      const mm = MODELS.crystal_puller_motion;
+      if (mm){
+        // 预览里给籽晶杆加一点冷色自发光：模型本身是深灰，藏在提拉腔里
+        // 几乎看不见；实机 BER 是画在亮处的。
+        let rodMat = null;
+        if (ATLAS.fab){
+          rodMat = ATLAS.fab.clone();
+          rodMat.emissive = new THREE.Color(0x9fb6cc);
+          rodMat.emissiveIntensity = 0.55;
+        }
+        const rod = new THREE.Group();
+        for (let i = 0; i < 4; i++){
+          const seg = buildFurnaceCell(mm, 0, 2.0 + i, 0, rodMat);
+          if (!seg) continue;
+          seg.userData.part = "籽晶杆（BER 动画）";
+          seg.userData.partId = "crystal_puller_motion";
+          rod.add(seg);
+        }
+        g.add(rod);
+        motion.rod = rod;
+      }
+      const glow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.30, 24),
+        new THREE.MeshBasicMaterial({
+          color:0xff8a3a, transparent:true, opacity:0.9, side:THREE.DoubleSide
+        })
+      );
+      glow.rotation.x = -Math.PI / 2;
+      glow.position.set(0, 1.95, 0);
+      glow.userData.part = "坩埚熔体辉光";
+      glow.userData.partId = "crucible";
+      g.add(glow);
+      motion.crucibleGlow = glow;
+      const light = new THREE.PointLight(0xff7a2a, 1.4, 4.5, 2);
+      light.position.set(0, 1.9, 0);
+      g.add(light);
+      motion.light = light;
+    }
+    return {group:g, cellMeshes:cellMeshes, motion:motion};
+  }
+
+  // ── 收集运动元素 ─────────────────────────────────────────────────────
+  function collectElements(root, out){
+    root.traverse(function(o){
+      if (o.isGroup && o.name){
+        out[o.name] = o;
+        o.userData.base = {x:o.position.x, y:o.position.y, z:o.position.z};
+      }
+    });
+  }
+
+  function spin(el, axis, angle){ if (el) el.rotation[axis] = angle; }
+  function pulse(el, t, amt, speed){
+    if (!el) return;
+    const s = 1 + Math.sin(t * speed) * amt;
+    el.scale.setScalar(s);
+  }
+  function bob(el, t, amt, speed){
+    if (!el) return;
+    el.position.y = el.userData.base.y + Math.sin(t * speed) * amt;
+  }
+
+  // ── 动画族 ───────────────────────────────────────────────────────────
+  function animateStation(rec, t){
+    const e = rec.els;
+    switch (rec.def.anim){
+      case "ARC":
+        pulse(e.arc_glow, t, 0.18, 7);
+        pulse(e.arc_spark, t, 0.25, 11);
+        break;
+      case "ZONE":
+        if (e.molten_zone) e.molten_zone.position.z = e.molten_zone.userData.base.z + Math.sin(t * 0.9) * 1.4;
+        break;
+      case "PULL":
+        if (e.seed_rod){
+          e.seed_rod.rotation.y = t * 1.8;
+          e.seed_rod.position.y = e.seed_rod.userData.base.y + Math.sin(t * 0.7) * 0.35;
+        }
+        pulse(e.melt, t, 0.04, 3);
+        break;
+      case "SAW":
+        spin(e.saw_blade, "x", t * 9);
+        spin(e.flywheel, "x", t * 5);
+        break;
+      case "POLISH":
+        spin(e.platen, "y", t * 3.5);
+        spin(e.flywheel, "x", t * 5);
+        break;
+      case "WASH":
+        if (e.agitation){
+          e.agitation.rotation.y = Math.sin(t * 2.2) * 0.35;
+          e.agitation.position.y = e.agitation.userData.base.y + Math.sin(t * 3.1) * 0.05;
+        }
+        spin(e.chuck, "y", t * 8);
+        spin(e.flywheel, "x", t * 5);
+        break;
+      case "HEAT":
+        pulse(e.furnace_glow, t, 0.06, 2.4);
+        break;
+      case "SPIN":
+        spin(e.chuck, "y", t * 16);
+        bob(e.resist_drop, t, 0.15, 4);
+        spin(e.flywheel, "x", t * 6);
+        break;
+      case "PLASMA":
+        pulse(e.plasma_glow, t, 0.14, 6);
+        break;
+      case "SCAN":
+        if (e.scan_beam) e.scan_beam.position.x = e.scan_beam.userData.base.x + Math.sin(t * 1.8) * 0.9;
+        spin(e.scan_lens, "y", t * 2.5);
+        break;
+      case "BEAM":
+        pulse(e.beam_window, t, 0.16, 5);
+        pulse(e.beam_column, t, 0.22, 8);
+        break;
+      case "ROLL":
+        spin(e.roller, "x", t * 3.2);
+        spin(e.flywheel, "x", t * 5);
+        break;
+      case "PICK":
+        if (e.pick_head) e.pick_head.position.y = e.pick_head.userData.base.y - (0.55 + 0.45 * Math.sin(t * 1.8));
+        if (e.nozzle) e.nozzle.position.y = e.nozzle.userData.base.y - (0.55 + 0.45 * Math.sin(t * 1.8));
+        spin(e.flywheel, "x", t * 5);
+        break;
+      case "BOND":
+        if (e.capillary) e.capillary.position.y = e.capillary.userData.base.y - (0.35 + 0.25 * Math.sin(t * 3.2));
+        if (e.wire_tip) e.wire_tip.position.y = e.wire_tip.userData.base.y - (0.35 + 0.25 * Math.sin(t * 3.2));
+        break;
+      case "PRESS":
+        if (e.press_head) e.press_head.position.y = e.press_head.userData.base.y - (0.6 + 0.4 * Math.sin(t * 1.4));
+        if (e.press_pad) e.press_pad.position.y = e.press_pad.userData.base.y - (0.15 + 0.1 * Math.sin(t * 1.4));
+        spin(e.flywheel, "x", t * 5);
+        break;
+      case "PROBE":
+        if (e.probe_card) e.probe_card.position.y = e.probe_card.userData.base.y - (0.25 + 0.2 * Math.sin(t * 2.6));
+        if (e.probes) e.probes.position.y = e.probes.userData.base.y - (0.25 + 0.2 * Math.sin(t * 2.6));
+        break;
+      default:
+        break;
+    }
+  }
+
+  // ── 3D 场景 ──────────────────────────────────────────────────────────
+  const scenes = [];
+
+  function makeScene(id, section, defs){
+    const el = document.getElementById(id);
+    if (!el) return null;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x141414);
+
+    const renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setSize(el.clientWidth || 640, el.clientHeight || 420);
+    renderer.shadowMap.enabled = SHADOWS;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    el.appendChild(renderer.domElement);
+
+    const n = defs.length;
+    const hasLitho = defs.some(function(d){ return d.block === "__litho__"; });
+    const spacing = 3.3;
+    const fitW = (n - 1) * spacing + 4.8;
+    const fitH = hasLitho ? 6.8 : 4.4;
+    const aspect = Math.max(0.6, (el.clientWidth || 640) / (el.clientHeight || 420));
+    const fovV = 46 * Math.PI / 180;
+    const fovX = 2 * Math.atan(Math.tan(fovV / 2) * aspect);
+    const dist = Math.max(
+      (fitW / 2) / Math.tan(fovX / 2),
+      (fitH / 2) / Math.tan(fovV / 2),
+      8.0
+    ) * 1.06;
+
+    const camera = new THREE.PerspectiveCamera(46, aspect, 0.1, 300);
+    const homeTarget = new THREE.Vector3(0, hasLitho ? 2.0 : 1.55, 0);
+    const homePos = new THREE.Vector3(0, homeTarget.y + dist * 0.42, dist * 0.95);
+    camera.position.copy(homePos);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.copy(homeTarget);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 5;
+    controls.maxDistance = Math.max(80, dist * 3.2);
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.autoRotate = false;
+
+    // 灯
+    scene.add(new THREE.HemisphereLight(0xf0f0f0, 0x15130f, 0.82));
+    const key = new THREE.DirectionalLight(0xfff6ea, 1.02);
+    key.position.set(9, 16, 11);
+    key.castShadow = SHADOWS;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -22;
+    key.shadow.camera.right = 22;
+    key.shadow.camera.top = 22;
+    key.shadow.camera.bottom = -22;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.5);
+    fill.position.set(2, 7, 20);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0x4a86c8, 0.32);
+    rim.position.set(-12, 9, -14);
+    scene.add(rim);
+
+    // 地面 + 细网格
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(220, 220),
+      new THREE.MeshStandardMaterial({color:0x1b1a17, roughness:1, metalness:0})
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+    const grid = new THREE.GridHelper(90, 45, 0x2c2721, 0x201d19);
+    grid.position.y = 0.012;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.55;
+    scene.add(grid);
+
+    // 传送带（深色条）
+    const beltMat = new THREE.MeshStandardMaterial({color:0x24221f, roughness:0.95});
+    const beltLen = (n - 1) * spacing + 2.4;
+    const belt = box(beltLen, 0.12, 0.9, beltMat, 0, 0.12, 0.95);
+    scene.add(belt);
+    const beltLineMat = new THREE.MeshBasicMaterial({color:0x6b4c26, transparent:true, opacity:0.7});
+    scene.add(box(beltLen - 0.3, 0.015, 0.035, beltLineMat, 0, 0.19, 0.95));
+
+    const pickables = [];
+    const recs = [];
+    const pedMat = new THREE.MeshStandardMaterial({color:0x1b1916, roughness:0.92});
+
+    defs.forEach(function(def, i){
+      const x = (i - (n - 1) / 2) * spacing;
+      const g = new THREE.Group();
+      g.position.set(x, 0, 0);
+      g.userData.stationKey = def.key;
+
+      let model;
+      if (def.block === "__litho__"){
+        model = buildLitho();
+      } else if (MODELS[def.block]){
+        model = buildModel(MODELS[def.block]);
+      } else {
+        model = new THREE.Group();
+      }
+      g.add(model);
+
+      // 应力站：Create 传动轴（BER 的 station_shaft，4×4 轴）画在方块中心，
+      // 与机体同一 FACING；17 站模型里已不再烘安山齿轮。
+      // 2026-11-22 端口定案：两台竖炉（HYBRID）的应力端口在基座结构格上，
+      // 控制器不再有侧轴 ⇒ def.side 为 null，跳过中心画轴。
+      if ((def.power === "KINETIC" || def.power === "HYBRID") && def.side
+          && MODELS.station_shaft){
+        const shaft = buildModel(MODELS.station_shaft);
+        shaft.rotation.y = Math.PI + portSideAngle(def.side);
+        shaft.traverse(function(o){
+          if (o.isMesh){
+            o.userData.part = "传动轴（Create / BER）";
+            o.userData.partId = "station_shaft";
+          }
+        });
+        g.add(shaft);
+      }
+
+      const els = {};
+      collectElements(model, els);
+      (def.motion || []).forEach(function(mn){
+        if (!MODELS[mn]) return;
+        const mg = buildModel(MODELS[mn]);
+        g.add(mg);
+        collectElements(mg, els);
+      });
+
+      const label = stationLabel(def);
+      label.position.set(0, def.block === "__litho__" ? 4.75 : 2.78, 0);
+      g.add(label);
+
+      scene.add(g);
+      pickables.push(g);
+
+      // 底座
+      scene.add(box(1.06, 0.05, 1.06, pedMat, x, 0.025, 0));
+
+      // 站与站之间的传送带物品
+      if (i < n - 1 && def.out_item){
+        const sp = sprite("item:" + def.out_item, 0.52, x + spacing / 2, 0.95, 0.95);
+        if (sp) scene.add(sp);
+      }
+
+      // 直写站：芯片槽示意（10μm 芯片 / 空槽）—— 放在机器右前方，避免被机体挡住
+      if (def.block === "mask_writer"){
+        const sx = x + 0.98, sz = 0.95;
+        const chip = sprite("item:chip_10um", 0.62, sx, 1.55, sz);
+        if (chip) scene.add(chip);
+        const slot = new THREE.Mesh(
+          new THREE.BoxGeometry(0.5, 0.5, 0.5),
+          new THREE.MeshBasicMaterial({color:0xc58a3a, wireframe:true, transparent:true, opacity:0.62})
+        );
+        slot.position.set(sx, 0.75, sz);
+        scene.add(slot);
+        const chipLabel = canvasSprite(
+          [{text:"芯片槽", size:36, color:"#e0b06a"},
+           {text:"10μm 芯片 / 空槽", size:24, color:"#a49d91", bold:false}],
+          {w:560, h:170, scaleX:2.0, scaleY:0.6}
+        );
+        chipLabel.position.set(sx, 2.15, sz);
+        scene.add(chipLabel);
+
+        // 首块手搓门控：地面黄铜环
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.05, 1.17, 40),
+          new THREE.MeshBasicMaterial({color:0xc58a3a, transparent:true, opacity:0.7, side:THREE.DoubleSide})
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(x, 0.03, 0);
+        scene.add(ring);
+      }
+
+      recs.push({def:def, x:x, group:g, els:els});
+    });
+
+    // 前段：回涂胶的环形箭头
+    if (section === "frontend" && recs.length >= 2){
+      const x0 = recs[0].x;
+      const x1 = recs[recs.length - 1].x;
+      const pts = [
+        new THREE.Vector3(x1, 2.5, -1.25),
+        new THREE.Vector3((x0 + x1) / 2, 4.7, -2.8),
+        new THREE.Vector3(x0, 2.5, -1.25)
+      ];
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tube = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 48, 0.035, 8, false),
+        new THREE.MeshBasicMaterial({color:0xe08a3c})
+      );
+      scene.add(tube);
+      const dir = new THREE.Vector3().subVectors(pts[2], pts[1]).normalize();
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(0.12, 0.36, 10),
+        new THREE.MeshBasicMaterial({color:0xe08a3c})
+      );
+      cone.position.copy(pts[2]).addScaledVector(dir, -0.18);
+      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      scene.add(cone);
+      const loopLabel = canvasSprite(
+        [{text:"↺ 层数未到 → 回涂胶", size:36, color:"#e08a3c"},
+         {text:"10μm×1 / 6μm×2 / 3μm×3 / 1μm×4", size:23, color:"#e0b48a", bold:false}],
+        {w:760, h:180, scaleX:3.4, scaleY:0.82}
+      );
+      loopLabel.position.set((x0 + x1) / 2, 4.15, -1.55);
+      scene.add(loopLabel);
+    }
+
+    // 选中框 + 地面环
+    const selection = new THREE.Mesh(
+      new THREE.BoxGeometry(1.7, 1, 1.7),
+      new THREE.MeshBasicMaterial({color:0xc58a3a, wireframe:true, transparent:true, opacity:0.85})
+    );
+    selection.visible = false;
+    scene.add(selection);
+    const selectRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.82, 0.96, 40),
+      new THREE.MeshBasicMaterial({color:0xc58a3a, transparent:true, opacity:0.75, side:THREE.DoubleSide})
+    );
+    selectRing.rotation.x = -Math.PI / 2;
+    selectRing.position.y = 0.035;
+    selectRing.visible = false;
+    scene.add(selectRing);
+
+    const s = {
+      id:id, section:section, el:el, scene:scene, renderer:renderer,
+      camera:camera, controls:controls, defs:defs, recs:recs,
+      pickables:pickables, selection:selection, selectRing:selectRing,
+      homePos:homePos, homeTarget:homeTarget,
+      raycaster:new THREE.Raycaster(), mouse:new THREE.Vector2()
+    };
+    attachInteraction(s);
+    scenes.push(s);
+    return s;
+  }
+
+  // ── 两台竖炉的整机场景 ───────────────────────────────────────────────
+  function makeFurnaceScene(id, section){
+    const el = document.getElementById(id);
+    if (!el) return null;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x141414);
+
+    const renderer = new THREE.WebGLRenderer({antialias:true});
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setSize(el.clientWidth || 640, el.clientHeight || 560);
+    renderer.shadowMap.enabled = SHADOWS;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    el.appendChild(renderer.domElement);
+
+    const aspect = Math.max(0.55, (el.clientWidth || 640) / (el.clientHeight || 560));
+    const fovV = 46 * Math.PI / 180;
+    const fovX = 2 * Math.atan(Math.tan(fovV / 2) * aspect);
+    const fitW = 10.8;
+    const fitH = 9.6;
+    const dist = Math.max(
+      (fitW / 2) / Math.tan(fovX / 2),
+      (fitH / 2) / Math.tan(fovV / 2),
+      9.0
+    ) * 1.05;
+
+    const camera = new THREE.PerspectiveCamera(46, aspect, 0.1, 300);
+    const homeTarget = new THREE.Vector3(0, 3.0, 0);
+    const homePos = new THREE.Vector3(0, 3.0 + dist * 0.12, dist * 0.95);
+    camera.position.copy(homePos);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.target.copy(homeTarget);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.minDistance = 6;
+    controls.maxDistance = Math.max(60, dist * 3.2);
+    controls.maxPolarAngle = Math.PI * 0.495;
+    controls.autoRotate = false;
+
+    scene.add(new THREE.HemisphereLight(0xf0f0f0, 0x15130f, 0.82));
+    const key = new THREE.DirectionalLight(0xfff6ea, 1.02);
+    key.position.set(9, 16, 11);
+    key.castShadow = SHADOWS;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -22;
+    key.shadow.camera.right = 22;
+    key.shadow.camera.top = 22;
+    key.shadow.camera.bottom = -22;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.5);
+    fill.position.set(2, 7, 20);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0x4a86c8, 0.32);
+    rim.position.set(-12, 9, -14);
+    scene.add(rim);
+
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(220, 220),
+      new THREE.MeshStandardMaterial({color:0x1b1a17, roughness:1, metalness:0})
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+    const grid = new THREE.GridHelper(90, 45, 0x2c2721, 0x201d19);
+    grid.position.y = 0.012;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.55;
+    scene.add(grid);
+
+    const offsets = {zone_refiner:-3.5, crystal_puller:3.5};
+    const pickables = [];
+    const furnaceRecs = [];
+
+    FURNACES.forEach(function(def){
+      const ox = offsets[def.key] || 0;
+      const built = buildFurnace(def, ox);
+      scene.add(built.group);
+      built.cellMeshes.forEach(function(m){ pickables.push(m); });
+      if (built.motion.ring) pickables.push(built.motion.ring);
+      if (built.motion.rod){
+        built.motion.rod.children.forEach(function(m){ pickables.push(m); });
+      }
+      if (built.motion.crucibleGlow) pickables.push(built.motion.crucibleGlow);
+
+      const label = canvasSprite(
+        [{text:PART_NAMES[def.key] || def.key, size:48, color:"#ece7de"},
+         {text:def.size[0] + "×" + def.size[2] + "×" + def.size[1] + " · " + def.counts.blocks + " 方块 + " +
+               def.counts.air + " 空气", size:26,
+           color:def.key === "crystal_puller" ? "#8ab4e6" : "#e0b06a", bold:false}],
+        {w:900, h:210, scaleX:4.2, scaleY:1.0}
+      );
+      label.position.set(ox, def.size[1] + 0.78, 0);
+      scene.add(label);
+
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(2.16, 2.24, 48),
+        new THREE.MeshBasicMaterial({
+          color:def.key === "crystal_puller" ? 0x4a86c8 : 0xc58a3a,
+          transparent:true, opacity:0.45, side:THREE.DoubleSide
+        })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(ox, 0.025, 0);
+      scene.add(ring);
+
+      furnaceRecs.push({def:def, built:built, x:ox});
+    });
+
+    const s = {
+      id:id, section:section, el:el, scene:scene, renderer:renderer,
+      camera:camera, controls:controls, recs:[], pickables:pickables,
+      furnaceRecs:furnaceRecs, furnace:true,
+      homePos:homePos, homeTarget:homeTarget,
+      raycaster:new THREE.Raycaster(), mouse:new THREE.Vector2()
+    };
+    attachFurnaceInteraction(s);
+    scenes.push(s);
+    return s;
+  }
+
+  function attachFurnaceInteraction(s){
+    const el = s.el;
+    let down = null;
+
+    function pick(clientX, clientY){
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      s.mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      s.mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      s.raycaster.setFromCamera(s.mouse, s.camera);
+      const hits = s.raycaster.intersectObjects(s.pickables, true);
+      for (const hit of hits){
+        let o = hit.object;
+        while (o && !o.userData.part) o = o.parent;
+        if (o) return o;
+      }
+      return null;
+    }
+
+    el.addEventListener("pointermove", function(e){
+      const o = pick(e.clientX, e.clientY);
+      if (o){
+        showPartTip(o, e);
+        el.style.cursor = "pointer";
+      } else {
+        hideTip();
+        el.style.cursor = "grab";
+      }
+    });
+    el.addEventListener("pointerleave", function(){
+      hideTip();
+      el.style.cursor = "grab";
+    });
+    el.addEventListener("pointerdown", function(e){
+      down = {x:e.clientX, y:e.clientY};
+    });
+    el.addEventListener("pointerup", function(e){
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      const dy = e.clientY - down.y;
+      down = null;
+      if (Math.hypot(dx, dy) > 6) return;
+      const o = pick(e.clientX, e.clientY);
+      if (!o) return;
+      showPartTip(o, e);
+      const readout = document.getElementById("furnace-part-readout");
+      if (readout){
+        readout.innerHTML =
+          '<span>选中结构件：<span class="part-name">' + escapeHtml(o.userData.part) + '</span></span>' +
+          '<span>块 id：<code>' + escapeHtml(o.userData.partId || "—") + '</code></span>' +
+          '<span>点击另一件继续看</span>';
+      }
+    });
+  }
+
+  function showPartTip(o, e){
+    const name = o.userData.part || "结构件";
+    const pid = o.userData.partId || "";
+    tipEl.innerHTML =
+      "<strong>" + escapeHtml(name) + "</strong>" +
+      (pid ? '<div class="tip-row"><span class="tip-k">id</span><span>' + escapeHtml(pid) + "</span></div>" : "") +
+      '<div class="tip-row"><span class="tip-k">来源</span><span>models/block/' +
+      escapeHtml(pid || "*") + ".json</span></div>";
+    tipEl.hidden = false;
+    placeTip(e);
+  }
+
+  function animateFurnaceScene(s, t){
+    s.furnaceRecs.forEach(function(rec){
+      const m = rec.built.motion;
+      if (rec.def.key === "zone_refiner" && m.ring){
+        // 熔区环沿横管 x=1..4 往返：格中心 -0.5 → 2.5，行程 3 格。
+        const x = -0.5 + 3.0 * (0.5 - 0.5 * Math.cos(t * 0.8));
+        m.ring.position.x = x;
+        if (m.glow) m.glow.material.opacity = 0.55 + 0.25 * Math.sin(t * 4);
+        if (m.light) m.light.position.x = x + 0.5;
+      }
+      if (rec.def.key === "crystal_puller"){
+        if (m.rod){
+          m.rod.rotation.y = t * 0.8;
+          m.rod.position.y = 0.12 * Math.sin(t * 0.9);
+        }
+        if (m.crucibleGlow){
+          m.crucibleGlow.material.opacity = 0.65 + 0.20 * Math.sin(t * 2.1);
+          const sc = 1 + 0.06 * Math.sin(t * 2.1);
+          m.crucibleGlow.scale.set(sc, sc, sc);
+        }
+        if (m.light) m.light.intensity = 0.95 + 0.20 * Math.sin(t * 2.1);
+      }
+    });
+  }
+
+  // ── 交互：悬停提示 / 点击定位 / 复位视角 ─────────────────────────────
+  function raycastStation(s, clientX, clientY){
+    const rect = s.el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    s.mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    s.mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    s.raycaster.setFromCamera(s.mouse, s.camera);
+    const hits = s.raycaster.intersectObjects(s.pickables, true);
+    for (const hit of hits){
+      let o = hit.object;
+      while (o && !o.userData.stationKey) o = o.parent;
+      if (o){
+        const key = o.userData.stationKey;
+        return s.recs.find(function(r){ return r.def.key === key; }) || null;
+      }
+    }
+    return null;
+  }
+
+  function attachInteraction(s){
+    const el = s.el;
+    let down = null;
+
+    el.addEventListener("pointermove", function(e){
+      const rec = raycastStation(s, e.clientX, e.clientY);
+      if (rec){
+        showStationTip(rec.def, e);
+        el.style.cursor = "pointer";
+      } else {
+        hideTip();
+        el.style.cursor = "grab";
+      }
+    });
+    el.addEventListener("pointerleave", function(){
+      hideTip();
+      el.style.cursor = "grab";
+    });
+
+    el.addEventListener("pointerdown", function(e){
+      down = {x:e.clientX, y:e.clientY};
+    });
+    el.addEventListener("pointerup", function(e){
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      const dy = e.clientY - down.y;
+      down = null;
+      if (Math.hypot(dx, dy) > 6) return;
+      const rec = raycastStation(s, e.clientX, e.clientY);
+      if (!rec) return;
+      selectStation(s, rec);
+      scrollToCard(s.section, rec.def.key);
+    });
+  }
+
+  function selectStation(s, rec){
+    const isLitho = rec.def.block === "__litho__";
+    const h = isLitho ? 4.6 : 1.65;
+    s.selection.visible = true;
+    s.selection.scale.set(1, h, 1);
+    s.selection.position.set(rec.x, h / 2, 0);
+    s.selectRing.visible = true;
+    s.selectRing.position.set(rec.x, 0.035, 0);
+  }
+
+  function scrollToCard(section, key){
+    const el = document.getElementById("card-" + section + "-" + key);
+    if (!el) return;
+    el.scrollIntoView({behavior:REDUCED ? "auto" : "smooth", block:"center"});
+    el.classList.add("flash");
+    setTimeout(function(){ el.classList.remove("flash"); }, 1700);
+  }
+
+  // ── 悬停提示 ─────────────────────────────────────────────────────────
+  const tipEl = document.getElementById("tip");
+
+  function placeTip(e){
+    if (e.clientX > window.innerWidth * 0.62){
+      tipEl.style.left = "auto";
+      tipEl.style.right = Math.max(8, window.innerWidth - e.clientX + 14) + "px";
+    } else {
+      tipEl.style.right = "auto";
+      tipEl.style.left = (e.clientX + 14) + "px";
+    }
+    if (e.clientY > window.innerHeight * 0.7){
+      tipEl.style.top = "auto";
+      tipEl.style.bottom = Math.max(8, window.innerHeight - e.clientY + 14) + "px";
+    } else {
+      tipEl.style.bottom = "auto";
+      tipEl.style.top = (e.clientY + 14) + "px";
+    }
+  }
+
+  function showStationTip(def, e){
+    const power = def.power === "HYBRID" ? "⚡ FE + 🔧 应力"
+      : (def.power === "ENERGY" ? "⚡ FE" : "🔧 应力");
+    const cls = def.power === "HYBRID" ? "hybrid"
+      : (def.power === "ENERGY" ? "energy" : "kinetic");
+    tipEl.innerHTML =
+      "<strong>" + escapeHtml(def.cn) + "</strong>" +
+      '<span class="tip-power ' + cls + '">' + power + " · " + escapeHtml(def.anim) + "</span>" +
+      '<div class="tip-row"><span class="tip-k">进</span><span>' + escapeHtml(def.input) + "</span></div>" +
+      '<div class="tip-row"><span class="tip-k">出</span><span>' + escapeHtml(def.output) + "</span></div>" +
+      '<div class="tip-row"><span class="tip-k">时</span><span>' +
+      (def.ticks ? def.ticks + " 刻 · " + (def.ticks / 20) + " 秒" : "—") + "</span></div>";
+    tipEl.hidden = false;
+    placeTip(e);
+  }
+
+  function showItemTip(btn, e){
+    tipEl.innerHTML =
+      "<strong>" + escapeHtml(btn.dataset.name) + "</strong>" +
+      '<div class="tip-row"><span class="tip-k">id</span><span>' + escapeHtml(btn.dataset.id) + "</span></div>" +
+      '<div class="tip-row"><span class="tip-k">组</span><span>' + escapeHtml(btn.dataset.group) + "</span></div>";
+    tipEl.hidden = false;
+    placeTip(e);
+  }
+
+  function hideTip(){ tipEl.hidden = true; }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  // ── 尺寸 / 动画循环 ──────────────────────────────────────────────────
+  function resizeScene(s){
+    const w = s.el.clientWidth, h = s.el.clientHeight;
+    if (!w || !h) return;
+    s.renderer.setSize(w, h);
+    s.camera.aspect = w / h;
+    s.camera.updateProjectionMatrix();
+  }
+
+  function boot(){
+    initAtlases();
+
+    const made = [
+      makeScene("scene-upstream", "upstream", SCENES.upstream || []),
+      makeFurnaceScene("scene-furnaces", "furnaces"),
+      makeScene("scene-frontend", "frontend", SCENES.frontend || []),
+      makeScene("scene-mask", "mask", SCENES.mask || []),
+      makeScene("scene-backend", "backend", SCENES.backend || [])
+    ].filter(Boolean);
+
+    const ro = new ResizeObserver(function(){
+      made.forEach(resizeScene);
+    });
+    made.forEach(function(s){ ro.observe(s.el); });
+    addEventListener("resize", function(){ made.forEach(resizeScene); });
+
+    // 复位视角
+    document.querySelectorAll(".scene-reset").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        const s = made.find(function(x){ return x.section === btn.dataset.scene; });
+        if (!s) return;
+        s.camera.position.copy(s.homePos);
+        s.controls.target.copy(s.homeTarget);
+        s.controls.update();
+      });
+    });
+
+    const clock = new THREE.Clock();
+    (function loop(){
+      requestAnimationFrame(loop);
+      const t = clock.getElapsedTime() % 1000;
+      made.forEach(function(s){
+        s.controls.update();
+        if (!REDUCED){
+          if (s.furnace){
+            animateFurnaceScene(s, t);
+          } else {
+            s.recs.forEach(function(rec){ animateStation(rec, t); });
+          }
+        }
+        s.renderer.render(s.scene, s.camera);
+      });
+    })();
+  }
+
+  // ── 物品图鉴：悬停 / 点击放大 ────────────────────────────────────────
+  function initGallery(){
+    const modal = document.getElementById("item-modal");
+    const imImg = document.getElementById("im-img");
+    const imName = document.getElementById("im-name");
+    const imId = document.getElementById("im-id");
+    const imGroup = document.getElementById("im-group");
+
+    document.querySelectorAll(".item-tile").forEach(function(btn){
+      btn.addEventListener("pointerenter", function(e){ showItemTip(btn, e); });
+      btn.addEventListener("pointermove", function(e){ if (!tipEl.hidden) placeTip(e); });
+      btn.addEventListener("pointerleave", hideTip);
+      btn.addEventListener("click", function(){
+        const src = btn.querySelector("img").src;
+        imImg.src = src;
+        imName.textContent = btn.dataset.name;
+        imId.textContent = btn.dataset.id;
+        imGroup.textContent = btn.dataset.group;
+        modal.hidden = false;
+        hideTip();
+      });
+    });
+
+    function close(){ modal.hidden = true; }
+    modal.addEventListener("click", function(e){
+      if (e.target === modal || e.target.closest(".im-close")) close();
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && !modal.hidden) close();
+    });
+  }
+
+  // ── 直写站 GUI 档位按钮 ─────────────────────────────────────────────
+  function initGui(){
+    const buttons = Array.from(document.querySelectorAll(".mc-tier"));
+    const selectedText = document.querySelector(".mc-selected-tier");
+
+    function refresh(){
+      buttons.forEach(function(b){
+        const base = b.dataset.base;
+        const locked = b.classList.contains("locked");
+        const selected = b.classList.contains("selected");
+        b.textContent = (selected ? "▶ " : "") + base + (locked ? " ✕" : "");
+      });
+      const sel = buttons.find(function(b){ return b.classList.contains("selected"); });
+      if (sel && selectedText) selectedText.textContent = "当前档位：" + sel.dataset.base;
+    }
+
+    buttons.forEach(function(b){
+      if (b.classList.contains("locked")) return;
+      b.addEventListener("click", function(){
+        buttons.forEach(function(x){ x.classList.remove("selected"); });
+        b.classList.add("selected");
+        refresh();
+      });
+    });
+    refresh();
+  }
+
+  // ── 物理模拟（口径 = 思路-两种竖炉-物理化重做.md §2.2 / §3.2）────────
+  function initFurnaceConsoles(){
+    const panels = Array.from(document.querySelectorAll(".fconsole"));
+    if (!panels.length) return;
+
+    // 预览每 900ms = 20 游戏刻；下面所有“每刻”公式都乘 STEP_TICKS。
+    const STEP_TICKS = 20;
+
+    // §2.2 区域熔炼炉
+    const ZONE_PASSES = 3;
+    const ZONE_HALF_PASS_TICKS = 120;
+    const ZONE_GAIN_IN_BAND = 0.34;
+    const ZONE_GAIN_OUT_BAND = 0.17;
+    const ZONE_SUCCESS = 0.60;
+    const ZONE_BONUS = 0.90;
+
+    // §3.2 直拉单晶炉
+    const CRYSTAL_MELT_PER_INGOT = 4;
+    const CRYSTAL_TARGET_LENGTH = 100;
+    const CRYSTAL_MIN_LENGTH = 40;
+    const CRYSTAL_QUALITY_SUCCESS = 0.40;
+    const CRYSTAL_QUALITY_BONUS = 0.80;
+
+    // 两炉共用的转速窗口与画尺上限。
+    const RPM_BAND_MIN = 32;
+    const RPM_BAND_MAX = 64;
+    const RPM_SCALE_MAX = 80;
+
+    const states = {};
+    panels.forEach(function(panel){
+      const st = {
+        el: panel,
+        kind: panel.dataset.kind,
+        rpm: parseInt(panel.dataset.rpm, 10) || 48,
+        maintenance: parseInt(panel.dataset.maint, 10) || 0,
+        formed: panel.dataset.formed === "1",
+        missing: parseInt(panel.dataset.missing, 10) || 0,
+        turning: false,
+        seedLoaded: panel.dataset.seed === "1",
+        note: panel.querySelector(".fc-note"),
+        noteTimer: null
+      };
+      if (st.kind === "zone"){
+        st.purity = parseFloat(panel.dataset.purity) || 0;
+        st.ringPos = parseFloat(panel.dataset.ring) || 0;
+        st.ringDir = 1;
+        st.passes = parseInt(panel.dataset.passes, 10) || 0;
+        st.zoneReady = panel.dataset.ready === "1";
+      } else {
+        st.quality = parseFloat(panel.dataset.quality) || 0;
+        st.length = parseInt(panel.dataset.length, 10) || 0;
+        st.meltUnits = parseInt(panel.dataset.melt, 10) || 0;
+        st.bouleReady = panel.dataset.ready === "1";
+      }
+      st.noteText = st.note ? st.note.textContent : "";
+      states[panel.dataset.furnace] = st;
+    });
+
+    function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+    function pct(v){ return Math.round(v * 100) + "%"; }
+    function inBand(rpm){ return rpm >= RPM_BAND_MIN && rpm <= RPM_BAND_MAX; }
+
+    function flash(st, html){
+      if (!st.note) return;
+      st.note.innerHTML = html + '<br><span class="fc-base">' + escapeHtml(st.noteText) + '</span>';
+      if (st.noteTimer) clearTimeout(st.noteTimer);
+      st.noteTimer = setTimeout(function(){
+        st.note.textContent = st.noteText;
+        st.noteTimer = null;
+      }, 4200);
+    }
+
+    function renderRpm(st){
+      const bar = st.el.querySelector(".fc-bar.rpm");
+      const band = bar.querySelector(".band");
+      band.style.left = (RPM_BAND_MIN / RPM_SCALE_MAX * 100) + "%";
+      band.style.width = ((RPM_BAND_MAX - RPM_BAND_MIN) / RPM_SCALE_MAX * 100) + "%";
+      bar.querySelector(".needle").style.left =
+        (clamp(st.rpm, 0, RPM_SCALE_MAX) / RPM_SCALE_MAX * 100) + "%";
+      bar.querySelector("em").textContent = st.rpm;
+      st.el.querySelector(".fs-rpm").value = st.rpm;
+    }
+
+    function renderStruct(st){
+      const struct = st.el.querySelector(".fc-struct");
+      if (st.formed){
+        struct.className = "fc-struct formed";
+        struct.textContent = "结构：已成型";
+      } else {
+        struct.className = "fc-struct missing";
+        struct.textContent = "结构：缺 " + st.missing + " 格";
+      }
+    }
+
+    function renderZone(st){
+      const el = st.el;
+      el.dataset.rpm = st.rpm;
+      el.dataset.maint = st.maintenance;
+      el.dataset.purity = st.purity.toFixed(3);
+      el.dataset.ring = st.ringPos.toFixed(3);
+      el.dataset.passes = st.passes;
+      el.dataset.ready = st.zoneReady ? "1" : "0";
+      el.dataset.formed = st.formed ? "1" : "0";
+      el.dataset.turning = st.turning ? "1" : "0";
+
+      el.querySelector(".fs-ring-v").textContent = pct(st.ringPos);
+      el.querySelector(".fs-passes").textContent = st.passes + "/" + ZONE_PASSES;
+      el.querySelector(".fs-purity-v").textContent = pct(st.purity);
+      el.querySelector(".fs-rpm-v").textContent = st.rpm;
+      el.querySelector(".fs-maint-v").textContent = st.maintenance;
+
+      const ring = el.querySelector(".fc-bar.ring");
+      ring.querySelector(".fill").style.width = (st.ringPos * 100) + "%";
+      ring.querySelector(".needle").style.left = (st.ringPos * 100) + "%";
+      ring.querySelector("em").textContent = pct(st.ringPos);
+
+      const purity = el.querySelector(".fc-bar.purity");
+      purity.querySelector(".fill").style.width = (st.purity * 100) + "%";
+      purity.querySelector("em").textContent = pct(st.purity);
+
+      const maint = el.querySelector(".fc-bar.maint");
+      maint.querySelector(".fill").style.width = (st.maintenance / 5 * 100) + "%";
+      maint.querySelector("em").textContent = st.maintenance + "/5";
+
+      renderRpm(st);
+      renderStruct(st);
+
+      const turn = el.querySelector(".fc-btn.turn");
+      turn.textContent = st.turning ? "停转" : "转动";
+      turn.classList.toggle("on", st.turning);
+      turn.disabled = !st.formed || st.zoneReady;
+      el.querySelector('[data-act="cut"]').disabled = !st.zoneReady || !st.formed;
+    }
+
+    function renderCrystal(st){
+      const el = st.el;
+      el.dataset.rpm = st.rpm;
+      el.dataset.maint = st.maintenance;
+      el.dataset.quality = st.quality.toFixed(3);
+      el.dataset.length = st.length;
+      el.dataset.melt = st.meltUnits;
+      el.dataset.ready = st.bouleReady ? "1" : "0";
+      el.dataset.formed = st.formed ? "1" : "0";
+      el.dataset.turning = st.turning ? "1" : "0";
+
+      el.querySelector(".fs-length-v").textContent = st.length;
+      el.querySelector(".fs-melt-v").textContent = st.meltUnits;
+      el.querySelector(".fs-purity-v").textContent = pct(st.quality);
+      el.querySelector(".fs-rpm-v").textContent = st.rpm;
+      el.querySelector(".fs-maint-v").textContent = st.maintenance;
+
+      const len = el.querySelector(".fc-bar.length");
+      len.querySelector(".fill").style.width =
+        (st.length / CRYSTAL_TARGET_LENGTH * 100) + "%";
+      len.querySelector("em").textContent = st.length + "/" + CRYSTAL_TARGET_LENGTH;
+
+      const melt = el.querySelector(".fc-bar.melt");
+      melt.querySelector(".fill").style.width =
+        (clamp(st.meltUnits / (CRYSTAL_MELT_PER_INGOT * 2), 0, 1) * 100) + "%";
+      melt.querySelector("em").textContent = st.meltUnits + " 格";
+
+      const quality = el.querySelector(".fc-bar.purity");
+      quality.querySelector(".fill").style.width = (st.quality * 100) + "%";
+      quality.querySelector("em").textContent = pct(st.quality);
+
+      const maint = el.querySelector(".fc-bar.maint");
+      maint.querySelector(".fill").style.width = (st.maintenance / 5 * 100) + "%";
+      maint.querySelector("em").textContent = st.maintenance + "/5";
+
+      el.querySelector(".stalk-crystal").style.height =
+        (st.length / CRYSTAL_TARGET_LENGTH * 100) + "%";
+
+      renderRpm(st);
+      renderStruct(st);
+
+      const turn = el.querySelector(".fc-btn.turn");
+      turn.textContent = st.turning ? "停转" : "转动";
+      turn.classList.toggle("on", st.turning);
+      turn.disabled = !st.formed || st.bouleReady;
+      el.querySelector('[data-act="harvest"]').disabled = !st.bouleReady || !st.formed;
+    }
+
+    function render(st){
+      if (st.kind === "zone") renderZone(st); else renderCrystal(st);
+    }
+
+    function tickZone(st){
+      if (!st.turning || !st.formed || st.zoneReady || st.rpm <= 0) return;
+      st.ringPos += st.ringDir * (st.rpm / 32) * (STEP_TICKS / ZONE_HALF_PASS_TICKS);
+      if (st.ringPos >= 1){
+        st.ringPos = 1;
+        st.ringDir = -1;
+      }
+      if (st.ringPos <= 0){
+        st.ringPos = 0;
+        st.ringDir = 1;
+        const gain = (inBand(st.rpm) ? ZONE_GAIN_IN_BAND : ZONE_GAIN_OUT_BAND) *
+          (1 - 0.1 * st.maintenance);
+        st.purity = Math.min(1, st.purity + gain);
+        st.passes += 1;
+        st.maintenance = Math.min(5, st.maintenance + 1);
+        if (st.passes >= ZONE_PASSES){
+          st.passes = ZONE_PASSES;
+          st.zoneReady = true;
+          st.turning = false;
+          flash(st, '<span class="fc-flash">道次 3/3 完成：环停在控制器端，用斧切端头</span>');
+        }
+      }
+    }
+
+    function tickCrystal(st){
+      if (!st.turning || !st.formed || st.bouleReady || st.rpm <= 0) return;
+      const band = inBand(st.rpm);
+      st.quality += (band ? 0.005 * (1 - 0.08 * st.maintenance) : -0.02) * STEP_TICKS;
+      st.quality = clamp(st.quality, 0, 1);
+
+      if (st.meltUnits <= 0){
+        st.bouleReady = true;
+        st.turning = false;
+        flash(st, '<span class="fc-flash bad">熔体耗尽：晶体停在腔里，右键提拉腔收获</span>');
+        return;
+      }
+      const rate = 0.25 * (st.rpm / 32);   // §3.2：0.25 × (|rpm|/32) 单位/刻
+      if (rate <= 0) return;
+
+      const prev = st.length;
+      let next = Math.min(CRYSTAL_TARGET_LENGTH, prev + rate * STEP_TICKS);
+      const consumed = Math.floor(next / 25) - Math.floor(prev / 25);
+      if (consumed > 0){
+        if (st.meltUnits >= consumed){
+          st.meltUnits -= consumed;
+          st.length = next;
+        } else {
+          st.length = Math.floor(prev / 25) * 25 + st.meltUnits * 25;
+          st.meltUnits = 0;
+        }
+      } else {
+        st.length = next;
+      }
+
+      if (st.length >= CRYSTAL_TARGET_LENGTH || st.meltUnits <= 0){
+        st.bouleReady = true;
+        st.turning = false;
+        flash(st, '<span class="fc-flash">' +
+          (st.length >= CRYSTAL_TARGET_LENGTH ? "晶体拉满 100" : "熔体耗尽") +
+          '：右键提拉腔收获</span>');
+      }
+    }
+
+    setInterval(function(){
+      Object.keys(states).forEach(function(key){
+        const st = states[key];
+        if (st.kind === "zone") tickZone(st); else tickCrystal(st);
+        render(st);
+      });
+    }, 900);
+
+    panels.forEach(function(panel){
+      const st = states[panel.dataset.furnace];
+
+      panel.addEventListener("input", function(e){
+        if (!e.target.classList.contains("fs-rpm")) return;
+        st.rpm = parseInt(e.target.value, 10) || 0;
+        render(st);
+      });
+
+      panel.addEventListener("click", function(e){
+        const btn = e.target.closest(".fc-btn");
+        if (!btn) return;
+        const act = btn.dataset.act;
+
+        if (act === "turn"){
+          if (st.kind === "zone" && st.zoneReady) return;
+          if (st.kind === "crystal" && st.bouleReady) return;
+          st.turning = !st.turning;
+          flash(st, st.turning
+            ? '<span class="fc-flash">轴已接上：' + st.rpm + ' RPM' +
+              (inBand(st.rpm) ? "（窗口内）" : "（窗口外）") + '</span>'
+            : '<span class="fc-flash">轴已断开：运动立即停</span>');
+        } else if (act === "cut"){
+          if (st.zoneReady){
+            const p = st.purity;
+            const ok = p >= ZONE_SUCCESS;
+            let msg = "切端头：纯度 " + pct(p) + " → " + (ok
+              ? "高纯多晶硅锭"
+              : "失败，返还冶金硅锭");
+            if (ok && p >= ZONE_BONUS) msg += " + 额外 1 个";
+            st.ringPos = 0;
+            st.ringDir = 1;
+            st.passes = 0;
+            st.purity = 0;
+            st.zoneReady = false;
+            st.turning = false;
+            flash(st, '<span class="fc-flash' + (ok ? "" : " bad") + '">' + msg + "</span>");
+          }
+        } else if (act === "harvest"){
+          if (st.bouleReady){
+            const ok = st.quality >= CRYSTAL_QUALITY_SUCCESS &&
+              st.length >= CRYSTAL_MIN_LENGTH;
+            let msg = "收获：品质 " + pct(st.quality) + " / 长度 " + st.length + " → " +
+              (ok ? "单晶硅锭 + 返还籽晶" : "失败，返还高纯硅 + 籽晶");
+            if (ok && st.quality >= CRYSTAL_QUALITY_BONUS){
+              msg += "（额外产出概率 25%）";
+            }
+            st.maintenance = Math.min(5, st.maintenance + 1);
+            st.length = 0;
+            st.quality = 0;
+            st.bouleReady = false;
+            st.turning = false;
+            st.seedLoaded = true;   // 籽晶作副产返还，预览里直接回装
+            flash(st, '<span class="fc-flash' + (ok ? "" : " bad") + '">' + msg + "</span>");
+          }
+        } else if (act === "refill"){
+          st.meltUnits += CRYSTAL_MELT_PER_INGOT;
+          flash(st, '<span class="fc-flash">补料：+4 格熔体（消耗 1 个高纯多晶硅锭）</span>');
+        } else if (act === "clear"){
+          st.maintenance = 0;
+          flash(st, st.kind === "zone"
+            ? '<span class="fc-flash">清渣：维护归 0（铲子 −1 耐久）</span>'
+            : '<span class="fc-flash">换新坩埚：维护归 0（消耗 1 个坩埚）</span>');
+        } else if (act === "formed"){
+          st.formed = !st.formed;
+          if (!st.formed) st.turning = false;
+          flash(st, st.formed
+            ? '<span class="fc-flash">结构已恢复：可以继续转动</span>'
+            : '<span class="fc-flash bad">模拟拆件：运动暂停，等待补回 ' +
+              st.missing + ' 格</span>');
+        }
+        render(st);
+      });
+    });
+
+    Object.keys(states).forEach(function(key){ render(states[key]); });
+  }
+
+  // ── 吸顶导航当前节 ──────────────────────────────────────────────────
+  function initNav(){
+    const links = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+    const map = {};
+    links.forEach(function(a){
+      const sec = document.querySelector(a.getAttribute("href"));
+      if (sec) map[sec.id] = a;
+    });
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.remove("active"); });
+        const a = map[en.target.id];
+        if (a) a.classList.add("active");
+      });
+    }, {rootMargin:"-35% 0px -55% 0px", threshold:0});
+    Object.keys(map).forEach(function(id){
+      const sec = document.getElementById(id);
+      if (sec) io.observe(sec);
+    });
+  }
+
+  // ── 启动 ────────────────────────────────────────────────────────────
+  function start(){
+    boot();
+    initGallery();
+    initGui();
+    initFurnaceConsoles();
+    initNav();
+  }
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+</body>
+</html>

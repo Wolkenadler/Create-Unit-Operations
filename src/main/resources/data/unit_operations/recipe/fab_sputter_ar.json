@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "sputter",
+  "ingredients": [
+    {
+      "item": "unit_operations:chromed_substrate"
+    },
+    {
+      "item": "unit_operations:chromium_oxide_target"
+    }
+  ],
+  "result": "unit_operations:ar_coated_substrate"
+}

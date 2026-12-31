@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:electrolytic_copper"
+    },
+    {
+      "item": "unit_operations:electrolytic_copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:high_purity_copper_ingot"
+    }
+  ],
+  "processing_time": 120
+}

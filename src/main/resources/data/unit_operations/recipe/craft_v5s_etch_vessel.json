@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:graphite_powder"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    },
+    {
+      "item": "unit_operations:graphite_electrode"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_etch_vessel",
+      "count": 2
+    }
+  ]
+}

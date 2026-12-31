@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,palette=neutral": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 0
+    },
+    "facing=north,palette=clean": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 0
+    },
+    "facing=north,palette=steel": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 0
+    },
+    "facing=east,palette=neutral": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 90
+    },
+    "facing=east,palette=clean": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 90
+    },
+    "facing=east,palette=steel": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 90
+    },
+    "facing=south,palette=neutral": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 180
+    },
+    "facing=south,palette=clean": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 180
+    },
+    "facing=south,palette=steel": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 180
+    },
+    "facing=west,palette=neutral": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 270
+    },
+    "facing=west,palette=clean": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 270
+    },
+    "facing=west,palette=steel": {
+      "model": "unit_operations:block/machine_console_thermal_power_unit_clean",
+      "y": 270
+    }
+  }
+}

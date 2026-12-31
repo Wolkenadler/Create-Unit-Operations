@@ -1,0 +1,733 @@
+{
+  "meta": {
+    "title": "化学反应池 chemistry_pool · B2 实装 + 结构方块摆放饱满度优化（两档密度预览）",
+    "status": "阶段一：方案 / 待拍板（仅预览；未实装）",
+    "date": "2026-12-30",
+    "task_id": "task-39",
+    "timeline_reference": "沿用 task-27 的 tree-48437cdfdd27e5e4（本任务未另给树 id）",
+    "user_decision": "化学反应池走 B2，然后结构方块再优化一下摆放，多放一点，增加一点饱满度，不要太多",
+    "lead_instruction": "阶段一先只写新预览目录 预览/化学反应池-B2优化-20261230/；不改 src/工具/真值/旧预览；不碰 refined-ore-textures 文件。阶段二等 lead 选档并 send go。",
+    "scope": "只写 预览/化学反应池-B2优化-20261230/；未改 src/工具/既有预览/machine.json/蓝图/配方；未运行会写盘的生成器；未构建/自测/部署/游戏；未 commit；未触碰 refined-ore-textures 相关文件。",
+    "status_after_stage2": "阶段二已实装（适中档 +8，方案 A）；未部署 / 未启动游戏 / 未 commit"
+  },
+  "truth_snapshot_at_stage1": {
+    "machine_json": "预览/新一系-20261227/_work/chemistry_pool/machine.json 仍是旧 brick 真值（dz:brick×33 + dg:brick:S×7）；md5 C90AE15E93626EB0ADFF6B8ABEC6CEE6",
+    "machine_specs_library": "MachineSpecsLibrary.java build_chemistry_pool() 仍为 brick；md5 2823C863800D48B642EBB0C9F7E2CB41（工作区有他人既有改动，阶段二只应改 chemistry_pool 段）",
+    "blueprint": "化学反应池蓝图.nbt 仍为旧 brick 版：57 blocks / palette 35 状态；md5 7C1E0EAC5F76E039956AB8433F7A942F；760 B",
+    "selftest": "UnitOperationsSelfTest.java 最高组 199；178–187 已占；188–198 空（阶段二建议用 188，执行前再 grep）；md5 900B9A6CD49D89CDC1ADAA19A999F43D",
+    "note": "B2 尚未落到真值；本预览所有候选均以『B2 作为 base』构建与渲染（相对当前 brick 真值 = B2 替换 40 格 + 新增格）。"
+  },
+  "b2_base": {
+    "mapping": {
+      "floor_y0_non_port_19": {
+        "from": "unit_operations:v5k_deck_brick",
+        "to": "unit_operations:v5k_deck",
+        "token": "dz:steel",
+        "facing": 0,
+        "facing_name": "north"
+      },
+      "back_wall_y1_z0_7": {
+        "from": "unit_operations:v5k_deck_brick",
+        "to": "unit_operations:v5k_deck_olive",
+        "token": "dz:olive",
+        "facing": 0,
+        "facing_name": "north"
+      },
+      "back_wall_y2_z0_7": {
+        "from": "unit_operations:v5k_deck_brick",
+        "to": "unit_operations:v5k_deck_olive",
+        "token": "dz:olive",
+        "facing": 0,
+        "facing_name": "north"
+      },
+      "foldroof_y3_z0_7": {
+        "from": "unit_operations:v5k_foldroof_brick",
+        "to": "unit_operations:v5k_foldroof_olive",
+        "token": "dg:olive:S",
+        "facing": 2,
+        "facing_name": "south"
+      }
+    },
+    "unchanged": "池列 8 格（lq(1,1,2)、rk(2,1,2)、wr(3,1,2)、ag(4,1,2)、wr(5,1,2)、rk(6,1,2)、ld(1,2,2)、fh(6,2,1)）与 9 功能格（CONTROLLER(3,0,3)S、ITEM_IN(1,0,3)S、ITEM_OUT(5,0,3)S、FE(2,0,0)N、STRESS(0,0,0)W、FLUID_OUT(4,0,0)N、FLUID_IN(0,0,2)W、GAS(6,0,0)N、HEAT(6,0,2)U）全部不变。",
+    "stats": {
+      "size": [
+        7,
+        4,
+        4
+      ],
+      "cells_total": 112,
+      "non_air": 57,
+      "model_boxes": 109,
+      "contact_edges": 224,
+      "geometry_components": 1,
+      "geometry_floating": 0,
+      "validate_errors": [],
+      "warns": []
+    },
+    "blueprint_prediction": {
+      "blocks": 57,
+      "palette_states": 34,
+      "block_counts": {
+        "unit_operations:v5k_deck": 19,
+        "unit_operations:v5k_deck_olive": 14,
+        "unit_operations:v5k_foldroof_olive": 7,
+        "unit_operations:machine_fluid_port": 2,
+        "unit_operations:v5k_vat": 2,
+        "unit_operations:v5s_chem_weir": 2,
+        "create:blaze_burner": 1,
+        "unit_operations:chemistry_pool_terminal": 1,
+        "unit_operations:item_input_port": 1,
+        "unit_operations:item_output_port": 1,
+        "unit_operations:machine_fe_port": 1,
+        "unit_operations:machine_gas_port": 1,
+        "unit_operations:machine_stress_port": 1,
+        "unit_operations:v5k_hopper": 1,
+        "unit_operations:v5k_tank": 1,
+        "unit_operations:v5s_chem_agiv": 1,
+        "unit_operations:v5s_chem_hood": 1
+      },
+      "method": "只读模拟：gen_v5_machine_specs.resolve_token + gen_blueprint_machines._expected_props（同口径）；当前 brick 真值 57 blocks/35 状态与实测一致，校准通过"
+    },
+    "renders": {
+      "front": "renders/base_front.png",
+      "back": "renders/base_back.png",
+      "top": "renders/base_top.png",
+      "iso": "renders/base_iso.png"
+    },
+    "final_layout_tokens": "y=0\nSTRESS:W dz:steel FE:N dz:steel FLUID_OUT:N dz:steel GAS:N\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nFLUID_IN:W dz:steel dz:steel dz:steel dz:steel dz:steel HEAT:U\ndz:steel IN:S dz:steel K:S dz:steel OUT:S dz:steel\ny=1\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\n. . . . . . .\n. lq rk wr ag wr rk\n. . . . . . .\ny=2\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\n. . . . . . fh\n. ld . . . . .\n. . . . . . .\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\n. . . . . . .\n. . . . . . .\n. . . . . . ."
+  },
+  "tiers": {
+    "light": {
+      "name": "轻量档 · +5 格",
+      "added_cells": 5,
+      "additions": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 3,
+          "token": "kj:steel",
+          "block": "unit_operations:v5k_column",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "前左角钢柱",
+          "why": "前沿左角（deck 角格正上方），与右前角柱围出前沿门框；避开 x=1 IN / x=3 K / x=5 OUT 端口"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 3,
+          "token": "kj:steel",
+          "block": "unit_operations:v5k_column",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "前右角钢柱",
+          "why": "前沿右角，与前左柱成对；不压 OUT/HEAT 口"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 1,
+          "token": "kj:olive",
+          "block": "unit_operations:v5k_column_olive",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "后廊西端柱",
+          "why": "背墙西端前侧走廊端格，补西侧落地收头，与背墙同饰面"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 1,
+          "token": "kj:olive",
+          "block": "unit_operations:v5k_column_olive",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "后廊东端柱（集气罩支撑墩）",
+          "why": "正在 fh 酸雾集气罩 (6,2,1) 正下方，为罩体补落地支撑墩；东侧收头"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 2,
+          "token": "yb:S",
+          "block": "unit_operations:v5k_gauge",
+          "facing": 2,
+          "facing_name": "south",
+          "role": "SHELL",
+          "zh": "池列西头仪表立盘",
+          "why": "紧邻 lq 立式储罐西侧空位（(0,1,2) AIR），表盘朝南面向操作者；补化工仪表感"
+        }
+      ],
+      "stats": {
+        "size": [
+          7,
+          4,
+          4
+        ],
+        "cells_total": 112,
+        "non_air": 62,
+        "model_boxes": 142,
+        "contact_edges": 274,
+        "geometry_components": 1,
+        "geometry_floating": 0,
+        "validate_errors": [],
+        "warns": []
+      },
+      "blueprint_prediction": {
+        "blocks": 62,
+        "palette_states": 37,
+        "block_counts": {
+          "unit_operations:v5k_deck": 19,
+          "unit_operations:v5k_deck_olive": 14,
+          "unit_operations:v5k_foldroof_olive": 7,
+          "unit_operations:machine_fluid_port": 2,
+          "unit_operations:v5k_column": 2,
+          "unit_operations:v5k_column_olive": 2,
+          "unit_operations:v5k_vat": 2,
+          "unit_operations:v5s_chem_weir": 2,
+          "create:blaze_burner": 1,
+          "unit_operations:chemistry_pool_terminal": 1,
+          "unit_operations:item_input_port": 1,
+          "unit_operations:item_output_port": 1,
+          "unit_operations:machine_fe_port": 1,
+          "unit_operations:machine_gas_port": 1,
+          "unit_operations:machine_stress_port": 1,
+          "unit_operations:v5k_gauge": 1,
+          "unit_operations:v5k_hopper": 1,
+          "unit_operations:v5k_tank": 1,
+          "unit_operations:v5s_chem_agiv": 1,
+          "unit_operations:v5s_chem_hood": 1
+        },
+        "method": "只读模拟：gen_v5_machine_specs.resolve_token + gen_blueprint_machines._expected_props（同口径）；当前 brick 真值 57 blocks/35 状态与实测一致，校准通过"
+      },
+      "renders": {
+        "front": "renders/light_front.png",
+        "back": "renders/light_back.png",
+        "top": "renders/light_top.png",
+        "iso": "renders/light_iso.png"
+      },
+      "final_layout_tokens": "y=0\nSTRESS:W dz:steel FE:N dz:steel FLUID_OUT:N dz:steel GAS:N\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nFLUID_IN:W dz:steel dz:steel dz:steel dz:steel dz:steel HEAT:U\ndz:steel IN:S dz:steel K:S dz:steel OUT:S dz:steel\ny=1\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\nkj:olive . . . . . kj:olive\nyb:S lq rk wr ag wr rk\nkj:steel . . . . . kj:steel\ny=2\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\n. . . . . . fh\n. ld . . . . .\n. . . . . . .\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\n. . . . . . .\n. . . . . . .\n. . . . . . ."
+    },
+    "moderate": {
+      "name": "适中档 · +8 格",
+      "added_cells": 8,
+      "additions": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 3,
+          "token": "kj:steel",
+          "block": "unit_operations:v5k_column",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "前左角钢柱",
+          "why": "前沿左角（deck 角格正上方），与右前角柱围出前沿门框；避开 x=1 IN / x=3 K / x=5 OUT 端口"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 3,
+          "token": "kj:steel",
+          "block": "unit_operations:v5k_column",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "前右角钢柱",
+          "why": "前沿右角，与前左柱成对；不压 OUT/HEAT 口"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 1,
+          "token": "kj:olive",
+          "block": "unit_operations:v5k_column_olive",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "后廊西端柱",
+          "why": "背墙西端前侧走廊端格，补西侧落地收头，与背墙同饰面"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "z": 1,
+          "token": "kj:olive",
+          "block": "unit_operations:v5k_column_olive",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "后廊东端柱（集气罩支撑墩）",
+          "why": "正在 fh 酸雾集气罩 (6,2,1) 正下方，为罩体补落地支撑墩；东侧收头"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 2,
+          "token": "yb:S",
+          "block": "unit_operations:v5k_gauge",
+          "facing": 2,
+          "facing_name": "south",
+          "role": "SHELL",
+          "zh": "池列西头仪表立盘",
+          "why": "紧邻 lq 立式储罐西侧空位（(0,1,2) AIR），表盘朝南面向操作者；补化工仪表感"
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "z": 1,
+          "token": "dz:olive",
+          "block": "unit_operations:v5k_deck_olive",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "背墙中段压顶·西",
+          "why": "贴背墙上排 (2,2,0) 南面挑出 1 格，位于溢流堰 (3,1,2) 后方上空；增厚背墙中段并露出既有槽钢顶纹"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "z": 1,
+          "token": "dz:olive",
+          "block": "unit_operations:v5k_deck_olive",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "背墙中段压顶·中",
+          "why": "正在搅拌反应槽 (4,1,2) 后方上空（y=32..48，池件顶 y=32 之上）；与左右连成 3 格横带"
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "z": 1,
+          "token": "dz:olive",
+          "block": "unit_operations:v5k_deck_olive",
+          "facing": 0,
+          "facing_name": "north",
+          "role": "SHELL",
+          "zh": "背墙中段压顶·东",
+          "why": "与 hopper(1,2,2) / fh(6,2,1) 保持 1 格以上间距，不挡两者；收住中段胸墙"
+        }
+      ],
+      "stats": {
+        "size": [
+          7,
+          4,
+          4
+        ],
+        "cells_total": 112,
+        "non_air": 65,
+        "model_boxes": 145,
+        "contact_edges": 279,
+        "geometry_components": 1,
+        "geometry_floating": 0,
+        "validate_errors": [],
+        "warns": []
+      },
+      "blueprint_prediction": {
+        "blocks": 65,
+        "palette_states": 41,
+        "block_counts": {
+          "unit_operations:v5k_deck": 19,
+          "unit_operations:v5k_deck_olive": 17,
+          "unit_operations:v5k_foldroof_olive": 7,
+          "unit_operations:machine_fluid_port": 2,
+          "unit_operations:v5k_column": 2,
+          "unit_operations:v5k_column_olive": 2,
+          "unit_operations:v5k_vat": 2,
+          "unit_operations:v5s_chem_weir": 2,
+          "create:blaze_burner": 1,
+          "unit_operations:chemistry_pool_terminal": 1,
+          "unit_operations:item_input_port": 1,
+          "unit_operations:item_output_port": 1,
+          "unit_operations:machine_fe_port": 1,
+          "unit_operations:machine_gas_port": 1,
+          "unit_operations:machine_stress_port": 1,
+          "unit_operations:v5k_gauge": 1,
+          "unit_operations:v5k_hopper": 1,
+          "unit_operations:v5k_tank": 1,
+          "unit_operations:v5s_chem_agiv": 1,
+          "unit_operations:v5s_chem_hood": 1
+        },
+        "method": "只读模拟：gen_v5_machine_specs.resolve_token + gen_blueprint_machines._expected_props（同口径）；当前 brick 真值 57 blocks/35 状态与实测一致，校准通过"
+      },
+      "renders": {
+        "front": "renders/moderate_front.png",
+        "back": "renders/moderate_back.png",
+        "top": "renders/moderate_top.png",
+        "iso": "renders/moderate_iso.png"
+      },
+      "final_layout_tokens": "y=0\nSTRESS:W dz:steel FE:N dz:steel FLUID_OUT:N dz:steel GAS:N\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nFLUID_IN:W dz:steel dz:steel dz:steel dz:steel dz:steel HEAT:U\ndz:steel IN:S dz:steel K:S dz:steel OUT:S dz:steel\ny=1\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\nkj:olive . . . . . kj:olive\nyb:S lq rk wr ag wr rk\nkj:steel . . . . . kj:steel\ny=2\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\n. . dz:olive dz:olive dz:olive . fh\n. ld . . . . .\n. . . . . . .\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\n. . . . . . .\n. . . . . . .\n. . . . . . ."
+    }
+  },
+  "recommendation": {
+    "tier": "moderate",
+    "name": "适中档 · +8 格",
+    "reason": [
+      "用户要『多放一点、增加饱满度，不要太多』：+8 格相对基准 57 格仅 +14%，非空气 65、盒 145，仍保持通透；+5 轻量档偏克制、提升有限。",
+      "四角立柱（前钢后橄榄）给前沿与后廊收口，东后柱正好成为 fh 集气罩的落地支撑墩；西头朝南仪表补化工仪表感。",
+      "背墙中段 3 格 olive 压顶（y=2,z=1,x=2..4）把 2 格高背墙向前加厚成『胸墙/检修台肩』，顶部露出既有槽钢格纹，给中段补一块搪瓷色量；不挡池列、hopper、fh、端口或操作面。",
+      "全部新增格均为现有 v5k 件（v5k_column / v5k_column_olive / v5k_gauge / v5k_deck_olive），零新方块 / 零新贴图 / 零新配方；validate 0 errs、几何分量 1。"
+    ],
+    "light_is_alt": "若想更克制、只补四角与仪表 → 轻量档 +5。"
+  },
+  "constraints_check": {
+    "dimensions": "7×4×4 不变（112 格）",
+    "roles": "9 角色坐标/朝向不变；控制器 (3,0,3) 朝南不变",
+    "functional": "池列 6 格 + hopper + fh 不动；新格全部在原 AIR 结构格，角色 SHELL",
+    "ports": "所有端口仍在 y=0 底座外圈朝外；新增格均在 y>=1，不贴端口外露面；ITEM_IN/K/OUT 前沿 x=1/3/5 不放置任何新增块",
+    "heat": "HEAT(6,0,2) 上方仍为 rk(6,1,2)，不动",
+    "no_new_assets": "只用现有 v5k 已实装方块：v5k_deck / v5k_deck_olive / v5k_foldroof_olive / v5k_column / v5k_column_olive / v5k_gauge（blockstate、item、recipe、6 面贴图均已在 src）",
+    "validate": "base/light/moderate 均 0 errs、warns 0、几何分量 1、无悬空、角色各 1 且两两曼哈顿距离 ≥2"
+  },
+  "machine_json_exact_changes": {
+    "base_B2": [
+      "y=0 非端口 19 格：dz:brick → dz:steel",
+      "y=1,z=0 7 格：dz:brick → dz:olive",
+      "y=2,z=0 7 格：dz:brick → dz:olive",
+      "y=3,z=0 7 格：dg:brick:S → dg:olive:S"
+    ],
+    "light_additions": [
+      "y=1,z=1,x=0: . → kj:olive",
+      "y=1,z=1,x=6: . → kj:olive",
+      "y=1,z=2,x=0: . → yb:S",
+      "y=1,z=3,x=0: . → kj:steel",
+      "y=1,z=3,x=6: . → kj:steel"
+    ],
+    "moderate_additions": [
+      "在 light 基础上再加：",
+      "y=2,z=1,x=2: . → dz:olive",
+      "y=2,z=1,x=3: . → dz:olive",
+      "y=2,z=1,x=4: . → dz:olive"
+    ],
+    "notes": "同时更新 machine.json 的 signature / palette / notes 文案（brick→钢/军绿搪瓷；补新增结构说明）；pitch/roles/zh/en 不变。布局真值里 token 用 `yb:S`（facing=south=2），生成器会写 v5k_gauge facing 2。",
+    "final_layout_light": "y=0\nSTRESS:W dz:steel FE:N dz:steel FLUID_OUT:N dz:steel GAS:N\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nFLUID_IN:W dz:steel dz:steel dz:steel dz:steel dz:steel HEAT:U\ndz:steel IN:S dz:steel K:S dz:steel OUT:S dz:steel\ny=1\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\nkj:olive . . . . . kj:olive\nyb:S lq rk wr ag wr rk\nkj:steel . . . . . kj:steel\ny=2\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\n. . . . . . fh\n. ld . . . . .\n. . . . . . .\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\n. . . . . . .\n. . . . . . .\n. . . . . . .",
+    "final_layout_moderate": "y=0\nSTRESS:W dz:steel FE:N dz:steel FLUID_OUT:N dz:steel GAS:N\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nFLUID_IN:W dz:steel dz:steel dz:steel dz:steel dz:steel HEAT:U\ndz:steel IN:S dz:steel K:S dz:steel OUT:S dz:steel\ny=1\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\nkj:olive . . . . . kj:olive\nyb:S lq rk wr ag wr rk\nkj:steel . . . . . kj:steel\ny=2\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\n. . dz:olive dz:olive dz:olive . fh\n. ld . . . . .\n. . . . . . .\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\n. . . . . . .\n. . . . . . .\n. . . . . . ."
+  },
+  "stage2_impact": {
+    "machine_specs_library": "运行 python 工具/gen_v5_machine_specs.py 后只应 MachineSpecsLibrary.java 的 build_chemistry_pool() 变化：40 个基础格 id 换新 + 5（轻量）或 8（适中）个 AIR→SHELL 格；size/controller/facing/roles 不变；其它机器段零变化。生成器自带读回+幂等自检。",
+    "blueprint": "运行 python 工具/gen_blueprint_machines.py 后只应 化学反应池蓝图.nbt 变化：57 blocks/35 状态（旧 brick）→ 预计 light 62 blocks/37 状态，moderate 65 blocks/41 状态（模拟值；以生成器实际输出为准）。记录前后 md5（当前 7C1E0EAC5F76E039956AB8433F7A942F）。",
+    "selftest_existing": "全仓 selftest 未发现 chemistry_pool 绑定 brick 的断言；现有 chemistry_pool 检查为 spec 控制器/角色/气体口、蓝图入口含 chemistry_pool_terminal、GUI/配方/研究等，新增结构不改这些。v5k_deck_brick 19+5 / 22 的计数断言属于 bottling_station / sintering_furnace 等，勿混改。",
+    "selftest_new_group": "下一空闲组：grep 最新（当前最高第 199 组；188–198 未占，建议第 188 组，执行前再确认他人未占）。建议断言：spec 7×4×4/112 格；非空气 62(light 若选)或 65(moderate)；角色 9 个坐标/朝向不变；v5k_deck 19 / v5k_deck_olive 14 或 17 / v5k_foldroof_olive 7 / v5k_column 2 / v5k_column_olive 2 / v5k_gauge 1；新增格期望 id 与朝南 gauge facing=SOUTH；蓝图 blocks+palette+代表格；validate 四向旋转全对；若加 acceptedIds 兼容，另测旧 brick id 可接受。",
+    "checks_before_build": "只读检查：check_blockstates.py / check_model_uv.py / check_model_faces.py / check_model_solid.py --all / gen_v5_machine_specs.py --verify-only / gen_blueprint_machines.py --verify-only（确认无新方块/模型影响；记录输出）。",
+    "build": "bash 工具/构建并自证.sh → 日志 build_selftest_20261230_chem_pool_b2plus.log（lead 给的当前基线 16,783 断言/0 失败；阶段二先核对最新基线，记录断言数/失败/jar md5）。不部署、不启动游戏、不 commit/reset/clean。"
+  },
+  "old_save_compatibility": {
+    "situation": "用户世界『新的世界 (9)』的 chemistry_pool 位于 (-13,-60,-15)，已按旧 brick spec/蓝图成型（57 blocks 旧 brick：33 v5k_deck_brick + 7 v5k_foldroof_brick + 8 池列 + 9 功能格）。B2+新增实装后新 spec 期望 62/65 个 SHELL 格（新方块 id / 新位置）。",
+    "if_no_compat": "旧池 45（轻量）/ 48（适中）格不匹配（40 个旧 brick 基础格 + 5/8 个缺失新增格）→ 结构校验失配、停转；蓝图会被 BlueprintInstaller 在客户端启动时同名覆盖为新蓝图。需按新蓝图重建或原地改块后重新成型。",
+    "options": [
+      {
+        "id": "A",
+        "name": "不保留旧 brick 兼容，按新蓝图重建（推荐 / 最小改动）",
+        "detail": "不加 acceptedIds；更新 jar 后旧砖池失配，用新蓝图重建（或在原地保留控制器/功能格，把 40 个旧砖块换成 B2 方块并补上 5/8 个新增格）。",
+        "pros": [
+          "零生成器代码改动（除新增 selftest 断言外不碰 spec 生成逻辑）",
+          "与用户拍板的 B2 新外观一致：旧砖本来就要换",
+          "新蓝图/虚影/自测口径完全一致，风险最低"
+        ],
+        "risks": [
+          "更新后旧池在重建前不工作；拆换期间停机",
+          "若拆掉控制器 BE，内部流体/物品/进度可能掉落或丢失（未在游戏验证）；建议保留功能格/控制器原地换壳并先备份世界"
+        ]
+      },
+      {
+        "id": "B",
+        "name": "仅对 40 个基础换色格加 acceptedIds 旧 brick 备选（部分兼容，最小代码改动）",
+        "detail": "扩展 gen_v5_machine_specs：这 40 格输出 new MachineCell(new String[]{新id, 旧brick id}, facing, role, false)（MachineCell 支持 1–3 id；gen_blueprint_machines 解析器已能解析该构造写法；蓝图仍写 ids[0]=新 id）。旧池仍缺 5/8 个新增格 ⇒ 仍需把新增格补放到旧池上才会重新成型；外观仍为旧 brick（新增柱/仪表/压顶为新色），之后仍需手动换 40 格才能得到 B2 外观。",
+        "pros": [
+          "旧砖块不会被判错；可先补 5/8 格恢复运行，再分批换新壳",
+          "保留控制器 BE 在线/渐进迁移；蓝图默认仍出新方块",
+          "不改变新规格默认期望与蓝图"
+        ],
+        "risks": [
+          "新增格仍缺 → 单独 acceptedIds 不能做到『更新即自动成型』",
+          "需改 spec 生成器（多 id 输出）+ 蓝图/自测验证；旧 facing（deck/wall N、foldroof S）与新 facing 一致，风险可控",
+          "旧池仍是 brick 外观，与 B2 目标不一致"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "让新增格也接受 minecraft:air（可选装饰格，自动兼容，最省事但侵入语义；不推荐）",
+        "detail": "5/8 个新增格 acceptedIds = [新id, minecraft:air]，authoredFacing 设 NO_FACING 或 acceptedFacingMask=ALL_FACINGS（否则空气的 actualFacing=-1 过不了朝向检查），则旧池更新后自动继续成型（40 格走 B 的旧 brick 备选 + 5/8 格匹配空气）。",
+        "pros": [
+          "旧池更新即继续工作，无需任何手动操作",
+          "新蓝图仍按 ids[0] 写新方块，新玩家能看到全部新增结构"
+        ],
+        "risks": [
+          "语义变弱：新增格变成可选，缺块也能成型；MachineGhostPlan 会把空气当满足，虚影不再提示新增格",
+          "需改生成器模板并补多 id/无朝向/空气备选测试；可能影响其它工具对 acceptedIds 的假设",
+          "ignored=true 不能替代（blueprint 构建会跳过 ignored 格，新蓝图会丢新增块）"
+        ]
+      }
+    ],
+    "recommended": "A（不兼容、按新蓝图重建）为主；若用户希望尽量保住现有 brick 池进度/内部物料，再选 B 作为过渡（需 lead 拍板是否值得改生成器）。不建议 C。",
+    "note": "以上坐标均为 authored 相对坐标（控制器朝南）；若实际机器朝向不同，落位由蓝图/旋转自动处理；手动补块务必按新蓝图虚影或旋转后位置。"
+  },
+  "pending_decisions": [
+    "选档：适中档 +8（推荐）还是轻量档 +5？",
+    "旧存档：按 A 重建，还是愿意接受 B 的生成器多 id 改动（或 C）？",
+    "确认阶段二：改 machine.json（B2+选定新增格，signature/palette/notes）→ 重生成 spec/蓝图（记录 md5）→ 加 selftest 新组（建议 188，执行前再 grep）→ 只读检查 → 构建自证日志 build_selftest_20261230_chem_pool_b2plus.log → 回报（不部署/不启动/不 commit）。"
+  ],
+  "unverified": [
+    "本阶段只做预览：未改真值/未运行生成器/未跑构建自测/未进游戏；所有候选未实装。",
+    "蓝图片段数/方块数（base 57/34，light 62/37，moderate 65/41）为按现有生成器同口径的只读模拟；落地值以阶段二实际生成器输出为准（模拟已用当前 brick 真值 57/35 校准一致）。",
+    "旧存档兼容分析基于只读代码（MachineSpec.validate / acceptsFacing / MachineGhostPlan / BlueprintInstaller），未进游戏验证旧池在更新后的实际表现与 BE 内容保留情况。",
+    "render.py 既有现象（未改源文件）：既有 v5s_chem_agiv 被 validate_special 报 north/south、east/west 雷同；当前 machine.json 的专属件 token 省略朝向需内存补 :N；中控台渲染已改用 src 真实 clean 贴图。这些不影响本次新增格校验（新增均 kit 件，validate 0 errs）。",
+    "阶段二前需再次核对他人并发改动：MachineSpecsLibrary.java / UnitOperationsSelfTest.java / machine.json / 蓝图可能有其它任务改动，重生成时需确认只有本任务目标段/目标文件变化。"
+  ],
+  "files": {
+    "index": "index.html",
+    "design": "design.md",
+    "report": "report.json",
+    "contact_sheet": "contact_sheet.png",
+    "parts_sheet": "added_parts_sheet.png",
+    "layer_maps": "renders/layer_maps.png",
+    "renders": [
+      "_explore_additions_sheet.png",
+      "base_back.png",
+      "base_front.png",
+      "base_iso.png",
+      "base_top.png",
+      "exp_base_front.png",
+      "exp_final_light5_back.png",
+      "exp_final_light5_front.png",
+      "exp_final_light5_iso.png",
+      "exp_final_light5_structure_front.png",
+      "exp_final_light5_structure_top.png",
+      "exp_final_light5_top.png",
+      "exp_final_light5s_back.png",
+      "exp_final_light5s_front.png",
+      "exp_final_light5s_iso.png",
+      "exp_final_light5s_top.png",
+      "exp_final_light6_mix_front.png",
+      "exp_final_light6_mix_top.png",
+      "exp_final_moderate8_back.png",
+      "exp_final_moderate8_front.png",
+      "exp_final_moderate8_iso.png",
+      "exp_final_moderate8_top.png",
+      "exp_final_moderate8s_back.png",
+      "exp_final_moderate8s_front.png",
+      "exp_final_moderate8s_iso.png",
+      "exp_final_moderate8s_top.png",
+      "exp_final_moderate9_alt_back.png",
+      "exp_final_moderate9_alt_front.png",
+      "exp_final_moderate9_alt_top.png",
+      "exp_v10_bay4_parapet_front.png",
+      "exp_v11_corner_parapet_front.png",
+      "exp_v12_front_roofrow_front.png",
+      "exp_v13_corner_westwing_front.png",
+      "exp_v14_truss_gantry_front.png",
+      "exp_v1_front_corner_front.png",
+      "exp_v2_corridor_end_front.png",
+      "exp_v3_four_corner_front.png",
+      "exp_v4_front_bay4_front.png",
+      "exp_v5_bay4_corridor_front.png",
+      "exp_v6_west_head_front.png",
+      "exp_v7_gauge_west_front.png",
+      "exp_v8_gauge_frontleft_front.png",
+      "exp_v9_corner_gauge_front.png",
+      "layer_maps.png",
+      "light_back.png",
+      "light_front.png",
+      "light_iso.png",
+      "light_top.png",
+      "moderate_back.png",
+      "moderate_front.png",
+      "moderate_iso.png",
+      "moderate_top.png"
+    ],
+    "textures": [
+      "column_kj_olive_north.png",
+      "column_kj_olive_up.png",
+      "column_kj_steel_north.png",
+      "column_kj_steel_up.png",
+      "deck_dz_olive_north.png",
+      "deck_dz_olive_up.png",
+      "deck_dz_steel_north.png",
+      "deck_dz_steel_up.png",
+      "foldroof_dg_olive_north.png",
+      "foldroof_dg_olive_up.png",
+      "gauge_yb_north.png",
+      "gauge_yb_up.png"
+    ],
+    "tools": [
+      "build_preview.py",
+      "build_report.py",
+      "candidates.py",
+      "explore_add.py",
+      "explore_finalists.py",
+      "explore_gauge_face.py",
+      "explore_light_alt.py",
+      "explore_sheet.py",
+      "imgkit.py",
+      "make_contact_sheet.py",
+      "make_layer_maps.py",
+      "make_parts_sheet.py",
+      "render_final.py",
+      "render_lib.py",
+      "render_stats.json",
+      "selfcheck.py",
+      "sim_blueprint.json",
+      "sim_blueprint.py"
+    ]
+  },
+  "stage2_implementation": {
+    "meta": {
+      "status": "阶段二已实装（适中档 +8，方案 A 不兼容旧 brick）；未部署 / 未启动游戏 / 未 commit",
+      "date": "2026-12-30",
+      "task_id": "task-39",
+      "chosen_tier": "moderate (+8)",
+      "old_save_policy": "A（不做 acceptedIds 兼容；旧 brick 池会 STRUCTURE mismatch 48 格，需按新蓝图重建或原位换壳并补 8 新增格）"
+    },
+    "md5_before_after": {
+      "MachineSpecsLibrary.java": [
+        "2823C863800D48B642EBB0C9F7E2CB41",
+        "55E874F7EDB2C219240F4347C9A2DB60"
+      ],
+      "GasMachineSpecs.java": [
+        "054CE12227908E04723B7B0810126AA6",
+        "054CE12227908E04723B7B0810126AA6"
+      ],
+      "MetallurgyMachineSpecs.java": [
+        "77A40FAF0DF986B5273E4351B8AF1EA1",
+        "77A40FAF0DF986B5273E4351B8AF1EA1"
+      ],
+      "MachiningMachineSpecs.java": [
+        "7BF739470DA482CE7DB91AF082D17C98",
+        "7BF739470DA482CE7DB91AF082D17C98"
+      ],
+      "MachineSpecs.java": [
+        "E3CA8F8B47AB3FAD2FCB51D7DCDB39DC",
+        "E3CA8F8B47AB3FAD2FCB51D7DCDB39DC"
+      ],
+      "UnitOperationsSelfTest.java": [
+        "900B9A6CD49D89CDC1ADAA19A999F43D",
+        "9E85DD3AD0023D7280B493205B52C6B5"
+      ],
+      "machine.json": [
+        "C90AE15E93626EB0ADFF6B8ABEC6CEE6",
+        "945603029185C709FC13684983915E27"
+      ],
+      "化学反应池蓝图.nbt": [
+        "7C1E0EAC5F76E039956AB8433F7A942F",
+        "517D7E69A67FC00E2E47874125AC4CD0"
+      ],
+      "jar_build_libs": [
+        "A36E90BE061092A17392F26CFE135E8C",
+        "B8E8C83FB2E218CDADFC05578584129A"
+      ],
+      "jar_deployed（未部署，保持旧值）": [
+        "3A57EF9180EA8739E05E3D7FEFD74A86",
+        "3A57EF9180EA8739E05E3D7FEFD74A86"
+      ]
+    },
+    "spec_summary": {
+      "size": [
+        7,
+        4,
+        4
+      ],
+      "cells": 112,
+      "non_air": 65,
+      "air": 47,
+      "controller": "(3,0,3) SOUTH chemistry_pool_terminal",
+      "roles": 9,
+      "roles_unchanged": true,
+      "block_counts": {
+        "unit_operations:v5k_deck": 19,
+        "unit_operations:v5k_deck_olive": 17,
+        "unit_operations:v5k_foldroof_olive": 7,
+        "unit_operations:v5k_column": 2,
+        "unit_operations:v5k_column_olive": 2,
+        "unit_operations:v5k_gauge": 1,
+        "unit_operations:v5k_tank": 1,
+        "unit_operations:v5k_vat": 2,
+        "unit_operations:v5k_hopper": 1,
+        "unit_operations:v5s_chem_weir": 2,
+        "unit_operations:v5s_chem_agiv": 1,
+        "unit_operations:v5s_chem_hood": 1,
+        "unit_operations:machine_fluid_port": 2,
+        "unit_operations:machine_fe_port": 1,
+        "unit_operations:machine_stress_port": 1,
+        "unit_operations:machine_gas_port": 1,
+        "unit_operations:item_input_port": 1,
+        "unit_operations:item_output_port": 1,
+        "create:blaze_burner": 1,
+        "unit_operations:chemistry_pool_terminal": 1
+      },
+      "new_cells": [
+        "(0,1,3) v5k_column N SHELL",
+        "(6,1,3) v5k_column N SHELL",
+        "(0,1,1) v5k_column_olive N SHELL",
+        "(6,1,1) v5k_column_olive N SHELL",
+        "(0,1,2) v5k_gauge S SHELL",
+        "(2,2,1) v5k_deck_olive N SHELL",
+        "(3,2,1) v5k_deck_olive N SHELL",
+        "(4,2,1) v5k_deck_olive N SHELL"
+      ],
+      "generated_java_changed_only": "MachineSpecsLibrary.java（5 个 java 中只此变化；build_chemistry_pool 外无 diff）"
+    },
+    "blueprint_summary": {
+      "file": "src/main/resources/assets/unit_operations/schematics/化学反应池蓝图.nbt",
+      "md5": "517D7E69A67FC00E2E47874125AC4CD0",
+      "bytes": 844,
+      "size": [
+        7,
+        4,
+        4
+      ],
+      "blocks": 65,
+      "palette_states": 41,
+      "old": {
+        "md5": "7C1E0EAC5F76E039956AB8433F7A942F",
+        "bytes": 760,
+        "blocks": 57,
+        "palette_states": 35
+      },
+      "nbt_changed": "53 个 schematics .nbt 中仅 化学反应池蓝图.nbt 变化；其它 52 个 md5 全部一致；24 张生成蓝图总块数 1251→1259（+8）",
+      "brick_absent": "蓝图不含 v5k_deck_brick / v5k_foldroof_brick",
+      "new_cells_verified": "8 新增格 id/facing 已由 selftest NBT 解码断言核对"
+    },
+    "selftest": {
+      "new_group": "第 188 组 group188_chemPoolB2Layout()",
+      "runner_mount": "插在 group199_mergeRegressionChecks(); 之前（注释说明）；未改 177–199 他人组",
+      "new_checks": 18,
+      "assertions": 16801,
+      "failures": 0,
+      "baseline_assertions": 16783,
+      "log": "build_selftest_20261230_chem_pool_b2plus.log",
+      "old_save_check": "旧 57 格 brick 阵列 validate 新 spec ⇒ 48 格 mismatch / 不成型（已钉住）"
+    },
+    "read_only_checks": {
+      "check_blockstates.py --quiet": "PASS（504 blockstate 全过）",
+      "check_model_uv.py": "通过（7471 模型 UV ≤16、贴图齐全）",
+      "check_model_faces.py": "通过（7471 模型 / 23906 element）",
+      "check_model_solid.py --all": "PASS（6594 模型：无真穿模/无同向共面）",
+      "gen_v5_machine_specs.py --verify-only": "OK（22+8+6+2+1 台；读回/幂等 OK）",
+      "gen_blueprint_machines.py --verify-only": "OK（24 张蓝图，共 1259 方块）"
+    },
+    "build": {
+      "command": "F:\\Git\\bin\\bash.exe 工具/构建并自证.sh",
+      "log": "build_selftest_20261230_chem_pool_b2plus.log",
+      "compileJava_executed": true,
+      "processResources_executed": true,
+      "jar_executed": true,
+      "jar_md5": "B8E8C83FB2E218CDADFC05578584129A",
+      "jar_bytes": 13131553,
+      "deployed_jar_md5_untouched": "3A57EF9180EA8739E05E3D7FEFD74A86",
+      "deployed": false,
+      "game_started": false,
+      "committed": false
+    },
+    "notes": [
+      "阶段二只在批准范围内改动：machine.json、MachineSpecsLibrary.java（生成）、化学反应池蓝图.nbt（生成）、UnitOperationsSelfTest.java（group188 + runner 挂载）、构建日志、本预览目录。",
+      "未改其它机器 spec / 灌装台/烧结炉 brick 计数 / 旧预览目录 / 配方 / lang（无新增 lang 键）。",
+      "旧存档方案 A：旧 brick 池更新后 STRUCTURE mismatch 48 格停转；需重建或原位换壳并补 8 格；BlueprintInstaller 客户端启动会同名覆盖新蓝图。",
+      "未部署：versions/机械动力：工法/mods/unit_operations-1.0.0.jar 仍是旧 jar（3A57EF91…），需另行授权部署+重启游戏才生效。"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "ammonia_synthesis_tower",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:nitrogen",
+        "amount": 500
+      },
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 1500
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:ammonia",
+        "amount": 1000
+      }
+    ]
+  },
+  "ticks": 200,
+  "fe": 20000,
+  "stress": 96,
+  "heat": "加热"
+}

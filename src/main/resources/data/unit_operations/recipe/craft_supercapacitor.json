@@ -1,0 +1,34 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "unit_operations:control_pcb"
+    },
+    "C": {
+      "item": "unit_operations:supercap_cell"
+    },
+    "K": {
+      "item": "unit_operations:carbon_carbon"
+    },
+    "P": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_ingot"
+    }
+  },
+  "pattern": [
+    "CSCSC",
+    "SPCPS",
+    "CBPBC",
+    "CSKSC",
+    "C P C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:supercapacitor"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "pattern": [
+    "SS",
+    "SG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:bowstring"
+  },
+  "show_notification": false
+}

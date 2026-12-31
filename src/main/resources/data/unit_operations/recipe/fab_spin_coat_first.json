@@ -1,0 +1,15 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "spin",
+  "ingredients": [
+    {
+      "item": "unit_operations:oxidized_wafer"
+    },
+    {
+      "item": "unit_operations:photoresist"
+    }
+  ],
+  "result": "unit_operations:coated_wafer",
+  "tier_op": "NONE",
+  "layer_op": "NEXT"
+}

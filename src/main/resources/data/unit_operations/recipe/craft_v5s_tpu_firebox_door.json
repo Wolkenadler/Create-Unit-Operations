@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "R": {
+      "item": "unit_operations:refractory_clay"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SRS",
+    "SCS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_tpu_firebox_door"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CWC"
+  ],
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    }
+  },
+  "result": {
+    "id": "unit_operations:v4_busbar",
+    "count": 4
+  }
+}

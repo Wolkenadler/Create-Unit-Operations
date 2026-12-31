@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CGC",
+    "ICI"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:fermenter_vat"
+  },
+  "show_notification": false
+}

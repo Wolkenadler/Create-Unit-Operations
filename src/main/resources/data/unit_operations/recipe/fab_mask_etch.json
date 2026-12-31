@@ -1,0 +1,12 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "etch",
+  "ingredients": [
+    {
+      "item": "unit_operations:developed_mask"
+    }
+  ],
+  "fluid": "unit_operations:chlorine",
+  "result": "unit_operations:etched_mask",
+  "tier_op": "COPY"
+}

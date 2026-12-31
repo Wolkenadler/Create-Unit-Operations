@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:sponge_iron"
+    },
+    {
+      "item": "unit_operations:sponge_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:high_purity_iron_ingot"
+    }
+  ],
+  "processing_time": 120
+}

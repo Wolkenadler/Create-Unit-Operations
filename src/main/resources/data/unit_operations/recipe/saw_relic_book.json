@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "type": "unit_operations:relic_book"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "unit_operations:relic_scroll",
+      "count": 1
+    }
+  ]
+}

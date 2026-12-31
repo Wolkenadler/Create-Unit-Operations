@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:crushed_spodumene"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:refined_spodumene"
+    }
+  ]
+}

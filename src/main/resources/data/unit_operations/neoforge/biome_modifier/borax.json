@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_borax",
+  "features": "unit_operations:borax",
+  "step": "underground_ores"
+}

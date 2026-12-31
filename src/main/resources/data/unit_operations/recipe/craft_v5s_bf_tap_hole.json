@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "H": {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SHS",
+    "HCH",
+    "SHS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_bf_tap_hole"
+  },
+  "show_notification": false
+}

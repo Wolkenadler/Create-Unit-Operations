@@ -1,0 +1,17 @@
+{
+ "id": "spin_coater",
+ "zh": "涂胶站",
+ "en": "Spin Coater",
+ "pitch": "晶圆旋涂光刻胶：应力驱动卡盘高速旋转，立柱摆臂把滴胶臂探到碟口上方，臂顶小钢罐供胶，敞开工位。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "暖瓷搪瓷主色机壳（porcelain 地台 + 两格高实心搪瓷后壁（dz:porcelain ×6 壳块 + 两端 kj:porcelain 立柱 ×4 收边） + 五格连续搪瓷折板檐）+ 钢防溅围碟 + 转盘卡盘 + 钢立柱摆臂与石墨滴胶臂（臂顶一体钢罐，小面积琥珀液位带）+ 前左钢制泵站（卡盘真空/排液）",
+ "palette": "主色：porcelain 搪瓷米白（dz 地台、dz 实心后壁、kj:porcelain 端柱、dg 折板檐，占外露面 60% 以上）；辅色：steel 钢（bw 围碟、pv 摆臂转轴、kj:steel 摆臂立柱、zz 转盘卡盘、bp 泵站）+ graphite 石墨（da 滴胶臂）；琥珀仅滴胶臂北面液位带/点胶嘴端两处 2×2 小块。",
+ "notes": "敞开工位：中心内收式钢制防溅围碟托着转盘卡盘，卡盘坐在碟心轴座上；西侧两根钢立柱叠起摆臂转轴托着石墨滴胶臂横越卡盘，臂顶一体钢罐带琥珀液位带，臂端点胶嘴悬在卡盘上方。前左钢制泵站 bp:S（卡盘真空/围碟排液泵），背墙为五格宽实心暖瓷搪瓷后机壳（每排 dz:porcelain ×3 + 两端 kj:porcelain 立柱）+ 五格暖瓷折板檐。FE:W(0,0,1) 与 STRESS:E(4,0,1) 在 y=0 底座外圈两侧边格；第一层前沿 IN(西端) - K(正中) - OUT(东端) 互不相邻。第三轮：去掉仪表盘/操作屏/检修盖/百叶，后墙与檐口改 porcelain 整片，立柱改 steel；去控制柜修订：前左暖瓷柜体改为钢制泵站 bp:S。 接口移到底座修订（2026-12-27 用户口径）：FE 从 (0,1,1) 移到 (0,0,1):W、STRESS 从 (4,1,1) 移到 (4,0,1):E；原 y=1 两格补 kj:steel 框架立柱（钢柱与 (1,1,1) 摆臂立柱同族）。去薄板修订（2026-12-27）：kit 删去 bf 包板，两排 10 格 bf:porcelain:N 改为 6 格 dz:porcelain 实心壳块 + 4 格 kj:porcelain 墙端立柱（左右两端各 2 格高，托住五格 dg:porcelain 折板檐），后墙成实心暖瓷搪瓷机壳。",
+ "layout": "y=0\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nFE:W dz:porcelain dz:porcelain dz:porcelain STRESS:E\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nIN:S dz:porcelain K:S dz:porcelain OUT:S\ny=1\nkj:porcelain dz:porcelain dz:porcelain dz:porcelain kj:porcelain\nkj:steel kj:steel bw . kj:steel\nbp:S . . . .\n. . . . .\ny=2\nkj:porcelain dz:porcelain dz:porcelain dz:porcelain kj:porcelain\n. kj:steel zz . .\n. . . . .\n. . . . .\ny=3\ndg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N\n. pv da:N . .\n. . . . .\n. . . . .\n"
+}

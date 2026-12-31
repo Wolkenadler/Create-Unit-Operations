@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0f1215;color:#e8e4d8;font-family:"Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 18px 48px}
+h1{font-size:20px;margin:0 0 4px;color:#ecc883}
+.sub{color:#9aa3ab;font-size:12px;line-height:1.65;margin:0 0 12px;max-width:1220px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 14px;align-items:center}
+.grp{color:#5f6b77;font-size:11px;margin:6px 2px 0 8px;border-left:2px solid #2a323b;padding-left:6px}
+.tab{background:#1c2630;border:1px solid #333b46;color:#d6dee6;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:12.5px;user-select:none;transition:transform .04s}
+.tab:hover{border-color:#eea055;background:#243240}
+.tab:active{transform:translateY(1px)}
+.tab.on{background:#d6a75c;color:#0d1013;border-color:#733d1e;font-weight:bold}
+.ops{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#131a21;border:1px solid #2a323b;border-radius:5px;padding:7px 10px;margin:0 0 10px}
+.ops-main{font-size:11.5px;color:#aab4bd;line-height:1.7;flex:1;min-width:300px}
+.ops-main b{color:#ecc883}
+.ops-main span{color:#f0d9a8;background:#1c2630;border:1px solid #333b46;border-radius:3px;padding:0 4px;font-family:Consolas,monospace;font-size:11px}
+.ops-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:#c8d0d8}
+.ops-ctl button{background:#1c2630;border:1px solid #333b46;color:#d6dee6;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px}
+.ops-ctl button:hover{border-color:#eea055;background:#243240}
+.ops-ctl button:active{transform:translateY(1px)}
+.ops-ctl select{background:#1c2630;border:1px solid #333b46;color:#d6dee6;border-radius:3px;font-size:12px;padding:1px 3px}
+.ops-ctl label{cursor:pointer;user-select:none}
+.main{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.stage{position:relative;overflow:auto;max-width:100%}
+canvas{display:block;background:#0d1013;border:1px solid #333b46;border-radius:4px;image-rendering:pixelated;cursor:default;max-width:100%}
+/* 原版风格 tooltip：黑底、深紫描边、白色文字 */
+.tip{position:absolute;pointer-events:none;background:#100010;border:2px solid #28055a;box-shadow:0 0 0 1px #100010 inset;color:#ffffff;font-size:12px;line-height:1.35;padding:3px 7px;border-radius:0;white-space:nowrap;display:none;z-index:9;font-family:"Microsoft YaHei",Consolas,sans-serif;text-shadow:0 1px 0 #3f3f3f}
+.side{flex:1;min-width:320px;max-width:560px}
+.card{background:#161d25;border:1px solid #2a323b;border-radius:5px;padding:10px 12px;margin-bottom:10px}
+.card h2{font-size:13px;color:#d9a441;margin:0 0 6px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:3px 8px;font-size:12px}
+.kv .k{color:#8a97a3}
+.kv .v{color:#eee7c9;word-break:break-all}
+.log{height:220px;overflow:auto;font-family:Consolas,monospace;font-size:11.5px;line-height:1.55;background:#0d1013;border:1px solid #2a323b;border-radius:4px;padding:6px 8px}
+.log div{border-bottom:1px dashed #1c2630;padding:1px 0}
+.log .b{color:#eea055}.log .ok{color:#63c06c}.log .s{color:#8fd0d4}
+.demo{display:flex;flex-wrap:wrap;gap:6px}
+.demo button,.pal button{background:#1c2630;border:1px solid #333b46;color:#d6dee6;padding:4px 9px;border-radius:4px;cursor:pointer;font-size:12px}
+.demo button:hover,.pal button:hover{border-color:#eea055;background:#243240}
+.demo button:active,.pal button:active{transform:translateY(1px)}
+.demo button:disabled{opacity:.45;cursor:not-allowed;background:#161d25;border-color:#2a323b;color:#8a97a3}
+.demo button:disabled:hover{background:#161d25;border-color:#2a323b}
+.demo button:disabled:active{transform:none}
+.demo button.on{background:#8b3a2a;border-color:#eea055;color:#fff}
+.pal{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.hint{color:#8a97a3;font-size:11.5px;line-height:1.6;margin-top:6px}
+details{margin-top:8px}
+summary{cursor:pointer;color:#d9a441;font-size:12px}
+.proto{font-size:11.5px;color:#9aa3ab;line-height:1.65}
+.proto table{border-collapse:collapse;margin-top:4px}
+.proto td,.proto th{border:1px solid #2a323b;padding:2px 6px;font-size:11px}
+code{font-family:Consolas,monospace;color:#eea055}
+/* 研究终端：定稿新研究界面内嵌 iframe（按缩放倍率 transform 缩放，内部保持 1280×720） */
+.research-host{display:none;position:relative;overflow:hidden;border:1px solid #333b46;border-radius:4px;background:#05080d}
+.research-host.on{display:block}
+.research-host iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;display:block;transform-origin:0 0;background:#05080d}

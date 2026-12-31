@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "unit_operations:item/bedrock_alloy_sword"
+  }
+}

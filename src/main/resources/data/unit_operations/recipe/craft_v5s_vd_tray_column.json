@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "unit_operations:refractory_clay"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_vd_tray_column",
+      "count": 2
+    }
+  ]
+}

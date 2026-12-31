@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SCS",
+    "SQS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_bf_pour_spout"
+  },
+  "show_notification": false
+}

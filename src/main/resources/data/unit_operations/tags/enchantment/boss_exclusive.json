@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:vector_thruster",
+    "unit_operations:dragon_breath_imbue",
+    "unit_operations:wither_siphon",
+    "unit_operations:withering_touch",
+    "unit_operations:sculk_silence",
+    "unit_operations:sculk_sonic"
+  ]
+}

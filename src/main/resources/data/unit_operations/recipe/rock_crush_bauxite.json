@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:bauxite"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "unit_operations:bauxite_dust",
+      "count": 2
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 0.1
+    }
+  ]
+}

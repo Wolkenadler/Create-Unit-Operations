@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "updated": "2026-11-22",
+  "scope": "原版 / Create 既有矿的精加工：铁（赤铁矿）→ 海绵铁 → 高纯铁；铜（黄铜矿/氧化铜）→ 硫酸浸出 → 电解铜 → 高纯铜；锌（闪锌矿）→ 氧化锌 → 高纯锌",
+  "flavor": {
+    "minecraft:iron_ore": "赤铁矿（Fe₂O₃）；原版贴图棕红，按赤铁矿处理",
+    "minecraft:copper_ore": "黄铜矿 / 氧化铜；硫酸浸出后进电解池",
+    "create:zinc_ore": "闪锌矿（ZnS）；焙烧 → 氧化锌 → 还原"
+  },
+  "items": [
+    {"id": "sponge_iron", "name": "海绵铁", "icon": "sponge"},
+    {"id": "high_purity_iron_ingot", "name": "高纯铁锭", "icon": "vanilla_ingot"},
+    {"id": "iron_slag", "name": "铁渣", "icon": "slag"},
+    {"id": "high_purity_copper_ingot", "name": "高纯铜锭", "icon": "vanilla_ingot"},
+    {"id": "zinc_oxide", "name": "氧化锌", "icon": "powder"},
+    {"id": "high_purity_zinc_ingot", "name": "高纯锌锭", "icon": "vanilla_ingot"}
+  ],
+  "recipes": [
+    {
+      "id": "purify_iron_sponge",
+      "type": "create:mixing",
+      "heat": "heated",
+      "inputs": [
+        {"item": "create:crushed_raw_iron"},
+        {"item": "create:crushed_raw_iron"},
+        {"item": "minecraft:coal"},
+        {"item": "minecraft:calcite"}
+      ],
+      "outputs": [
+        {"item": "unit_operations:sponge_iron", "count": 2},
+        {"item": "unit_operations:iron_slag", "chance": 0.5}
+      ],
+      "note": "赤铁矿精矿 + 煤 + 方解石（熔剂）→ 海绵铁 + 铁渣"
+    },
+    {
+      "id": "purify_iron_ingot",
+      "type": "create:compacting",
+      "heat": "heated",
+      "inputs": [
+        {"item": "unit_operations:sponge_iron"},
+        {"item": "unit_operations:sponge_iron"}
+      ],
+      "outputs": [{"item": "unit_operations:high_purity_iron_ingot"}],
+      "note": "海绵铁压实 → 高纯铁锭"
+    },
+    {
+      "id": "purify_copper_leach",
+      "type": "create:mixing",
+      "heat": "heated",
+      "inputs": [
+        {"item": "create:crushed_raw_copper"},
+        {"fluid": "unit_operations:sulfuric_acid", "amount": 500},
+        {"fluid": "minecraft:water", "amount": 500}
+      ],
+      "outputs": [{"fluid": "unit_operations:copper_sulfate_solution", "amount": 1000}],
+      "note": "黄铜矿/氧化铜 + 硫酸 + 水 → 硫酸铜溶液（进现有电解池）"
+    },
+    {
+      "id": "purify_copper_ingot",
+      "type": "create:compacting",
+      "heat": "heated",
+      "inputs": [
+        {"item": "unit_operations:electrolytic_copper"},
+        {"item": "unit_operations:electrolytic_copper"}
+      ],
+      "outputs": [{"item": "unit_operations:high_purity_copper_ingot"}],
+      "note": "电解铜压实 → 高纯铜锭"
+    },
+    {
+      "id": "purify_zinc_oxide",
+      "type": "create:mixing",
+      "heat": "heated",
+      "inputs": [
+        {"item": "create:crushed_raw_zinc"},
+        {"fluid": "unit_operations:oxygen", "amount": 1000}
+      ],
+      "outputs": [
+        {"item": "unit_operations:zinc_oxide"},
+        {"fluid": "unit_operations:sulfur_dioxide", "amount": 1000}
+      ],
+      "note": "闪锌矿 + 氧（焙烧）→ 氧化锌 + SO₂"
+    },
+    {
+      "id": "purify_zinc_ingot",
+      "type": "create:mixing",
+      "heat": "heated",
+      "inputs": [
+        {"item": "unit_operations:zinc_oxide"},
+        {"item": "minecraft:coal"}
+      ],
+      "outputs": [{"item": "unit_operations:high_purity_zinc_ingot"}],
+      "note": "氧化锌 + 煤（还原）→ 高纯锌锭"
+    }
+  ],
+  "tags": [
+    {"id": "c:ingots/zinc", "add": "unit_operations:high_purity_zinc_ingot"},
+    {"id": "c:ingots/copper", "add": "unit_operations:high_purity_copper_ingot"}
+  ],
+  "jei_info": {
+    "hematite": "原版铁矿石在本设定中视为赤铁矿（Fe₂O₃）；Create 粉碎粗铁即赤铁矿精矿。",
+    "copper_ore": "原版 / Create 铜矿石视为黄铜矿 / 氧化铜；硫酸浸出后进电解池提纯。",
+    "sphalerite": "Create 锌矿石视为闪锌矿（ZnS）；焙烧 → 氧化锌 → 还原 → 高纯锌。"
+  }
+}

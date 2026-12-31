@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "unit_operations:v4_tank"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "H": {
+      "item": "unit_operations:v4_cabinet_brick"
+    },
+    "M": {
+      "item": "unit_operations:graphite_powder"
+    },
+    "P": {
+      "item": "create:electron_tube"
+    },
+    "S": {
+      "item": "unit_operations:v4_screen"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "PHP",
+    "MAM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:electrolysis_pool_terminal"
+  },
+  "show_notification": false
+}

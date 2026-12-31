@@ -1,0 +1,122 @@
+{
+ "total": 612,
+ "typecount": {
+  "create:mixing": 17,
+  "create:mechanical_crafting": 201,
+  "minecraft:crafting_shapeless": 7,
+  "unit_operations:chemistry_pool": 50,
+  "unit_operations:electrolysis_gas": 2,
+  "create:compacting": 66,
+  "create:pressing": 3,
+  "minecraft:crafting_shaped": 33,
+  "create:crushing": 24,
+  "unit_operations:electrolysis_refining": 2,
+  "unit_operations:process_station": 72,
+  "create:cutting": 1,
+  "create:milling": 8,
+  "unit_operations:machine_recipe": 93,
+  "create:splashing": 21,
+  "unit_operations:lithography_exposure": 4,
+  "unit_operations:magnetic_press": 1,
+  "minecraft:blasting": 6,
+  "unit_operations:sorting": 1
+ },
+ "chaincount": {
+  "合金/回收": 6,
+  "电子件": 2,
+  "基础化学": 8,
+  "电解": 4,
+  "机器/结构件合成": 273,
+  "其它": 7,
+  "芯片链": 104,
+  "气体线": 77,
+  "矿物/材料": 111,
+  "钕铁硼": 4,
+  "稀土/贵金属": 16
+ },
+ "unknown_items": 0,
+ "unknown_fluids": 0,
+ "unknown_gases": 0,
+ "unknown_tags": 0,
+ "unknown_machines": 0,
+ "unknown_stations": 0,
+ "bad_numbers": 0,
+ "comp_bad": 0,
+ "lang_missing": 0,
+ "ungated_custom": 0,
+ "gated_not_exist": 0,
+ "gated": 265,
+ "nodes": 41,
+ "dup_groups": 12,
+ "dup_real": [
+  [
+   [
+    "fab_clean_substrate.json",
+    "unit_operations:process_station"
+   ],
+   [
+    "gas_ar_clean_substrate.json",
+    "unit_operations:process_station"
+   ]
+  ],
+  [
+   [
+    "fab_clean_wafer.json",
+    "unit_operations:process_station"
+   ],
+   [
+    "use_hf_clean.json",
+    "unit_operations:process_station"
+   ]
+  ],
+  [
+   [
+    "gas_cryo_extract_chlorine.json",
+    "unit_operations:machine_recipe"
+   ],
+   [
+    "gas_cryo_extract_hydrogen.json",
+    "unit_operations:machine_recipe"
+   ]
+  ],
+  [
+   [
+    "gas_cryo_extract_hydrogen_water.json",
+    "unit_operations:machine_recipe"
+   ],
+   [
+    "gas_cryo_extract_oxygen_water.json",
+    "unit_operations:machine_recipe"
+   ]
+  ]
+ ],
+ "orphan_items": [
+  "unit_operations:bedrock_gold_composite",
+  "unit_operations:blank_punch_card",
+  "unit_operations:copper_cathode",
+  "unit_operations:machine_control_module_10um",
+  "unit_operations:machine_control_module_3um",
+  "unit_operations:machine_control_module_6um",
+  "unit_operations:manual",
+  "unit_operations:quantum_control_core",
+  "unit_operations:quest_command_core",
+  "unit_operations:self_check_shield_module"
+ ],
+ "orphan_blocks": 260,
+ "raw_consumed": [
+  "unit_operations:bastnasite",
+  "unit_operations:bauxite",
+  "unit_operations:carbonatite",
+  "unit_operations:defective_chip",
+  "unit_operations:defective_mask",
+  "unit_operations:defective_wafer",
+  "unit_operations:graphite_schist",
+  "unit_operations:halite",
+  "unit_operations:kaolin",
+  "unit_operations:monazite",
+  "unit_operations:quartzite",
+  "unit_operations:spent_punch_card"
+ ],
+ "gain_cycle_edges": 49,
+ "gain_cycles": []
+}

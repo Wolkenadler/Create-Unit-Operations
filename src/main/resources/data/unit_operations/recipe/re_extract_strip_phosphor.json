@@ -1,0 +1,33 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:loaded_extractant_phosphor"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "unit_operations:sulfuric_acid",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:rare_earth_phosphor",
+      "count": 1,
+      "chance": 1.0
+    },
+    {
+      "id": "unit_operations:spent_extractant",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 120,
+  "fe_per_tick": 0,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

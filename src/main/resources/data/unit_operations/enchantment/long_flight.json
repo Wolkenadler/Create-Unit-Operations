@@ -1,0 +1,25 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.unit_operations.long_flight"
+  },
+  "effects": {},
+  "max_cost": {
+    "base": 45,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 12,
+    "per_level_above_first": 8
+  },
+  "slots": [
+    "chest"
+  ],
+  "supported_items": [
+    "minecraft:elytra",
+    "unit_operations:artificial_elytra",
+    "unit_operations:bedrock_alloy_chestplate"
+  ],
+  "weight": 5
+}

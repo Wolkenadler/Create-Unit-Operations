@@ -1,0 +1,17 @@
+{
+ "id": "arc_furnace",
+ "zh": "电弧炉",
+ "en": "Arc Furnace",
+ "pitch": "石英 + 煤经三根石墨电极的电弧熔成冶金硅：低矮宽砖砌三联敞口熔池 + 铜压条钢夹梁桥 + 东端炉用变压器",
+ "roles": [
+  "CONTROLLER",
+  "FE",
+  "STRESS",
+  "ITEM_IN",
+  "ITEM_OUT"
+ ],
+ "signature": "低矮宽砖砌三联敞口熔池（三池暗橙硅液）+ 三根石墨电极托着贯通全宽的钢箱梁（顶面 2px 窄铜压条）；东端石墨蓝灰变压器（三只浅瓷套管）；后墙低平：西端泵站、实心钢后墙 dz:steel ×4、上覆 dg:steel 折板檐，墙前一条冷却水母管",
+ "palette": "主饰面：砖红耐火炉壁（brick）+ 钢色夹梁/立柱/地台/后墙（steel，含 dz:steel 实心后墙 ×5）+ 石墨蓝灰变压器（graphite）；点缀：铜压条/套管/小接耳（C）+ 熔池热橙（2/3/4），铜与热橙只占小面积。去薄板修订：原 bf 薄包板 / mj 检修盖 / ye 百叶全部换为 dz:steel 实心钢壳块。",
+ "notes": "正面一排为进料口 / 中控台 / 出硅口，三者两两隔一格空台；STRESS:W(0,0,1) 与 FE:E(4,0,1) 放底座外圈左右边格、朝外；后中 y=1 一排 rg zf rg 冷却水母管贯通全宽串起泵站；后墙低平只到 y=1（西端泵站 bp + 实心钢后墙），东端变压器 → 母排 → 立柱 → 横梁 → 电极成电塔路径，西端钢立柱 kj:steel 直落机座托住横梁西端。去薄板修订（2026-12-27）：原后墙 bf:steel:N×2 + ye:N 百叶×1 + mj:N 检修盖×1 换为 dz:steel×4 实心钢后墙；原西侧 y=1 端板 bf:steel:E(0,1,1) 换为 dz:steel；y=2 后墙顶 x1..4 新加 dg:steel:N×4 折板檐。y=1 z1 冷却水母管 rg/zf/rg、东端 kj、y=2 横梁 kj dj×3 kj + mp:E、y=3 砖砌熔池与电极全不变；尺寸 5×4×4、端口位置不变。",
+ "layout": "y=0\ndz dz dz dz dz\nSTRESS:W dz dz dz FE:E\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\nbp:S dz:steel dz:steel dz:steel dz:steel\ndz:steel rg:S zf:S rg:S kj:steel\nkj:steel hc hc hc tf\n. . . . .\ny=2\n. dg:steel:N dg:steel:N dg:steel:N dg:steel:N\n. . . . mp:E\nkj dj dj dj kj\n. . . . .\ny=3\n. . . . .\n. . . . .\neb eb eb eb eb\n. . . . ."
+}

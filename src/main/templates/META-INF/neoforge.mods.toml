@@ -1,0 +1,231 @@
+# =============================================================================
+# Create: Unit Operations （mod id: unit_operations）· NeoForge mod 清单
+# =============================================================================
+# 这个文件是**模板**：`src/main/templates/` 下的它会被 build.gradle 的
+# generateModMetadata 任务用 `expand` 处理（把占位符替换成 gradle.properties 里的值），
+# 产物进 build/generated/sources/modMetadata，再作为资源打进 jar 的 META-INF/ 下。
+#
+# ⚠️ 所以这里写的是**模板**，不是最终文件。想看最终长什么样，看
+#    build/generated/sources/modMetadata/META-INF/neoforge.mods.toml
+#
+# 🔴🔴 两条写模板时的铁律（本项目在别的工程上各栽过一次，都有事故背书）
+#
+#   铁律一：**本文件里任何「美元符号 + 左花括号」都会被 Groovy 求值**，
+#           **注释里的也不例外**。expand 用的是 Groovy SimpleTemplateEngine，
+#           它处理的是**整份文本**，不认识 TOML 的 `#` 注释。
+#           · 注释里想说明「占位符长什么样」，就用文字描述，别真的写出来；
+#           · 注释里若要引用变量，只能引用 build.gradle 的 replaceProperties 里
+#             **真实存在**的键，它们是：
+#               minecraft_version / minecraft_version_range / neo_version /
+#               neo_version_range / loader_version_range / mod_id /
+#               mod_license / mod_version / mod_authors
+#             🔴 **只有这九个**。本工程刻意**没有** mod_name **和** mod_description
+#                两个键（显示名与描述都走下面的**明文**，理由见 gradle.properties）。
+#
+#   铁律二：**本文件里的反斜杠是 Groovy 字符串里的转义符**。
+#           一个落单的反斜杠会让 Groovy 词法器直接报
+#           `token recognition error`，**连 TOML 都没解析到就挂了**。
+#           ⇒ **本文件里写路径一律用正斜杠**。
+# =============================================================================
+
+modLoader="javafml"
+
+loaderVersion="${loader_version_range}"
+
+license="${mod_license}"
+
+[[mods]]
+
+modId="${mod_id}"
+
+version="${mod_version}"
+
+# 🔴 displayName 是**明文 UTF-8**，不走属性注入。
+#
+#    为什么不用属性注入：gradle.properties 由 java.util.Properties 读，那个方法
+#    **固定按 ISO-8859-1 解码** —— 中文在那里必定变双重编码乱码，
+#    而**构建照样成功、不报错**，只有进游戏看 mod 列表才发现。
+#    TOML 规范本身就是 UTF-8，NeoForge 的解析器按 UTF-8 读 —— 这是唯一一条
+#    不经过 Properties 的路。
+#
+#    🔴 配套动作：build.gradle 的 generateModMetadata 上有一行
+#       filteringCharset = 'UTF-8'。**这两处必须同时存在，改一处不改另一处 = 静默乱码。**
+#
+#    ⚠️ 因此显示名要改时，改的是**本行**，不是 gradle.properties。
+#
+#    🔸 命名（**2026-10-03 定案**）：
+#        · 英文名 **Create: Unit Operations** —— 用 `Create: X` 是因为那是
+#          Create 附属在这个圈子里的**标准命名**；「机械动力」在前、自己的名在后，
+#          一句话把定位说清。
+#        · 中文名 **机械动力：工法**。
+#        · 🔴 名字的依据：「工法」在工程学里的**正身**就是 **unit operations（单元操作）**
+#          —— 化学工程的奠基概念（Arthur D. Little，1915 前后）：**千行百业的生产过程
+#            都能拆成同一组基本操作**（粉碎/分选/混合/分离/传热/结晶/干燥…）。
+#          五大类里的「**机械操作**」明确含 **切削（cutting）** ⇒ **车床/铣床在术语内部**。
+#          术语定义原文：适用于 **any industrial process（whether chemical or not）**。
+#        · modId 用带下划线的 `unit_operations`（不是 `unitoperations`）：modId
+#          **玩家看不见**（只出现在日志/命令/配置/JEI 调试里）⇒ 唯一优化目标是**可读性**。
+#          连写成立与否看「边界看不看得出来」：createaddition 成立（create 是强锚点），
+#          unitoperations 不成立（读到 unitoper 会卡一下）。同体裁先例 modern_industrialization。
+#
+#    🟠 **本行是英文名。** 若要显示中文名，把下面 value 换成 机械动力：工法 即可（一行）。
+#       🔸 创造栏那一条另走 lang（`itemGroup.unit_operations`），
+#          两者可以各说各的，不冲突。
+displayName="Create: Unit Operations"
+
+# 🔴 mod 图标。路径是**相对 jar 根**的：文件在 src/main/resources/logo.png
+#    ⇒ 打进 jar 之后就是根下的 logo.png ⇒ 这里写 "logo.png"。
+#    尺寸 **128x128**（NeoForge / Forge 的标准尺寸）。
+#
+#    🔴 三条铁律：
+#      ① **改的是本模板**，不是 build/generated 下的生成物 —— 生成物会被 expand 静默回滚；
+#      ② 本行**必须用正斜杠**；
+#      ③ 本行**不许出现会被 Groovy 求值的占位符**（本行的路径是纯字面量）。
+#
+#    🟠 **沿革**：这张 logo.png 是从旧工程 craftmethod **原样搬过来的**
+#       （画的是"横躺的机床"，与两台方块的姿态一致）。它的观感是否要改、
+#       要不要重画成新名字的图标，**待定**。旧工程里它由 工具/gen_mod_logo.py 生成
+#       （**别手改 PNG**，改脚本再重跑）。
+logoFile="logo.png"
+
+authors="${mod_authors}"
+
+# 🔴🔴 描述是**明文 UTF-8**，与 displayName 走同一条路，不走属性注入。
+#     ⚠️ **改描述 = 改下面那一行**。
+#     ⚠️ 用 TOML 的**三引号字面串**（字面串不处理反斜杠转义），
+#        正文里因此不许出现三个连续的单引号。
+#     ⚠️ 正文里也不许出现「美元符号加左花括号」—— 铁律一同样适用于这里。
+description='''深度工业制造的复刻 —— 从圆石，到基岩。
+
+冶金、电解、有机化工、精密制造（光刻）各条产线，全部按现实世界的工序一步步做出来。
+Create 已经能做的（焙烧、挤压、粉碎）一行都不重做；缺的那一层才补。
+
+每台机器都是一种工法的载体 —— 机械的、化学的，都是。'''
+
+# =============================================================================
+# --- Mixins ------------------------------------------------------------------
+# =============================================================================
+# 🔴 2026-12-27 起本工程有 mixin 配置了：`unit_operations.mixins.json`
+#    （mixin 类 `com.rog.unit_operations.mixin.RecipeManagerMixin`）。
+#    —— 用途 = 27 条合成配方（7 条芯片应用原版工作台 + 26 条中控台 Create 机械合成）
+#       在匹配时按研究进度门禁：只注入原版 `net.minecraft.world.item.crafting.RecipeManager`，
+#       不碰任何第三方 mod 的类。
+#
+#    🔴 FML 只认 `[[mixins]]` 表里的 `config` 键；config 名必须与
+#       `src/main/resources/unit_operations.mixins.json` 的文件名逐字相同。
+#       声明一个不存在的 config 会让 FML 在启动阶段**直接报错（不是警告，是崩）**。
+#
+#    🔸 政策（沿革自旧工程，仍然有效）：**只许 mixin 游戏本体**
+#       （net.minecraft.* / net.neoforged.*），**不许 mixin 第三方 mod** ——
+#       与第三方交互一律走公开 API。
+
+[[mixins]]
+config="unit_operations.mixins.json"
+
+## --- Dependencies -----------------------------------------------------------
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# 🔴 下面这一条 minecraft 依赖**不是多余的**。
+#    NeoForge 只保证「有 neoforge 就能启动」，但本 mod 的 versionRange 起点
+#    21.1.228 与 minecraft 的 [1.21.1, 1.22) 是**两个独立的闸**；
+#    少了这一条，一个跑在别的 MC 版本上的 NeoForge 也能加载本 mod，
+#    然后在运行期因为注册表 / 数据包格式对不上而崩 —— 报错会离真因很远。
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# =============================================================================
+# 🔴🔴 硬依赖只有【两个】：create 与 createaddition。
+#     用户 2026-10-03 原话：「我们现在**只以我文件夹下面这两个 mod 作为必要前置**，
+#     然后深入做自己的东西。然后其他的我想的是做联动，**没这个 mod 就静默，
+#     有了之后就识别并替换配方**。」
+#
+#     ⚠️ 旧工程这里挂着 **8 条 required**（createaddition / create_flight_control /
+#        synaxis / simulated / aeronautics / createbigcannons / createpropulsion /
+#        createnuclear）—— 那 6 条**已全部删除**，一条都不许加回来。
+#        它们在新口径下属于**软联动**那一层：装上就识别，不装就**静默**。
+#
+#     🔴 「静默」是硬判据：缺 mod 时日志里**不许**有缺贴图 / 缺配方 / 缺物品的报错。
+#        实现方式见 build.gradle 上方与 §依赖口径（条件注册 + 条件替换配方）。
+# =============================================================================
+
+# 🔴 create（机械动力）：**required**。
+#
+#    属性是 required 而不是 optional，因为本 mod 的机器**实现的是 create 的
+#    旋转接口** —— 没有 create 就没有旋转动力，那些机器毫无意义。
+#
+#    ⚠️ 与 build.gradle 里那条 `compileOnly files('libs/create-...jar')`
+#       是**两件不同的事，两边都要有**：
+#      · compileOnly = 「编译期认得出 com.simibubi.create.* 这些类」；
+#      · 本行       = 「运行期必须有 create」。
+#
+#    ⚠️ versionRange 写得很宽（[6.0.0,)）：本工程只用到 create 的
+#       **公开旋转接口**与方块辅助类，那条面在 6.x 上是稳定的。
+#       真正的兼容性闸门是 build.gradle 里那份 compileOnly jar 的**版本**，
+#       不是这一行 —— 这一行只管「允不允许启动」。
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="required"
+    versionRange="[6.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# 🔴 createaddition（创想附加）：**required** —— 用户的「必要前置」就是它。
+#
+#    ⚠️ versionRange 写 [0,)：**只表达「必须存在」，不假装知道最低版本**。
+#       我们手里没有任何证据说明它哪个版本引入了我们用到的那条面；
+#       凭感觉写一个下限等于两种错都犯（写高了拦掉本可用的版本、
+#       写低了照样静默失效）。要收紧的话，先量出引入版本再改这一行。
+#
+#    ⚠️ ordering="NONE"：我们只**读**它的 API，不存在"必须先注册什么"的时序要求。
+[[dependencies.${mod_id}]]
+    modId="createaddition"
+    type="required"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# 🔴 jei（JEI 物品管理器）：**optional**。
+#
+#    姿态与上面两条 required 刚好相反，别照抄它们的属性：
+#      · create / createaddition = required —— 没有它们，机器没有动力 / 没有电；
+#      · jei = optional —— **装不装都能玩**。装了，机器在 JEI 里点得出
+#               「这条工法用哪把刀、吃什么料、出什么」；没装，模组照常启动。
+#
+#    🔴 为什么是 optional 而不是 required（这是「不许虚报依赖」的直接后果）：
+#       本 mod 的**功能面**一个字节都不依赖 JEI —— 加工逻辑住在 BlockEntity#tick，
+#       展示层只是把它画出来。写成 required 会让「没装 JEI 就进不了游戏」，
+#       那是**平白无故地**绑架玩家。
+#
+#    🔴 ordering="AFTER" 是**必须**的，不是顺手加的：
+#       我们的 @JeiPlugin 类要**被 JEI 自己**扫到（JEI 在它自己的客户端入口里
+#       扫 @JeiPlugin 注解）。没有这一条，加载顺序就没有保证 ——
+#       而症状是「JEI 里就是没有这个类别，日志干净」，与本工程记过的那些静默失效同一类。
+#
+#    🔸 versionRange 下限取的是开发时实测那一份的版本
+#       （jei-1.21.1-neoforge-19.57.0.447，与 build.gradle 那条 compileOnly 同源）。
+#       本插件只用到 mezz.jei.api 的稳定面，19.57.0 之后的 19.x 应当都能跑。
+#
+#    ⚠️ side="BOTH"，与本文件里其他各条同款 —— 这条只表达「模组元数据两侧一致」，
+#       JEI 本身是客户端模组那件事由它自己的 mod 文件声明，与本行无关。
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[19.57.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# ⚠️ side="BOTH" 而不是 SERVER，这条别改。
+#    本 mod 注册方块与物品 —— 那些东西**双端都要有**。写成 SERVER 的话
+#    客户端拿不到注册表项，联机时会直接报「Unknown item」并把玩家踢下线。
+#    ⚠️ 更要紧的是：**服务端也必须装这个 mod**，否则默认的
+#       displayTest=MATCH_VERSION 会做双向检查，玩家一进服就被踢。

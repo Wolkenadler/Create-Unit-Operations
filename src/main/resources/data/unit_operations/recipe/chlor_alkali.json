@@ -1,0 +1,23 @@
+{
+  "type": "unit_operations:electrolysis_gas",
+  "electrodes": {
+    "anode": {
+      "tag": "unit_operations:anode"
+    },
+    "cathode": {
+      "tag": "unit_operations:cathode"
+    }
+  },
+  "electrolyte": {
+    "fluid": "unit_operations:sodium_chloride_solution"
+  },
+  "electrolyte_amount": 1000,
+  "anode_gas": "unit_operations:chlorine",
+  "anode_gas_amount": 500,
+  "cathode_gas": "unit_operations:hydrogen",
+  "cathode_gas_amount": 500,
+  "byproduct": "unit_operations:sodium_hydroxide_solution",
+  "byproduct_amount": 1000,
+  "processing_time": 100,
+  "fe_per_tick": 64
+}

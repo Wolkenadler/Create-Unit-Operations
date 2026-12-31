@@ -1,0 +1,33 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    "G": {
+      "item": "unit_operations:graphite_powder"
+    },
+    "M": {
+      "item": "unit_operations:manganese_dioxide"
+    },
+    "S": {
+      "item": "unit_operations:salt"
+    },
+    "Z": {
+      "item": "create:zinc_ingot"
+    }
+  },
+  "pattern": [
+    "ZMMZ",
+    "ZBGZ",
+    "BSGM",
+    "M   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:dry_battery"
+  },
+  "show_notification": false
+}

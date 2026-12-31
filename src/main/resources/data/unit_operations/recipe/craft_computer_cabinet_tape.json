@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "X": {
+      "item": "unit_operations:electrolytic_copper"
+    },
+    "N": {
+      "item": "unit_operations:novolak_resin"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "CXC",
+    " N "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:computer_cabinet_tape"
+  },
+  "show_notification": false
+}

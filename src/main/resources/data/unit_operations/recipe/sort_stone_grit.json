@@ -1,0 +1,74 @@
+{
+  "type": "unit_operations:sorting",
+  "input": {
+    "item": "unit_operations:stone_grit"
+  },
+  "processing_time": 60,
+  "results": [
+    {
+      "id": "unit_operations:tailings",
+      "count": 1,
+      "chance": 1.0
+    },
+    {
+      "id": "unit_operations:low_grade_cassiterite",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_galena",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_fluorite",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_pyrite",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_borax",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_apatite",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_nickel",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_wolframite",
+      "count": 1,
+      "chance": 0.000303
+    },
+    {
+      "id": "unit_operations:low_grade_ilmenite",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_manganese",
+      "count": 1,
+      "chance": 0.0010101
+    },
+    {
+      "id": "unit_operations:low_grade_cobalt",
+      "count": 1,
+      "chance": 0.000303
+    },
+    {
+      "id": "unit_operations:low_grade_molybdenite",
+      "count": 1,
+      "chance": 0.000303
+    }
+  ]
+}

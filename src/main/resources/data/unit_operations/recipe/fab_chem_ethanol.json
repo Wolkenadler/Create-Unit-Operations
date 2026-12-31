@@ -1,0 +1,27 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:ethanol",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 100,
+  "fe_per_tick": 0,
+  "stress": 0.0
+}

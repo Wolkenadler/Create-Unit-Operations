@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " W ",
+    "WSW",
+    " W "
+  ],
+  "key": {
+    "W": {
+      "item": "unit_operations:hv_wire"
+    },
+    "S": {
+      "item": "createaddition:spool"
+    }
+  },
+  "result": {
+    "id": "unit_operations:hv_wire_spool",
+    "count": 1
+  }
+}

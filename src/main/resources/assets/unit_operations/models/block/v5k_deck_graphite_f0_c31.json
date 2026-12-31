@@ -1,0 +1,83 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "unit_operations:block/v5k_deck_graphite_north_m13",
+    "north": "unit_operations:block/v5k_deck_graphite_north_m13",
+    "south": "unit_operations:block/v5k_deck_graphite_south_m13",
+    "east": "unit_operations:block/v5k_deck_graphite_east_m13",
+    "west": "unit_operations:block/v5k_deck_graphite_west_m13",
+    "up": "unit_operations:block/v5k_deck_graphite_up_m15",
+    "down": "unit_operations:block/v5k_deck_graphite_down"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

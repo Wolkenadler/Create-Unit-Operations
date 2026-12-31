@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "unit_operations:block/chemistry_pool_terminal"
+    },
+    "facing=north": {
+      "model": "unit_operations:block/chemistry_pool_terminal",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "unit_operations:block/chemistry_pool_terminal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "unit_operations:block/chemistry_pool_terminal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "unit_operations:block/chemistry_pool_terminal",
+      "y": 270
+    }
+  }
+}

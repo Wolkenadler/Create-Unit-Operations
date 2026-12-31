@@ -1,0 +1,17 @@
+{
+ "id": "melting_furnace",
+ "zh": "熔铸炉",
+ "en": "Melting & Casting Furnace",
+ "pitch": "中频感应坩埚熔炼 + 倾动浇铸工位：橄榄灰坩埚炉头坐在感应加热套上，热橙金属液经阶梯流槽浇进两格连纹锭模盘，锭由前端滚轮台送出",
+ "roles": [
+  "CONTROLLER",
+  "FE",
+  "STRESS",
+  "ITEM_IN",
+  "ITEM_OUT"
+ ],
+ "signature": "7×3×4 低矮熔铸工位：西半是『倾动电机 dy:S → 感应加热套 jr:W（钢套 + 两道铜感应环）→ 橄榄灰敞口坩埚炉头 cr（10×10 热橙熔池 + 东侧浇口）』的坩埚炉塔；炉口东侧一架三段阶梯流槽 sp 落在立柱 kj:olive 顶面、斜降进锭模盘；东半是两格连纹锭模盘 im ×2（满池热橙液 + 冷却锭）接一格滚轮台 gl:N，出锭口 OUT 在东侧墙；后墙是一排 5 格 dz:olive 实心机壳 + 顶面 dg:olive:N 折板檐；西北角 mp:N 母排 → 中频电源柜 pc，东南角 yb:S 仪表盘。",
+ "palette": "主饰面：橄榄灰 olive ≈74% 外露面（dz:olive 地台 ×23 与后墙 ×5、cr 坩埚炉头、sp 流槽壳、im 锭模盘托盘、pc 电源柜、kj:olive 立柱、dg:olive 折板檐）；辅色：钢灰 steel / 深灰 dark（jr 感应加热套、dy 倾动电机、gl 滚轮台、mp 母排、yb 仪表盘）；点缀：铜仅 jr 感应环 / mp 母排 / pc 接耳铜垫与顶面铜条，热橙仅 cr 熔池与浇口、sp 槽内液线与出液口、im 模 A 熔池与溢液口——专属件内铜+热橙合计约 3.8%（≤10%）。",
+ "notes": "端口（全部两两曼哈顿距离 ≥2，最小 2）：IN:S (0,0,3) 正面前沿最西，K:S (3,0,3) 正面前沿居中，OUT:E (6,0,2) 东侧墙朝外，三者互不相邻且物品口外侧两格+上方一格净空；FE:W (0,0,0) 底座西缘北角（母排起点下方），STRESS:E (6,0,0) 底座东缘北角（后墙端格下方）。金属流程：炉料 → 坩埚 cr 熔池（坐在 jr 感应加热套上，西侧 dy:S 电机出轴顶住炉身作倾动驱动）→ 东侧浇口 → 阶梯流槽 sp（座椅 kj:olive 立柱）→ 锭模盘 im ×2 → 滚轮台 gl:N → OUT:E。西北列自北向南 = mp:N 母排 → pc 中频电源柜 → jr:W 坩埚炉（pc 南面铜排接耳、jr 接线耳朝北对柜）；后墙 dz:olive ×5 上覆 dg:olive:N 折板檐；yb:S 仪表盘立在锭模/出锭侧（6,1,1）。整机 7×3×4、高 3 格。",
+ "layout": "y=0\nFE:W dz:olive dz:olive dz:olive dz:olive dz:olive STRESS:E\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive OUT:E\nIN:S dz:olive dz:olive K:S dz:olive dz:olive dz:olive\ny=1\n. . dz:olive dz:olive dz:olive dz:olive dz:olive\nmp:N pc . . . . yb:S\ndy:S jr:W kj:olive im im gl:N .\n. . . . . . .\ny=2\n. . dg:olive:N dg:olive:N dg:olive:N dg:olive:N dg:olive:N\n. . . . . . .\n. cr sp . . . .\n. . . . . . ."
+}

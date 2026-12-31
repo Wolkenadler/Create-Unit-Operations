@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "gas_mixer",
+  "inputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:nitrogen",
+        "amount": 1000
+      },
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 3000
+      }
+    ]
+  },
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:mixed_gas",
+        "amount": 4000,
+        "comp": {
+          "nitrogen": 250,
+          "hydrogen": 750
+        }
+      }
+    ]
+  },
+  "ticks": 20,
+  "fe": 400,
+  "stress": 0,
+  "heat": "—"
+}

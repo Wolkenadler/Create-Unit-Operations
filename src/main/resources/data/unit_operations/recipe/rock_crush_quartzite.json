@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:quartzite"
+    }
+  ],
+  "processing_time": 220,
+  "results": [
+    {
+      "id": "minecraft:quartz",
+      "count": 2
+    },
+    {
+      "id": "unit_operations:quartz_dust",
+      "chance": 0.5
+    }
+  ]
+}

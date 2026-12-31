@@ -1,0 +1,41 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "F": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "Q": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "L": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "R": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "T": {
+      "item": "unit_operations:crossbow_trigger"
+    },
+    "B": {
+      "item": "unit_operations:bowstring"
+    },
+    "M": {
+      "item": "unit_operations:repeating_crossbow_magazine"
+    },
+    "G": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "FTB",
+    "QMG",
+    "LR "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:special_steel_repeating_crossbow"
+  },
+  "show_notification": false
+}

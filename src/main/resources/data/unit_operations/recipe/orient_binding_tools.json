@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:paper"
+  },
+  "base": {
+    "item": "unit_operations:binding_book"
+  },
+  "addition": {
+    "item": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "unit_operations:binding_book",
+    "count": 1,
+    "components": {
+      "unit_operations:binding_orientation": "tools"
+    }
+  }
+}

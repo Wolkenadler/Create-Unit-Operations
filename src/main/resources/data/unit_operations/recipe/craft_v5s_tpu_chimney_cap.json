@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "H": {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "unit_operations:cast_stone"
+    }
+  },
+  "pattern": [
+    "HHH",
+    "SAS",
+    "HTH"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_tpu_chimney_cap"
+  },
+  "show_notification": false
+}

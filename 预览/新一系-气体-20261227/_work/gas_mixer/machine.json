@@ -1,0 +1,11 @@
+{
+  "id": "gas_mixer",
+  "zh": "气体混配器",
+  "en": "Gas Mixer",
+  "pitch": "气瓶台架 + 混配阀组 + 顶置卧式缓冲罐的低矮撬座机组：气瓶从前方进、按配方混配、混合气由背面底座气体口送出。",
+  "roles": ["ITEM_IN", "ITEM_OUT", "FE", "STRESS", "GAS", "CONTROLLER"],
+  "signature": "左半开敞气瓶台架（四只立式钢瓶）+ 中部带黄铜轮毂手轮的混配阀组 + 右侧钢制罐座上的卧式缓冲罐（GAS 口在背面底座居中）；橄榄灰实心后机壳（dz:olive ×5）+ 钢灰气瓶/罐体，后墙折板顶。",
+  "palette": "主色橄榄灰（后机壳 dz:olive / dg 折板顶 / 阀体 / 托架 / 鞍座），辅色钢灰（气瓶、缓冲筒体、地台 dz 罐座基座、立柱），黄铜仅限手轮轮毂与阀塞/活接头。",
+  "notes": "低矮撬座式独立机组：底层钢地台，正面前沿左进瓶口 / 中中控台 / 右空瓶口；后排底座外圈格为 STRESS:W(0,0,0) / GAS:N(2,0,0) / FE:E(4,0,0)（接口移到底座修订：原 y≥1 侧墙口全部下移到底座外圈）。瓶架、阀组、钢制罐座、框架立柱自西向东排成一条混配线；罐座顶上的卧式缓冲罐坐在 dz 罐座基座上，GAS 改为背面底座居中的气体口；后部橄榄实心机壳墙补满 5 格（原 STRESS/FE 墙格补实心墙）。去控制柜修订：删 dp 配比柜 (3,1,1) → 钢制地台基座 dz（承托缓冲罐）。去薄板修订（2026-12-27）：共享 kit 删去 bf 包板 / mj 检修盖 / ye 百叶窗板，后墙 5 格 bf:olive:N → dz:olive 实心橄榄机壳（横连纹成整面实墙，上承 5 格 dg:olive 折板顶）；尺寸/端口/专属件不变。",
+  "layout": "y=0\nSTRESS:W dz:steel GAS:N dz:steel FE:E\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\ndz:olive dz:olive dz:olive dz:olive dz:olive\ngr:S gr:S gm:S dz kj:olive\n. . . . .\ny=2\ndg:olive:N dg:olive:N dg:olive:N dg:olive:N dg:olive:N\n. . . gb:S .\n. . . . .\n"
+}

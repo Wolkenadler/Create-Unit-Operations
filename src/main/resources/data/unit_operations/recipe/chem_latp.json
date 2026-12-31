@@ -1,0 +1,40 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:lithium_carbonate"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:alumina"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:titanium_dioxide"
+      },
+      "count": 2
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "unit_operations:phosphoric_acid",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:latp_electrolyte",
+      "count": 2,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 240,
+  "fe_per_tick": 64,
+  "stress": 0.0,
+  "heat_requirement": "superheated"
+}

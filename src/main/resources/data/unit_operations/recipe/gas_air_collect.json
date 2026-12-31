@@ -1,0 +1,23 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "atmosphere_collector",
+  "inputs": {},
+  "outputs": {
+    "gases": [
+      {
+        "gas": "unit_operations:mixed_gas",
+        "amount": 4000,
+        "comp": {
+          "nitrogen": 780,
+          "oxygen": 210,
+          "argon": 9,
+          "carbon_dioxide": 1
+        }
+      }
+    ]
+  },
+  "ticks": 160,
+  "fe": 2400,
+  "stress": 32,
+  "heat": "—"
+}

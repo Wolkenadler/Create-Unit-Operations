@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "key": {
+    "N": {
+      "item": "unit_operations:special_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "unit_operations:special_steel_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "spin",
+  "ingredients": [
+    {
+      "item": "unit_operations:ar_coated_substrate"
+    },
+    {
+      "item": "unit_operations:e_beam_resist"
+    }
+  ],
+  "result": "unit_operations:mask_blank"
+}

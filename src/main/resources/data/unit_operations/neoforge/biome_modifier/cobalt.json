@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_cobalt",
+  "features": "unit_operations:cobalt",
+  "step": "underground_ores"
+}

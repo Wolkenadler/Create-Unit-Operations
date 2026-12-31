@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:phenol"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:formaldehyde"
+      },
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:novolak_resin",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 100,
+  "fe_per_tick": 0,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

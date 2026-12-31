@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "S S",
+    "SSS",
+    " K "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_lathe_tailstock"
+  },
+  "show_notification": false
+}

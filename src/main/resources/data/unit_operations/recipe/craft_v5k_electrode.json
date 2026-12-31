@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "G": {
+      "item": "unit_operations:graphite_powder"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    " C ",
+    "GIG",
+    " C "
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5k_electrode"
+  },
+  "show_notification": false
+}

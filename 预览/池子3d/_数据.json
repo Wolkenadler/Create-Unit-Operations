@@ -1,0 +1,278 @@
+{
+ "generator": "工具/gen_pool3d.py",
+ "styles": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5"
+ ],
+ "pools": [
+  {
+   "kind": "chem",
+   "name": "chemistry_pool",
+   "cn": "化学反应池",
+   "elements": 18,
+   "tris": 156,
+   "faces": 78,
+   "groups": [
+    "池体",
+    "池口",
+    "加料口",
+    "搅拌轴接口"
+   ],
+   "styles": [
+    {
+     "style": "S1",
+     "note": "1970s 主导：奶油机身 + 暖炭面板",
+     "metrics": {
+      "opaque": 2048,
+      "unique": 14,
+      "iso": 0.041,
+      "dark": 0.4355,
+      "lum_med": 0.604
+     }
+    },
+    {
+     "style": "S2",
+     "note": "Create 主导：冷灰机身，1970s 只做点缀",
+     "metrics": {
+      "opaque": 2048,
+      "unique": 13,
+      "iso": 0.041,
+      "dark": 0.9526,
+      "lum_med": 0.246
+     }
+    },
+    {
+     "style": "S3",
+     "note": "冷暖对分：上奶油 / 下暖炭",
+     "metrics": {
+      "opaque": 2048,
+      "unique": 13,
+      "iso": 0.0425,
+      "dark": 0.5039,
+      "lum_med": 0.47
+     }
+    },
+    {
+     "style": "S4",
+     "note": "橄榄绿面板 + 芥末黄第二点缀",
+     "metrics": {
+      "opaque": 2048,
+      "unique": 14,
+      "iso": 0.041,
+      "dark": 0.4395,
+      "lum_med": 0.588
+     }
+    },
+    {
+     "style": "S5",
+     "note": "橙色面积放大（对照实验）",
+     "metrics": {
+      "opaque": 2048,
+      "unique": 12,
+      "iso": 0.041,
+      "dark": 0.4355,
+      "lum_med": 0.604
+     }
+    }
+   ]
+  },
+  {
+   "kind": "elec",
+   "name": "electrolysis_pool",
+   "cn": "电解池",
+   "elements": 25,
+   "tris": 230,
+   "faces": 115,
+   "groups": [
+    "池体",
+    "池口",
+    "母排",
+    "绝缘子",
+    "接线端子",
+    "指示灯"
+   ],
+   "styles": [
+    {
+     "style": "S1",
+     "note": "1970s 主导：奶油机身 + 暖炭面板",
+     "metrics": {
+      "opaque": 2816,
+      "unique": 24,
+      "iso": 0.0373,
+      "dark": 0.5455,
+      "lum_med": 0.466
+     }
+    },
+    {
+     "style": "S2",
+     "note": "Create 主导：冷灰机身，1970s 只做点缀",
+     "metrics": {
+      "opaque": 2816,
+      "unique": 23,
+      "iso": 0.0373,
+      "dark": 0.8661,
+      "lum_med": 0.19
+     }
+    },
+    {
+     "style": "S3",
+     "note": "冷暖对分：上奶油 / 下暖炭",
+     "metrics": {
+      "opaque": 2816,
+      "unique": 23,
+      "iso": 0.0384,
+      "dark": 0.5952,
+      "lum_med": 0.354
+     }
+    },
+    {
+     "style": "S4",
+     "note": "橄榄绿面板 + 芥末黄第二点缀",
+     "metrics": {
+      "opaque": 2816,
+      "unique": 24,
+      "iso": 0.0373,
+      "dark": 0.5426,
+      "lum_med": 0.428
+     }
+    },
+    {
+     "style": "S5",
+     "note": "橙色面积放大（对照实验）",
+     "metrics": {
+      "opaque": 2816,
+      "unique": 22,
+      "iso": 0.0373,
+      "dark": 0.5455,
+      "lum_med": 0.466
+     }
+    }
+   ]
+  }
+ ],
+ "renders": [
+  {
+   "pool": "化学反应池",
+   "style": "S1",
+   "view": "斜视32",
+   "file": "chemistry_pool_S1_斜视32.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S1",
+   "view": "俯视58",
+   "file": "chemistry_pool_S1_俯视58.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S2",
+   "view": "斜视32",
+   "file": "chemistry_pool_S2_斜视32.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S2",
+   "view": "俯视58",
+   "file": "chemistry_pool_S2_俯视58.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S3",
+   "view": "斜视32",
+   "file": "chemistry_pool_S3_斜视32.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S3",
+   "view": "俯视58",
+   "file": "chemistry_pool_S3_俯视58.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S4",
+   "view": "斜视32",
+   "file": "chemistry_pool_S4_斜视32.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S4",
+   "view": "俯视58",
+   "file": "chemistry_pool_S4_俯视58.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S5",
+   "view": "斜视32",
+   "file": "chemistry_pool_S5_斜视32.png"
+  },
+  {
+   "pool": "化学反应池",
+   "style": "S5",
+   "view": "俯视58",
+   "file": "chemistry_pool_S5_俯视58.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S1",
+   "view": "斜视32",
+   "file": "electrolysis_pool_S1_斜视32.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S1",
+   "view": "俯视58",
+   "file": "electrolysis_pool_S1_俯视58.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S2",
+   "view": "斜视32",
+   "file": "electrolysis_pool_S2_斜视32.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S2",
+   "view": "俯视58",
+   "file": "electrolysis_pool_S2_俯视58.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S3",
+   "view": "斜视32",
+   "file": "electrolysis_pool_S3_斜视32.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S3",
+   "view": "俯视58",
+   "file": "electrolysis_pool_S3_俯视58.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S4",
+   "view": "斜视32",
+   "file": "electrolysis_pool_S4_斜视32.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S4",
+   "view": "俯视58",
+   "file": "electrolysis_pool_S4_俯视58.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S5",
+   "view": "斜视32",
+   "file": "electrolysis_pool_S5_斜视32.png"
+  },
+  {
+   "pool": "电解池",
+   "style": "S5",
+   "view": "俯视58",
+   "file": "electrolysis_pool_S5_俯视58.png"
+  }
+ ]
+}

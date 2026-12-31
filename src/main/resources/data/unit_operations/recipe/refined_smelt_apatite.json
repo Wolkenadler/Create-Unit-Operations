@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "unit_operations:refined_apatite"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "unit_operations:phosphate_rock",
+      "count": 4
+    }
+  ]
+}

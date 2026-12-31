@@ -1,0 +1,29 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:ammonia",
+      "amount": 400
+    },
+    {
+      "fluid": "unit_operations:oxygen",
+      "amount": 500
+    }
+  ],
+  "gas_outputs": [
+    {
+      "fluid": "unit_operations:nitric_oxide",
+      "amount": 400
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 600
+    }
+  ],
+  "processing_time": 60,
+  "fe_per_tick": 100,
+  "stress": 0.0,
+  "heat_requirement": "superheated"
+}

@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "w": {
+      "item": "unit_operations:tungsten_carbide"
+    }
+  },
+  "pattern": [
+    "SwS",
+    "wLw",
+    "SwS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_mr_focuser"
+  },
+  "show_notification": false
+}

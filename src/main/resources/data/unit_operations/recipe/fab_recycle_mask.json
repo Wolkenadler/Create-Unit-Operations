@@ -1,0 +1,15 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "unit_operations:defective_mask"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "unit_operations:quartz_dust",
+      "count": 2
+    }
+  ]
+}

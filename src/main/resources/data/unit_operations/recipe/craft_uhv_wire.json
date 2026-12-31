@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HGH"
+  ],
+  "key": {
+    "H": {
+      "item": "unit_operations:hv_wire"
+    },
+    "G": {
+      "item": "create:golden_sheet"
+    }
+  },
+  "result": {
+    "id": "unit_operations:uhv_wire",
+    "count": 2
+  }
+}

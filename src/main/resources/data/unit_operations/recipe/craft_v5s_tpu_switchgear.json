@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "K": {
+      "item": "create:shaft"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    }
+  },
+  "pattern": [
+    "SWS",
+    "SES",
+    "SKS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_tpu_switchgear"
+  },
+  "show_notification": false
+}

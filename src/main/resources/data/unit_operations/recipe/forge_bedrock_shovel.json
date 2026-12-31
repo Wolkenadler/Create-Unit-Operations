@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    },
+    "H": {
+      "item": "create:brass_sheet"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "P": {
+      "item": "unit_operations:reinforced_grip"
+    },
+    "L": {
+      "item": "unit_operations:leather_wrap"
+    },
+    "M": {
+      "item": "unit_operations:alloy_trim"
+    },
+    "V": {
+      "item": "unit_operations:star_rivet"
+    }
+  },
+  "pattern": [
+    "  MIM  ",
+    "  MHM  ",
+    "   V   ",
+    "  LPL  ",
+    "   P   ",
+    "   S   ",
+    "   V   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:bedrock_alloy_shovel"
+  },
+  "show_notification": false
+}

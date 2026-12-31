@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "updated": "2026-11-23",
+  "scope": "30-B1 稀土矿脉：独居石 + 氟碳铈矿；贵金属不新增矿，走铜阳极泥/镍副产；精制矿/倍矿与化学链由后续段做",
+  "ores": [
+    {
+      "id": "monazite",
+      "name": "独居石矿",
+      "nameEn": "Monazite Ore",
+      "mineral": "独居石",
+      "formula": "(Ce,La,Nd,Th)PO₄",
+      "host": "花岗岩 / 石头",
+      "hostBlocks": ["minecraft:granite", "minecraft:stone"],
+      "hardness": 4.0,
+      "resistance": 4.5,
+      "tool": "钻石镐",
+      "toolTier": "diamond",
+      "mapColor": "COLOR_YELLOW",
+      "colorHint": "#9a8a5a",
+      "spawnText": "山地 / 风袭丘陵 · Y -16–64 · 替换花岗岩与石头",
+      "feature": {"size": 6, "discard": 0.25, "targetTag": "unit_operations:monazite_replaceables", "targetLabel": "花岗岩 + 石头", "targetDetail": "granite · stone"},
+      "placed": {"count": 4, "inSquare": true, "heightType": "minecraft:uniform", "yMin": -16, "yMax": 64, "step": "underground_ores"},
+      "biomes": {"raw": "#unit_operations:has_monazite", "categories": ["mountain", "hill"], "labels": ["山地", "风袭丘陵"], "text": "山地 / 风袭丘陵"},
+      "texture": {"host": "granite", "pattern": "granular", "palette": [[78, 64, 38], [104, 86, 50], [132, 112, 66], [160, 138, 86]], "clusters": 5, "note": "黄褐/红褐稀土粒，2×2 为主，少量 1px；不要荧光黄"}
+    },
+    {
+      "id": "bastnasite",
+      "name": "氟碳铈矿",
+      "nameEn": "Bastnasite Ore",
+      "mineral": "氟碳铈矿",
+      "formula": "(Ce,La)CO₃F",
+      "host": "Create 石灰岩 / 方解石 / 石头 / 碳酸岩",
+      "hostBlocks": ["create:limestone", "minecraft:calcite", "minecraft:stone", "unit_operations:carbonatite"],
+      "hardness": 3.5,
+      "resistance": 4.0,
+      "tool": "钻石镐",
+      "toolTier": "diamond",
+      "mapColor": "TERRACOTTA_WHITE",
+      "colorHint": "#a89a78",
+      "spawnText": "热带草原（碳酸岩省） · Y -32–32 · 替换石灰岩/方解石/石头/碳酸岩",
+      "feature": {"size": 6, "discard": 0.20, "targetTag": "unit_operations:bastnasite_replaceables", "targetLabel": "石灰岩 + 方解石 + 石头 + 碳酸岩", "targetDetail": "create:limestone · calcite · stone · carbonatite"},
+      "placed": {"count": 4, "inSquare": true, "heightType": "minecraft:uniform", "yMin": -32, "yMax": 32, "step": "underground_ores"},
+      "biomes": {"raw": "#unit_operations:has_bastnasite", "categories": ["savanna"], "labels": ["热带草原", "碳酸岩省"], "text": "热带草原（碳酸岩省）"},
+      "texture": {"host": "limestone", "pattern": "cubic", "palette": [[96, 82, 54], [124, 108, 74], [152, 134, 96], [178, 160, 120]], "clusters": 5, "note": "淡黄褐 2×2 立方晶，暗棱；不要近白"}
+    }
+  ],
+  "notes": [
+    "两种稀土矿都走钻石镐；size 6 × count 4（2026-12-28 密度下调：8→4），仍不属于常见矿。",
+    "独居石只换花岗岩/石头，山地/风袭丘陵；氟碳铈矿换石灰岩/方解石/石头/碳酸岩，热带草原（碳酸岩省）。",
+    "贵金属不新增矿：铜阳极泥/镍副产是来源；具体精制矿/倍矿与化学链由后续段做。"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "spin",
+  "ingredients": [
+    {
+      "item": "unit_operations:patterned_wafer_1um"
+    },
+    {
+      "item": "unit_operations:photoresist"
+    }
+  ],
+  "result": "unit_operations:coated_wafer",
+  "layer": 2,
+  "tier_op": "COPY",
+  "layer_op": "NEXT"
+}

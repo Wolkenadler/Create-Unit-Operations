@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    {
+      "item": "unit_operations:borosilicate_glass"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "create:copper_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_vd_reflux_drum",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "H": {
+      "item": "unit_operations:v4_cabinet_brick"
+    },
+    "P": {
+      "item": "unit_operations:control_pcb"
+    },
+    "S": {
+      "item": "unit_operations:v4_screen"
+    },
+    "X": {
+      "item": "unit_operations:titanium_sponge"
+    },
+    "Y": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "XSH",
+    "PYP",
+    "CSC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:machine_console_vacuum_arc_furnace"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,11 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "clean",
+  "ingredients": [
+    {
+      "item": "unit_operations:polished_wafer"
+    }
+  ],
+  "fluid": "unit_operations:hydrofluoric_acid",
+  "result": "unit_operations:clean_wafer"
+}

@@ -1,0 +1,29 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "unit_operations:block/uhv_connector"
+    },
+    "facing=up": {
+      "model": "unit_operations:block/uhv_connector",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "unit_operations:block/uhv_connector",
+      "x": 270
+    },
+    "facing=south": {
+      "model": "unit_operations:block/uhv_connector",
+      "x": 90
+    },
+    "facing=west": {
+      "model": "unit_operations:block/uhv_connector",
+      "x": 270,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "unit_operations:block/uhv_connector",
+      "x": 270,
+      "y": 90
+    }
+  }
+}

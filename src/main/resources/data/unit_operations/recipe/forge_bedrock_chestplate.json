@@ -1,0 +1,45 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    },
+    "R": {
+      "item": "unit_operations:iridium_ingot"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "J": {
+      "item": "unit_operations:integrated_jetpack"
+    },
+    "E": {
+      "item": "unit_operations:integrated_elytra"
+    },
+    "M": {
+      "item": "unit_operations:alloy_trim"
+    },
+    "L": {
+      "item": "unit_operations:leather_wrap"
+    },
+    "V": {
+      "item": "unit_operations:star_rivet"
+    }
+  },
+  "pattern": [
+    "  MIM  ",
+    " IIIII ",
+    "I  R  I",
+    "S  M  S",
+    "   J   ",
+    "  LEL  ",
+    " V M V "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:bedrock_alloy_chestplate"
+  },
+  "show_notification": false
+}

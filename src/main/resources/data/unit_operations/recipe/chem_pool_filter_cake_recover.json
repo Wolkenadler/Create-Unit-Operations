@@ -1,0 +1,26 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:filter_cake"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:gypsum",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 100,
+  "heat_requirement": "heated"
+}

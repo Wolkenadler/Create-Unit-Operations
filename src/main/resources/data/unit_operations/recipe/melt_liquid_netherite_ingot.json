@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "bedrock_foundry",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:netherite_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "fluids": [
+      {
+        "fluid": "unit_operations:liquid_netherite",
+        "amount": 4000
+      }
+    ]
+  },
+  "ticks": 240,
+  "fe": 36000,
+  "stress": 64,
+  "heat": "高温"
+}

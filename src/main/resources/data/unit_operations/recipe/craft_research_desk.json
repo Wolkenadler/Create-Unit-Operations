@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:book"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "SBS",
+    "   "
+  ],
+  "result": {
+    "id": "unit_operations:research_desk",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "tester",
+ "zh": "测试机",
+ "en": "Tester",
+ "pitch": "晶圆/成品电测：龙门测试头底部压头下压探针卡，压到载台上的晶圆焊盘做通断与参数测试。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "低矮门式测试桥：两根石墨立柱顶托钢色桥墩座，架起钢色桁架梁与中央石墨测试头（底部钢压头）——下方探针卡与晶圆载台组成三级垂直测压轴；米色搪瓷实心机背墙（dz:porcelain + dg 折板檐）+ 钢色地台与桥墩座，黄铜/铜仅小面积点缀（探针触点、铭牌、对位标记、两颗状态小灯）。",
+ "palette": "主色 graphite（立柱/测试头/探针卡/载台）+ porcelain 搪瓷机背 6×2 实心机壳（dz:porcelain 墙 + dg:porcelain 折板檐）+ steel 地台/桥墩座/桁架梁/仪表盘/压头；点缀少量 brass / copper 与绿 PASS / 红 FAIL 小灯。",
+ "notes": "6×4×4：正面 y=0 前沿一排 IN:S(x=0) / K:S(x=3) / OUT:S(x=5)，两两间隔 ≥2 格且物品口外侧两格及正上方净空；y=0 底座外圈西缘 STRESS:W(0,0,1)、东缘 FE:E(5,0,1)。工作轴在 (2,·,2)：载台 st(y=1) → 探针卡 pc(y=2) → 测试头 th(y=3，含下压压头)，th 两侧由 jl:steel 桁架梁接到 x=0/4 的 bd 桥墩座（坐 kj:graphite 立柱顶、顶托梁端节点板）。机背 z=0 为两高米色搪瓷实心机壳墙（dz:porcelain），墙顶 y=3 六格 dg:porcelain:N 折板檐；东前角 yb:S 仪表盘。本轮去掉控制柜：两格桥墩以专属桥墩座 bd（全钢）替代，配色不再含 olive。接口移到底座修订（2026-12-27 用户口径）：STRESS 从 (0,1,1) 移到 (0,0,1):W、FE 从 (5,1,1) 移到 (5,0,1):E；原 y=1 两格补 kj:graphite 石墨立柱（与桥墩立柱同族，西柱并入桥墩、东柱立 yb 仪表盘后）。去薄板修订（2026-12-27）：bf 包板后墙（y1×5 + y2×5 格）→ dz:porcelain 实心机壳，中段 mj 检修盖 (3,1,0) 与 ye 百叶 (3,2,0) → dz:porcelain 并入整片墙，墙顶加 dg:porcelain:N 折板檐。端口位置/尺寸不变。",
+ "layout": "y=0\ndz dz dz dz dz dz\nSTRESS:W dz dz dz dz FE:E\ndz dz dz dz dz dz\nIN:S dz dz K:S dz OUT:S\ny=1\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nkj:graphite . . . . kj:graphite\nkj:graphite . st . kj:graphite yb:S\n. . . . . .\ny=2\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\n. . . . . .\nbd . pc:S . bd .\n. . . . . .\ny=3\ndg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N\n. . . . . .\njl:steel:S jl:steel:S th:S jl:steel:S jl:steel:S .\n. . . . . ."
+}

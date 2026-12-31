@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_chestplate",
+    "unit_operations:steel_chestplate",
+    "unit_operations:stainless_steel_chestplate",
+    "unit_operations:titanium_chestplate",
+    "unit_operations:nickel_superalloy_chestplate",
+    "unit_operations:special_steel_chestplate",
+    "unit_operations:bedrock_alloy_chestplate"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "generator": "gen_re_extract_items.py",
+  "files": [
+    "src/main/resources/assets/unit_operations/models/item/p507_extractant.json",
+    "src/main/resources/assets/unit_operations/models/item/spent_extractant.json",
+    "src/main/resources/assets/unit_operations/textures/item/p507_extractant.png",
+    "src/main/resources/assets/unit_operations/textures/item/spent_extractant.png"
+  ]
+}

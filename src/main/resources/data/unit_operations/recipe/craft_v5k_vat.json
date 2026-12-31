@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "S S",
+    "SGS",
+    "SSS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:v5k_vat"
+  },
+  "show_notification": false
+}

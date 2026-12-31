@@ -1,0 +1,17 @@
+{
+ "id": "pellicle_station",
+ "zh": "贴膜站",
+ "en": "Pellicle Station",
+ "pitch": "掩模防护膜滚压贴膜：开放工位上，钢制掩模载台居中，左侧钢立柱顶部的横向滑轨托着膜卷-滚压头压在载台上，右侧门式切膜刀修边。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "低矮的 1970s 贴膜工位（5×3×4）：钢地台 + 整片暖瓷搪瓷实心后墙（dz:porcelain ×5 连纹 + 上压 dg:porcelain 折板檐）+ 左侧钢立柱 kj 支撑横向滑轨（hl）→ 中央贴膜头（琥珀膜卷 + 石墨压辊）→ 钢制掩模载台；右侧门式切膜刀（亮钢横刀）与东端驱动电机",
+ "palette": "主色：钢（地台 / 立柱 / 载台 / 滑轨 / 切膜刀 / 电机）+ 暖瓷搪瓷实心后墙 dz:porcelain（+ dg:porcelain 折板檐）；石墨（压辊）小面积；琥珀防护膜（gamb k）为功能色；黄铜只留 2×2–4×2 的小轴毂/锁钮（功能件）。去薄板修订：原 bf 薄包板后墙换为 dz:porcelain 实心机壳墙。",
+ "notes": "后墙为整片 5 格暖瓷实心机壳墙 dz:porcelain:N（连纹大面，上压 dg:porcelain:N ×5 折板檐）；专属件 4–5 盒大块、贴图每面 ≤5 色。应力从东侧 STRESS 口进东端驱动电机（dy，出轴朝西）；FE 从西侧进。中控台 K 在前沿居中，物品口 IN/OUT 分列前沿两端（与 K 各隔一格地台）。载台左侧钢立柱 kj:steel 支撑滑轨 hl，滑轨托住贴膜头 ph（膜卷沿 X 展开，石墨压辊落在载台压框上）。接口移到底座：FE:W(0,0,1)、STRESS:E(4,0,1)（与 IN/OUT 同在地台外圈，两两间距 ≥2）；y=1 西/东侧两根 kj:steel 角柱不变。去薄板修订（2026-12-27）：原 bf:porcelain:N×5 薄包板后墙换为 dz:porcelain×5 实心后墙；y=2 后墙顶新加 dg:porcelain:N×5 折板檐。尺寸 5×3×4、端口、立柱、滑轨、专属件不变。",
+ "layout": "y=0\ndz dz dz dz dz\nFE:W dz dz dz STRESS:E\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nkj:steel . . . kj:steel\n. kj:steel ms:S ct:S dy:N\n. . . . .\ny=2\ndg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N dg:porcelain:N\n. . . . .\n. hl:S ph:S . .\n. . . . .\n"
+}

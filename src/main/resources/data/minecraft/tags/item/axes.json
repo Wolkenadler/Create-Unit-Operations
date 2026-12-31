@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_axe",
+    "unit_operations:steel_axe",
+    "unit_operations:stainless_steel_axe",
+    "unit_operations:titanium_axe",
+    "unit_operations:nickel_superalloy_axe",
+    "unit_operations:special_steel_axe",
+    "unit_operations:bedrock_alloy_axe"
+  ]
+}

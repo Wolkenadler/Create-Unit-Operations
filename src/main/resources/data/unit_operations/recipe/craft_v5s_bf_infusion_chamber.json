@@ -1,0 +1,30 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "create:copper_sheet"
+    },
+    {
+      "item": "unit_operations:basalt_fiber"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v5s_bf_infusion_chamber",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:zinc_ingot"
+    }
+  },
+  "pattern": [
+    "G G",
+    "CSC"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v4_screen"
+  },
+  "show_notification": false
+}

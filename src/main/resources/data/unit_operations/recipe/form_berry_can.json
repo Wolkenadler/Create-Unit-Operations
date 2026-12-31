@@ -1,0 +1,38 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "bottling_station",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:sweet_berries",
+        "count": 4
+      },
+      {
+        "item": "minecraft:sugar",
+        "count": 1
+      },
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:nitrogen",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:berry_can",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 60,
+  "fe": 600,
+  "stress": 16,
+  "heat": "—"
+}

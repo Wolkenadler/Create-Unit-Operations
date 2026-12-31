@@ -1,0 +1,395 @@
+{
+ "id": "power_connectors",
+ "date": "2026-12-29",
+ "title": "工法 · 高压电力连接器设计预览（第 4 版 · 表面贴装小接线柱 + CA 式导线）· HV / UHV + 电力接口上限提升",
+ "status": "设计预览 · 第 4 版已实装进 src（未部署 / 未 commit）",
+ "spec": {
+  "hv": {
+   "block": "unit_operations:hv_connector",
+   "zh": "高压电力连接器",
+   "en": "High-Voltage Power Connector",
+   "rated": 16384,
+   "wire": "unit_operations:hv_wire",
+   "max_len": 24,
+   "max_links": 6,
+   "boxes": 4
+  },
+  "uhv": {
+   "block": "unit_operations:uhv_connector",
+   "zh": "特高压电力连接器",
+   "en": "Ultra-High-Voltage Power Connector",
+   "rated": 65536,
+   "wire": "unit_operations:uhv_wire",
+   "max_len": 48,
+   "max_links": 4,
+   "boxes": 5
+  },
+  "fe_port_cap": 65536,
+  "ca_large": 5000,
+  "ca_small": 1000
+ },
+ "machines": [
+  {
+   "id": "thermal_power_unit",
+   "zh": "火力发电机组",
+   "peak": 8192,
+   "buffer": 128000,
+   "max_extract": 8192,
+   "ca_large": 2,
+   "ca_small": 9,
+   "hv_n": 1,
+   "uhv_n": 1
+  },
+  {
+   "id": "fuel_cell_plant",
+   "zh": "氢氧燃料电池发电机组",
+   "peak": 16384,
+   "buffer": 128000,
+   "max_extract": 16384,
+   "ca_large": 4,
+   "ca_small": 17,
+   "hv_n": 1,
+   "uhv_n": 1
+  },
+  {
+   "id": "solar_pv_plant",
+   "zh": "太阳能光伏电站",
+   "peak": 65536,
+   "buffer": 262144,
+   "max_extract": 65536,
+   "ca_large": 14,
+   "ca_small": 66,
+   "hv_n": 4,
+   "uhv_n": 1
+  }
+ ],
+ "face_audit": [
+  {
+   "pid": "hv_connector",
+   "face": "north",
+   "colors": 6,
+   "maxch": 231
+  },
+  {
+   "pid": "hv_connector",
+   "face": "east",
+   "colors": 6,
+   "maxch": 231
+  },
+  {
+   "pid": "hv_connector",
+   "face": "south",
+   "colors": 6,
+   "maxch": 231
+  },
+  {
+   "pid": "hv_connector",
+   "face": "west",
+   "colors": 6,
+   "maxch": 231
+  },
+  {
+   "pid": "hv_connector",
+   "face": "up",
+   "colors": 4,
+   "maxch": 231
+  },
+  {
+   "pid": "hv_connector",
+   "face": "down",
+   "colors": 4,
+   "maxch": 207
+  },
+  {
+   "pid": "uhv_connector",
+   "face": "north",
+   "colors": 7,
+   "maxch": 231
+  },
+  {
+   "pid": "uhv_connector",
+   "face": "east",
+   "colors": 7,
+   "maxch": 231
+  },
+  {
+   "pid": "uhv_connector",
+   "face": "south",
+   "colors": 7,
+   "maxch": 231
+  },
+  {
+   "pid": "uhv_connector",
+   "face": "west",
+   "colors": 7,
+   "maxch": 231
+  },
+  {
+   "pid": "uhv_connector",
+   "face": "up",
+   "colors": 4,
+   "maxch": 230
+  },
+  {
+   "pid": "uhv_connector",
+   "face": "down",
+   "colors": 4,
+   "maxch": 230
+  }
+ ],
+ "icon_audit": [
+  {
+   "name": "hv_wire",
+   "opaque": 108,
+   "colors": 8,
+   "iso": 0,
+   "bbox": [
+    2,
+    2,
+    13,
+    14
+   ]
+  },
+  {
+   "name": "uhv_wire",
+   "opaque": 195,
+   "colors": 8,
+   "iso": 0,
+   "bbox": [
+    1,
+    1,
+    13,
+    15
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "name": "HV 额定 = 16,384 FE/t",
+   "ok": true,
+   "detail": "16,384"
+  },
+  {
+   "name": "UHV 额定 = 65,536 FE/t",
+   "ok": true,
+   "detail": "65,536"
+  },
+  {
+   "name": "UHV 额定 = 4 × HV 额定",
+   "ok": true,
+   "detail": "65536 = 4 × 16384"
+  },
+  {
+   "name": "HV 线长 = 24 格 / UHV 线长 = 48 格",
+   "ok": true,
+   "detail": "24 / 48"
+  },
+  {
+   "name": "HV 链接数 = 6 / UHV 链接数 = 4",
+   "ok": true,
+   "detail": "6 / 4"
+  },
+  {
+   "name": "电力接口上限 = 65,536 FE/t = 最高发电机峰值",
+   "ok": true,
+   "detail": "65,536 / peaks=[8192, 16384, 65536]"
+  },
+  {
+   "name": "各机器 maxExtract ≤ 端口上限",
+   "ok": true,
+   "detail": "thermal 8,192 / fuel 16,384 / solar 65,536"
+  },
+  {
+   "name": "各机器 maxExtract = 峰值（火电 8,192 / 燃料电池 16,384 / 太阳能 65,536）",
+   "ok": true,
+   "detail": "8,192 / 16,384 / 65,536"
+  },
+  {
+   "name": "改造前 CA 大连接器数 = 2 / 4 / 14（5,000 FE/t）",
+   "ok": true,
+   "detail": "2 / 4 / 14"
+  },
+  {
+   "name": "改造后高压连接器数 = 1 / 1 / 4（火电 / 燃料电池 / 太阳能）",
+   "ok": true,
+   "detail": "1 / 1 / 4"
+  },
+  {
+   "name": "改造后特高压连接器数 = 1 / 1 / 1",
+   "ok": true,
+   "detail": "1 / 1 / 1"
+  },
+  {
+   "name": "火电 1 HV / 燃料电池 1 HV / 太阳能 1 UHV 或 4 HV（4 × 16,384 = 65,536）",
+   "ok": true,
+   "detail": "cap: [16384, 16384, 65536]"
+  },
+  {
+   "name": "CA 小连接器口径 9 / 17 / 66 个（1,000 FE/t）",
+   "ok": true,
+   "detail": "9 / 17 / 66"
+  },
+  {
+   "name": "CA 大连接器额定 5,000 / 小 1,000（config 核对值）",
+   "ok": true,
+   "detail": "5,000 / 1,000"
+  },
+  {
+   "name": "专属件 2 件：hv_connector / uhv_connector",
+   "ok": true,
+   "detail": "hv_connector, uhv_connector"
+  },
+  {
+   "name": "validate_symmetric_parts 0 错（盒表合法 / 连通 / 贴格边 / 同向共面不重叠 / 贴图审计 / 四重对称 / 顶·侧·底 三类互异）",
+   "ok": true,
+   "detail": "0 errs"
+  },
+  {
+   "name": "盒数：HV 4 盒 / UHV 5 盒（表面贴装小接线柱，仿 CA 小连接器尺寸）",
+   "ok": true,
+   "detail": "4 / 5"
+  },
+  {
+   "name": "小接线柱尺寸：HV 底座 4×2 / 顶帽 4×1 / 总高 7px / 最大截面 4 ；UHV 底座 6×2 / 顶帽 6×1 / 总高 9px / 最大截面 6（≈ CA 小连接器 4×4 截面 · 高 5px 量级）",
+   "ok": true,
+   "detail": "HV 4×4 高 7 / UHV 6×6 高 9"
+  },
+  {
+   "name": "盒表四重对称（中心对称）：绕竖直轴旋转 90° / 180° 后盒集合不变",
+   "ok": true,
+   "detail": "HV 4 盒 / UHV 5 盒"
+  },
+  {
+   "name": "贴图 12 面全部 3–7 色 · 孤立像素 0 · maxch ≤ 238",
+   "ok": true,
+   "detail": "colors 4–7 · maxch 207–231"
+  },
+  {
+   "name": "贴图四重对称：四侧同图且左右镜像对称；顶 / 底 90° 旋转不变（整块外观绕竖直轴 90° / 180° 不变）",
+   "ok": true,
+   "detail": "HV + UHV 均通过（四侧 1 张图 × 2 件）"
+  },
+  {
+   "name": "顶 / 侧 / 底 三类贴图两两互不雷同（含 dihedral）；四侧允许四向同图等价",
+   "ok": true,
+   "detail": "HV 侧/顶/底 · UHV 侧/顶/底 各 3 类互异"
+  },
+  {
+   "name": "导线图标 2 枚：16×16 RGBA 透明底 · 无孤立像素（8 邻）· 色数 4–12",
+   "ok": true,
+   "detail": "hv_wire: 108 px, 8 色, iso 0 / uhv_wire: 195 px, 8 色, iso 0"
+  },
+  {
+   "name": "导线图标内容区分：hv_wire 含紫铜 C/V + 琥珀 A；uhv_wire 含银灰 L/K + 金环 Y/y + 紫铜 C/V",
+   "ok": true,
+   "detail": "hv: C/V/A · uhv: L/K/Y/C/V"
+  },
+  {
+   "name": "两枚图标字符画不同",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "name": "HTML 标签平衡 · SVG XML 合法 · 0 外链 · 0 <link> · 0 <script src>",
+   "ok": true,
+   "detail": "3 内联 SVG · 16 张 img · 16 data-URI"
+  },
+  {
+   "name": "HTML 内嵌全部图（0 缺图占位）",
+   "ok": true,
+   "detail": "img=16 data=16"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "svg/topology.svg",
+   "sha256": "994b63d9c1a93c6f61c40c8cd0f37eeaa3ac87693426fc599b7a781da3a85102"
+  },
+  {
+   "path": "svg/compare.svg",
+   "sha256": "72c0e21fb395278f3936de043ba3f9647cd734f37e25f07ed927381a5f20d77f"
+  },
+  {
+   "path": "svg/coupling.svg",
+   "sha256": "a83d92d341c0c17f7857bd3032aab05a4a23f72ce06b2b1550390ff500d9471b"
+  },
+  {
+   "path": "images/hv_connector_3d_main.png",
+   "sha256": "7d1a87d9e77fb4c0b94dfe950eaf686511463a2935dbf3b92a0fc248324dbd6d"
+  },
+  {
+   "path": "images/hv_connector_3d_back.png",
+   "sha256": "3d0dc6724ed342c0e1a98f2a224a0db060b13f24834c50f0b47242feb2813d37"
+  },
+  {
+   "path": "images/hv_connector_3d_top.png",
+   "sha256": "1055c29e6f470b67a889f1e41875a66c8b051293f0df65ad3e9d6f21b8c96c62"
+  },
+  {
+   "path": "images/hv_connector_faces.png",
+   "sha256": "d76326cab26036c049e0308d5844a842e0d750bc9084d99e9ecf16b863077210"
+  },
+  {
+   "path": "images/uhv_connector_3d_main.png",
+   "sha256": "f71b83ab6fc0b5dcbf06ed783e7ee4136fe9a86f37865e6ccb4fa272c8557d39"
+  },
+  {
+   "path": "images/uhv_connector_3d_back.png",
+   "sha256": "dc350a37145147b254184221847ed402f099c7194fc38988318f426093ef9a72"
+  },
+  {
+   "path": "images/uhv_connector_3d_top.png",
+   "sha256": "23bbdec08f8ede284600becd42ab5d79beb8fa0a1f21f6b040bafb7b243f6a2a"
+  },
+  {
+   "path": "images/uhv_connector_faces.png",
+   "sha256": "41541abf1c9e040443c2397302360b16bac1b81a46f4a8f9c6a77371f5705384"
+  },
+  {
+   "path": "images/compare_hv_uhv.png",
+   "sha256": "6dacbcf54ac5e7eb318c142ae3806f83e4c78ca7284df35fbd7d6ba36d8e6a76"
+  },
+  {
+   "path": "images/scene_hv_port.png",
+   "sha256": "8bf8bc8378858cd9f85603a88107c272f6d9b3b8a6991bb8a3dda81c590b3d4b"
+  },
+  {
+   "path": "images/scene_uhv_port.png",
+   "sha256": "b760182be8d496e8d259ad989bf8cda963f918c8d09aa8904e2e0683fc7e2f4e"
+  },
+  {
+   "path": "images/wire_icons_showcase.png",
+   "sha256": "86d9ef5d2e73843863719d5571ace0d6ba283dcb86d26fdd25b05eb82827a3ca"
+  },
+  {
+   "path": "images/hv_wire.png",
+   "sha256": "0008b8e74bfa24b18e37c96b1a7e379d5aa5bfdaae74baa6839e29499f440dea"
+  },
+  {
+   "path": "images/uhv_wire.png",
+   "sha256": "c35c51d1670a482bc873bfbc67416eaa2ba730a244b41958384f00cb7f6f5fc0"
+  },
+  {
+   "path": "design.md",
+   "sha256": "c119aba901943126dfac12a449ba81a50d6620cbac7273357bdf08188f83043b"
+  },
+  {
+   "path": "index.html",
+   "sha256": "8e3fe5a570dd83587c6376f2a4ddd9b61409dfd68690d9e1bc3a2a4b75643262"
+  },
+  {
+   "path": "_plan.md",
+   "sha256": "9e22bd83e2354af4f33f8ccd4d7435b9b7905df5d049799a0b03134c2217c93f"
+  },
+  {
+   "path": "summary.json",
+   "sha256": ""
+  }
+ ],
+ "html": {
+  "bytes": 255663,
+  "imgs": 16,
+  "data_uris": 16,
+  "svgs": 3
+ }
+}

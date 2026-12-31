@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "machine_tool",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:steel_ingot",
+        "count": 2
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:coolant",
+        "amount": 500
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:steel_bow_frame",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 4800,
+  "stress": 48,
+  "heat": "—"
+}

@@ -1,0 +1,4189 @@
+{
+  "schema": "unit-operations/refined-ore-textures-preview/1",
+  "generated_at": "2026-12-30 20:41:12",
+  "status": "preview_pending_user_confirmation_not_implemented",
+  "status_zh": "预览/待确认，未实装",
+  "declaration": {
+    "src_modified": false,
+    "tool_generator_modified": false,
+    "old_preview_overwritten": false,
+    "generator_run": false,
+    "build_or_deploy_run": false,
+    "browser_opened": false,
+    "memory_written": false,
+    "commit_made": false,
+    "write_scope": "预览/精制矿物品贴图-20261230/（仅此新目录）",
+    "gen_ore_samples_md5": "786ff21c4b9f560f9380d361883a4e73",
+    "protected_baseline": "baseline_md5.json（122 个受保护文件，预览前快照）"
+  },
+  "items": [
+    {
+      "id": "refined_nickel",
+      "zh": "精制镍矿",
+      "en": "Refined Nickel",
+      "hue": "镍灰绿",
+      "tag": "灰绿 · 阶梯切角 · 青绿高光带"
+    },
+    {
+      "id": "refined_wolframite",
+      "zh": "精制钨锰铁矿",
+      "en": "Refined Wolframite",
+      "hue": "深棕",
+      "tag": "深棕 · 高柱棱柱 · 琥珀高光带"
+    },
+    {
+      "id": "refined_ilmenite",
+      "zh": "精制钛铁矿",
+      "en": "Refined Ilmenite",
+      "hue": "冷钢灰",
+      "tag": "冷钢灰 · 六边厚板 · 冰灰高光带"
+    },
+    {
+      "id": "refined_manganese",
+      "zh": "精制锰矿",
+      "en": "Refined Manganese",
+      "hue": "暗灰褐",
+      "tag": "暗灰褐 · 哑光钝角块 · 右缘崩口"
+    },
+    {
+      "id": "refined_cobalt",
+      "zh": "精制钴矿",
+      "en": "Refined Cobalt",
+      "hue": "玫瑰灰",
+      "tag": "玫瑰灰 · 右缘缺口 · 斜向玫瑰脉带"
+    },
+    {
+      "id": "refined_molybdenite",
+      "zh": "精制辉钼矿",
+      "en": "Refined Molybdenite",
+      "hue": "蓝灰",
+      "tag": "蓝灰 · 层状解理 · 银蓝高光带"
+    }
+  ],
+  "root_cause": {
+    "summary": "12 件精制矿中 4 件（萤石/黄铁矿/硼砂/磷灰石）设计为粉（红石粉模板）；其余 8 件（点名 6 件 + 锡石 + 方铅矿）走 make_refined_chunk：4 个固定锚点各画 2×3~4×2 小碎块，仅 4 色、无暗轮廓、互不相连，16×16 下读成 4 撮碎屑/粉末。",
+    "code_refs": [
+      {
+        "file": "工具/gen_ore_samples.py",
+        "lines": "L1363-1368",
+        "what": "REFINED_ORDER：12 件精制矿"
+      },
+      {
+        "file": "工具/gen_ore_samples.py",
+        "lines": "L1371-1397",
+        "what": "REFINED_PAL：12 件 6 阶色板"
+      },
+      {
+        "file": "工具/gen_ore_samples.py",
+        "lines": "L1399-1401",
+        "what": "REFINED_POWDER：4 件粉状（设计如此）"
+      },
+      {
+        "file": "工具/gen_ore_samples.py",
+        "lines": "L1415-1447",
+        "what": "_REFINED_FACETS：6 个 2×3~4×2、6–9 像素小碎块模板；_REFINED_ANCHORS：4 个固定锚点"
+      },
+      {
+        "file": "工具/gen_ore_samples.py",
+        "lines": "L1450-1459",
+        "what": "make_refined_chunk：4 锚点各画一块，0~1px 抖动，只用色阶 2–5"
+      },
+      {
+        "file": "工具/gen_ore_samples.py",
+        "lines": "L1462-1481",
+        "what": "make_refined_powder（红石粉模板）与 REFINED_BUILDERS 分派"
+      }
+    ],
+    "current_numbers": {
+      "chunks_per_item": 4,
+      "facet_pixels_min": 6,
+      "facet_pixels_max": 9,
+      "opaque_pixels_min": 29,
+      "opaque_pixels_max": 33,
+      "unique_colors": 4,
+      "connected_components": 4,
+      "outline_tones_used": "palette 2–5（0/1 暗轮廓/深暗从不上场）"
+    },
+    "visual_reading": [
+      "太小：单粒 2×3~4×2 px，只占画布宽 1/8~1/4",
+      "太散：4 锚点相隔透明，轮廓互不相连",
+      "没轮廓：4 色全是中间调，无深色暗边",
+      "没体量：只有 2–3 行横条明暗，无大亮面/大暗面/成片高光 → 4 撮碎屑，与粉状读感撞车"
+    ]
+  },
+  "current_6": {
+    "refined_nickel": {
+      "zh": "精制镍矿",
+      "en": "Refined Nickel",
+      "hue": "镍灰绿",
+      "file": "current/refined_nickel.png",
+      "old_preview_file": "预览/矿石-资产/item/refined_nickel.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_nickel.png",
+      "md5": "4a04344a9c6f39304f94a329fd629025",
+      "bytes": 174,
+      "mtime": "2026-11-23 07:46:25",
+      "src_equals_old_preview": true,
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 33,
+        "coverage": 0.1289,
+        "coverage_pct": 12.9,
+        "unique_colors": 4,
+        "colors": [
+          {
+            "hex": "#747c6c",
+            "rgb": [
+              116,
+              124,
+              108
+            ],
+            "count": 8
+          },
+          {
+            "hex": "#8e9684",
+            "rgb": [
+              142,
+              150,
+              132
+            ],
+            "count": 7
+          },
+          {
+            "hex": "#a6ae9c",
+            "rgb": [
+              166,
+              174,
+              156
+            ],
+            "count": 12
+          },
+          {
+            "hex": "#bcc4b2",
+            "rgb": [
+              188,
+              196,
+              178
+            ],
+            "count": 6
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.2424,
+        "lum_median": 0.665,
+        "lum_min": 0.47,
+        "lum_max": 0.751,
+        "max_channel": 196,
+        "components_8conn": [
+          9,
+          9,
+          9,
+          6
+        ],
+        "component_count": 4,
+        "bbox": [
+          2,
+          2,
+          14,
+          12
+        ],
+        "bbox_wh": [
+          13,
+          11
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_wolframite": {
+      "zh": "精制钨锰铁矿",
+      "en": "Refined Wolframite",
+      "hue": "深棕",
+      "file": "current/refined_wolframite.png",
+      "old_preview_file": "预览/矿石-资产/item/refined_wolframite.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_wolframite.png",
+      "md5": "ecd461ca2a4698ff0a2308813d3e7d49",
+      "bytes": 166,
+      "mtime": "2026-11-23 07:46:25",
+      "src_equals_old_preview": true,
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 30,
+        "coverage": 0.1172,
+        "coverage_pct": 11.7,
+        "unique_colors": 4,
+        "colors": [
+          {
+            "hex": "#4a3a2c",
+            "rgb": [
+              74,
+              58,
+              44
+            ],
+            "count": 10
+          },
+          {
+            "hex": "#64503c",
+            "rgb": [
+              100,
+              80,
+              60
+            ],
+            "count": 6
+          },
+          {
+            "hex": "#7e6850",
+            "rgb": [
+              126,
+              104,
+              80
+            ],
+            "count": 9
+          },
+          {
+            "hex": "#988066",
+            "rgb": [
+              152,
+              128,
+              102
+            ],
+            "count": 5
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.8333,
+        "lum_median": 0.328,
+        "lum_min": 0.24,
+        "lum_max": 0.518,
+        "max_channel": 152,
+        "components_8conn": [
+          9,
+          9,
+          6,
+          6
+        ],
+        "component_count": 4,
+        "bbox": [
+          1,
+          2,
+          13,
+          12
+        ],
+        "bbox_wh": [
+          13,
+          11
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_ilmenite": {
+      "zh": "精制钛铁矿",
+      "en": "Refined Ilmenite",
+      "hue": "冷钢灰",
+      "file": "current/refined_ilmenite.png",
+      "old_preview_file": "预览/矿石-资产/item/refined_ilmenite.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_ilmenite.png",
+      "md5": "9fa0c5e275b79cabae2407bc2a821f6a",
+      "bytes": 173,
+      "mtime": "2026-11-23 07:46:25",
+      "src_equals_old_preview": true,
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 32,
+        "coverage": 0.125,
+        "coverage_pct": 12.5,
+        "unique_colors": 4,
+        "colors": [
+          {
+            "hex": "#40464e",
+            "rgb": [
+              64,
+              70,
+              78
+            ],
+            "count": 10
+          },
+          {
+            "hex": "#585e68",
+            "rgb": [
+              88,
+              94,
+              104
+            ],
+            "count": 4
+          },
+          {
+            "hex": "#707682",
+            "rgb": [
+              112,
+              118,
+              130
+            ],
+            "count": 11
+          },
+          {
+            "hex": "#8a909c",
+            "rgb": [
+              138,
+              144,
+              156
+            ],
+            "count": 7
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.7812,
+        "lum_median": 0.461,
+        "lum_min": 0.271,
+        "lum_max": 0.563,
+        "max_channel": 156,
+        "components_8conn": [
+          9,
+          9,
+          8,
+          6
+        ],
+        "component_count": 4,
+        "bbox": [
+          2,
+          2,
+          15,
+          11
+        ],
+        "bbox_wh": [
+          14,
+          10
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_manganese": {
+      "zh": "精制锰矿",
+      "en": "Refined Manganese",
+      "hue": "暗灰褐",
+      "file": "current/refined_manganese.png",
+      "old_preview_file": "预览/矿石-资产/item/refined_manganese.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_manganese.png",
+      "md5": "8e0bb15d0e7c991b539e45fc0902b455",
+      "bytes": 168,
+      "mtime": "2026-11-23 07:46:25",
+      "src_equals_old_preview": true,
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 32,
+        "coverage": 0.125,
+        "coverage_pct": 12.5,
+        "unique_colors": 4,
+        "colors": [
+          {
+            "hex": "#4e4842",
+            "rgb": [
+              78,
+              72,
+              66
+            ],
+            "count": 7
+          },
+          {
+            "hex": "#666058",
+            "rgb": [
+              102,
+              96,
+              88
+            ],
+            "count": 7
+          },
+          {
+            "hex": "#80786e",
+            "rgb": [
+              128,
+              120,
+              110
+            ],
+            "count": 11
+          },
+          {
+            "hex": "#989084",
+            "rgb": [
+              152,
+              144,
+              132
+            ],
+            "count": 7
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.7812,
+        "lum_median": 0.475,
+        "lum_min": 0.287,
+        "lum_max": 0.569,
+        "max_channel": 152,
+        "components_8conn": [
+          9,
+          9,
+          8,
+          6
+        ],
+        "component_count": 4,
+        "bbox": [
+          2,
+          2,
+          13,
+          10
+        ],
+        "bbox_wh": [
+          12,
+          9
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_cobalt": {
+      "zh": "精制钴矿",
+      "en": "Refined Cobalt",
+      "hue": "玫瑰灰",
+      "file": "current/refined_cobalt.png",
+      "old_preview_file": "预览/矿石-资产/item/refined_cobalt.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_cobalt.png",
+      "md5": "cff72cce9a765c69c2ab42c695964c2f",
+      "bytes": 165,
+      "mtime": "2026-11-23 07:46:25",
+      "src_equals_old_preview": true,
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 29,
+        "coverage": 0.1133,
+        "coverage_pct": 11.3,
+        "unique_colors": 4,
+        "colors": [
+          {
+            "hex": "#765a62",
+            "rgb": [
+              118,
+              90,
+              98
+            ],
+            "count": 6
+          },
+          {
+            "hex": "#92747c",
+            "rgb": [
+              146,
+              116,
+              124
+            ],
+            "count": 7
+          },
+          {
+            "hex": "#ac8e96",
+            "rgb": [
+              172,
+              142,
+              150
+            ],
+            "count": 9
+          },
+          {
+            "hex": "#c4a8b0",
+            "rgb": [
+              196,
+              168,
+              176
+            ],
+            "count": 7
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.4483,
+        "lum_median": 0.596,
+        "lum_min": 0.389,
+        "lum_max": 0.695,
+        "max_channel": 196,
+        "components_8conn": [
+          9,
+          8,
+          6,
+          6
+        ],
+        "component_count": 4,
+        "bbox": [
+          2,
+          2,
+          12,
+          11
+        ],
+        "bbox_wh": [
+          11,
+          10
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_molybdenite": {
+      "zh": "精制辉钼矿",
+      "en": "Refined Molybdenite",
+      "hue": "蓝灰",
+      "file": "current/refined_molybdenite.png",
+      "old_preview_file": "预览/矿石-资产/item/refined_molybdenite.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_molybdenite.png",
+      "md5": "354862b7bb713f15a2ae21ea1a7a108d",
+      "bytes": 173,
+      "mtime": "2026-11-23 07:46:25",
+      "src_equals_old_preview": true,
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 32,
+        "coverage": 0.125,
+        "coverage_pct": 12.5,
+        "unique_colors": 4,
+        "colors": [
+          {
+            "hex": "#5c6678",
+            "rgb": [
+              92,
+              102,
+              120
+            ],
+            "count": 7
+          },
+          {
+            "hex": "#768296",
+            "rgb": [
+              118,
+              130,
+              150
+            ],
+            "count": 5
+          },
+          {
+            "hex": "#909cb2",
+            "rgb": [
+              144,
+              156,
+              178
+            ],
+            "count": 12
+          },
+          {
+            "hex": "#aab6cc",
+            "rgb": [
+              170,
+              182,
+              204
+            ],
+            "count": 8
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.2188,
+        "lum_median": 0.608,
+        "lum_min": 0.396,
+        "lum_max": 0.709,
+        "max_channel": 204,
+        "components_8conn": [
+          9,
+          9,
+          8,
+          6
+        ],
+        "component_count": 4,
+        "bbox": [
+          2,
+          2,
+          14,
+          12
+        ],
+        "bbox_wh": [
+          13,
+          11
+        ],
+        "palette_usage": null
+      }
+    }
+  },
+  "powder_reference_4": {
+    "refined_fluorite": {
+      "zh": "精制萤石",
+      "file": "预览/矿石-资产/item/refined_fluorite.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_fluorite.png",
+      "md5": "9d1ef776e905b8cb2c9fc792b2ac07b2",
+      "bytes": 241,
+      "mtime": "2026-12-30 09:13:49",
+      "keep_unchanged": true,
+      "note": "粉状设计（原版红石粉 88px 轮廓模板，2026-12-30 更新）；本次不改",
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 88,
+        "coverage": 0.3438,
+        "coverage_pct": 34.4,
+        "unique_colors": 6,
+        "colors": [
+          {
+            "hex": "#3c344a",
+            "rgb": [
+              60,
+              52,
+              74
+            ],
+            "count": 17
+          },
+          {
+            "hex": "#504660",
+            "rgb": [
+              80,
+              70,
+              96
+            ],
+            "count": 29
+          },
+          {
+            "hex": "#665a78",
+            "rgb": [
+              102,
+              90,
+              120
+            ],
+            "count": 10
+          },
+          {
+            "hex": "#7c6e90",
+            "rgb": [
+              124,
+              110,
+              144
+            ],
+            "count": 6
+          },
+          {
+            "hex": "#9284a6",
+            "rgb": [
+              146,
+              132,
+              166
+            ],
+            "count": 20
+          },
+          {
+            "hex": "#a89abc",
+            "rgb": [
+              168,
+              154,
+              188
+            ],
+            "count": 6
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.7045,
+        "lum_median": 0.298,
+        "lum_min": 0.223,
+        "lum_max": 0.636,
+        "max_channel": 188,
+        "components_8conn": [
+          88
+        ],
+        "component_count": 1,
+        "bbox": [
+          2,
+          3,
+          13,
+          13
+        ],
+        "bbox_wh": [
+          12,
+          11
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_pyrite": {
+      "zh": "精制黄铁矿",
+      "file": "预览/矿石-资产/item/refined_pyrite.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_pyrite.png",
+      "md5": "8653d9ad676ab297370721b8a960acd7",
+      "bytes": 242,
+      "mtime": "2026-12-30 09:13:49",
+      "keep_unchanged": true,
+      "note": "粉状设计（原版红石粉 88px 轮廓模板，2026-12-30 更新）；本次不改",
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 88,
+        "coverage": 0.3438,
+        "coverage_pct": 34.4,
+        "unique_colors": 6,
+        "colors": [
+          {
+            "hex": "#322812",
+            "rgb": [
+              50,
+              40,
+              18
+            ],
+            "count": 19
+          },
+          {
+            "hex": "#4e401a",
+            "rgb": [
+              78,
+              64,
+              26
+            ],
+            "count": 2
+          },
+          {
+            "hex": "#6c5a26",
+            "rgb": [
+              108,
+              90,
+              38
+            ],
+            "count": 35
+          },
+          {
+            "hex": "#8a7434",
+            "rgb": [
+              138,
+              116,
+              52
+            ],
+            "count": 6
+          },
+          {
+            "hex": "#a69046",
+            "rgb": [
+              166,
+              144,
+              70
+            ],
+            "count": 20
+          },
+          {
+            "hex": "#c0ac60",
+            "rgb": [
+              192,
+              172,
+              96
+            ],
+            "count": 6
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.7045,
+        "lum_median": 0.351,
+        "lum_min": 0.159,
+        "lum_max": 0.664,
+        "max_channel": 192,
+        "components_8conn": [
+          88
+        ],
+        "component_count": 1,
+        "bbox": [
+          2,
+          3,
+          13,
+          13
+        ],
+        "bbox_wh": [
+          12,
+          11
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_borax": {
+      "zh": "精制硼砂",
+      "file": "预览/矿石-资产/item/refined_borax.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_borax.png",
+      "md5": "93c3c26732a1b862244d54f84bc6956d",
+      "bytes": 250,
+      "mtime": "2026-12-30 09:13:49",
+      "keep_unchanged": true,
+      "note": "粉状设计（原版红石粉 88px 轮廓模板，2026-12-30 更新）；本次不改",
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 88,
+        "coverage": 0.3438,
+        "coverage_pct": 34.4,
+        "unique_colors": 6,
+        "colors": [
+          {
+            "hex": "#6e7886",
+            "rgb": [
+              110,
+              120,
+              134
+            ],
+            "count": 20
+          },
+          {
+            "hex": "#8892a0",
+            "rgb": [
+              136,
+              146,
+              160
+            ],
+            "count": 2
+          },
+          {
+            "hex": "#a0aab8",
+            "rgb": [
+              160,
+              170,
+              184
+            ],
+            "count": 22
+          },
+          {
+            "hex": "#b2bac6",
+            "rgb": [
+              178,
+              186,
+              198
+            ],
+            "count": 18
+          },
+          {
+            "hex": "#bcc2cc",
+            "rgb": [
+              188,
+              194,
+              204
+            ],
+            "count": 20
+          },
+          {
+            "hex": "#c4cad2",
+            "rgb": [
+              196,
+              202,
+              210
+            ],
+            "count": 6
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.2273,
+        "lum_median": 0.725,
+        "lum_min": 0.465,
+        "lum_max": 0.789,
+        "max_channel": 210,
+        "components_8conn": [
+          88
+        ],
+        "component_count": 1,
+        "bbox": [
+          2,
+          3,
+          13,
+          13
+        ],
+        "bbox_wh": [
+          12,
+          11
+        ],
+        "palette_usage": null
+      }
+    },
+    "refined_apatite": {
+      "zh": "精制磷灰石",
+      "file": "预览/矿石-资产/item/refined_apatite.png",
+      "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_apatite.png",
+      "md5": "726d7910f29748e1e50fc6886c8d4ffa",
+      "bytes": 246,
+      "mtime": "2026-12-30 09:13:49",
+      "keep_unchanged": true,
+      "note": "粉状设计（原版红石粉 88px 轮廓模板，2026-12-30 更新）；本次不改",
+      "metrics": {
+        "size": [
+          16,
+          16
+        ],
+        "opaque_pixels": 88,
+        "coverage": 0.3438,
+        "coverage_pct": 34.4,
+        "unique_colors": 6,
+        "colors": [
+          {
+            "hex": "#343a28",
+            "rgb": [
+              52,
+              58,
+              40
+            ],
+            "count": 17
+          },
+          {
+            "hex": "#485038",
+            "rgb": [
+              72,
+              80,
+              56
+            ],
+            "count": 29
+          },
+          {
+            "hex": "#5e684a",
+            "rgb": [
+              94,
+              104,
+              74
+            ],
+            "count": 10
+          },
+          {
+            "hex": "#76805c",
+            "rgb": [
+              118,
+              128,
+              92
+            ],
+            "count": 6
+          },
+          {
+            "hex": "#8e9670",
+            "rgb": [
+              142,
+              150,
+              112
+            ],
+            "count": 20
+          },
+          {
+            "hex": "#a6ac86",
+            "rgb": [
+              166,
+              172,
+              134
+            ],
+            "count": 6
+          }
+        ],
+        "alpha_values": [
+          0,
+          255
+        ],
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white": 0,
+        "channel_ge_240": 0,
+        "iso_pixels": 0,
+        "iso_rate": 0.0,
+        "dark_ratio": 0.7045,
+        "lum_median": 0.294,
+        "lum_min": 0.212,
+        "lum_max": 0.65,
+        "max_channel": 172,
+        "components_8conn": [
+          88
+        ],
+        "component_count": 1,
+        "bbox": [
+          2,
+          3,
+          13,
+          13
+        ],
+        "bbox_wh": [
+          12,
+          11
+        ],
+        "palette_usage": null
+      }
+    }
+  },
+  "palettes": {
+    "refined_nickel": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          28,
+          38,
+          34
+        ],
+        "hex": "#1c2622"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          44,
+          58,
+          50
+        ],
+        "hex": "#2c3a32"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          66,
+          84,
+          72
+        ],
+        "hex": "#425448"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          94,
+          114,
+          98
+        ],
+        "hex": "#5e7262"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          128,
+          148,
+          126
+        ],
+        "hex": "#80947e"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          166,
+          184,
+          154
+        ],
+        "hex": "#a6b89a"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          112,
+          136,
+          104
+        ],
+        "hex": "#708868"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          192,
+          208,
+          174
+        ],
+        "hex": "#c0d0ae"
+      }
+    ],
+    "refined_wolframite": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          22,
+          15,
+          11
+        ],
+        "hex": "#160f0b"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          40,
+          27,
+          19
+        ],
+        "hex": "#281b13"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          62,
+          42,
+          28
+        ],
+        "hex": "#3e2a1c"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          88,
+          60,
+          38
+        ],
+        "hex": "#583c26"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          116,
+          82,
+          50
+        ],
+        "hex": "#745232"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          150,
+          112,
+          66
+        ],
+        "hex": "#967042"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          110,
+          58,
+          30
+        ],
+        "hex": "#6e3a1e"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          186,
+          144,
+          86
+        ],
+        "hex": "#ba9056"
+      }
+    ],
+    "refined_ilmenite": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          20,
+          24,
+          28
+        ],
+        "hex": "#14181c"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          34,
+          40,
+          46
+        ],
+        "hex": "#22282e"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          54,
+          62,
+          72
+        ],
+        "hex": "#363e48"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          78,
+          88,
+          100
+        ],
+        "hex": "#4e5864"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          108,
+          118,
+          130
+        ],
+        "hex": "#6c7682"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          140,
+          150,
+          162
+        ],
+        "hex": "#8c96a2"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          72,
+          90,
+          102
+        ],
+        "hex": "#485a66"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          172,
+          182,
+          192
+        ],
+        "hex": "#acb6c0"
+      }
+    ],
+    "refined_manganese": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          24,
+          21,
+          19
+        ],
+        "hex": "#181513"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          42,
+          37,
+          33
+        ],
+        "hex": "#2a2521"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          62,
+          54,
+          46
+        ],
+        "hex": "#3e362e"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          84,
+          74,
+          62
+        ],
+        "hex": "#544a3e"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          108,
+          96,
+          80
+        ],
+        "hex": "#6c6050"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          132,
+          118,
+          98
+        ],
+        "hex": "#847662"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          94,
+          76,
+          56
+        ],
+        "hex": "#5e4c38"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          152,
+          136,
+          112
+        ],
+        "hex": "#988870"
+      }
+    ],
+    "refined_cobalt": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          38,
+          24,
+          32
+        ],
+        "hex": "#261820"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          62,
+          38,
+          52
+        ],
+        "hex": "#3e2634"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          92,
+          58,
+          76
+        ],
+        "hex": "#5c3a4c"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          120,
+          86,
+          104
+        ],
+        "hex": "#785668"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          148,
+          112,
+          130
+        ],
+        "hex": "#947082"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          176,
+          142,
+          158
+        ],
+        "hex": "#b08e9e"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          150,
+          78,
+          100
+        ],
+        "hex": "#964e64"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          206,
+          168,
+          182
+        ],
+        "hex": "#cea8b6"
+      }
+    ],
+    "refined_molybdenite": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          20,
+          26,
+          42
+        ],
+        "hex": "#141a2a"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          36,
+          48,
+          74
+        ],
+        "hex": "#24304a"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          56,
+          76,
+          108
+        ],
+        "hex": "#384c6c"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          82,
+          106,
+          142
+        ],
+        "hex": "#526a8e"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          112,
+          138,
+          176
+        ],
+        "hex": "#708ab0"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          148,
+          174,
+          210
+        ],
+        "hex": "#94aed2"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          74,
+          108,
+          146
+        ],
+        "hex": "#4a6c92"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          184,
+          208,
+          236
+        ],
+        "hex": "#b8d0ec"
+      }
+    ],
+    "refined_cassiterite": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          28,
+          18,
+          12
+        ],
+        "hex": "#1c120c"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          48,
+          32,
+          20
+        ],
+        "hex": "#302014"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          74,
+          50,
+          30
+        ],
+        "hex": "#4a321e"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          104,
+          72,
+          44
+        ],
+        "hex": "#68482c"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          134,
+          98,
+          62
+        ],
+        "hex": "#86623e"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          166,
+          126,
+          82
+        ],
+        "hex": "#a67e52"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          120,
+          74,
+          38
+        ],
+        "hex": "#784a26"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          196,
+          156,
+          104
+        ],
+        "hex": "#c49c68"
+      }
+    ],
+    "refined_galena": [
+      {
+        "tone": "o",
+        "role": "暗轮廓",
+        "rgb": [
+          30,
+          36,
+          46
+        ],
+        "hex": "#1e242e"
+      },
+      {
+        "tone": "d",
+        "role": "深暗",
+        "rgb": [
+          52,
+          62,
+          78
+        ],
+        "hex": "#343e4e"
+      },
+      {
+        "tone": "k",
+        "role": "暗面",
+        "rgb": [
+          76,
+          88,
+          108
+        ],
+        "hex": "#4c586c"
+      },
+      {
+        "tone": "b",
+        "role": "底调",
+        "rgb": [
+          102,
+          116,
+          140
+        ],
+        "hex": "#66748c"
+      },
+      {
+        "tone": "l",
+        "role": "亮面",
+        "rgb": [
+          132,
+          146,
+          170
+        ],
+        "hex": "#8492aa"
+      },
+      {
+        "tone": "h",
+        "role": "高光",
+        "rgb": [
+          164,
+          178,
+          200
+        ],
+        "hex": "#a4b2c8"
+      },
+      {
+        "tone": "a",
+        "role": "强调中间调",
+        "rgb": [
+          88,
+          108,
+          130
+        ],
+        "hex": "#586c82"
+      },
+      {
+        "tone": "c",
+        "role": "强调亮调/高光带",
+        "rgb": [
+          198,
+          210,
+          226
+        ],
+        "hex": "#c6d2e2"
+      }
+    ]
+  },
+  "candidates": {
+    "refined_nickel": {
+      "zh": "精制镍矿",
+      "en": "Refined Nickel",
+      "hue": "镍灰绿",
+      "tag": "灰绿 · 阶梯切角 · 青绿高光带",
+      "recommended_style": "A",
+      "main": {
+        "style": "A",
+        "label": "主推 A · 精矿块 + 伴粒",
+        "file": "candidates/refined_nickel_A.png",
+        "bytes": 254,
+        "md5": "30cbbbd5a6c847cc304457892728617e",
+        "md5_pixels": "712b48e41c164b273c61d6756637cb16",
+        "despeckle_changes": [],
+        "feature": "阶梯切角主块 + 右下小伴粒；顶面 2px 青绿高光带，正面左亮右暗，1px 深墨绿轮廓。",
+        "why": "主块 + 伴粒共 2 块，16×16 下是“一块精镍矿 + 一颗伴粒”；灰绿底 + 青绿高光带与镍粒/镍锭同族。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 125,
+          "coverage": 0.4883,
+          "coverage_pct": 48.8,
+          "unique_colors": 6,
+          "colors": [
+            {
+              "hex": "#1c2622",
+              "rgb": [
+                28,
+                38,
+                34
+              ],
+              "count": 41
+            },
+            {
+              "hex": "#425448",
+              "rgb": [
+                66,
+                84,
+                72
+              ],
+              "count": 14
+            },
+            {
+              "hex": "#5e7262",
+              "rgb": [
+                94,
+                114,
+                98
+              ],
+              "count": 27
+            },
+            {
+              "hex": "#80947e",
+              "rgb": [
+                128,
+                148,
+                126
+              ],
+              "count": 19
+            },
+            {
+              "hex": "#a6b89a",
+              "rgb": [
+                166,
+                184,
+                154
+              ],
+              "count": 15
+            },
+            {
+              "hex": "#c0d0ae",
+              "rgb": [
+                192,
+                208,
+                174
+              ],
+              "count": 9
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.656,
+          "lum_median": 0.416,
+          "lum_min": 0.136,
+          "lum_max": 0.782,
+          "max_channel": 208,
+          "components_8conn": [
+            125
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "bbox_wh": [
+            13,
+            13
+          ],
+          "palette_usage": {
+            "o": 41,
+            "d": 0,
+            "k": 14,
+            "b": 27,
+            "l": 19,
+            "h": 15,
+            "a": 0,
+            "c": 9
+          },
+          "used_tones": [
+            "o",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      },
+      "alt": {
+        "style": "B",
+        "label": "备选 B · 整块 / 层理",
+        "file": "candidates/refined_nickel_B.png",
+        "bytes": 209,
+        "md5": "a463d2c7d96ccfb6a82d16d7502156c8",
+        "md5_pixels": "ef780ace693dd6d65e892f091abdcf98",
+        "despeckle_changes": [],
+        "feature": "去掉伴粒的整块切角版：11×11 主块，保留斜向青绿高光带与左侧亮面。",
+        "why": "只留整块，轮廓更干净、1× 下更像单块精矿；若觉得伴粒仍有“碎”感可选 B。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 108,
+          "coverage": 0.4219,
+          "coverage_pct": 42.2,
+          "unique_colors": 7,
+          "colors": [
+            {
+              "hex": "#1c2622",
+              "rgb": [
+                28,
+                38,
+                34
+              ],
+              "count": 33
+            },
+            {
+              "hex": "#2c3a32",
+              "rgb": [
+                44,
+                58,
+                50
+              ],
+              "count": 2
+            },
+            {
+              "hex": "#425448",
+              "rgb": [
+                66,
+                84,
+                72
+              ],
+              "count": 15
+            },
+            {
+              "hex": "#5e7262",
+              "rgb": [
+                94,
+                114,
+                98
+              ],
+              "count": 23
+            },
+            {
+              "hex": "#80947e",
+              "rgb": [
+                128,
+                148,
+                126
+              ],
+              "count": 14
+            },
+            {
+              "hex": "#a6b89a",
+              "rgb": [
+                166,
+                184,
+                154
+              ],
+              "count": 12
+            },
+            {
+              "hex": "#c0d0ae",
+              "rgb": [
+                192,
+                208,
+                174
+              ],
+              "count": 9
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.6759,
+          "lum_median": 0.416,
+          "lum_min": 0.136,
+          "lum_max": 0.782,
+          "max_channel": 208,
+          "components_8conn": [
+            108
+          ],
+          "component_count": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            12
+          ],
+          "bbox_wh": [
+            11,
+            11
+          ],
+          "palette_usage": {
+            "o": 33,
+            "d": 2,
+            "k": 15,
+            "b": 23,
+            "l": 14,
+            "h": 12,
+            "a": 0,
+            "c": 9
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      }
+    },
+    "refined_wolframite": {
+      "zh": "精制钨锰铁矿",
+      "en": "Refined Wolframite",
+      "hue": "深棕",
+      "tag": "深棕 · 高柱棱柱 · 琥珀高光带",
+      "recommended_style": "A",
+      "main": {
+        "style": "A",
+        "label": "主推 A · 精矿块 + 伴粒",
+        "file": "candidates/refined_wolframite_A.png",
+        "bytes": 246,
+        "md5": "c315b4e5bee8d97b6d053ef54cfdc4e4",
+        "md5_pixels": "3e8fb536cafb7c0cd52e68fe381fee7b",
+        "despeckle_changes": [],
+        "feature": "上窄下宽的高柱状主块（约 11×13）+ 右下小伴块；顶面琥珀色高光带，左侧亮棱柱面，右侧深棕暗面；6 件里最深、最重。",
+        "why": "高柱轮廓和琥珀高光把“钨锰铁矿”与锡石的暖棕、锰矿的灰褐区分开；深棕近黑，6 件里明度最低。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 134,
+          "coverage": 0.5234,
+          "coverage_pct": 52.3,
+          "unique_colors": 6,
+          "colors": [
+            {
+              "hex": "#160f0b",
+              "rgb": [
+                22,
+                15,
+                11
+              ],
+              "count": 42
+            },
+            {
+              "hex": "#3e2a1c",
+              "rgb": [
+                62,
+                42,
+                28
+              ],
+              "count": 17
+            },
+            {
+              "hex": "#583c26",
+              "rgb": [
+                88,
+                60,
+                38
+              ],
+              "count": 22
+            },
+            {
+              "hex": "#745232",
+              "rgb": [
+                116,
+                82,
+                50
+              ],
+              "count": 23
+            },
+            {
+              "hex": "#967042",
+              "rgb": [
+                150,
+                112,
+                66
+              ],
+              "count": 22
+            },
+            {
+              "hex": "#ba9056",
+              "rgb": [
+                186,
+                144,
+                86
+              ],
+              "count": 8
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.9403,
+          "lum_median": 0.258,
+          "lum_min": 0.065,
+          "lum_max": 0.588,
+          "max_channel": 186,
+          "components_8conn": [
+            134
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "bbox_wh": [
+            13,
+            14
+          ],
+          "palette_usage": {
+            "o": 42,
+            "d": 0,
+            "k": 17,
+            "b": 22,
+            "l": 23,
+            "h": 22,
+            "a": 0,
+            "c": 8
+          },
+          "used_tones": [
+            "o",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      },
+      "alt": {
+        "style": "B",
+        "label": "备选 B · 整块 / 层理",
+        "file": "candidates/refined_wolframite_B.png",
+        "bytes": 225,
+        "md5": "1b5d482119f915a27a04c734846e52a8",
+        "md5_pixels": "428bdca3fc1a6b9f501d8d8864df3f49",
+        "despeckle_changes": [],
+        "feature": "单根完整高柱矿块（无伴块），保留琥珀高光带、亮棱柱面与深棕暗面。",
+        "why": "整根柱状矿块，更像一块完整的钨锰铁精矿块。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 122,
+          "coverage": 0.4766,
+          "coverage_pct": 47.7,
+          "unique_colors": 7,
+          "colors": [
+            {
+              "hex": "#160f0b",
+              "rgb": [
+                22,
+                15,
+                11
+              ],
+              "count": 35
+            },
+            {
+              "hex": "#281b13",
+              "rgb": [
+                40,
+                27,
+                19
+              ],
+              "count": 5
+            },
+            {
+              "hex": "#3e2a1c",
+              "rgb": [
+                62,
+                42,
+                28
+              ],
+              "count": 15
+            },
+            {
+              "hex": "#583c26",
+              "rgb": [
+                88,
+                60,
+                38
+              ],
+              "count": 19
+            },
+            {
+              "hex": "#745232",
+              "rgb": [
+                116,
+                82,
+                50
+              ],
+              "count": 20
+            },
+            {
+              "hex": "#967042",
+              "rgb": [
+                150,
+                112,
+                66
+              ],
+              "count": 20
+            },
+            {
+              "hex": "#ba9056",
+              "rgb": [
+                186,
+                144,
+                86
+              ],
+              "count": 8
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.9344,
+          "lum_median": 0.258,
+          "lum_min": 0.065,
+          "lum_max": 0.588,
+          "max_channel": 186,
+          "components_8conn": [
+            122
+          ],
+          "component_count": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            13
+          ],
+          "bbox_wh": [
+            11,
+            13
+          ],
+          "palette_usage": {
+            "o": 35,
+            "d": 5,
+            "k": 15,
+            "b": 19,
+            "l": 20,
+            "h": 20,
+            "a": 0,
+            "c": 8
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      }
+    },
+    "refined_ilmenite": {
+      "zh": "精制钛铁矿",
+      "en": "Refined Ilmenite",
+      "hue": "冷钢灰",
+      "tag": "冷钢灰 · 六边厚板 · 冰灰高光带",
+      "recommended_style": "A",
+      "main": {
+        "style": "A",
+        "label": "主推 A · 精矿块 + 伴粒",
+        "file": "candidates/refined_ilmenite_A.png",
+        "bytes": 220,
+        "md5": "278562fa03dbd9525e088a8e23ecfa06",
+        "md5_pixels": "84ec5c9ba0ae81a38944e7e7183ffbdb",
+        "despeckle_changes": [],
+        "feature": "六边厚板主块（12×10）+ 右侧小片；顶面冷蓝灰高光带，正面左上亮灰、右侧 3px 深钢灰暗面。",
+        "why": "中性冷钢灰（低彩度蓝灰）+ 六边板状轮廓，在 6 件里是最“冷、硬”的一块；比辉钼矿更暗、更中性。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 109,
+          "coverage": 0.4258,
+          "coverage_pct": 42.6,
+          "unique_colors": 6,
+          "colors": [
+            {
+              "hex": "#14181c",
+              "rgb": [
+                20,
+                24,
+                28
+              ],
+              "count": 37
+            },
+            {
+              "hex": "#363e48",
+              "rgb": [
+                54,
+                62,
+                72
+              ],
+              "count": 14
+            },
+            {
+              "hex": "#4e5864",
+              "rgb": [
+                78,
+                88,
+                100
+              ],
+              "count": 21
+            },
+            {
+              "hex": "#6c7682",
+              "rgb": [
+                108,
+                118,
+                130
+              ],
+              "count": 13
+            },
+            {
+              "hex": "#8c96a2",
+              "rgb": [
+                140,
+                150,
+                162
+              ],
+              "count": 15
+            },
+            {
+              "hex": "#acb6c0",
+              "rgb": [
+                172,
+                182,
+                192
+              ],
+              "count": 9
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.7798,
+          "lum_median": 0.339,
+          "lum_min": 0.091,
+          "lum_max": 0.706,
+          "max_channel": 192,
+          "components_8conn": [
+            109
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            11
+          ],
+          "bbox_wh": [
+            13,
+            10
+          ],
+          "palette_usage": {
+            "o": 37,
+            "d": 0,
+            "k": 14,
+            "b": 21,
+            "l": 13,
+            "h": 15,
+            "a": 0,
+            "c": 9
+          },
+          "used_tones": [
+            "o",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      },
+      "alt": {
+        "style": "B",
+        "label": "备选 B · 整块 / 层理",
+        "file": "candidates/refined_ilmenite_B.png",
+        "bytes": 194,
+        "md5": "0413be1706b462633e4f75640288d819",
+        "md5_pixels": "dec325cdc2b9d98944e04874e6cf9dae",
+        "despeckle_changes": [],
+        "feature": "去掉右侧小片的完整六边厚板，保留冰灰高光带与左侧亮面。",
+        "why": "整块六边厚板，更像一块切面的钛铁精矿。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 103,
+          "coverage": 0.4023,
+          "coverage_pct": 40.2,
+          "unique_colors": 7,
+          "colors": [
+            {
+              "hex": "#14181c",
+              "rgb": [
+                20,
+                24,
+                28
+              ],
+              "count": 30
+            },
+            {
+              "hex": "#22282e",
+              "rgb": [
+                34,
+                40,
+                46
+              ],
+              "count": 3
+            },
+            {
+              "hex": "#363e48",
+              "rgb": [
+                54,
+                62,
+                72
+              ],
+              "count": 19
+            },
+            {
+              "hex": "#4e5864",
+              "rgb": [
+                78,
+                88,
+                100
+              ],
+              "count": 19
+            },
+            {
+              "hex": "#6c7682",
+              "rgb": [
+                108,
+                118,
+                130
+              ],
+              "count": 10
+            },
+            {
+              "hex": "#8c96a2",
+              "rgb": [
+                140,
+                150,
+                162
+              ],
+              "count": 13
+            },
+            {
+              "hex": "#acb6c0",
+              "rgb": [
+                172,
+                182,
+                192
+              ],
+              "count": 9
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.7864,
+          "lum_median": 0.238,
+          "lum_min": 0.091,
+          "lum_max": 0.706,
+          "max_channel": 192,
+          "components_8conn": [
+            103
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            11
+          ],
+          "bbox_wh": [
+            12,
+            10
+          ],
+          "palette_usage": {
+            "o": 30,
+            "d": 3,
+            "k": 19,
+            "b": 19,
+            "l": 10,
+            "h": 13,
+            "a": 0,
+            "c": 9
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      }
+    },
+    "refined_manganese": {
+      "zh": "精制锰矿",
+      "en": "Refined Manganese",
+      "hue": "暗灰褐",
+      "tag": "暗灰褐 · 哑光钝角块 · 右缘崩口",
+      "recommended_style": "A",
+      "main": {
+        "style": "A",
+        "label": "主推 A · 精矿块 + 伴粒",
+        "file": "candidates/refined_manganese_A.png",
+        "bytes": 226,
+        "md5": "5dd000876005357518c5368590679397",
+        "md5_pixels": "21c69fd44d65ff62fd790404ddfc4a97",
+        "despeckle_changes": [],
+        "feature": "钝角主块（右缘 1px 崩口）+ 右下伴块；顶面低饱和浅灰褐、正面暗灰褐；不使用高亮带，哑光低彩度。",
+        "why": "6 件里唯一不靠高光带、靠“哑光灰褐 + 多阶明暗”立住的矿块；与高光更亮的精制金属粒形成材质对比。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 123,
+          "coverage": 0.4805,
+          "coverage_pct": 48.0,
+          "unique_colors": 5,
+          "colors": [
+            {
+              "hex": "#181513",
+              "rgb": [
+                24,
+                21,
+                19
+              ],
+              "count": 42
+            },
+            {
+              "hex": "#3e362e",
+              "rgb": [
+                62,
+                54,
+                46
+              ],
+              "count": 5
+            },
+            {
+              "hex": "#544a3e",
+              "rgb": [
+                84,
+                74,
+                62
+              ],
+              "count": 27
+            },
+            {
+              "hex": "#6c6050",
+              "rgb": [
+                108,
+                96,
+                80
+              ],
+              "count": 32
+            },
+            {
+              "hex": "#847662",
+              "rgb": [
+                132,
+                118,
+                98
+              ],
+              "count": 17
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 1.0,
+          "lum_median": 0.297,
+          "lum_min": 0.085,
+          "lum_max": 0.47,
+          "max_channel": 132,
+          "components_8conn": [
+            123
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "bbox_wh": [
+            13,
+            13
+          ],
+          "palette_usage": {
+            "o": 42,
+            "d": 0,
+            "k": 5,
+            "b": 27,
+            "l": 32,
+            "h": 17,
+            "a": 0,
+            "c": 0
+          },
+          "used_tones": [
+            "o",
+            "k",
+            "b",
+            "l",
+            "h"
+          ]
+        }
+      },
+      "alt": {
+        "style": "B",
+        "label": "备选 B · 整块 / 层理",
+        "file": "candidates/refined_manganese_B.png",
+        "bytes": 193,
+        "md5": "42cf793ccbcbc5ecadf6f9902f0d0836",
+        "md5_pixels": "a1778a741d21d84a160107d1ab8b9321",
+        "despeckle_changes": [],
+        "feature": "整块钝角矿块（保留右缘崩口），同样哑光低彩度。",
+        "why": "整块哑光块，轮廓干净、暗灰褐辨识度高。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 107,
+          "coverage": 0.418,
+          "coverage_pct": 41.8,
+          "unique_colors": 6,
+          "colors": [
+            {
+              "hex": "#181513",
+              "rgb": [
+                24,
+                21,
+                19
+              ],
+              "count": 33
+            },
+            {
+              "hex": "#2a2521",
+              "rgb": [
+                42,
+                37,
+                33
+              ],
+              "count": 2
+            },
+            {
+              "hex": "#3e362e",
+              "rgb": [
+                62,
+                54,
+                46
+              ],
+              "count": 8
+            },
+            {
+              "hex": "#544a3e",
+              "rgb": [
+                84,
+                74,
+                62
+              ],
+              "count": 23
+            },
+            {
+              "hex": "#6c6050",
+              "rgb": [
+                108,
+                96,
+                80
+              ],
+              "count": 27
+            },
+            {
+              "hex": "#847662",
+              "rgb": [
+                132,
+                118,
+                98
+              ],
+              "count": 14
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 1.0,
+          "lum_median": 0.297,
+          "lum_min": 0.085,
+          "lum_max": 0.47,
+          "max_channel": 132,
+          "components_8conn": [
+            107
+          ],
+          "component_count": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            12
+          ],
+          "bbox_wh": [
+            11,
+            11
+          ],
+          "palette_usage": {
+            "o": 33,
+            "d": 2,
+            "k": 8,
+            "b": 23,
+            "l": 27,
+            "h": 14,
+            "a": 0,
+            "c": 0
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h"
+          ]
+        }
+      }
+    },
+    "refined_cobalt": {
+      "zh": "精制钴矿",
+      "en": "Refined Cobalt",
+      "hue": "玫瑰灰",
+      "tag": "玫瑰灰 · 右缘缺口 · 斜向玫瑰脉带",
+      "recommended_style": "A",
+      "main": {
+        "style": "A",
+        "label": "主推 A · 精矿块 + 伴粒",
+        "file": "candidates/refined_cobalt_A.png",
+        "bytes": 290,
+        "md5": "baa3da4417ad9a55a65d86d9831d8567",
+        "md5_pixels": "478ab8ca016db58a46b46b558d3aef69",
+        "despeckle_changes": [],
+        "feature": "方块主块（右缘 2×2 缺口）+ 左下伴粒；正面斜向 2px 玫瑰色脉带（亮粉 c + 暗红 a 下缘），暗面偏紫红。",
+        "why": "玫瑰灰主色 + 紫红暗面 + 斜向玫瑰脉带，是 6 件里唯一有“矿脉”的；与钴粒/钴锭的玫瑰色呼应。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 118,
+          "coverage": 0.4609,
+          "coverage_pct": 46.1,
+          "unique_colors": 8,
+          "colors": [
+            {
+              "hex": "#261820",
+              "rgb": [
+                38,
+                24,
+                32
+              ],
+              "count": 40
+            },
+            {
+              "hex": "#3e2634",
+              "rgb": [
+                62,
+                38,
+                52
+              ],
+              "count": 2
+            },
+            {
+              "hex": "#5c3a4c",
+              "rgb": [
+                92,
+                58,
+                76
+              ],
+              "count": 13
+            },
+            {
+              "hex": "#785668",
+              "rgb": [
+                120,
+                86,
+                104
+              ],
+              "count": 11
+            },
+            {
+              "hex": "#964e64",
+              "rgb": [
+                150,
+                78,
+                100
+              ],
+              "count": 5
+            },
+            {
+              "hex": "#947082",
+              "rgb": [
+                148,
+                112,
+                130
+              ],
+              "count": 26
+            },
+            {
+              "hex": "#b08e9e",
+              "rgb": [
+                176,
+                142,
+                158
+              ],
+              "count": 13
+            },
+            {
+              "hex": "#cea8b6",
+              "rgb": [
+                206,
+                168,
+                182
+              ],
+              "count": 8
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.822,
+          "lum_median": 0.385,
+          "lum_min": 0.114,
+          "lum_max": 0.71,
+          "max_channel": 206,
+          "components_8conn": [
+            118
+          ],
+          "component_count": 1,
+          "bbox": [
+            1,
+            2,
+            12,
+            14
+          ],
+          "bbox_wh": [
+            12,
+            13
+          ],
+          "palette_usage": {
+            "o": 40,
+            "d": 2,
+            "k": 13,
+            "b": 11,
+            "l": 26,
+            "h": 13,
+            "a": 5,
+            "c": 8
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "a",
+            "c"
+          ]
+        }
+      },
+      "alt": {
+        "style": "B",
+        "label": "备选 B · 整块 / 层理",
+        "file": "candidates/refined_cobalt_B.png",
+        "bytes": 261,
+        "md5": "3b49c720c69c3bf34c3e4abbfa6790a9",
+        "md5_pixels": "0588c86947bbb1419b485587f93b0fe3",
+        "despeckle_changes": [],
+        "feature": "整块缺口方块 + 同一条斜向玫瑰色脉带；1 块、脉带完整贯穿正面。",
+        "why": "整块版脉带更完整，玫瑰灰块感更集中。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 106,
+          "coverage": 0.4141,
+          "coverage_pct": 41.4,
+          "unique_colors": 8,
+          "colors": [
+            {
+              "hex": "#261820",
+              "rgb": [
+                38,
+                24,
+                32
+              ],
+              "count": 33
+            },
+            {
+              "hex": "#3e2634",
+              "rgb": [
+                62,
+                38,
+                52
+              ],
+              "count": 2
+            },
+            {
+              "hex": "#5c3a4c",
+              "rgb": [
+                92,
+                58,
+                76
+              ],
+              "count": 10
+            },
+            {
+              "hex": "#785668",
+              "rgb": [
+                120,
+                86,
+                104
+              ],
+              "count": 14
+            },
+            {
+              "hex": "#964e64",
+              "rgb": [
+                150,
+                78,
+                100
+              ],
+              "count": 5
+            },
+            {
+              "hex": "#947082",
+              "rgb": [
+                148,
+                112,
+                130
+              ],
+              "count": 24
+            },
+            {
+              "hex": "#b08e9e",
+              "rgb": [
+                176,
+                142,
+                158
+              ],
+              "count": 10
+            },
+            {
+              "hex": "#cea8b6",
+              "rgb": [
+                206,
+                168,
+                182
+              ],
+              "count": 8
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.8302,
+          "lum_median": 0.385,
+          "lum_min": 0.114,
+          "lum_max": 0.71,
+          "max_channel": 206,
+          "components_8conn": [
+            106
+          ],
+          "component_count": 1,
+          "bbox": [
+            3,
+            2,
+            13,
+            12
+          ],
+          "bbox_wh": [
+            11,
+            11
+          ],
+          "palette_usage": {
+            "o": 33,
+            "d": 2,
+            "k": 10,
+            "b": 14,
+            "l": 24,
+            "h": 10,
+            "a": 5,
+            "c": 8
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "a",
+            "c"
+          ]
+        }
+      }
+    },
+    "refined_molybdenite": {
+      "zh": "精制辉钼矿",
+      "en": "Refined Molybdenite",
+      "hue": "蓝灰",
+      "tag": "蓝灰 · 层状解理 · 银蓝高光带",
+      "recommended_style": "A",
+      "main": {
+        "style": "A",
+        "label": "主推 A · 精矿块 + 伴粒",
+        "file": "candidates/refined_molybdenite_A.png",
+        "bytes": 263,
+        "md5": "620abccff25c8e744251a4a657db4cab",
+        "md5_pixels": "0713b0338643e9e983c246c5a6a91e72",
+        "despeckle_changes": [],
+        "feature": "两层错位叠板（上板 11×6 + 下板 11×7，下板右移 1px）；两层顶面各一条银蓝高光带（c），层间用暗边分开，做辉钼矿的层状解理。",
+        "why": "蓝灰是 6 件里最蓝、最亮的一件；两层错位叠板一眼区别于钛铁的六边板与其它单块。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 130,
+          "coverage": 0.5078,
+          "coverage_pct": 50.8,
+          "unique_colors": 7,
+          "colors": [
+            {
+              "hex": "#141a2a",
+              "rgb": [
+                20,
+                26,
+                42
+              ],
+              "count": 40
+            },
+            {
+              "hex": "#24304a",
+              "rgb": [
+                36,
+                48,
+                74
+              ],
+              "count": 3
+            },
+            {
+              "hex": "#384c6c",
+              "rgb": [
+                56,
+                76,
+                108
+              ],
+              "count": 20
+            },
+            {
+              "hex": "#526a8e",
+              "rgb": [
+                82,
+                106,
+                142
+              ],
+              "count": 18
+            },
+            {
+              "hex": "#708ab0",
+              "rgb": [
+                112,
+                138,
+                176
+              ],
+              "count": 10
+            },
+            {
+              "hex": "#94aed2",
+              "rgb": [
+                148,
+                174,
+                210
+              ],
+              "count": 21
+            },
+            {
+              "hex": "#b8d0ec",
+              "rgb": [
+                184,
+                208,
+                236
+              ],
+              "count": 18
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.6231,
+          "lum_median": 0.404,
+          "lum_min": 0.102,
+          "lum_max": 0.8,
+          "max_channel": 236,
+          "components_8conn": [
+            130
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            14
+          ],
+          "bbox_wh": [
+            12,
+            13
+          ],
+          "palette_usage": {
+            "o": 40,
+            "d": 3,
+            "k": 20,
+            "b": 18,
+            "l": 10,
+            "h": 21,
+            "a": 0,
+            "c": 18
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      },
+      "alt": {
+        "style": "B",
+        "label": "备选 B · 整块 / 层理",
+        "file": "candidates/refined_molybdenite_B.png",
+        "bytes": 210,
+        "md5": "0683f957c5c6e9303839cfdb0ea910c9",
+        "md5_pixels": "f0a0d9df93d436777610245855563c7d",
+        "despeckle_changes": [],
+        "feature": "单块厚板（12×12）；正面两条水平暗色层理带（d），顶面银蓝高光带；把层状做进块内。",
+        "why": "整块 + 内嵌层理带，像一块带解理纹的辉钼矿精矿块。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 131,
+          "coverage": 0.5117,
+          "coverage_pct": 51.2,
+          "unique_colors": 7,
+          "colors": [
+            {
+              "hex": "#141a2a",
+              "rgb": [
+                20,
+                26,
+                42
+              ],
+              "count": 37
+            },
+            {
+              "hex": "#24304a",
+              "rgb": [
+                36,
+                48,
+                74
+              ],
+              "count": 23
+            },
+            {
+              "hex": "#384c6c",
+              "rgb": [
+                56,
+                76,
+                108
+              ],
+              "count": 16
+            },
+            {
+              "hex": "#526a8e",
+              "rgb": [
+                82,
+                106,
+                142
+              ],
+              "count": 21
+            },
+            {
+              "hex": "#708ab0",
+              "rgb": [
+                112,
+                138,
+                176
+              ],
+              "count": 12
+            },
+            {
+              "hex": "#94aed2",
+              "rgb": [
+                148,
+                174,
+                210
+              ],
+              "count": 13
+            },
+            {
+              "hex": "#b8d0ec",
+              "rgb": [
+                184,
+                208,
+                236
+              ],
+              "count": 9
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.7405,
+          "lum_median": 0.289,
+          "lum_min": 0.102,
+          "lum_max": 0.8,
+          "max_channel": 236,
+          "components_8conn": [
+            131
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            2,
+            13,
+            13
+          ],
+          "bbox_wh": [
+            12,
+            12
+          ],
+          "palette_usage": {
+            "o": 37,
+            "d": 23,
+            "k": 16,
+            "b": 21,
+            "l": 12,
+            "h": 13,
+            "a": 0,
+            "c": 9
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      }
+    }
+  },
+  "pending_optional": {
+    "refined_cassiterite": {
+      "zh": "精制锡石",
+      "en": "Refined Cassiterite",
+      "hue": "棕褐",
+      "tag": "棕褐 · 切角块 + 右下伴粒 · 蜜色高光带",
+      "included_in_default_candidates": false,
+      "note": "与主 6 件同一旧碎粒模板；未纳入 candidates/；是否一起改待用户拍板",
+      "current": {
+        "file": "pending_optional/refined_cassiterite_current.png",
+        "old_preview_file": "预览/矿石-资产/item/refined_cassiterite.png",
+        "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_cassiterite.png",
+        "md5": "f6c868f26eb1b40d2bf2b85e300cda88",
+        "bytes": 174,
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 33,
+          "coverage": 0.1289,
+          "coverage_pct": 12.9,
+          "unique_colors": 4,
+          "colors": [
+            {
+              "hex": "#4e3826",
+              "rgb": [
+                78,
+                56,
+                38
+              ],
+              "count": 8
+            },
+            {
+              "hex": "#6a4e34",
+              "rgb": [
+                106,
+                78,
+                52
+              ],
+              "count": 7
+            },
+            {
+              "hex": "#866644",
+              "rgb": [
+                134,
+                102,
+                68
+              ],
+              "count": 12
+            },
+            {
+              "hex": "#a2825a",
+              "rgb": [
+                162,
+                130,
+                90
+              ],
+              "count": 6
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.8182,
+          "lum_median": 0.422,
+          "lum_min": 0.237,
+          "lum_max": 0.529,
+          "max_channel": 162,
+          "components_8conn": [
+            9,
+            9,
+            9,
+            6
+          ],
+          "component_count": 4,
+          "bbox": [
+            2,
+            3,
+            14,
+            11
+          ],
+          "bbox_wh": [
+            13,
+            9
+          ],
+          "palette_usage": null
+        }
+      },
+      "sample_A": {
+        "style": "A",
+        "label": "待拍板示意 · A 风格样张（非默认候选）",
+        "file": "pending_optional/refined_cassiterite_A_sample.png",
+        "bytes": 255,
+        "md5": "760e36b5e63d52161a2b0e9adeb5a100",
+        "md5_pixels": "f653bdb91e9c1e7a5f2e51fcdcecd5d5",
+        "despeckle_changes": [],
+        "feature": "切角主块 + 右下伴粒；顶面蜜色高光带，暖棕底调；比钨锰铁矿更暖、更亮，不抢深棕。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 125,
+          "coverage": 0.4883,
+          "coverage_pct": 48.8,
+          "unique_colors": 6,
+          "colors": [
+            {
+              "hex": "#1c120c",
+              "rgb": [
+                28,
+                18,
+                12
+              ],
+              "count": 40
+            },
+            {
+              "hex": "#4a321e",
+              "rgb": [
+                74,
+                50,
+                30
+              ],
+              "count": 12
+            },
+            {
+              "hex": "#68482c",
+              "rgb": [
+                104,
+                72,
+                44
+              ],
+              "count": 28
+            },
+            {
+              "hex": "#86623e",
+              "rgb": [
+                134,
+                98,
+                62
+              ],
+              "count": 19
+            },
+            {
+              "hex": "#a67e52",
+              "rgb": [
+                166,
+                126,
+                82
+              ],
+              "count": 18
+            },
+            {
+              "hex": "#c49c68",
+              "rgb": [
+                196,
+                156,
+                104
+              ],
+              "count": 8
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.792,
+          "lum_median": 0.307,
+          "lum_min": 0.08,
+          "lum_max": 0.635,
+          "max_channel": 196,
+          "components_8conn": [
+            125
+          ],
+          "component_count": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "bbox_wh": [
+            13,
+            13
+          ],
+          "palette_usage": {
+            "o": 40,
+            "d": 0,
+            "k": 12,
+            "b": 28,
+            "l": 19,
+            "h": 18,
+            "a": 0,
+            "c": 8
+          },
+          "used_tones": [
+            "o",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      }
+    },
+    "refined_galena": {
+      "zh": "精制方铅矿",
+      "en": "Refined Galena",
+      "hue": "铅灰蓝",
+      "tag": "铅灰蓝 · 立方解理阶梯块 + 左下伴粒 · 银白高光带",
+      "included_in_default_candidates": false,
+      "note": "与主 6 件同一旧碎粒模板；未纳入 candidates/；是否一起改待用户拍板",
+      "current": {
+        "file": "pending_optional/refined_galena_current.png",
+        "old_preview_file": "预览/矿石-资产/item/refined_galena.png",
+        "src_file": "src/main/resources/assets/unit_operations/textures/item/refined_galena.png",
+        "md5": "038d35f48c100fa8735079178a7ccc75",
+        "bytes": 161,
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 30,
+          "coverage": 0.1172,
+          "coverage_pct": 11.7,
+          "unique_colors": 4,
+          "colors": [
+            {
+              "hex": "#5e6a7a",
+              "rgb": [
+                94,
+                106,
+                122
+              ],
+              "count": 10
+            },
+            {
+              "hex": "#768496",
+              "rgb": [
+                118,
+                132,
+                150
+              ],
+              "count": 6
+            },
+            {
+              "hex": "#8e9cae",
+              "rgb": [
+                142,
+                156,
+                174
+              ],
+              "count": 9
+            },
+            {
+              "hex": "#a8b6c8",
+              "rgb": [
+                168,
+                182,
+                200
+              ],
+              "count": 5
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.3333,
+          "lum_median": 0.509,
+          "lum_min": 0.409,
+          "lum_max": 0.705,
+          "max_channel": 200,
+          "components_8conn": [
+            9,
+            9,
+            6,
+            6
+          ],
+          "component_count": 4,
+          "bbox": [
+            1,
+            2,
+            12,
+            11
+          ],
+          "bbox_wh": [
+            12,
+            10
+          ],
+          "palette_usage": null
+        }
+      },
+      "sample_A": {
+        "style": "A",
+        "label": "待拍板示意 · A 风格样张（非默认候选）",
+        "file": "pending_optional/refined_galena_A_sample.png",
+        "bytes": 231,
+        "md5": "23b6696cad30ec20c60d18a9a65a070d",
+        "md5_pixels": "04fa7fdcd8bc85a33715a6f7ac1b46bc",
+        "despeckle_changes": [],
+        "feature": "立方解理阶梯主块（右侧外扩一级）+ 左下伴粒；顶面银白高光带，冷铅灰；比钛铁更亮更银，比辉钼矿更中性。",
+        "metrics": {
+          "size": [
+            16,
+            16
+          ],
+          "opaque_pixels": 107,
+          "coverage": 0.418,
+          "coverage_pct": 41.8,
+          "unique_colors": 7,
+          "colors": [
+            {
+              "hex": "#1e242e",
+              "rgb": [
+                30,
+                36,
+                46
+              ],
+              "count": 38
+            },
+            {
+              "hex": "#343e4e",
+              "rgb": [
+                52,
+                62,
+                78
+              ],
+              "count": 2
+            },
+            {
+              "hex": "#4c586c",
+              "rgb": [
+                76,
+                88,
+                108
+              ],
+              "count": 11
+            },
+            {
+              "hex": "#66748c",
+              "rgb": [
+                102,
+                116,
+                140
+              ],
+              "count": 20
+            },
+            {
+              "hex": "#8492aa",
+              "rgb": [
+                132,
+                146,
+                170
+              ],
+              "count": 12
+            },
+            {
+              "hex": "#a4b2c8",
+              "rgb": [
+                164,
+                178,
+                200
+              ],
+              "count": 16
+            },
+            {
+              "hex": "#c6d2e2",
+              "rgb": [
+                198,
+                210,
+                226
+              ],
+              "count": 8
+            }
+          ],
+          "alpha_values": [
+            0,
+            255
+          ],
+          "alpha_only_0_255": true,
+          "corners_transparent": true,
+          "near_white": 0,
+          "channel_ge_240": 0,
+          "iso_pixels": 0,
+          "iso_rate": 0.0,
+          "dark_ratio": 0.6636,
+          "lum_median": 0.449,
+          "lum_min": 0.139,
+          "lum_max": 0.817,
+          "max_channel": 226,
+          "components_8conn": [
+            107
+          ],
+          "component_count": 1,
+          "bbox": [
+            1,
+            3,
+            12,
+            14
+          ],
+          "bbox_wh": [
+            12,
+            12
+          ],
+          "palette_usage": {
+            "o": 38,
+            "d": 2,
+            "k": 11,
+            "b": 20,
+            "l": 12,
+            "h": 16,
+            "a": 0,
+            "c": 8
+          },
+          "used_tones": [
+            "o",
+            "d",
+            "k",
+            "b",
+            "l",
+            "h",
+            "c"
+          ]
+        }
+      }
+    }
+  },
+  "checks": {
+    "all_candidates_ok": true,
+    "candidate_count_main": 12,
+    "candidate_count_pending_optional": 2,
+    "main_items_with_A": 6,
+    "main_items_with_B": 6,
+    "duplicate_pixel_md5_with_existing_item_icons": [],
+    "duplicate_pixel_md5_among_new": [],
+    "existing_item_icons_checked": 51,
+    "src_equals_old_preview_for_current_6": true,
+    "candidate_metrics_rows": [
+      {
+        "group": "candidates",
+        "id": "refined_nickel",
+        "style": "A",
+        "file": "candidates/refined_nickel_A.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "30cbbbd5a6c847cc304457892728617e",
+        "md5_pixels": "712b48e41c164b273c61d6756637cb16"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_nickel",
+        "style": "B",
+        "file": "candidates/refined_nickel_B.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "a463d2c7d96ccfb6a82d16d7502156c8",
+        "md5_pixels": "ef780ace693dd6d65e892f091abdcf98"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_wolframite",
+        "style": "A",
+        "file": "candidates/refined_wolframite_A.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "c315b4e5bee8d97b6d053ef54cfdc4e4",
+        "md5_pixels": "3e8fb536cafb7c0cd52e68fe381fee7b"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_wolframite",
+        "style": "B",
+        "file": "candidates/refined_wolframite_B.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "1b5d482119f915a27a04c734846e52a8",
+        "md5_pixels": "428bdca3fc1a6b9f501d8d8864df3f49"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_ilmenite",
+        "style": "A",
+        "file": "candidates/refined_ilmenite_A.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "278562fa03dbd9525e088a8e23ecfa06",
+        "md5_pixels": "84ec5c9ba0ae81a38944e7e7183ffbdb"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_ilmenite",
+        "style": "B",
+        "file": "candidates/refined_ilmenite_B.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "0413be1706b462633e4f75640288d819",
+        "md5_pixels": "dec325cdc2b9d98944e04874e6cf9dae"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_manganese",
+        "style": "A",
+        "file": "candidates/refined_manganese_A.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "5dd000876005357518c5368590679397",
+        "md5_pixels": "21c69fd44d65ff62fd790404ddfc4a97"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_manganese",
+        "style": "B",
+        "file": "candidates/refined_manganese_B.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "42cf793ccbcbc5ecadf6f9902f0d0836",
+        "md5_pixels": "a1778a741d21d84a160107d1ab8b9321"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_cobalt",
+        "style": "A",
+        "file": "candidates/refined_cobalt_A.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "baa3da4417ad9a55a65d86d9831d8567",
+        "md5_pixels": "478ab8ca016db58a46b46b558d3aef69"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_cobalt",
+        "style": "B",
+        "file": "candidates/refined_cobalt_B.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "3b49c720c69c3bf34c3e4abbfa6790a9",
+        "md5_pixels": "0588c86947bbb1419b485587f93b0fe3"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_molybdenite",
+        "style": "A",
+        "file": "candidates/refined_molybdenite_A.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "620abccff25c8e744251a4a657db4cab",
+        "md5_pixels": "0713b0338643e9e983c246c5a6a91e72"
+      },
+      {
+        "group": "candidates",
+        "id": "refined_molybdenite",
+        "style": "B",
+        "file": "candidates/refined_molybdenite_B.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "0683f957c5c6e9303839cfdb0ea910c9",
+        "md5_pixels": "f0a0d9df93d436777610245855563c7d"
+      },
+      {
+        "group": "pending_optional",
+        "id": "refined_cassiterite",
+        "style": "A_sample",
+        "file": "pending_optional/refined_cassiterite_A_sample.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "760e36b5e63d52161a2b0e9adeb5a100",
+        "md5_pixels": "f653bdb91e9c1e7a5f2e51fcdcecd5d5"
+      },
+      {
+        "group": "pending_optional",
+        "id": "refined_galena",
+        "style": "A_sample",
+        "file": "pending_optional/refined_galena_A_sample.png",
+        "size_16x16_rgba": true,
+        "alpha_only_0_255": true,
+        "corners_transparent": true,
+        "near_white_0_and_lt240": true,
+        "iso_0": true,
+        "colors_4_to_8": true,
+        "max_channel_le_238": true,
+        "md5": "23b6696cad30ec20c60d18a9a65a070d",
+        "md5_pixels": "04fa7fdcd8bc85a33715a6f7ac1b46bc"
+      }
+    ],
+    "manifest_ok": true,
+    "manifest_counts": {
+      "total": 155,
+      "preview_item": 41,
+      "src_item_textures": 41,
+      "src_block_textures": 14,
+      "src_item_models": 14,
+      "src_refined_item_models": 12,
+      "src_rare_item_models": 2,
+      "src_rare_block_json": 6,
+      "preview_files_without_item": 39,
+      "manifest_tracks_manifest": false
+    },
+    "selftest_refs": [
+      {
+        "line": 13638,
+        "text": "check(\"第 113 组：12 张精制矿图标齐全\", texCount == 12);"
+      },
+      {
+        "line": 13639,
+        "text": "check(\"第 113 组：12 个精制矿 item 模型齐全\", modelCount == 12);"
+      }
+    ],
+    "contact_sheet": {
+      "file": "contact_sheet.png",
+      "bytes": 310749,
+      "md5": "afa70a7cc71af862ed295e016d762448",
+      "size": [
+        1156,
+        2412
+      ],
+      "row_height": 318,
+      "footer_y": 2068,
+      "note_end_y": 2347,
+      "tiles": "16x16 → 256px (16×)"
+    }
+  },
+  "implementation_plan": {
+    "default_scope_if_user_chooses_main_6": {
+      "edit_generator": "工具/gen_ore_samples.py（仅精制矿段的色板/块状绘制函数/REFINED_BUILDERS；REFINED_POWDER 与 make_refined_powder 不动）",
+      "run": "python 工具/gen_ore_samples.py",
+      "expected_changed_files": {
+        "count": 15,
+        "list": [
+          "src/main/resources/assets/unit_operations/textures/item/refined_<6 ids>.png（6）",
+          "预览/矿石-资产/item/refined_<6 ids>.png（6）",
+          "预览/矿石-资产/ore-refined-12x8.png",
+          "预览/矿石-资产/report.md",
+          "预览/矿石-资产/manifest.json"
+        ],
+        "must_not_change": "其余 121 个旧 manifest 条目对应文件逐字节不变（含 4 件粉状 refined、12 个精制矿 item 模型 JSON、29 件 O1 产物、14 张方块贴图、其它旧证据图）"
+      }
+    },
+    "scope_if_including_cassiterite_and_galena": {
+      "expected_changed_files_count": 19,
+      "list": [
+        "src/.../textures/item/refined_<8 ids>.png（8）",
+        "预览/矿石-资产/item/refined_<8 ids>.png（8）",
+        "预览/矿石-资产/ore-refined-12x8.png",
+        "预览/矿石-资产/report.md",
+        "预览/矿石-资产/manifest.json"
+      ]
+    },
+    "invariants": [
+      "物品模型/注册/配方/计数不变",
+      "物品模型 JSON 内容不变（_write_bytes_if_changed 跳过）",
+      "4 件粉状精制矿不变"
+    ],
+    "verification": [
+      "实装前重取受保护文件 md5 基线并对比（参考 baseline_md5.json）",
+      "生成器校验 validate_refined_items：16×16、近白 0、iso ≤0.0664（候选为 0）、色数 ≥4、与检查目录现有 51 张物品图标像素 md5 不重复",
+      "重跑两次幂等：第二次打印「幂等：与上次 manifest 的 155 个 md5 逐字节一致」",
+      "md5 快照对比只允许预期文件变化；git status --short 只出现预期路径",
+      "bash 工具/构建并自证.sh：clean build 真执行 + unitOperationsSelfTest 0 处失败"
+    ],
+    "selftest_read_only_findings": [
+      {
+        "line": 13638,
+        "text": "check(\"第 113 组：12 张精制矿图标齐全\", texCount == 12);"
+      },
+      {
+        "line": 13639,
+        "text": "check(\"第 113 组：12 个精制矿 item 模型齐全\", modelCount == 12);"
+      }
+    ],
+    "notes": [
+      "生成器无 --preview 参数：一旦运行会写 src 与旧预览；本预览阶段未运行",
+      "并发会话风险：运行前快照 md5；若发现非预期变化先停下核对，不覆盖",
+      "refined_spodumene 由 gen_battery_materials_assets.py 管理，不在此 12 件内"
+    ]
+  },
+  "decisions_needed": [
+    "6 件主推风格：全部 A（默认）？全部 B？或逐件混搭？",
+    "是否一起改 refined_cassiterite（精制锡石）与 refined_galena（精制方铅矿）？（默认不动；pending_optional/ 有 A 风格示意）",
+    "refined_fluorite / refined_pyrite / refined_borax / refined_apatite 4 件粉状保持现状？（默认保持）",
+    "色板是否需要微调（亮度/色相偏移）？",
+    "确认后按本报告 implementation_plan 实装并运行构建自证"
+  ],
+  "deliverables": {
+    "dir": "预览/精制矿物品贴图-20261230/",
+    "index_html": "index.html（单文件离线，图片全为 data URI）",
+    "contact_sheet": "contact_sheet.png",
+    "design": "design.md",
+    "report": "report.json",
+    "candidates": [
+      "candidates/refined_nickel_A.png",
+      "candidates/refined_nickel_B.png",
+      "candidates/refined_wolframite_A.png",
+      "candidates/refined_wolframite_B.png",
+      "candidates/refined_ilmenite_A.png",
+      "candidates/refined_ilmenite_B.png",
+      "candidates/refined_manganese_A.png",
+      "candidates/refined_manganese_B.png",
+      "candidates/refined_cobalt_A.png",
+      "candidates/refined_cobalt_B.png",
+      "candidates/refined_molybdenite_A.png",
+      "candidates/refined_molybdenite_B.png"
+    ],
+    "pending_optional": [
+      "pending_optional/refined_cassiterite_current.png",
+      "pending_optional/refined_galena_current.png",
+      "pending_optional/refined_cassiterite_A_sample.png",
+      "pending_optional/refined_galena_A_sample.png"
+    ],
+    "current_copies": [
+      "current/refined_nickel.png",
+      "current/refined_wolframite.png",
+      "current/refined_ilmenite.png",
+      "current/refined_manganese.png",
+      "current/refined_cobalt.png",
+      "current/refined_molybdenite.png"
+    ],
+    "scripts": [
+      "build_preview.py",
+      "art_define.py",
+      "sheet_build.py",
+      "docs_build.py",
+      "selfcheck.py"
+    ],
+    "baseline_snapshot": "baseline_md5.json",
+    "offline_html": {
+      "embedded_images": true,
+      "external_links": 0,
+      "external_scripts": 0,
+      "external_fonts": 0
+    }
+  }
+}

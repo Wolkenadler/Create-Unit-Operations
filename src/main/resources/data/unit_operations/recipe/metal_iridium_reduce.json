@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "vacuum_arc_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:precious_metal_concentrate",
+        "count": 2
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 2000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:iridium_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 200,
+  "fe": 24000,
+  "stress": 64,
+  "heat": "高温"
+}

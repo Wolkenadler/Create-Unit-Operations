@@ -1,0 +1,12 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "ebeam",
+  "ingredients": [
+    {
+      "item": "unit_operations:mask_blank"
+    }
+  ],
+  "result": "unit_operations:written_mask",
+  "chip_tier": 2,
+  "tier_op": "CHIP_TIER"
+}

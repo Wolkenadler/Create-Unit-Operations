@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/cobalt"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:cobalt_nugget",
+      "count": 9
+    }
+  ]
+}

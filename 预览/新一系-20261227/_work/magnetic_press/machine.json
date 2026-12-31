@@ -1,0 +1,17 @@
+{
+ "id": "magnetic_press",
+ "zh": "磁场取向压机",
+ "en": "Magnetic Orientation Press",
+ "pitch": "取向磁场线圈 + 液压压机头：磁粉在横向取向磁场中压制成型（FE 供线圈 / STRESS 供压机）",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER"
+ ],
+ "signature": "紧凑门式石墨压机架（两根 3 格高石墨立柱 + 5 格平直折板顶冠梁）+ 两侧对置铜绕组取向线圈（石墨壳 + 两道窄铜绕组带 + 内伸极靴）+ 一体钢压机头（液压缸 / 暗钢压带 / 上模冲头）+ 落地成形模座",
+ "palette": "石墨蓝灰机架/立柱/冠梁/模座/线圈壳（graphite 主色）+ 钢质压机头/地台/接线箱（dz:steel）+ 泵站/料斗/母排；铜绕组带/极靴取磁面/短母排仅小面积点缀，无黄铜、无仪表盘。",
+ "notes": "两侧取向线圈的极靴水平对顶成形模座（磁路经极靴—模座—极靴闭合），中间钢压机头（缸筒 + 暗钢压带 + 导向套 + 上模冲头）吊在冠梁下；横梁下留 1 格压机开口（上模悬在下模上方）。背侧 2 段短铜母排把 FE 送入线圈，西侧钢制接线箱 dz:steel（FE 母排端子箱），东侧泵站给压机头供压；第四轮接口移到底座外圈（y=0 边格朝外）：FE:W(0,0,0) 嵌在西后角地台边格（短铜母排西端正下方）、STRESS:E(6,0,1) 嵌在东侧地台边格（泵站正下方）；磁粉由模座背面送料槽接后上方落料斗（立柱料道托起）。第三轮：拆掉 5 段桁架梁→整条折板顶冠梁；两根上段钢控制柜→立柱续高；去掉压力表盘与黄铜箭头，专属件每面 <=5 色。去控制柜修订：原 (0,1,1) 电控柜 → 钢制接线箱（FE 母排端子箱）。去薄板修订（2026-12-27）：共享 kit 删去 bf 包板 / mj 检修盖 / ye 百叶窗板，本机 (0,1,1) mj:S → dz:steel 实心钢接线箱；尺寸/端口/专属件不变。",
+ "layout": "y=0\nFE:W dz dz dz dz dz dz\ndz dz dz dz dz dz STRESS:E\ndz dz dz dz dz dz dz\ndz IN:S dz K:S dz OUT:S dz\ny=1\n. mp:S mp:S . . . .\ndz:steel . . kj:graphite . bp:S .\n. kj:graphite mg:E db:S mg:W kj:graphite .\n. . . . . . .\ny=2\n. . . . . . .\n. . . ld . . .\n. kj:graphite . . . kj:graphite .\n. . . . . . .\ny=3\n. . . . . . .\n. . . . . . .\n. kj:graphite . ph:S . kj:graphite .\n. . . . . . .\ny=4\n. . . . . . .\n. . . . . . .\n. dg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N dg:graphite:N .\n. . . . . . ."
+}

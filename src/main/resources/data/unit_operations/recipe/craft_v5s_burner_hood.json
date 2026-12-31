@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "H": {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    "R": {
+      "item": "unit_operations:refractory_clay"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SRS",
+    "HAS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_burner_hood"
+  },
+  "show_notification": false
+}

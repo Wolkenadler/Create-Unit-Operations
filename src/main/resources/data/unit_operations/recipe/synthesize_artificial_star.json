@@ -1,0 +1,38 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "molecular_reassembler",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:nd_laser_rod",
+        "count": 1
+      },
+      {
+        "item": "unit_operations:tungsten_ingot",
+        "count": 2
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:hydrogen",
+        "amount": 2000
+      },
+      {
+        "gas": "unit_operations:argon",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:artificial_nether_star",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 600,
+  "fe": 480000,
+  "stress": 128,
+  "heat": "高温"
+}

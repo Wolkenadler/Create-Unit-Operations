@@ -1,0 +1,15 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:star_rivet",
+      "count": 8
+    }
+  ],
+  "processing_time": 100
+}

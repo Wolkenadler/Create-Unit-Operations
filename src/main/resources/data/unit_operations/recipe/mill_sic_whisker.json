@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:silicon_carbide",
+        "count": 1
+      }
+    ],
+    "gases": [
+      {
+        "gas": "unit_operations:argon",
+        "amount": 1000
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:sic_whisker",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 240,
+  "fe": 28800,
+  "stress": 48,
+  "heat": "高温"
+}

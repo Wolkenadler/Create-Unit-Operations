@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    }
+  },
+  "pattern": [
+    "   ",
+    "CWC",
+    "S  "
+  ],
+  "result": {
+    "count": 4,
+    "id": "unit_operations:transistor_psu_cabinet"
+  },
+  "show_notification": false
+}

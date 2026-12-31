@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_boots",
+    "unit_operations:steel_boots",
+    "unit_operations:stainless_steel_boots",
+    "unit_operations:titanium_boots",
+    "unit_operations:nickel_superalloy_boots",
+    "unit_operations:special_steel_boots",
+    "unit_operations:bedrock_alloy_boots"
+  ]
+}

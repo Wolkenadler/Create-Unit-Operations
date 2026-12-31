@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:large_vein",
+  "config": {
+    "size": 7,
+    "height": 5,
+    "richness": 0.525,
+    "min_y": 8,
+    "max_y": 24,
+    "raw_chance": 0.02,
+    "wall": {
+      "Name": "minecraft:tuff"
+    },
+    "raw": {
+      "Name": "unit_operations:ilmenite"
+    },
+    "targets": [
+      {
+        "state": {
+          "Name": "unit_operations:ilmenite"
+        },
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "unit_operations:ilmenite_replaceables"
+        }
+      }
+    ]
+  }
+}

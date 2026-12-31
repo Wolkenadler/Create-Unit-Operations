@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:novolak_resin"
+    },
+    {
+      "item": "unit_operations:quartz_dust"
+    },
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:molding_compound",
+      "count": 2
+    }
+  ],
+  "processing_time": 120
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "M": {
+      "item": "unit_operations:magazine_spring"
+    }
+  },
+  "pattern": [
+    "CS",
+    "IM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:crossbow_trigger"
+  },
+  "show_notification": false
+}

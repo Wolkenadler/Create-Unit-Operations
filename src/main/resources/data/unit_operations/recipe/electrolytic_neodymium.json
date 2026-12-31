@@ -1,0 +1,31 @@
+{
+  "type": "unit_operations:electrolysis_refining",
+  "heat_requirement": "superheated",
+  "anode": {
+    "item": "unit_operations:neodymium_oxide"
+  },
+  "anode_count": 1,
+  "cathode": {
+    "tag": "unit_operations:cathode"
+  },
+  "electrolyte": {
+    "fluid": "unit_operations:molten_salt"
+  },
+  "electrolyte_amount": 25,
+  "products": {
+    "deposit": {
+      "id": "unit_operations:neodymium_metal",
+      "count": 2
+    },
+    "spent_anode": {
+      "id": "unit_operations:leach_residue",
+      "count": 1
+    },
+    "anode_slime": {
+      "id": "unit_operations:leach_residue",
+      "count": 1
+    }
+  },
+  "processing_time": 100,
+  "fe_per_tick": 64
+}

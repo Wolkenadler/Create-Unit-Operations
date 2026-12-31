@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 130,
+  "experience": 0.1,
+  "ingredient": {
+    "tag": "c:raw_materials/cobalt"
+  },
+  "result": {
+    "id": "unit_operations:cobalt_ingot",
+    "count": 1
+  }
+}

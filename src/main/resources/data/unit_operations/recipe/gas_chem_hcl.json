@@ -1,0 +1,23 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "gas_inputs": [
+    {
+      "fluid": "unit_operations:mixed_gas",
+      "amount": 1000,
+      "comp": {
+        "hydrogen": 500,
+        "chlorine": 500
+      }
+    }
+  ],
+  "gas_outputs": [
+    {
+      "fluid": "unit_operations:hydrogen_chloride",
+      "amount": 1000
+    }
+  ],
+  "processing_time": 40,
+  "fe_per_tick": 20,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

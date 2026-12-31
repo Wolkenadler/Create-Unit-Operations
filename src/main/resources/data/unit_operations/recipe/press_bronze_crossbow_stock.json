@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:bronze_ingot"
+    },
+    {
+      "item": "unit_operations:bronze_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:bronze_crossbow_stock",
+      "count": 1
+    }
+  ],
+  "processing_time": 120
+}

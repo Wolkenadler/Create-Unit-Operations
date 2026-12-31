@@ -1,0 +1,38 @@
+============================================================
+池子模型 · 导出到 MC 须知（勿删）
+============================================================
+
+涉及文件
+  · 工具/bbmodel/chemistry/chemistry_pool.bbmodel
+  · 工具/bbmodel/electrolysis/electrolysis_pool.bbmodel
+  · src/main/resources/assets/unit_operations/models/block/chemistry_pool.json
+  · src/main/resources/assets/unit_operations/models/block/electrolysis_pool.json
+
+1. 两套 UV 口径，别混
+------------------------------------------------------------
+· bbmodel 里：UV 是【64×64 图集的绝对像素坐标】，范围 0..60，
+  与 resolution=64×64、与内嵌的 64×64 贴图一致 —— 在 Blockbench 里看是对的。
+· MC 的 block.json 里：UV 口径恒为【0..16】。
+  MC 渲染时执行 sprite.getU(blockFaceUV.getU(i) / 16.0F)，
+  0..16 铺满整张贴图，与贴图实际像素尺寸无关。
+  ⇒ 本工程那两个 block.json 已经是 0..15（= 0..60 ÷ 4）。
+
+2. 从 Blockbench 导出（推荐，自动正确）
+------------------------------------------------------------
+bbmodel 的 resolution 已设成 64×64。Blockbench 的 Java 导出器会按
+    exported_uv = bbmodel_uv × 16 ÷ resolution
+自动归一化（源码：js/formats/java/java_block.ts 中
+"tag.uv[i] = n * 16 / UVEditor.getResolution(i%2)"）。
+所以 0..60 会导出成 0..15，直接就是 MC 要的值，无需手动再除。
+
+3. 若用脚本直接写 block.json（本工程现状）
+------------------------------------------------------------
+工具/pool_lib.py 的 build_mc_model() 是把 64 空间 UV 原样写出的
+（"uv": rect），所以【必须手动 ÷4】才能得到 0..15。
+⇒ 用脚本重生成池子模型时，务必在写出 MC json 前把 UV 除以 4，
+   否则会重现「UV>16 → 采样出贴图 → 乱贴图」的老 bug。
+
+4. 判据（能注入即红）
+------------------------------------------------------------
+    python 工具/check_model_uv.py
+扫全部 models/**/*.json，任一 UV > 16（或引用的贴图文件缺失）即退出码非 0。

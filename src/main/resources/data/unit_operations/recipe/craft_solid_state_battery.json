@@ -1,0 +1,37 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "unit_operations:aluminum_ingot"
+    },
+    "B": {
+      "item": "unit_operations:control_pcb"
+    },
+    "C": {
+      "item": "unit_operations:solid_state_cell"
+    },
+    "K": {
+      "item": "unit_operations:carbon_carbon"
+    },
+    "P": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_ingot"
+    }
+  },
+  "pattern": [
+    "CACAC",
+    "ACBCA",
+    "CPKPC",
+    "SCKCS",
+    " B P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:solid_state_battery"
+  },
+  "show_notification": false
+}

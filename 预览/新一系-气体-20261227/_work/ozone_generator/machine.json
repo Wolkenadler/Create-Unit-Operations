@@ -1,0 +1,18 @@
+{
+ "id": "ozone_generator",
+ "zh": "臭氧发生器",
+ "en": "Ozone Generator",
+ "pitch": "无声放电臭氧机组：高压变压器 + 三组介电放电管 + 翅片冷却器，紧凑中型独立机组（O₂ 1500 → O₃ 1000 mB）。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "GAS",
+  "CONTROLLER"
+ ],
+ "signature": "搪瓷米白主色实心机壳 + 前部矮台阶式检修台：仪表 + 三组水平介电放电管匣 + 端头米白封块；上部折板人字顶（dg）托起左后高压变压器（ox，双瓷套管）与右端翅片冷却器（oc，圆形风扇护圈）。",
+ "palette": "主色：搪瓷米白（porcelain）实心机壳（dz:porcelain）>60%；辅色：钢灰地台（dz steel）、石墨蓝灰功能件（ox/ot/oc 石墨）；点缀：铜（仅 ox 引线/铜排、ot 电极箍/卡箍、oc 集管，约 ≤5%）。",
+ "notes": "底台钢地台，后排 z=0 两端/居中的底座外圈格为 FE:W(0,0,0) / GAS:N(2,0,0) / STRESS:E(4,0,0)；y=1 前部矮台放仪表 yb:S、三组放电管匣 ot:S、右端 dz:porcelain 封块，背墙为 kj:porcelain 立柱 + dz:porcelain 实心壳块；y=2 为米白实心机壳（dz:porcelain 整面封端，角柱 kj:porcelain 穿顶托起变压器）；y=3 人字折板顶（dg）+ 左后高压变压器（ox）+ 右端翅片冷却器（oc）。去薄板修订：全部 bf 包板格改 dz:porcelain 实心壳块（同主色、连纹成厚实方壳），ye 百叶格改 dz:porcelain 封块；接口、roles、专属件不变。",
+ "layout": "y=0\nFE:W dz GAS:N dz STRESS:E\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\ndz:porcelain kj:porcelain dz:porcelain dz:porcelain dz:porcelain\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\nyb:S ot:S ot:S ot:S dz:porcelain\ny=2\ndz:porcelain kj:porcelain dz:porcelain dz:porcelain dz:porcelain\ndz:porcelain dz:porcelain dz:porcelain dz:porcelain dz:porcelain\n. . . . .\ny=3\ndg:porcelain:N ox:S dg:porcelain:N dg:porcelain:N dg:porcelain:N\ndg:porcelain:S dg:porcelain:S dg:porcelain:S dg:porcelain:S oc:S\n. . . . ."
+}

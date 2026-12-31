@@ -1,0 +1,15 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "unit_operations:ndfeb_powder"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:ndfeb_green_compact",
+      "count": 1
+    }
+  ],
+  "processing_time": 60
+}

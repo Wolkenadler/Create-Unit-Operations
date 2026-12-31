@@ -1,0 +1,52 @@
+{
+  "vanilla_names": {
+    "minecraft:water": "水"
+  },
+  "sheet": {
+    "litho_title": "JEI 预览 · 光刻曝光（lithography_exposure，四档）",
+    "gas_title": "JEI 预览 · 电解产气（electrolysis_gas：氯碱 / 电解水）",
+    "refining_title": "JEI 预览 · 铜电解精炼（electrolysis_refining，现状对照）",
+    "twin_title": "JEI 预览 · 同族对照：电解池分类 vs 光刻分类",
+    "subtitle": "按实现侧的常量离线渲染的示意图（等比例 3x）。JEI 自己的边框/贴图/悬停由 JEI 绘制，本图不代理它们。",
+    "source_line": "几何来源：src/main/java/com/rog/unit_operations/client/jei/JeiCategoryGeometry.java（三页共用同一组常量）",
+    "recipe_source_line": "配方来源：src/main/resources/data/unit_operations/recipe/*.json（按 type 分组）",
+    "numbers_source_line": "数值来源：LithographyBalance / ElectrolysisBalance / ElectrolysisGasBalance（纯类，本图逐个解析，不手写）",
+    "scale_line": "比例：1 JEI 像素 = 3 图像像素；槽位方框按 JEI 19.57 口径 —— 2026-10-04 用户裁定「改普通槽底，不再重叠」，故三页的产出槽也画普通 18x18（偏移 -1），不再用 26x26 产出框（偏移 -5，会与邻框重 4px）",
+    "slot_legend": "槽位图例",
+    "arrow_legend": "箭头（JEI recipe_arrow.png，22x16）",
+    "text_legend": "面板内文字（GuiGraphics.drawString，颜色 0xFF404040）",
+    "icon_note": "分类图标（JEI 页签上那台机器的方块物品）本图不绘制 —— 它由 JEI 从物品贴图渲染，不属于布局几何",
+    "amount_note": "槽内的数字是**本图标注**：物品数量 JEI 会自己画（与图一致），流体数量 JEI 不画在槽里（只在悬停提示），图里画出来是为了好读",
+    "tooltip_note": "混合气的成分在 JEI 里走悬停提示（JEI 默认不渲染数据组件）——图中把悬停内容摊开画在槽位旁",
+    "bg_standard": "槽底=普通 18×18（偏移 -1）",
+    "bg_output": "槽底=产出 26×26（偏移 -5）",
+    "bg_none": "无槽底（JEI 的 background 为 null ⇒ 不画框）"
+  },
+  "panel": {
+    "caption_litho": "光刻曝光 · %s",
+    "caption_gas": "电解产气 · %s",
+    "caption_refining": "铜电解精炼 · %s",
+    "tier": "%s 掩模版",
+    "role_input": "进料",
+    "role_output": "出料",
+    "role_catalyst": "催化剂（点它看配方）",
+    "energy": "耗能：%s FE",
+    "duration": "耗时：%s 刻",
+    "composition": "成分",
+    "byproduct": "副产",
+    "reticle_note": "掩模版：循环件，永不消耗",
+    "cathode_tag": "#unit_operations:cathode（标签，可循环）",
+    "wafer": "涂胶晶圆",
+    "electrolyte": "电解液"
+  },
+  "twin": {
+    "left": "电解精炼（原有页）",
+    "right": "光刻曝光（新页）",
+    "guide": "几何引导线（两页逐像素重合）",
+    "table_head": "常量",
+    "table_val": "值",
+    "table_src": "来源",
+    "same": "三页同源",
+    "note": "两页的宽高 / 两列 x / 行距 / 箭头位 / 两行读数位与色全部读同一个类；判据 check_jei_categories.py 的 G1 钉「分类页不得自带几何字面量」、G8 按槽底的实际占用矩形钉「槽框互不相交」"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "unit_operations:research_ui.ttf",
+      "size": 16.0,
+      "oversample": 2.0,
+      "shift": [0, 0],
+      "skip": ""
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:include/default"
+    }
+  ]
+}

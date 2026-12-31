@@ -1,0 +1,11 @@
+{
+ "id": "atmosphere_collector",
+ "zh": "大气收集机",
+ "en": "Atmosphere Collector",
+ "pitch": "1970s 户外取气 / 过滤 / 风机压缩机组：钢灰机壳 + 左前 2 格高进气百叶塔与空气滤芯塔 + 右侧低机组列（仪表 · 离心风机 · 驱动电机），后排单坡折板屋面 + 机顶检修走道；从环境大气取气，经背面底座 GAS 口输出空气配比混合气（4000 mB mixed_gas）。",
+ "roles": ["ITEM_IN", "ITEM_OUT", "FE", "STRESS", "GAS", "CONTROLLER"],
+ "signature": "钢灰（steel）实心机壳（5×2×2 箱体，dz:steel 连纹）+ 后排单坡折板顶（dg:steel:S ×5，南低北高）+ 机顶钢走道（z=1 机壳顶面外露）；正面左前 2×2 双塔：2 格高进气百叶塔（ai ×2：雨檐 + 内凹百叶 + 中竖梃）与 2 格高空气滤芯塔（fc ×2：三只立式滤筒成排，中段法兰带）；右侧 y=1 低机组列：仪表盘 yb（中控台正后方）、离心风机 fn（正面 10×8 叶轮护圈 + 顶出风颈十字格栅 + 侧置联轴节）、右端驱动电机 dy（西出轴接风机东侧联轴节）。",
+ "palette": "主色：钢灰 steel（dz:steel 地台 14 格 + 机壳 20 格 + dg:steel 折板顶 5 格 = 39 格）>60% 外露面；辅色：钢灰功能件（yb / dy / 专属件全部钢色）；点缀：专属件不含黄铜/铜/热橙（0 px），整机仅 kit 自带少量黄铜铆点；无霓虹、无警戒斜纹、无大面积亮白。",
+ "notes": "5 宽 × 4 深 × 4 高（80 格，非空气 52 格）。y=0 整片钢地台（dz:steel），6 个接口全部嵌在底座外圈边格、朝外：正面 z=3 为 IN:S(0) / K:S(2) / OUT:S(4)；西缘 x=0 为 FE:W(0,0,1)；东缘 x=4 为 STRESS:E(4,0,1)；北缘 z=0 为 GAS:N(3,0,0)。y=1..2：z=0..1 为 5×2×2 钢灰实心机壳（dz:steel，相邻同 id 横竖连纹成整面厚壳）；z=2 前排：x=0 ai:S ×2（y=1..2 叠成 2 格高进气百叶塔）、x=1 fc:S ×2（y=1..2 叠成 2 格高空气滤芯塔）、x=2 yb:S 仪表盘（立在底座 (2,0,2) 上、中控台正后方）、x=3 fn:S 离心风机、x=4 dy:N 驱动电机（西出轴与风机东侧联轴节对接）。y=3：z=0 排 dg:steel:S ×5 单坡折板顶（南低北高，向后抬升），z=1 排为机壳顶面外露的钢走道，其余为空。气路读法：环境空气自左前百叶塔进入 → 经滤芯塔除尘 → 由离心风机（右侧电机驱动）压缩 → 经机壳风道从背面底座 GAS:N(3,0,0) 输出。通用件只用 dz / dg / yb / dy 四种，专属件 3 件（ai / fc / fn）。",
+ "layout": "y=0\ndz dz dz GAS:N dz\nFE:W dz dz dz STRESS:E\ndz dz dz dz dz\nIN:S dz K:S dz OUT:S\ny=1\ndz:steel dz:steel dz:steel dz:steel dz:steel\ndz:steel dz:steel dz:steel dz:steel dz:steel\nai:S fc:S yb:S fn:S dy:N\n. . . . .\ny=2\ndz:steel dz:steel dz:steel dz:steel dz:steel\ndz:steel dz:steel dz:steel dz:steel dz:steel\nai:S fc:S . . .\n. . . . .\ny=3\ndg:steel:S dg:steel:S dg:steel:S dg:steel:S dg:steel:S\n. . . . .\n. . . . .\n. . . . .\n"
+}

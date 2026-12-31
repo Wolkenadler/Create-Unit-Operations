@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "sintering_furnace",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:composite_green_compact",
+        "count": 2
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:composite_sintered_billet",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 300,
+  "fe": 48000,
+  "stress": 64,
+  "heat": "高温"
+}

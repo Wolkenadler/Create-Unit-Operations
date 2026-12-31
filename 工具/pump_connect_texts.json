@@ -1,0 +1,19 @@
+{
+  "title": "往复气泵 · 管道接管对照（改前 / 改后）",
+  "subtitle": "gas_pipe 是否认得出 gas_pump —— 2026-10-04 修「9 气体管道不会识别往复气泵」",
+  "facts": {
+    "root": "根因：ModGasPump 从来没有登记过流体能力。Create 的 FluidPropagator.hasFluidCapability 在气泵这一格永远拿不到 IFluidHandler ⇒ FluidPipeBlock.canConnectTo 判「不连」⇒ 静默不长臂、不传气。",
+    "faces": "接口面 = 模型上真做了空心插座的两面：authored 西（in.*，进气）/ 东（out.*，出气）。南面 drive.* 是传动座结构件、不是管口；北面是实心机身；上/下无口。",
+    "fix": "ModGasPump.registerCapabilities 按面过滤：只有这两面交能力，其余面返回 null；分派判据在纯类 GasPumpPorts.portFor（哨兵 PORT_NONE = -1，绝不用 0）。",
+    "before": "改前：气泵不暴露任何能力 ⇒ 旁边那根气管不长臂、不接网（左）。",
+    "after": "改后：两口面暴露能力 ⇒ 气管在朝向气泵的那一面长出管臂、接上网（右）。",
+    "note": "图为同一几何源（模型 element）离线渲染：气泵取 models/block/gas_pump.json，气管取 gas_pipe_core + gas_pipe_arm_*（C 版）。臂的有无正是 canConnectTo 的判定结果。"
+  },
+  "captions": {
+    "west_before": "改前 · 进气侧（西）：气管无臂，接不上",
+    "west_after": "改后 · 进气侧（西）：气管朝泵长臂，接上",
+    "east_before": "改前 · 出气侧（东）：气管无臂，接不上",
+    "east_after": "改后 · 出气侧（东）：气管朝泵长臂，接上",
+    "board": "管道接在气泵上：改前接不上 / 改后接上"
+  }
+}

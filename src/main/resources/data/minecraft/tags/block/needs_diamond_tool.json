@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:wolframite",
+    "unit_operations:monazite",
+    "unit_operations:bastnasite",
+    "#minecraft:needs_netherite_tool"
+  ]
+}

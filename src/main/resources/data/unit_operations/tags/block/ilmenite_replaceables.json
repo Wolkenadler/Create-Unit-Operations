@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:deepslate",
+    "minecraft:stone",
+    "unit_operations:bauxite"
+  ]
+}

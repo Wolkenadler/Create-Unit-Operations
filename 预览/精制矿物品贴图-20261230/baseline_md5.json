@@ -1,0 +1,615 @@
+{
+  "captured_at": "2026-12-30 20:32:49",
+  "files": {
+    "src/main/resources/assets/unit_operations/models/item/refined_apatite.json": {
+      "bytes": 117,
+      "md5": "70ca50d1a6878401d0c85a8527001bc3",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_borax.json": {
+      "bytes": 115,
+      "md5": "c8d5e396302d3915928b9908cf95d05a",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_cassiterite.json": {
+      "bytes": 121,
+      "md5": "6d2de1a265b4c71ade50169121736577",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_cobalt.json": {
+      "bytes": 116,
+      "md5": "3c6b549faf203bfa23c8529f1e6cf6cc",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_fluorite.json": {
+      "bytes": 118,
+      "md5": "7b1eb1a053c9c213f8e69daa8e0a8774",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_galena.json": {
+      "bytes": 116,
+      "md5": "1bab83dced30e352ed9a21c0a540df81",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_ilmenite.json": {
+      "bytes": 118,
+      "md5": "96d92506918b7c3943fe573fb5fbe5fb",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_manganese.json": {
+      "bytes": 119,
+      "md5": "cc5cb9cc8a50edd1a363f3735a841ee3",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_molybdenite.json": {
+      "bytes": 121,
+      "md5": "2b0b177f2ab2d044481f82553665a3cd",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_nickel.json": {
+      "bytes": 116,
+      "md5": "6917d683334ca89eb6cf2419d474a01a",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_pyrite.json": {
+      "bytes": 116,
+      "md5": "1c17e854f41c5367b778fb59b7d798aa",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_spodumene.json": {
+      "bytes": 119,
+      "md5": "d716e3e9217504c0d5f5c266221116c0",
+      "mtime": "2026-12-29 11:30:48"
+    },
+    "src/main/resources/assets/unit_operations/models/item/refined_wolframite.json": {
+      "bytes": 120,
+      "md5": "07e03d5dcb001d6ba6db9d6d18055a60",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_apatite.png": {
+      "bytes": 246,
+      "md5": "726d7910f29748e1e50fc6886c8d4ffa",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_borax.png": {
+      "bytes": 250,
+      "md5": "93c3c26732a1b862244d54f84bc6956d",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_cassiterite.png": {
+      "bytes": 174,
+      "md5": "f6c868f26eb1b40d2bf2b85e300cda88",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_cobalt.png": {
+      "bytes": 165,
+      "md5": "cff72cce9a765c69c2ab42c695964c2f",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_fluorite.png": {
+      "bytes": 241,
+      "md5": "9d1ef776e905b8cb2c9fc792b2ac07b2",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_galena.png": {
+      "bytes": 161,
+      "md5": "038d35f48c100fa8735079178a7ccc75",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_ilmenite.png": {
+      "bytes": 173,
+      "md5": "9fa0c5e275b79cabae2407bc2a821f6a",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_manganese.png": {
+      "bytes": 168,
+      "md5": "8e0bb15d0e7c991b539e45fc0902b455",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_molybdenite.png": {
+      "bytes": 173,
+      "md5": "354862b7bb713f15a2ae21ea1a7a108d",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_nickel.png": {
+      "bytes": 174,
+      "md5": "4a04344a9c6f39304f94a329fd629025",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_pyrite.png": {
+      "bytes": 242,
+      "md5": "8653d9ad676ab297370721b8a960acd7",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_spodumene.png": {
+      "bytes": 261,
+      "md5": "fddd3e44cd98893a70fb52a36b603f7a",
+      "mtime": "2026-12-29 11:37:46"
+    },
+    "src/main/resources/assets/unit_operations/textures/item/refined_wolframite.png": {
+      "bytes": 166,
+      "md5": "ecd461ca2a4698ff0a2308813d3e7d49",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "工具/gen_fab_items.py": {
+      "bytes": 77386,
+      "md5": "bbfecf5559419b85a8e9956b4bdf2d17",
+      "mtime": "2026-12-30 19:06:55"
+    },
+    "工具/gen_ore_samples.py": {
+      "bytes": 101420,
+      "md5": "786ff21c4b9f560f9380d361883a4e73",
+      "mtime": "2026-12-30 09:14:43"
+    },
+    "预览/矿石-资产/apatite-C.png": {
+      "bytes": 393,
+      "md5": "88266435b7d9e71acee581a7fd66a2d4",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/bastnasite-C.png": {
+      "bytes": 380,
+      "md5": "69a87136985ba3b3bb45cb04bac97724",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/borax-C.png": {
+      "bytes": 484,
+      "md5": "00cef338b50cf543231bbc3fe3cd4bba",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/cassiterite-A.png": {
+      "bytes": 578,
+      "md5": "f1ccd08feb1c8d5032a31e5f70dcb55e",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/cassiterite-B.png": {
+      "bytes": 461,
+      "md5": "cdd41430dbf44c63f31abe9b39a25942",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/cassiterite-C.png": {
+      "bytes": 407,
+      "md5": "397aab47fc2c6758b9c095d295cbdc9f",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/cobalt-C.png": {
+      "bytes": 447,
+      "md5": "33e3f7caefa996b488c6d6dbf3eb17b8",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/fluorite-A.png": {
+      "bytes": 750,
+      "md5": "cd83e6bd7c8ad0a55831e4486c84036d",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/fluorite-B.png": {
+      "bytes": 404,
+      "md5": "1d9ec35b3484598d6ecdfa509bc26afa",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/fluorite-C.png": {
+      "bytes": 388,
+      "md5": "2792e15153be9833ef5de7dd9e07eaf0",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/galena-A.png": {
+      "bytes": 456,
+      "md5": "01e4b01bac9e5c75e03de2d0ae7ccea5",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/galena-B.png": {
+      "bytes": 406,
+      "md5": "8d5e46ef2cafd5fd93eada2594138655",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/galena-C.png": {
+      "bytes": 440,
+      "md5": "72f682665afa44e79fc5760730632cb7",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ilmenite-C.png": {
+      "bytes": 456,
+      "md5": "e1711b7cdd76172ed6ba1e4ae3871ea9",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/borax_dust.png": {
+      "bytes": 232,
+      "md5": "72e9b8b94b77d087400a4b2f304ab550",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/cobalt_ingot.png": {
+      "bytes": 242,
+      "md5": "92da4612160579df08f67ccfb181d805",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/item/cobalt_nugget.png": {
+      "bytes": 195,
+      "md5": "aaa59acd73702804c82114144ce0f0a1",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/crushed_cassiterite.png": {
+      "bytes": 210,
+      "md5": "1b6dd43bd5a420a133b54e86e2ab8ab0",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_cobalt.png": {
+      "bytes": 176,
+      "md5": "cb0e0762825adae637bad7bd94b400a8",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_galena.png": {
+      "bytes": 197,
+      "md5": "402814d27916087674863a7e2bb95be2",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_ilmenite.png": {
+      "bytes": 164,
+      "md5": "ceed0326246edd74fb2b0da75d7e326e",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_manganese.png": {
+      "bytes": 182,
+      "md5": "c255dfe2fed7b32ec6302d5758d060f9",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_molybdenite.png": {
+      "bytes": 171,
+      "md5": "9848dada10edf6a4aff2f985c2bb745d",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_nickel.png": {
+      "bytes": 199,
+      "md5": "d084ea553fca608979c7f72acca63165",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_pyrite.png": {
+      "bytes": 187,
+      "md5": "53a9a3fcda27eb30db415a3033bdadd3",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/crushed_wolframite.png": {
+      "bytes": 199,
+      "md5": "2c83338726034c3eae46be3372a06c0c",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/fluorite_dust.png": {
+      "bytes": 253,
+      "md5": "86ba4da123eb03e0fda70ee9eb98851b",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/high_purity_copper_ingot.png": {
+      "bytes": 243,
+      "md5": "df405c8f4ef074bfff3391ae2d669b7a",
+      "mtime": "2026-12-30 09:14:58"
+    },
+    "预览/矿石-资产/item/high_purity_iron_ingot.png": {
+      "bytes": 236,
+      "md5": "33a80dee1b797582579d956c1dd8f607",
+      "mtime": "2026-12-30 09:14:58"
+    },
+    "预览/矿石-资产/item/high_purity_zinc_ingot.png": {
+      "bytes": 237,
+      "md5": "a59f594dec510ef69f488fd8173a9b4d",
+      "mtime": "2026-12-30 09:14:58"
+    },
+    "预览/矿石-资产/item/iron_slag.png": {
+      "bytes": 233,
+      "md5": "2eebd6d258304d579049283d9faa582b",
+      "mtime": "2026-12-30 09:14:11"
+    },
+    "预览/矿石-资产/item/lead_ingot.png": {
+      "bytes": 232,
+      "md5": "ddd21e8549fc51fc0e0a97ba32539835",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/item/lead_nugget.png": {
+      "bytes": 196,
+      "md5": "23a216430c88bf86ef09f075c345c3ad",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/manganese_ingot.png": {
+      "bytes": 242,
+      "md5": "daa30ba06d76d154ddffeef356028122",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/item/manganese_nugget.png": {
+      "bytes": 193,
+      "md5": "30169c16788e46724c60739d6eca92a7",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/molybdenum_concentrate.png": {
+      "bytes": 256,
+      "md5": "334ce3cdbefb97771d59dc126bfc074f",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/molybdenum_ingot.png": {
+      "bytes": 237,
+      "md5": "257c87d05592cdb092e861e13d98730d",
+      "mtime": "2026-12-30 09:15:01"
+    },
+    "预览/矿石-资产/item/nickel_ingot.png": {
+      "bytes": 243,
+      "md5": "59c0008715589e7e6083bbf0716d2388",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/item/nickel_nugget.png": {
+      "bytes": 196,
+      "md5": "d26d6df3f9a45b299d1bf36fc2bbd357",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/nickel_superalloy_ingot.png": {
+      "bytes": 241,
+      "md5": "7497f0367f9d50f92ec9bfd34f058579",
+      "mtime": "2026-12-30 09:15:01"
+    },
+    "预览/矿石-资产/item/phosphate_rock.png": {
+      "bytes": 163,
+      "md5": "5e5e3c2eaf2a34fe4f44a234342aba46",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_apatite.png": {
+      "bytes": 246,
+      "md5": "726d7910f29748e1e50fc6886c8d4ffa",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/refined_borax.png": {
+      "bytes": 250,
+      "md5": "93c3c26732a1b862244d54f84bc6956d",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/refined_cassiterite.png": {
+      "bytes": 174,
+      "md5": "f6c868f26eb1b40d2bf2b85e300cda88",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_cobalt.png": {
+      "bytes": 165,
+      "md5": "cff72cce9a765c69c2ab42c695964c2f",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_fluorite.png": {
+      "bytes": 241,
+      "md5": "9d1ef776e905b8cb2c9fc792b2ac07b2",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/refined_galena.png": {
+      "bytes": 161,
+      "md5": "038d35f48c100fa8735079178a7ccc75",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_ilmenite.png": {
+      "bytes": 173,
+      "md5": "9fa0c5e275b79cabae2407bc2a821f6a",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_manganese.png": {
+      "bytes": 168,
+      "md5": "8e0bb15d0e7c991b539e45fc0902b455",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_molybdenite.png": {
+      "bytes": 173,
+      "md5": "354862b7bb713f15a2ae21ea1a7a108d",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_nickel.png": {
+      "bytes": 174,
+      "md5": "4a04344a9c6f39304f94a329fd629025",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/refined_pyrite.png": {
+      "bytes": 242,
+      "md5": "8653d9ad676ab297370721b8a960acd7",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/refined_wolframite.png": {
+      "bytes": 166,
+      "md5": "ecd461ca2a4698ff0a2308813d3e7d49",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/item/silver_ingot.png": {
+      "bytes": 241,
+      "md5": "a48762439cc4ce93f5589404b6d78f68",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/item/silver_nugget.png": {
+      "bytes": 185,
+      "md5": "73f9e0512585e5a76f8e0a87b7f9aaa2",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/solder_ingot.png": {
+      "bytes": 243,
+      "md5": "4524dd77f4643d872bdb3442680d6649",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/item/sponge_iron.png": {
+      "bytes": 230,
+      "md5": "d02cfdb47f1a311e97b604be107e14c5",
+      "mtime": "2026-11-23 06:43:56"
+    },
+    "预览/矿石-资产/item/sulfur_dust.png": {
+      "bytes": 247,
+      "md5": "0e781995e66783d057b5bb09baa6d507",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/tin_ingot.png": {
+      "bytes": 241,
+      "md5": "9abf27ab4c927133ebffba25d46baf7d",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/item/tin_nugget.png": {
+      "bytes": 187,
+      "md5": "9cd74049570e2ae6b758722c988302a8",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/titanium_dioxide.png": {
+      "bytes": 228,
+      "md5": "1752467da650083d5d129d1024a0cb32",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/titanium_ingot.png": {
+      "bytes": 238,
+      "md5": "7902e0eded716a316adee6b006a1ab76",
+      "mtime": "2026-12-30 09:15:01"
+    },
+    "预览/矿石-资产/item/tungsten_concentrate.png": {
+      "bytes": 235,
+      "md5": "ae3ef167baed8f6609ecc59457649605",
+      "mtime": "2026-12-30 09:13:49"
+    },
+    "预览/矿石-资产/item/tungsten_ingot.png": {
+      "bytes": 238,
+      "md5": "4103bb9b46b931f6712d65a69c23b9cf",
+      "mtime": "2026-12-30 09:15:01"
+    },
+    "预览/矿石-资产/item/zinc_oxide.png": {
+      "bytes": 232,
+      "md5": "1c77e155348d449d5ddba2574924e0af",
+      "mtime": "2026-12-30 09:14:11"
+    },
+    "预览/矿石-资产/manganese-C.png": {
+      "bytes": 388,
+      "md5": "a5bec4a9c3bca171813b29ea587912bd",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/manifest.json": {
+      "bytes": 14126,
+      "md5": "73363271f6ddd8ae56b46c151fac7a57",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/molybdenite-C.png": {
+      "bytes": 414,
+      "md5": "be120b687d51f7e282458b76ab0b4f61",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/monazite-C.png": {
+      "bytes": 395,
+      "md5": "4d3a6f80d12e910c0273dc4e720b379d",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/nickel-C.png": {
+      "bytes": 450,
+      "md5": "20a2df9eaab4fc7cffbff601ca9f15fb",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-A-blocks-8x.png": {
+      "bytes": 4712,
+      "md5": "b0e3b21235c53dd699e59852ed2d1310",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-AB-16x.png": {
+      "bytes": 11667,
+      "md5": "48db7ed89982e93e10fed91118c7b6d5",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-B-blocks-8x.png": {
+      "bytes": 3771,
+      "md5": "0a09adb8b96d75a2e24aed15ebd337ed",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-C-blocks-8x.png": {
+      "bytes": 13006,
+      "md5": "9531eb3b7144423850b191a51f077afe",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-C-iso.png": {
+      "bytes": 123068,
+      "md5": "3771bf2cca662b2bce2086ddd8d0eb6c",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-C-tiling-4x.png": {
+      "bytes": 21065,
+      "md5": "1a1732e0f9829c58081a68849dc851e0",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-C-vs-vanilla.png": {
+      "bytes": 17140,
+      "md5": "e45f5b5b19b12b425709a46f3c56580f",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-RE-blocks-8x.png": {
+      "bytes": 2873,
+      "md5": "2ae38bd225584fb7387c9e2a929ab416",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-RE-iso.png": {
+      "bytes": 20239,
+      "md5": "460321c71de982fb3abfccbfc960a52e",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-RE-tiling-4x.png": {
+      "bytes": 3950,
+      "md5": "94242ceb1c4dfa26d27233f2de880737",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-RE-vs-vanilla.png": {
+      "bytes": 6578,
+      "md5": "e2fd1d59f729d6e6028266464ead6f35",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-ingots-vs-vanilla-8x.png": {
+      "bytes": 9244,
+      "md5": "d9542e9e8501beb214ab91d7458c9986",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/ore-iso.png": {
+      "bytes": 39759,
+      "md5": "b85a35fd3b96d2733ca5510f5e21bd2a",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-items-29x8.png": {
+      "bytes": 21560,
+      "md5": "f3f493e19de591e0746fa1402c6a7995",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/ore-items-8x.png": {
+      "bytes": 6704,
+      "md5": "811da85f6349b313ebfce4086bbe3587",
+      "mtime": "2026-11-23 04:30:44"
+    },
+    "预览/矿石-资产/ore-purified-6x.png": {
+      "bytes": 4234,
+      "md5": "798adc8fa49efaa0bff34ed6e34cc7dc",
+      "mtime": "2026-12-30 09:14:58"
+    },
+    "预览/矿石-资产/ore-purified-report.md": {
+      "bytes": 1326,
+      "md5": "fa2fa840bc6fe8da37b937c8c4b18df7",
+      "mtime": "2026-12-30 09:14:58"
+    },
+    "预览/矿石-资产/ore-refined-12x8.png": {
+      "bytes": 8286,
+      "md5": "0ec75474916ef7a847cce4602ca56252",
+      "mtime": "2026-12-30 09:13:50"
+    },
+    "预览/矿石-资产/ore-tiling-4x.png": {
+      "bytes": 12612,
+      "md5": "5afd3d882f868b628ba740c6a347d1a6",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-vs-vanilla-A.png": {
+      "bytes": 6945,
+      "md5": "b97e10bb58d90e00cfa19b588cf835de",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/ore-vs-vanilla-B.png": {
+      "bytes": 7629,
+      "md5": "11156d72a7a33d7e3c4749d1a9a95597",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/pyrite-C.png": {
+      "bytes": 403,
+      "md5": "01861a28aab6e358af4da774780f5d79",
+      "mtime": "2026-11-23 07:46:25"
+    },
+    "预览/矿石-资产/report.md": {
+      "bytes": 11413,
+      "md5": "e1c7072ad119b5c7ca9be010bb4b31e0",
+      "mtime": "2026-12-30 09:14:57"
+    },
+    "预览/矿石-资产/wolframite-C.png": {
+      "bytes": 414,
+      "md5": "4979c0f7cec1c354c0a8f59690c8e15d",
+      "mtime": "2026-11-23 07:46:25"
+    }
+  }
+}

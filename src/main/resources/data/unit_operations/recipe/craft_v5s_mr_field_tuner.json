@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "w": {
+      "item": "unit_operations:tungsten_carbide"
+    }
+  },
+  "pattern": [
+    "SwS",
+    "wQw",
+    "SES"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_mr_field_tuner"
+  },
+  "show_notification": false
+}

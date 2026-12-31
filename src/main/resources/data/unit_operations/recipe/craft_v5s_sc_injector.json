@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "createaddition:copper_wire"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SCS",
+    " W "
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_sc_injector"
+  },
+  "show_notification": false
+}

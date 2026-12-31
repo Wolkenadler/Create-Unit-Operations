@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:cassiterite",
+    "unit_operations:galena",
+    "unit_operations:fluorite",
+    "unit_operations:pyrite",
+    "unit_operations:apatite",
+    "unit_operations:nickel",
+    "unit_operations:ilmenite",
+    "unit_operations:manganese",
+    "unit_operations:carbonatite",
+    "unit_operations:spodumene"
+  ]
+}

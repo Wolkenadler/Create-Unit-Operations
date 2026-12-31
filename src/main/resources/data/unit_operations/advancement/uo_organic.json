@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "unit_operations:control_pcb"
+    },
+    "title": {
+      "translate": "advancements.unit_operations.uo_organic.title"
+    },
+    "description": {
+      "translate": "advancements.unit_operations.uo_organic.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "unit_operations:uo_first_research",
+  "criteria": {
+    "has_control_pcb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "unit_operations:control_pcb"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_control_pcb"
+    ]
+  ]
+}

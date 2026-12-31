@@ -1,0 +1,21 @@
+{
+ "id": "chemistry_pool",
+ "zh": "化学反应池",
+ "en": "Chemistry Pool",
+ "pitch": "三槽梯级湿法化学反应池：西端储罐 + 料斗供药，中段搅拌槽 + 阶梯溢流堰逐级溢流，东端热底槽（HEAT）北侧贴背墙悬酸雾集气罩、经底座外圈 GAS 口抽雾。",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FE",
+  "STRESS",
+  "CONTROLLER",
+  "FLUID_IN",
+  "FLUID_OUT",
+  "GAS",
+  "HEAT"
+ ],
+ "signature": "钢灰槽钢地台（dz:steel 19）+ 两格高实心军绿/鼠尾草搪瓷背墙（dz:olive 14）+ 七格连续同色折板顶（dg:olive:S 7）+ 钢色池列：西端 lq 储罐 + ld 料斗、五格连槽（浸槽-溢流堰-搅拌槽-溢流堰-热槽）、东端热槽北侧贴背墙悬钢集气罩 fh；B2 摆放饱满度修订（2026-12-30）：前沿两角钢柱 kj:steel (0,1,3)/(6,1,3)、后廊两端橄榄柱 kj:olive (0,1,1)/(6,1,1)（东柱撑集气罩 fh）、池列西头朝南仪表 yb:S (0,1,2)、背墙中段三格橄榄压顶 dz:olive (2..4,2,1)。",
+ "palette": "主色：钢灰槽钢地台（dz:steel，y=0 非端口 19 格）+ 军绿/鼠尾草搪瓷（olive，dz:olive 背墙 14 格 + 压顶 3 格 + dg:olive 折板顶 7 格）；辅色：钢灰（kj:steel 前角柱 2、v5k_gauge 仪表 1、lq/ld/rk 槽罐与 3 件专属件）与橄榄柱（kj:olive 后廊端柱 2）；液色：低饱和 lchem 酸液；无黄铜大面、无热橙堆砌，仅 HEAT 格保留热源标识。",
+ "notes": "湿法化学反应/溶解/酸化：两路液体（西侧 FLUID_IN 进池列上沿、东侧 FLUID_OUT 出热槽），固体药剂经料斗由储罐上方投入；池列自西向东由溢流堰逐级跌水，中段搅拌槽带顶置电机柱，东端槽坐在 HEAT 热底上，酸雾由悬顶集气罩经 GAS 口抽走。第一层 y=0 底座外圈布置全部接口：前沿 z=3 为 IN:S(x1) K:S(x3) OUT:S(x5)；北边 z=0 为 STRESS:W(x0)、FE:N(x2)、FLUID_OUT:N(x4)、GAS:N(x6)；西边 FLUID_IN:W(0,0,2)；东边 (6,0,2) 为 HEAT:U；所有接口两两曼哈顿距离 >= 2。第三轮：去掉 yb/ye/jl/kj，地台与折板顶统一为耐酸砖饰面（历史）。接口移到底座修订：原 y>=1 侧墙的 STRESS/FE/FLUID_OUT/FLUID_IN/GAS 全部移到 y=0 底座外圈边格朝外，背面两排补成完整 7 格连纹。去薄板修订（2026-12-27）：背面两排 14 格改为 dz 实心壳块。饰面换砖修订（2026-12-28）：瓷/搪瓷主色改 brick 耐酸砖以解 C-01 死锁（历史）。B2 实装修订（2026-12-30，task-39）：主色由 brick 换回钢/搪瓷——y=0 非端口 19 格 dz:steel、y=1/y=2 z=0 背墙 14 格 dz:olive、y=3 z=0 折板顶 7 格 dg:olive:S；并做结构摆放饱满度优化（适中档 +8 格，全部现有 v5k kit，零新方块/贴图/配方）：(0,1,3) kj:steel、(6,1,3) kj:steel（前沿两角钢柱）；(0,1,1) kj:olive、(6,1,1) kj:olive（后廊两端柱，东柱在 fh(6,2,1) 正下方作支撑墩）；(0,1,2) yb:S（池列西头仪表，表盘朝南）；(2,2,1)/(3,2,1)/(4,2,1) dz:olive（贴背墙上排南面挑出的 3 格橄榄压顶/台肩，不压池列、料斗、集气罩）。尺寸 7×4×4、9 角色/控制器 (3,0,3) 朝南、池列 8 格与功能件、HEAT 不动。旧存档说明：旧 brick 版 chemistry_pool（v5k_deck_brick×33 + v5k_foldroof_brick×7）不再被本 spec 接受（未加 acceptedIds 兼容），更新后旧砖池会 STRUCTURE mismatch（40 个换色格 + 8 个缺失新增格 = 48 格失配），需按新蓝图重建或保留控制器/功能格原位换壳并补上新增 8 格；旧预览未覆盖。",
+ "layout": "y=0\nSTRESS:W dz:steel FE:N dz:steel FLUID_OUT:N dz:steel GAS:N\ndz:steel dz:steel dz:steel dz:steel dz:steel dz:steel dz:steel\nFLUID_IN:W dz:steel dz:steel dz:steel dz:steel dz:steel HEAT:U\ndz:steel IN:S dz:steel K:S dz:steel OUT:S dz:steel\ny=1\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\nkj:olive . . . . . kj:olive\nyb:S lq rk wr ag wr rk\nkj:steel . . . . . kj:steel\ny=2\ndz:olive dz:olive dz:olive dz:olive dz:olive dz:olive dz:olive\n. . dz:olive dz:olive dz:olive . fh\n. ld . . . . .\n. . . . . . .\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\n. . . . . . .\n. . . . . . .\n. . . . . . ."
+}

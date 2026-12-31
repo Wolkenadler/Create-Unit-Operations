@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "u": {
+      "item": "unit_operations:basalt_fiber"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "CuC",
+    "SSS"
+  ],
+  "result": {
+    "count": 2,
+    "id": "unit_operations:v5s_bf_launder"
+  },
+  "show_notification": false
+}

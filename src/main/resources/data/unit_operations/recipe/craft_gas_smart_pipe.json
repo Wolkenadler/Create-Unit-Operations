@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:copper_sheet"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "P": {
+      "item": "unit_operations:gas_pipe"
+    }
+  },
+  "pattern": [
+    " B ",
+    "CMC",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:gas_smart_pipe"
+  },
+  "show_notification": false
+}

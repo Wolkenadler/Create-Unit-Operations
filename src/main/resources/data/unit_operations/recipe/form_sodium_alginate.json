@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:dried_kelp"
+      },
+      "count": 3
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "unit_operations:sodium_hydroxide_solution",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:sodium_alginate",
+      "count": 1,
+      "chance": 1.0
+    }
+  ],
+  "processing_time": 80,
+  "fe_per_tick": 24,
+  "stress": 16.0,
+  "heat_requirement": "heated"
+}

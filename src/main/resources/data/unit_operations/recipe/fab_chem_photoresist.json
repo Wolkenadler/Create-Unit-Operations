@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "unit_operations:novolak_resin"
+    },
+    {
+      "item": "unit_operations:naphthoquinone"
+    },
+    {
+      "item": "unit_operations:ethanol"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:photoresist",
+      "count": 2
+    }
+  ],
+  "processing_time": 100
+}

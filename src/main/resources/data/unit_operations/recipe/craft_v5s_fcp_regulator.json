@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "J": {
+      "item": "unit_operations:gas_pipe"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "V": {
+      "item": "unit_operations:gas_valve"
+    }
+  },
+  "pattern": [
+    "SVS",
+    "SJS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:v5s_fcp_regulator"
+  },
+  "show_notification": false
+}

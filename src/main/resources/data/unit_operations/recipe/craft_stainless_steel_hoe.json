@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NN",
+    " S",
+    " S"
+  ],
+  "key": {
+    "N": {
+      "item": "unit_operations:stainless_steel_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "unit_operations:stainless_steel_hoe",
+    "count": 1
+  }
+}

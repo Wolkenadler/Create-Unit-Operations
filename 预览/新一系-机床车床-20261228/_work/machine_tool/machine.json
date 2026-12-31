@@ -1,0 +1,18 @@
+{
+ "id": "machine_tool",
+ "zh": "卧式铣床",
+ "en": "Horizontal Milling Machine",
+ "pitch": "立柱式卧式铣床：后中一根三格高石墨立柱，顶段前伸石墨横梁（燕尾悬臂）吊住钢灰主轴头，主轴头下挂卧式刀杆 + 圆盘铣刀，正下方横贯全宽的 T 型槽工作台；台后是升降膝座与左侧进给箱，立柱脚旁一台驱动电机",
+ "roles": [
+  "CONTROLLER",
+  "FE",
+  "STRESS",
+  "FLUID_IN",
+  "ITEM_IN",
+  "ITEM_OUT"
+ ],
+ "signature": "5×4×4 龙门式卧式铣床：y=0 钢灰槽钢地台；y=1 前排 z=2 是 5 格连纹 T 型槽工作台 mt、台后 z=1 居中升降膝座 mk 与左侧进给箱 mf、后排 z=0 居中立柱脚 mb 与西侧驱动电机 dy:S；y=2 立柱中段 mb（z=0）+ 悬在工作台正上方的卧式主轴头 ms（z=2，顶面贴横梁、下方刀杆横跨 X + 圆盘铣刀）；y=3 立柱顶段 mb（z=0）+ 前伸横梁 ma（z=1、z=2，燕尾梁 + 吊架）。",
+ "palette": "主色钢灰 steel：地台 dz:steel ×17、T 型槽工作台 mt ×5、主轴头 ms、升降膝座 mk；辅色石墨 graphite：立柱 mb ×3、横梁 ma ×2、进给箱 mf；点缀：热橙 2 只作进给箱手轮 / 主轴头开关与铣刀护罩警示点，黄铜 B/b 只作进给手轮轮缘；专属件内橙 + 黄铜合计 < 5%。",
+ "notes": "端口：IN:S (0,0,3) 前沿最西、K:S (2,0,3) 前沿居中、OUT:S (4,0,3) 前沿最东；FE:W (0,0,0) 底座西缘北角、STRESS:E (4,0,0) 底座东缘北角、FLUID_IN:N (2,0,0) 底座北排正中（立柱正下方，冷却液 / 水入口，替换一格地台）。冷却液入口与所有既有端口两两曼哈顿距离 ≥2：FE–FLUID 2、STRESS–FLUID 2、K–FLUID 3、IN–FLUID 5、OUT–FLUID 5。流程：工件从 IN 进 → 工作台 mt 上、圆盘铣刀下铣削 → 成品从 OUT 出；冷却液/水从背面 FLUID_IN 进。",
+ "layout": "y=0\nFE:W dz:steel FLUID_IN:N dz:steel STRESS:E\ndz:steel dz:steel dz:steel dz:steel dz:steel\ndz:steel dz:steel dz:steel dz:steel dz:steel\nIN:S dz:steel K:S dz:steel OUT:S\ny=1\n. dy:S mb . .\nmf . mk . .\nmt mt mt mt mt\n. . . . .\ny=2\n. . mb . .\n. . . . .\n. . ms . .\n. . . . .\ny=3\n. . mb . .\n. . ma . .\n. . ma . .\n. . . . ."
+}

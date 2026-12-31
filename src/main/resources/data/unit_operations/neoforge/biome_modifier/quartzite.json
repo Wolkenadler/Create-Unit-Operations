@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:has_quartzite",
+  "features": "unit_operations:quartzite",
+  "step": "local_modifications"
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "unit_operations:block/minicomputer_memory",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "unit_operations:block/minicomputer_memory",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "unit_operations:block/minicomputer_memory",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "unit_operations:block/minicomputer_memory",
+      "y": 270
+    }
+  }
+}

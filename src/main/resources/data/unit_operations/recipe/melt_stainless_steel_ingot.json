@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:high_purity_iron_ingot"
+    },
+    {
+      "item": "unit_operations:high_purity_iron_ingot"
+    },
+    {
+      "item": "unit_operations:chromium_ingot"
+    },
+    {
+      "item": "unit_operations:nickel_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:stainless_steel_ingot",
+      "count": 2
+    }
+  ],
+  "processing_time": 200
+}

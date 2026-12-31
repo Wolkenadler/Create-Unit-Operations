@@ -1,0 +1,418 @@
+// Create: Unit Operations / 机械动力：工法  (modId: unit_operations) -- build script.
+//
+// 形态照抄 `源码/craftmethod/build.gradle`（那一份又抄 darkanvil_ritual / majororder /
+// gunsmith）。本 repo 十个自建 mod 共用：net.neoforged.moddev 2.0.91、
+// neo_version 21.1.248、以及同一个 Gradle wrapper（8.14.2-bin）。
+//
+// ⚠️ 本文件里的「美元符+左花括号」是 Groovy GString，在**配置期**求值；
+//    它与 neoforge.mods.toml 模板的 expand（**执行期**的 ProcessResources）
+//    是两套完全不同的机制。注释里若要描述占位符，用文字写，别真的写出来。
+//
+// ---------------------------------------------------------------------------
+// 与 craftmethod/build.gradle 的差异（其余一字不差，方便复审时 diff）
+// ---------------------------------------------------------------------------
+//   1) mod_id / mod_group_id / 包名 / archivesName -> unit_operations 那一套。
+//   2) 🔴 **删掉了整套 lite（双版本）机制** —— src/lite/**、lite-recipes.txt、
+//      稀疏覆盖、verifyVariantJar、assertTemplatesDifferOnlyByDisplayName
+//      全部不在。理由：旧版的 lite 分叉是**为服务器平衡**做的，
+//      用户 2026-10-03 已把那个前提点名为缺陷（「完全重做……只有贴图是唯一的遗产」）。
+//      ⚠️ 若将来真要双版本，**从 craftmethod 那一份抄回去**，
+//         别凭记忆重写（那套机制里每一条都有事故背书）。
+//   3) 🔴 新增 `verifyPropertiesAscii` 并挂到 check 上 —— 把
+//      「gradle.properties 逐字节 ASCII」从「每次靠人记」变成「每次 build 自动证」。
+//   4) 新增 `shipAssets` 资产体检（美术不缩水 + 模型/贴图引用全解析）。
+//   5) 自测挂点改名 unitOperationsSelfTest / com.rog.unit_operations.dev.UnitOperationsSelfTest。
+//
+// ---------------------------------------------------------------------------
+// 🔴 真检查是跑 `bash 工具/构建并自证.sh`（**不是**单独 `./gradlew build`）
+//    —— 默认跑法下 `:compileJava` / `:processResources` / `:jar` 恒为
+//    UP-TO-DATE（或 clean 后的 FROM-CACHE），javac 一次都没跑，等于假绿。
+//    该脚本强制 `clean build --no-build-cache`，逐条断言上面三条任务**真的
+//    执行了**（原始行里没有 UP-TO-DATE / FROM-CACHE / SKIPPED / NO-SOURCE），
+//    再跑 unitOperationsSelfTest 并断言 0 失败；任一不满足即非零退出。
+// ---------------------------------------------------------------------------
+
+plugins {
+    id 'idea'
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.91'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+repositories {
+    mavenLocal()
+}
+
+// 🔴 本工程**不许**出现 `implementation`/`api` 形式的第三方依赖 —— 那会把
+//    第三方 jar 带进 runtimeClasspath、甚至打进发布 jar。
+//    唯一允许的形状是 `compileOnly files('libs/xxx.jar')`。
+//
+// 判据（本项目口径）：「一行没人引用的依赖会掩盖『到底谁需要它』这个问题」。
+// ⇒ 加依赖前先问「摘掉它 javac 报不报错」，判据是**报错**，不是"方案里提没提到"。
+dependencies {
+    // ── 硬依赖 1/2：create（机械动力）─────────────────────────────────────
+    // 🔴 必须是 compileOnly + 工程内 libs/：
+    //   · 运行时由整合包提供 ⇒ 绝不能打进我们的 jar，更不能进 runtimeClasspath；
+    //   · 目标是 `--offline` 能编 ⇒ 不能指向 maven；
+    //   · 我们一个字都不改它 ⇒ 只读的编译期引用。
+    // ⚠️ 版本必须与我们**真的会跟着跑的那一份**逐字一致。
+    //    md5 179189c52b45a469e683570be4e77188（19,123,767 字节）—— 2026-10-03 核过。
+    compileOnly files('libs/create-1.21.1-6.0.10.jar')
+
+    // ── create 的内嵌前置：**实测之后只剩 ponder 一个** ────────────────────
+    // 🔴 这一行不是"预防性加的"：旧工程 2026-09-29 逐个摘掉重编实测过四组：
+    //      摘 ponder             -> **编不过**（见下）
+    //      摘 flywheel           -> BUILD SUCCESSFUL
+    //      摘 Registrate         -> BUILD SUCCESSFUL
+    //      flywheel + Registrate -> BUILD SUCCESSFUL
+    //    报错原文（这就是"为什么必须有 ponder"的全部理由）：
+    //        无法访问 VirtualBlockEntity
+    //        找不到 net.createmod.ponder.api.VirtualBlockEntity 的类文件
+    //    ⇒ 本模组的 `...BlockEntity extends KineticBlockEntity`，而
+    //      `KineticBlockEntity -> SmartBlockEntity` 的**父链上**有它。
+    //      javac 解析父类链时必须能读到 ⇒ ponder 必须留在编译期类路径上。
+    //    ⚠️ 这与「本模组有没有引用 Ponder 的类」**是两件事** ——
+    //      我们一个字节都没引用它，是 **Create 的父类链**需要。
+    //    ⚠️ 版本必须与 create 内嵌的那一份逐字一致（别去 maven 另找一版）。
+    //       抽取命令：unzip -o -j libs/create-1.21.1-6.0.10.jar "META-INF/jarjar/*.jar" -d libs/
+    //    md5 b6bc4bbb76ccd1e8dd47bf966a54df84 —— 2026-10-03 核过。
+    compileOnly files('libs/ponder-neoforge-1.0.82+mc1.21.1.jar')
+
+    // ── 硬依赖 2/2：createaddition（创想附加）─────────────────────────────
+    // 🔴 用户 2026-10-03 裁定：**必要前置只有 create + createaddition 两个**。
+    //    它是 FE 电力那一侧的来源（旧工程耗电公式逐字复刻的就是它）。
+    //    md5 be51442949442ba01134601c080eb4eb —— 2026-10-03 记录。
+    //    ⚠️ 这一条**当前还没有任何 Java 代码引用它**：按上面那条判据，
+    //       它现在不该在编译期依赖里。**暂时留着**是因为它已被声明为硬依赖，
+    //       第一台吃电的机器落地时就会用上。若届时确实用不到，**删掉这一行**
+    //       （toml 里那条 required 仍然要留 —— 那是"必须有"，与"编不编得过"无关）。
+    compileOnly files('libs/createaddition-1.7.2.jar')
+
+    // ── jei（JEI 物品管理器）· **optional** ────────────────────────────────
+    // 🔴 JEI 缺席时本 mod 照常启动、照常干活，只是机器在 JEI 里点不出配方。
+    //    这与 create 那条 required 是**两种完全不同的依赖姿态**。
+    // 🔴 为什么整个 mod 只允许 `client/` 那几个类碰 mezz.jei.*：
+    //    JEI 缺席 ⇒ 没有任何人去找 @JeiPlugin ⇒ 那些类根本不被加载；
+    //    而这条只有在「除插件类自己以外没人引用它们」时才成立。
+    compileOnly files('libs/jei-1.21.1-neoforge-19.57.0.447.jar')
+}
+
+// 🔴 archivesName 是「这个 jar 文件的交付名」，modId 是「游戏里的命名空间」，
+//    两者**刻意解耦**。改这一行必须同步部署路径，并删掉 mods/ 里的旧名 jar
+//    —— 两个同 modId 的 jar 同时在场会让游戏起不来。
+base {
+    archivesName = 'unit_operations'
+}
+
+// Mojang ships Java 21 to end users starting in 1.20.5, so mods target Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        // 无头 GameTestServer：只跑 dev/gametest 下的 GameTest，不进发布 jar（jar 排除 dev/**）。
+        // 跑法： ./gradlew --offline runGameTestServer --console=plain
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // 只给本 run 用独立 gameDir（在授权的 gametest 目录内），不碰用户 run/ 与实例目录。
+            // 该目录的 mods/ 由 prepareGameTestServerMods 任务放入 create / createaddition 两个
+            // 已在本工程 libs/ 里的开发期运行前置（FML 的 ModsFolderLocator 只扫 gameDir/mods）。
+            gameDirectory = layout.projectDirectory.dir('预览/配方与端口模拟-20261230/gametest/run')
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// GameTestServer 的开发期运行前置：本工程把 create / createaddition 写成 compileOnly + libs/
+// （由整合包/实例提供），不会进 runtimeClasspath / 发布 jar。无头 GameTestServer 启动时
+// FML 的 ModsFolderLocator 从 gameDir/mods 加载它们，故只把 libs/ 里已有的两个 jar 复制进
+// 本 run 专用 gameDir 的 mods/（不碰 client/server run、不碰 runtimeClasspath、不进 jar）。
+tasks.register('prepareGameTestServerMods', Copy) {
+    description = '把 libs/ 里已有的 create / createaddition 复制进 GameTest 专用 gameDir/mods'
+    from 'libs/create-1.21.1-6.0.10.jar', 'libs/createaddition-1.7.2.jar'
+    into layout.projectDirectory.dir('预览/配方与端口模拟-20261230/gametest/run/mods')
+}
+
+// 无头 GameTest 的离线前提（只影响 gameTestServer 这一条 run 的 legacy classpath）：
+// NeoForge 的 minecraft-dependencies 在 requested distribution=server 时会把
+// netty-transport-native-epoll 的 linux-x86_64 / linux-aarch_64 原生包也拉进
+// gameTestServerLegacyClasspath；本机 Gradle 缓存里没有这两个 Linux 原生包，
+// `--offline` 会直接 No cached version。GameTestServer 在本机 Windows 上运行，
+// Netty 走 NIO，这两个 Linux 原生包不会被加载；排除该模块即可离线跑通。
+// （不影响 client/server run，也不影响任何生产依赖 / jar 内容。）
+configurations.named('gameTestServerLegacyClasspath').configure {
+    exclude group: 'io.netty', module: 'netty-transport-native-epoll'
+}
+
+// 无头 GameTest 的离线前提（只影响 neoForgeConfigOnly = MDG 读 run 模板用的 JSON）：
+// MDG 2.0.91 会去拉 net.neoforged:neoforge-moddev-config（文件名
+// neoforge-<版本>-moddev-config.json），本机 Gradle 缓存里没有这一份 ⇒ --offline 失败
+// “Could not download neoforge-21.1.250-moddev-config.json”。已缓存的
+// net.neoforged:neoforge:<版本>:userdev jar 内含 config.json（同一份 runs 表：
+// client / data / gameTestServer / server，MDG 的 UserDevConfig/UserDevRunType 直接解析），
+// 所以这里把 neoForgeConfigOnly 的依赖替换成本机缓存的 userdev jar；不联网，
+// 不改 client/server run，也不影响编译/生产依赖。
+// （直接按缓存目录取已下载的 userdev jar：离线时连 detached configuration 都按仓库
+//   缓存键找不到它；fileTree 只是本地文件定位，不触发任何依赖解析。）
+def gameTestUserDevJar = fileTree(
+        dir: new File(gradle.gradleUserHomeDir,
+                "caches/modules-2/files-2.1/net.neoforged/neoforge/${project.neo_version}"),
+        include: '**/neoforge-*-userdev.jar')
+if (!gameTestUserDevJar.files.isEmpty()) {
+    configurations.named('neoForgeConfigOnly').configure {
+        withDependencies { deps ->
+            deps.clear()
+            deps.add(project.dependencies.create(project.files(gameTestUserDevJar)))
+        }
+    }
+}
+
+// 无头 GameTest 的离线前提（只影响 runGameTestServer 这一条 run 的启动 classpath，
+// 不碰生产依赖 / 其它 run 的配置）：
+// MDG 2.0.91 把 net.neoforged:DevLaunch:1.0.1 注入每条 run 的 runtimeClasspath 作为
+// mainClass（net.neoforged.devlaunch.Main）；本机缓存没有它 ⇒ --offline 失败
+// “Could not download DevLaunch-1.0.1.jar”。这里只在 runGameTestServer 的
+// classpathProvider 里用 artifactView 过滤掉 DevLaunch 组件，并把 mainClass 指向本工程
+// dev/gametest 下的 DevLaunchShim（读同一个 @programArgs 文件并反射调用真正的
+// BootstrapLauncher.main，本机 run 的 JVM 参数已由 java 启动器展开 @vmArgs 文件生效）。
+// client/server 的 runtimeClasspath / mainClass 保持原样（它们若需 DevLaunch 仍按其原逻辑）。
+def gameTestLaunchClasspath = configurations.runtimeClasspath.incoming.artifactView {
+    componentFilter { id ->
+        !(id instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier
+                && id.group == 'net.neoforged' && id.module == 'DevLaunch')
+    }
+}.files
+gradle.projectsEvaluated {
+    tasks.named('runGameTestServer') {
+        dependsOn 'prepareGameTestServerMods'
+        mainClass = 'com.rog.unit_operations.dev.gametest.DevLaunchShim'
+        classpathProvider.setFrom(sourceSets.main.output, gameTestLaunchClasspath)
+    }
+}
+
+// Include resources generated by data generators.
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+// Sets up a dependency configuration called 'localRuntime'.
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+// This block of code expands all declared replace properties in the specified resource targets.
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    // 🔴 这一行是「模板里有中文」的工程**特有**的。
+    //    为什么必需：`expand` 用的过滤器默认按 JVM 的 file.encoding 读写被处理的文件；
+    //    模板里有**明文中文** displayName 与 description，编码一旦落到 GBK 上
+    //    那些中文就烂了 —— **而且构建照样成功、不报错**，只有进游戏才发现是乱码。
+    //    🔴 删掉这一行 = 静默乱码，不是构建失败。**这一行永远不许删。**
+    filteringCharset = 'UTF-8'
+
+    // ⚠️ 键必须覆盖模板里出现的**每一个**占位符，少一个就是
+    //    「missing property」构建失败；多一个无害。
+    //    🔴 这里**没有 mod_name**，也**没有 mod_description** —— 本工程刻意不存在
+    //       这两个键，模板里也**不许**引用它们（引用即构建失败）。
+    //       显示名与描述都走模板上的**明文**。
+    //    🔴 也别在模板的**注释**里引用任何这里没有的键：expand 处理**整份文本**，
+    //       它不认识 TOML 的 `#` 注释，注释里的一切照常参与求值。
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+// Include the output of "generateModMetadata" as an input directory for the build.
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// 🔴 这一行是必需的，不然构建出的 jar 里 lang / 注释会乱码：
+//    Java 源码默认按**平台编码**读，中文 Windows 上就是 GBK，
+//    而本工程写注释和日志用了大量中文，不锁 UTF-8 会直接编译报错或输出乱码。
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    // ── 可复现的两行 ──────────────────────────────────────────────────────
+    // 🔴 不加这两行，同一份源码连编两次会得到**两个 md5**，于是
+    //    「部署的那份是不是源码编出来的那份」没法用 md5 判断 —— 比对只会给出假警报。
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+
+    // 🔴 离线自测那个 main **不进发布的 jar** —— 它是「验证工具」不是「mod 内容」。
+    //    它仍然留在 src/main/java 里，所以自测任务照样能跑
+    //    （那个任务用的是 sourceSets.main.output，不是 jar）。
+    exclude 'com/rog/unit_operations/dev/**'
+
+    // 🔴 把工程根的 LICENSE 打进 jar 的 META-INF/。
+    //    玩家和整合包作者拿到的是 jar，不是源码树；许可证跟着 jar 走，
+    //    才谈得上「随附许可声明」。
+    from('LICENSE') {
+        into 'META-INF'
+    }
+}
+
+// ---------------------------------------------------------------------------
+// gradle.properties 必须逐字节 ASCII   跑法： ./gradlew --offline verifyPropertiesAscii
+// ---------------------------------------------------------------------------
+// java.util.Properties.load(InputStream) 按 ISO-8859-1 解码 ⇒ 中文写进 value
+// **必定**变双重编码乱码，而**构建成功、不报错**。全 ASCII 的收益是：
+// 这条规则可以用**一条命令**证伪，不需要每次靠人判断。
+// 🔴 它挂在 `check` 上 ⇒ `build` 会自动跑它。夹具（fixture）可注入：
+//    往 gradle.properties 里贴一个汉字，这条立刻红。
+tasks.register('verifyPropertiesAscii') {
+    group = 'verification'
+    description = '断言 gradle.properties 全程 ASCII（注释也算）'
+    def f = layout.projectDirectory.file('gradle.properties').asFile
+    inputs.file(f)
+    doLast {
+        def bytes = f.bytes
+        def bad = []
+        for (int i = 0; i < bytes.length; i++) {
+            if ((bytes[i] & 0xFF) > 0x7F) bad << i
+        }
+        if (bad) {
+            throw new GradleException("gradle.properties 含 ${bad.size()} 处非 ASCII 字节（偏移 ${bad.take(10)}）。" +
+                    " Properties.load 按 ISO-8859-1 解码 ⇒ 中文会变双重编码乱码而构建不报错。" +
+                    " 处置：把非 ASCII 内容移到 neoforge.mods.toml 模板的明文里。")
+        }
+        logger.lifecycle('gradle.properties 全程 ASCII ✓')
+    }
+}
+tasks.named('check').configure { dependsOn 'verifyPropertiesAscii' }
+
+// ---------------------------------------------------------------------------
+// 资产体检   跑法： ./gradlew --offline shipAssets
+// ---------------------------------------------------------------------------
+// 两条判据（都是旧工程实际栽过的）：
+//   ① **美术不被删** —— 条目数低于台账就红。它涨 = 加了新美术（正常）；
+//      它降 = 有人删了美术（要问清楚）。🔴 换机器/换命名空间时**要同步更新台账**。
+//   ② **引用全解析** —— 每条 `unit_operations:<kind>/<name>` 引用都必须能落回
+//      models/<kind>/<name>.json 或 textures/<kind>/<name>.png。
+//      🔴 这条是旧工程「只搬 PNG 不搬模型 = 342 件紫黑格、日志零报错」的固化。
+def EXPECTED_ASSET_FILES = 18253 // 🔴 台账：src/main/resources/assets/unit_operations/** 的文件数
+                                 //   2026-10-03 首次迁移 = 151（机床）+ 10（冷却液）；
+                                 //   2026-12-28 收口清账：按磁盘实有 16,426 重记，再减 Q26=A 删除的
+                                 //   3 份遗留 ASCII 蓝图（zone_refiner_5x3x3 / crystal_puller_3x3x6 /
+                                 //   lithography_5x3x4）= 16,423。
+                                 //   2026-12-28 废弃物清理：再减 33 贴图 + 4 模型 = 37 ⇒ 16,386。
+                                 //   2026-12-28 移除现役压滤头 filter_press_head：删 1 blockstate +
+                                 //   4 block 模型 + 1 item 模型 = 6 ⇒ 16,380。
+                                 //   2026-12-28 v5 258 方块四向朝向：+1,804 资产（模型/贴图/物品模型等）
+                                 //   ⇒ 18,184；气体管换皮 Create fluid_pipe：净 +29 资产 ⇒ 18,213。
+                                 //   2026-12-28 板框压滤机 filter_press：+40 资产（3 件 v5s fp 模型/贴图/物品模型/合成、
+                                 //   中控台资源、蓝图、lang 等）⇒ 18,253。
+                                 //   （gen_v4_blocks_assets.py 的 chemistry_pool / electrolysis_pool 孤儿模型已删。）
+                                 //   ⚠️ 涨 = 加了新美术（正常）；降 = 有人删了美术（要问清楚）。加美术时**改这里**。
+tasks.register('shipAssets') {
+    group = 'verification'
+    description = '资产体检：文件数不低于台账 + 所有命名空间引用可解析'
+    def assetRoot = layout.projectDirectory.dir('src/main/resources/assets/unit_operations').asFile
+    inputs.dir(assetRoot)
+    inputs.property('expected', EXPECTED_ASSET_FILES)
+    doLast {
+        def problems = []
+        def files = []
+        if (assetRoot.isDirectory()) {
+            assetRoot.eachFileRecurse { if (it.isFile()) files << it }
+        }
+        if (files.size() < EXPECTED_ASSET_FILES) {
+            problems << "assets 文件数 ${files.size()} < 台账 ${EXPECTED_ASSET_FILES}（美术被删了？）"
+        }
+        def rel = { File f -> assetRoot.toPath().relativize(f.toPath()).toString().replace('\\', '/') }
+        def have = files.collect { rel(it) } as Set
+        def re = java.util.regex.Pattern.compile('"unit_operations:([a-z_]+)/([a-z0-9_]+)"')
+        def unresolved = new TreeSet<String>()
+        files.findAll { it.name.endsWith('.json') }.each { f ->
+            def m = re.matcher(f.getText('UTF-8'))
+            while (m.find()) {
+                def kind = m.group(1), name = m.group(2)
+                if (!have.contains('models/' + kind + '/' + name + '.json') &&
+                        !have.contains('textures/' + kind + '/' + name + '.png')) {
+                    unresolved << (kind + '/' + name + '   <- ' + rel(f))
+                }
+            }
+        }
+        if (unresolved) {
+            problems << "解析不到的引用 ${unresolved.size()} 条：\n      " + unresolved.take(10).join('\n      ')
+        }
+        if (problems) {
+            throw new GradleException("shipAssets 红 ${problems.size()} 处：\n   - " + problems.join('\n   - '))
+        }
+        logger.lifecycle("shipAssets ✓  assets 文件 ${files.size()}（台账 ${EXPECTED_ASSET_FILES}）/ 全部引用可解析")
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 离线断言任务   跑法： ./gradlew --offline unitOperationsSelfTest
+// ---------------------------------------------------------------------------
+// 🔸 沿革：这一条是**提前挂好的挂点**（形态照抄 craftmethod 的同名任务）。
+//    ⚠️ 现在直接跑它会失败（Could not find or load main class
+//       com.rog.unit_operations.dev.UnitOperationsSelfTest）—— **这是预期的**，
+//       因为新工程还没有任何自测类。第一个自测类落地后它就能跑。
+// ⚠️ 它**不是** `build` 的一部分（没有挂到 `check` 上），所以离线构建不会因为它失败。
+//    ⇒ 🔴 顺序是 `build` 之后单独跑它，两条都要跑。
+// ⚠️ 刻意用 `configurations.compileClasspath` 而不是 `sourceSets.main.runtimeClasspath`：
+//    runtimeClasspath 里挂着 `net.neoforged:DevLaunch`（FML 的启动器），
+//    那个 artifact **不在本地 Gradle 缓存里** ⇒ `--offline` 直接解析失败。
+task unitOperationsSelfTest(type: JavaExec) {
+    group = 'verification'
+    description = '离线跑本模组的断言，不启动 FML'
+    classpath = files(sourceSets.main.output, configurations.compileClasspath)
+    mainClass = 'com.rog.unit_operations.dev.UnitOperationsSelfTest'
+    // 🔴 断言里有大量中文。Java 18+ 的 System.out 默认按【控制台编码】写
+    //    （中文 Windows 上是 GBK），于是终端里全是乱码。
+    jvmArgs = ['-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8']
+}
+
+// IDEA no longer automatically downloads sources/javadoc jars for dependencies,
+// so we need to explicitly enable the behavior.
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

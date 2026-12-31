@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "E": {
+      "item": "unit_operations:artificial_elytra"
+    },
+    "C": {
+      "item": "unit_operations:machine_control_module_1um"
+    }
+  },
+  "pattern": [
+    "SSS",
+    " E ",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:integrated_elytra"
+  },
+  "show_notification": false
+}

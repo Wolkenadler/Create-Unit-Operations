@@ -1,0 +1,83 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "unit_operations:block/v5s_as_plinth_interior_r2_north_m12",
+    "north": "unit_operations:block/v5s_as_plinth_interior_r2_north_m12",
+    "south": "unit_operations:block/v5s_as_plinth_interior_r2_south_m12",
+    "east": "unit_operations:block/v5s_as_plinth_interior_r2_east_m12",
+    "west": "unit_operations:block/v5s_as_plinth_interior_r2_west_m12",
+    "up": "unit_operations:block/v5s_as_plinth_interior_r2_up_m15",
+    "down": "unit_operations:block/v5s_as_plinth_interior_r2_down"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#north"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#up"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#down"
+        }
+      }
+    }
+  ]
+}

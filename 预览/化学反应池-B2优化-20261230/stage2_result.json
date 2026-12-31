@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "status": "阶段二已实装（适中档 +8，方案 A 不兼容旧 brick）；未部署 / 未启动游戏 / 未 commit",
+    "date": "2026-12-30",
+    "task_id": "task-39",
+    "chosen_tier": "moderate (+8)",
+    "old_save_policy": "A（不做 acceptedIds 兼容；旧 brick 池会 STRUCTURE mismatch 48 格，需按新蓝图重建或原位换壳并补 8 新增格）"
+  },
+  "md5_before_after": {
+    "MachineSpecsLibrary.java": [
+      "2823C863800D48B642EBB0C9F7E2CB41",
+      "55E874F7EDB2C219240F4347C9A2DB60"
+    ],
+    "GasMachineSpecs.java": [
+      "054CE12227908E04723B7B0810126AA6",
+      "054CE12227908E04723B7B0810126AA6"
+    ],
+    "MetallurgyMachineSpecs.java": [
+      "77A40FAF0DF986B5273E4351B8AF1EA1",
+      "77A40FAF0DF986B5273E4351B8AF1EA1"
+    ],
+    "MachiningMachineSpecs.java": [
+      "7BF739470DA482CE7DB91AF082D17C98",
+      "7BF739470DA482CE7DB91AF082D17C98"
+    ],
+    "MachineSpecs.java": [
+      "E3CA8F8B47AB3FAD2FCB51D7DCDB39DC",
+      "E3CA8F8B47AB3FAD2FCB51D7DCDB39DC"
+    ],
+    "UnitOperationsSelfTest.java": [
+      "900B9A6CD49D89CDC1ADAA19A999F43D",
+      "9E85DD3AD0023D7280B493205B52C6B5"
+    ],
+    "machine.json": [
+      "C90AE15E93626EB0ADFF6B8ABEC6CEE6",
+      "945603029185C709FC13684983915E27"
+    ],
+    "化学反应池蓝图.nbt": [
+      "7C1E0EAC5F76E039956AB8433F7A942F",
+      "517D7E69A67FC00E2E47874125AC4CD0"
+    ],
+    "jar_build_libs": [
+      "A36E90BE061092A17392F26CFE135E8C",
+      "B8E8C83FB2E218CDADFC05578584129A"
+    ],
+    "jar_deployed（未部署，保持旧值）": [
+      "3A57EF9180EA8739E05E3D7FEFD74A86",
+      "3A57EF9180EA8739E05E3D7FEFD74A86"
+    ]
+  },
+  "spec_summary": {
+    "size": [
+      7,
+      4,
+      4
+    ],
+    "cells": 112,
+    "non_air": 65,
+    "air": 47,
+    "controller": "(3,0,3) SOUTH chemistry_pool_terminal",
+    "roles": 9,
+    "roles_unchanged": true,
+    "block_counts": {
+      "unit_operations:v5k_deck": 19,
+      "unit_operations:v5k_deck_olive": 17,
+      "unit_operations:v5k_foldroof_olive": 7,
+      "unit_operations:v5k_column": 2,
+      "unit_operations:v5k_column_olive": 2,
+      "unit_operations:v5k_gauge": 1,
+      "unit_operations:v5k_tank": 1,
+      "unit_operations:v5k_vat": 2,
+      "unit_operations:v5k_hopper": 1,
+      "unit_operations:v5s_chem_weir": 2,
+      "unit_operations:v5s_chem_agiv": 1,
+      "unit_operations:v5s_chem_hood": 1,
+      "unit_operations:machine_fluid_port": 2,
+      "unit_operations:machine_fe_port": 1,
+      "unit_operations:machine_stress_port": 1,
+      "unit_operations:machine_gas_port": 1,
+      "unit_operations:item_input_port": 1,
+      "unit_operations:item_output_port": 1,
+      "create:blaze_burner": 1,
+      "unit_operations:chemistry_pool_terminal": 1
+    },
+    "new_cells": [
+      "(0,1,3) v5k_column N SHELL",
+      "(6,1,3) v5k_column N SHELL",
+      "(0,1,1) v5k_column_olive N SHELL",
+      "(6,1,1) v5k_column_olive N SHELL",
+      "(0,1,2) v5k_gauge S SHELL",
+      "(2,2,1) v5k_deck_olive N SHELL",
+      "(3,2,1) v5k_deck_olive N SHELL",
+      "(4,2,1) v5k_deck_olive N SHELL"
+    ],
+    "generated_java_changed_only": "MachineSpecsLibrary.java（5 个 java 中只此变化；build_chemistry_pool 外无 diff）"
+  },
+  "blueprint_summary": {
+    "file": "src/main/resources/assets/unit_operations/schematics/化学反应池蓝图.nbt",
+    "md5": "517D7E69A67FC00E2E47874125AC4CD0",
+    "bytes": 844,
+    "size": [
+      7,
+      4,
+      4
+    ],
+    "blocks": 65,
+    "palette_states": 41,
+    "old": {
+      "md5": "7C1E0EAC5F76E039956AB8433F7A942F",
+      "bytes": 760,
+      "blocks": 57,
+      "palette_states": 35
+    },
+    "nbt_changed": "53 个 schematics .nbt 中仅 化学反应池蓝图.nbt 变化；其它 52 个 md5 全部一致；24 张生成蓝图总块数 1251→1259（+8）",
+    "brick_absent": "蓝图不含 v5k_deck_brick / v5k_foldroof_brick",
+    "new_cells_verified": "8 新增格 id/facing 已由 selftest NBT 解码断言核对"
+  },
+  "selftest": {
+    "new_group": "第 188 组 group188_chemPoolB2Layout()",
+    "runner_mount": "插在 group199_mergeRegressionChecks(); 之前（注释说明）；未改 177–199 他人组",
+    "new_checks": 18,
+    "assertions": 16801,
+    "failures": 0,
+    "baseline_assertions": 16783,
+    "log": "build_selftest_20261230_chem_pool_b2plus.log",
+    "old_save_check": "旧 57 格 brick 阵列 validate 新 spec ⇒ 48 格 mismatch / 不成型（已钉住）"
+  },
+  "read_only_checks": {
+    "check_blockstates.py --quiet": "PASS（504 blockstate 全过）",
+    "check_model_uv.py": "通过（7471 模型 UV ≤16、贴图齐全）",
+    "check_model_faces.py": "通过（7471 模型 / 23906 element）",
+    "check_model_solid.py --all": "PASS（6594 模型：无真穿模/无同向共面）",
+    "gen_v5_machine_specs.py --verify-only": "OK（22+8+6+2+1 台；读回/幂等 OK）",
+    "gen_blueprint_machines.py --verify-only": "OK（24 张蓝图，共 1259 方块）"
+  },
+  "build": {
+    "command": "F:\\Git\\bin\\bash.exe 工具/构建并自证.sh",
+    "log": "build_selftest_20261230_chem_pool_b2plus.log",
+    "compileJava_executed": true,
+    "processResources_executed": true,
+    "jar_executed": true,
+    "jar_md5": "B8E8C83FB2E218CDADFC05578584129A",
+    "jar_bytes": 13131553,
+    "deployed_jar_md5_untouched": "3A57EF9180EA8739E05E3D7FEFD74A86",
+    "deployed": false,
+    "game_started": false,
+    "committed": false
+  },
+  "notes": [
+    "阶段二只在批准范围内改动：machine.json、MachineSpecsLibrary.java（生成）、化学反应池蓝图.nbt（生成）、UnitOperationsSelfTest.java（group188 + runner 挂载）、构建日志、本预览目录。",
+    "未改其它机器 spec / 灌装台/烧结炉 brick 计数 / 旧预览目录 / 配方 / lang（无新增 lang 键）。",
+    "旧存档方案 A：旧 brick 池更新后 STRUCTURE mismatch 48 格停转；需重建或原位换壳并补 8 格；BlueprintInstaller 客户端启动会同名覆盖新蓝图。",
+    "未部署：versions/机械动力：工法/mods/unit_operations-1.0.0.jar 仍是旧 jar（3A57EF91…），需另行授权部署+重启游戏才生效。"
+  ]
+}

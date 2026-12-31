@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N N",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "unit_operations:nickel_superalloy_ingot"
+    }
+  },
+  "result": {
+    "id": "unit_operations:nickel_superalloy_chestplate",
+    "count": 1
+  }
+}

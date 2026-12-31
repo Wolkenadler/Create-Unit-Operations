@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#unit_operations:province_desert",
+    "#unit_operations:province_background"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:bronze_leggings",
+    "unit_operations:steel_leggings",
+    "unit_operations:stainless_steel_leggings",
+    "unit_operations:titanium_leggings",
+    "unit_operations:nickel_superalloy_leggings",
+    "unit_operations:special_steel_leggings",
+    "unit_operations:bedrock_alloy_leggings"
+  ]
+}

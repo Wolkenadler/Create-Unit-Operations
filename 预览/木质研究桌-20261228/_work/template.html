@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机械动力：工法 · 木质研究桌（前期单方块研究终端）设计方案与预览（2026-12-28）</title>
+<style>
+:root{
+  --bg:#0d1217;--bg2:#111a22;--panel:#151e27;--panel2:#1b2632;--line:#2a3846;
+  --tx:#e7eef5;--dim:#93a5b6;--acc:#f1e3c6;--blue:#6cb6e8;--good:#3ddc97;
+  --warn:#f5b942;--bad:#ef6a5b;--purple:#b79cf5;--teal:#39d0c4;--wood:#c48a50;
+  --code:rgba(255,255,255,.07);--shadow:0 8px 24px rgba(0,0,0,.25);
+}
+:root[data-theme="light"]{
+  --bg:#f3f6f9;--bg2:#e9eef3;--panel:#ffffff;--panel2:#eef3f7;--line:#d4dde5;
+  --tx:#18222c;--dim:#566575;--acc:#243747;--blue:#1e6fb8;--good:#12855a;
+  --warn:#a86b00;--bad:#c43b2f;--purple:#6d4bd0;--teal:#0f8f86;--wood:#8f5a30;
+  --code:rgba(0,0,0,.06);--shadow:0 8px 24px rgba(20,40,60,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.7 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 72px}
+header{background:linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line);padding:18px 0 12px;margin-bottom:6px}
+:root[data-theme="light"] header{background:linear-gradient(180deg,#e2e9f0,var(--bg))}
+h1{font-size:23px;margin:0 0 6px;color:var(--acc);letter-spacing:.3px;line-height:1.35}
+h2{font-size:20px;margin:36px 0 12px;padding-left:11px;border-left:4px solid var(--wood);color:var(--acc);scroll-margin-top:58px}
+h3{font-size:15.5px;margin:0 0 6px;color:var(--tx)}
+h4{font-size:13.5px;margin:14px 0 4px;color:var(--blue)}
+p{margin:6px 0}
+.sub{color:var(--dim);font-size:13px}
+.muted{color:var(--dim)}
+.small{font-size:12.5px}
+.mono{font-family:Consolas,"Cascadia Mono","Courier New",monospace}
+code{font-family:Consolas,"Cascadia Mono","Courier New",monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:12.5px;color:var(--acc);word-break:break-word}
+strong,b{color:var(--tx)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.toggle{background:var(--panel);color:var(--dim);border:1px solid var(--line);border-radius:16px;padding:4px 12px;font-size:12px;cursor:pointer}
+.toggle:hover{color:var(--tx);border-color:var(--blue)}
+.toggle.on{border-color:var(--good);color:var(--good)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.badge{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--panel);color:var(--dim);white-space:nowrap}
+.badge b{color:var(--tx);font-weight:600}
+.badge.ok{border-color:var(--good);color:var(--good)} .badge.ok b{color:var(--good)}
+.badge.warn{border-color:var(--warn);color:var(--warn)} .badge.warn b{color:var(--warn)}
+.badge.bad{border-color:var(--bad);color:var(--bad)} .badge.bad b{color:var(--bad)}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0;display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;margin-bottom:4px}
+nav.toc a{color:var(--dim);white-space:nowrap}
+nav.toc a:hover{color:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;margin:12px 0;box-shadow:var(--shadow)}
+.oneshot{font-size:15.5px;line-height:1.8}
+.oneshot b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow)}
+.card.accent-good{border-left:4px solid var(--good)}
+.card.accent-warn{border-left:4px solid var(--warn)}
+.card.accent-bad{border-left:4px solid var(--bad)}
+.card.accent-blue{border-left:4px solid var(--blue)}
+.card.accent-wood{border-left:4px solid var(--wood)}
+.card.accent-purple{border-left:4px solid var(--purple)}
+.card-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
+.card-head h3{flex:1 1 160px}
+.chip{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--dim);white-space:nowrap;line-height:1.6}
+.chip.ok{color:var(--good);border-color:var(--good)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.bad{color:var(--bad);border-color:var(--bad)}
+.chip.blue{color:var(--blue);border-color:var(--blue)}
+.chip.wood{color:var(--wood);border-color:var(--wood)}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+.card ul,.card ol{padding-left:19px}
+.kv{display:grid;grid-template-columns:104px 1fr;gap:5px 10px;margin:6px 0 0;font-size:13px}
+.kv dt{color:var(--dim);font-weight:600}
+.kv dd{margin:0}
+@media(max-width:560px){.kv{grid-template-columns:1fr;gap:0 0}.kv dd{margin-bottom:6px}}
+.callout{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:11px 14px;margin:10px 0;background:var(--panel2);font-size:13px}
+.callout.good{border-left-color:var(--good)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.bad{border-left-color:var(--bad)}
+.callout.wood{border-left-color:var(--wood)}
+.callout .t{font-weight:700;color:var(--tx);margin-bottom:3px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--acc);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.compact th,table.compact td{padding:5px 8px}
+.ok-t{color:var(--good);font-weight:600}
+.bad-t{color:var(--bad);font-weight:600}
+.warn-t{color:var(--warn);font-weight:600}
+.rec-row td{background:color-mix(in srgb,var(--good) 9%,transparent)}
+table.kt td:first-child{width:29%;min-width:230px}
+table.kt td:first-child code{word-break:break-all}
+.lane{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:8px 0}
+.node{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--panel2);font-size:12.5px}
+.node b{display:block;color:var(--acc)}
+.node.new{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset}
+.node.late{opacity:.6}
+.node .tag{font-size:11px;color:var(--dim)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow .f{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px}
+.flow .f.new{border-color:var(--good);color:var(--good)}
+.flow .ar{color:var(--dim);font-size:12px}
+.foot{color:var(--dim);font-size:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+
+/* ── 3D 舞台 ── */
+.stage-card{background:#0d141b;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin:12px 0;color:#dfe8ee}
+.stage-grid{display:grid;grid-template-columns:minmax(0,1fr) 334px}
+@media(max-width:980px){.stage-grid{grid-template-columns:1fr}}
+.stage{position:relative;height:560px;background:radial-gradient(120% 100% at 50% 20%,#1d2c3d 0%,#101922 62%,#0b1118 100%);user-select:none;-webkit-user-select:none;overflow:hidden}
+@media(max-width:980px){.stage{height:440px}}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#gl.drag{cursor:grabbing}
+.stage-top{position:absolute;left:12px;top:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;pointer-events:none;z-index:4}
+.stage-top>*{pointer-events:auto}
+.seg{display:flex;border:1px solid #32414d;border-radius:8px;overflow:hidden;background:rgba(10,15,20,.82);backdrop-filter:blur(6px)}
+.seg button{appearance:none;border:0;background:transparent;color:#b9c6cf;font:inherit;font-size:12px;line-height:1.2;padding:6px 10px;cursor:pointer;border-right:1px solid #24303a;white-space:nowrap;transition:.14s}
+.seg button:last-child{border-right:0}
+.seg button small{display:block;font-size:10px;color:#7f909d}
+.seg button:hover{background:rgba(196,138,80,.14);color:#fff}
+.seg button.on{background:linear-gradient(180deg,rgba(196,138,80,.38),rgba(196,138,80,.16));color:#fff5e6}
+.seg button.on small{color:#f1d3a8}
+.stage-note{position:absolute;left:12px;bottom:10px;right:12px;font-size:12px;color:#b9c6cf;pointer-events:none;text-shadow:0 1px 3px #000;z-index:4}
+.stage-legend{position:absolute;right:12px;bottom:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none;z-index:4}
+.stage-legend span{font-size:11px;background:rgba(8,13,18,.72);border:1px solid rgba(126,146,160,.35);border-radius:4px;padding:1px 6px;color:#c9d6df}
+.stage-side{background:#101820;border-left:1px solid #24303a;padding:13px 14px;font-size:12.5px;color:#c4d0d9;overflow:auto;height:560px}
+@media(max-width:980px){.stage-side{border-left:0;border-top:1px solid #24303a;height:auto;max-height:none}}
+.stage-side h3{color:#f1e3c6;font-size:14px;margin:0 0 6px}
+.stage-side h4{color:#8fc7ee;font-size:12px;margin:12px 0 4px;letter-spacing:.4px;text-transform:uppercase}
+.stage-side .seg{margin:4px 0 6px;flex-wrap:wrap}
+.stage-side .seg button{flex:1 1 auto;text-align:center;padding:6px 7px;font-size:11.5px}
+.stage-side label.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;cursor:pointer;font-size:12.5px;color:#c4d0d9}
+.stage-side input[type=checkbox]{accent-color:#c48a50}
+.form-desc{background:#0c131a;border:1px solid #24303a;border-radius:8px;padding:9px 11px;line-height:1.65;color:#c4d0d9;min-height:96px}
+.form-desc b{color:#f1e3c6}
+.form-meta{margin-top:6px;font-size:11.5px;color:#8ea3b5}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:4px}
+.pal .sw{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#b9c6cf}
+.pal .sw i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(255,255,255,.25);flex:0 0 auto}
+.stage-side .tiny{font-size:11px;color:#8ea3b5;line-height:1.55}
+
+/* ── 贴图摊平 ── */
+#texSheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:10px;margin:10px 0}
+.texcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:zoom-in;transition:border-color .15s}
+.texcard:hover{border-color:var(--wood)}
+.texcard.big{grid-column:1/-1;cursor:zoom-out}
+.texwrap{position:relative;width:100%;max-width:256px;aspect-ratio:1/1;margin:0 auto;border-radius:6px;overflow:hidden;background:#0b1016;border:1px solid var(--line)}
+.texcard.big .texwrap{max-width:416px}
+.texwrap img{width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.texwrap:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background-image:linear-gradient(to right,rgba(0,0,0,.32) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.32) 1px,transparent 1px);background-size:calc(100%/16) calc(100%/16)}
+#texSheet.grid .texwrap:after{opacity:1}
+.texcard .tn{font-size:12.5px;font-weight:600;color:var(--tx);margin-top:6px;text-align:center}
+.texcard .tm{font-size:11px;color:var(--dim);text-align:center;margin-top:2px}
+.texcard .tm b{color:var(--good);font-weight:600}
+
+/* ── 合成格 ── */
+.craft{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.craft-grid{display:grid;grid-template-columns:repeat(3,58px);gap:4px;background:var(--panel2);border:1px solid var(--line);padding:6px;border-radius:8px}
+.craft-grid .cell{width:58px;height:58px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;line-height:1.2;text-align:center;padding:2px;color:var(--tx)}
+.craft-grid .cell.empty{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--code) 6px 12px);color:transparent}
+.craft-grid .cell em{font-style:normal;font-size:15px;font-weight:700;color:var(--wood)}
+.craft-grid .cell span{color:var(--dim);font-size:10px}
+.craft-arrow{font-size:26px;color:var(--dim)}
+.craft-out{width:70px;height:70px;border:2px solid var(--good);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;text-align:center;background:var(--panel2);color:var(--tx);line-height:1.3;padding:3px}
+.craft-out b{color:var(--wood)}
+
+/* ── 界面示意（桌面模式顶栏） ── */
+.uimock{background:#0d1620;border:1px solid #24303a;border-radius:10px;padding:10px 12px;color:#cfdae3;font-size:12px;overflow-x:auto}
+.uimock .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.uimock .ttl{font-family:Consolas,monospace;letter-spacing:.6px;color:#f1f6fa;font-weight:700}
+.uimock .ttl i{color:#6cb6e8;font-style:normal}
+.uimock .pill{border:1px solid #2a3846;border-radius:999px;padding:2px 9px;background:#131f2a;white-space:nowrap}
+.uimock .pill.amb{border-color:#f5b942;color:#f5b942}
+.uimock .pill.dim{color:#8ea3b5}
+.uimock .mrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #1c2a36;padding:4px 0}
+.uimock .mrow span:first-child{color:#8ea3b5}
+.uimock .mrow span:last-child{color:#f1e3c6;text-align:right}
+
+/* ── 待拍板 ── */
+.decision .opt{display:inline-flex;gap:6px;align-items:baseline;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;margin:3px 6px 3px 0;line-height:1.5}
+.decision .opt:hover{border-color:var(--blue)}
+.decision .opt.on{border-color:var(--good);box-shadow:0 0 0 1px var(--good) inset;background:color-mix(in srgb,var(--good) 12%,var(--panel2))}
+.decision .opt b{color:var(--blue);flex:0 0 auto}
+.decision .opt.on b{color:var(--good)}
+.decision .opt .rec{font-size:11px;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:0 6px;flex:0 0 auto}
+.verdict{position:sticky;bottom:0;z-index:30;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--good);border-radius:12px 12px 0 0;padding:10px 13px;margin-top:16px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.verdict .vrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.verdict .vtext{flex:1 1 260px;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:13px;background:var(--code);border-radius:6px;padding:5px 8px;min-height:30px;color:var(--acc);word-break:break-all}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{border-color:var(--good);color:var(--good)}
+@media(max-width:700px){
+  h1{font-size:20px} h2{font-size:17px} .wrap{padding:0 12px 64px} table{font-size:12px}
+}
+@media print{
+  nav.toc,.toggle,.verdict,.stage-side .seg{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.panel,.tbl-wrap{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="topline">
+    <div>
+      <h1>机械动力：工法 · 木质研究桌 —— 前期单方块研究终端 · 设计方案 + 预览</h1>
+      <div class="sub">快照 2026-12-28 · 只读预览（未改源码 / 工具 / memory）· 外观与数值为提案值；研究树 / 配方 / 终端规格从仓库现读</div>
+    </div>
+    <button class="toggle" id="themeToggle" type="button">切换明暗</button>
+  </div>
+  <div class="badges">
+<!--__BADGES__-->
+  </div>
+</div></header>
+<div class="wrap">
+<nav class="toc">
+  <a href="#s-view">一、3D 外观预览</a>
+  <a href="#s-tex">二、六面贴图</a>
+  <a href="#s-appear">三、外观设计</a>
+  <a href="#s-func">四、功能规则</a>
+  <a href="#s-recipe">五、配方与材料</a>
+  <a href="#s-link">六、与前期正反馈方案衔接</a>
+  <a href="#s-impl">七、实装拆解</a>
+  <a href="#s-q">八、待拍板</a>
+</nav>
+
+<h2 id="s-view">一、3D 外观预览（朴素全方块工作台 · 可旋转 / 多角度 / 特写）</h2>
+<div class="stage-card">
+  <div class="stage-grid">
+    <div class="stage" id="stage">
+      <canvas id="gl" tabindex="0" aria-label="木质研究桌 3D 预览"></canvas>
+      <div class="stage-top">
+        <div class="seg" id="formSeg" role="group" aria-label="造型方案">
+          <button type="button" data-form="A" class="on">A 全方块 16³ ★<small>1 元素 · 四面抽屉 + 台面细节贴图</small></button>
+        </div>
+      </div>
+      <div class="stage-note" id="stageNote">加载中…</div>
+      <div class="stage-legend">
+        <span>左键拖动：旋转</span>
+        <span>滚轮：缩放</span>
+        <span>双击：回到透视</span>
+      </div>
+    </div>
+    <aside class="stage-side">
+      <h3>视角</h3>
+      <div class="seg" id="viewSeg" role="group" aria-label="视角">
+        <button type="button" data-view="persp" class="on">透视</button>
+        <button type="button" data-view="top">桌面俯视</button>
+        <button type="button" data-view="front">正面</button>
+        <button type="button" data-view="side">侧面</button>
+        <button type="button" data-view="back">背面</button>
+        <button type="button" data-view="bottom">底面</button>
+      </div>
+      <h4>特写（看 16×16 贴图细节）</h4>
+      <div class="seg" id="viewSeg2" role="group" aria-label="特写">
+        <button type="button" data-view="topdetail">台面</button>
+        <button type="button" data-view="frontdetail">正面抽屉</button>
+        <button type="button" data-view="sidedetail">侧面</button>
+      </div>
+      <h3 style="margin-top:10px">场景</h3>
+      <div class="seg" id="sceneSeg" role="group" aria-label="场景">
+        <button type="button" data-scene="diorama" class="on">工坊场景</button>
+        <button type="button" data-scene="plinth">纯色展台</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="chkRot">自动旋转</label>
+      <h4>当前造型</h4>
+      <div class="form-desc" id="formDesc">（脚本加载后填入）</div>
+      <h4>色板（16×16 贴图实际用色）</h4>
+      <div class="pal">
+        <div class="sw"><i style="background:#4e2e18"></i>#4e2e18 木最深（暗部）</div>
+        <div class="sw"><i style="background:#6b4223"></i>#6b4223 木深</div>
+        <div class="sw"><i style="background:#8f5a30"></i>#8f5a30 木基</div>
+        <div class="sw"><i style="background:#ad7440"></i>#ad7440 木亮</div>
+        <div class="sw"><i style="background:#c48a50"></i>#c48a50 木顶光</div>
+        <div class="sw"><i style="background:#e8dec0"></i>#e8dec0 纸</div>
+        <div class="sw"><i style="background:#2c3a55"></i>#2c3a55 墨（字迹/剪影）</div>
+        <div class="sw"><i style="background:#d9b24c"></i>#d9b24c 黄铜</div>
+        <div class="sw"><i style="background:#ecd282"></i>#ecd282 黄铜高光</div>
+      </div>
+        <div class="sw"><i style="background:#6b4223"></i>#6b4223 木暗</div>
+        <div class="sw"><i style="background:#8f5a30"></i>#8f5a30 木基</div>
+        <div class="sw"><i style="background:#ad7440"></i>#ad7440 木亮</div>
+        <div class="sw"><i style="background:#c48a50"></i>#c48a50 木顶光</div>
+        <div class="sw"><i style="background:#e8dec0"></i>#e8dec0 纸</div>
+        <div class="sw"><i style="background:#2c3a55"></i>#2c3a55 墨</div>
+        <div class="sw"><i style="background:#d9b24c"></i>#d9b24c 黄铜</div>
+        <div class="sw"><i style="background:#3e6b5e"></i>#3e6b5e 布面书皮</div>
+        <div class="sw"><i style="background:#eedc9a"></i>#eedc9a 暖光</div>
+        <div class="sw"><i style="background:#33363b"></i>#33363b 铸铁深</div>
+        <div class="sw"><i style="background:#4c5158"></i>#4c5158 铸铁基</div>
+        <div class="sw"><i style="background:#6e747d"></i>#6e747d 铸铁亮</div>
+        <div class="sw"><i style="background:#b8bfc8"></i>#b8bfc8 钢（锯/凿）</div>
+      </div>
+      <h4>说明</h4>
+      <div class="tiny">贴图为 16×16 手绘像素（Nearest 放大、离线内嵌）。方块本体只有 6 张面贴图（顶 / 北 / 东 / 南 / 西 / 底）——<b>没有任何 3D 小物件、腿或底板</b>：四个侧面全是抽屉面（北单抽屉大拉手 / 南双层窄抽屉 / 东高拉手 + 锁牌 / 西偏左拉手 + 底横档），图纸 / 墨水瓶 / 笔 / 黄铜尺 / 手锯剪影全画在台面贴图里。场景里的木地板 / 草皮 / 泥土只是 3D 展示布景。模型 element 逐盒通过「不穿模 / 同向共面 = 0」自查（见 §三）。</div>
+    </aside>
+  </div>
+</div>
+
+<h2 id="s-tex">二、六面贴图摊平（6 张 16×16 原始像素 + 3 张场景；点卡片放大；可开像素网格）</h2>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+  <button class="btn" id="texGridBtn" type="button">像素网格：关</button>
+  <span class="muted small">方块本体 6 张面贴图：bench_top（台面，重画）/ bench_north（北·正面抽屉）/ bench_east（东·抽屉 + 锁牌）/ bench_south（南·双层抽屉）/ bench_west（西·抽屉 + 底横档）/ bench_bottom（底面）+ 3 张场景布景（g_planks / g_grass / g_dirt）= 9 张。每张都过校验：3–7 色、逐通道 ≤238、孤立像素 0；不复制 / 不拉伸原版木板。</span>
+</div>
+<div id="texSheet">
+<!--__TEX_SHEET__-->
+</div>
+
+<!--__CONTENT__-->
+
+<h2 id="s-q">八、待拍板（可直接回：Q1=C、Q2=A …）</h2>
+<p class="muted small">点选项会记在本机浏览器里；底部汇总条可复制答案。没点也按「建议」理解，但默认不替你选。</p>
+<section id="qWrap">
+<div class="grid" id="decisions">
+<!--__DECISIONS__-->
+</div>
+<div class="verdict" id="verdictBar">
+  <div class="vrow">
+    <span class="muted small">你的选择：</span>
+    <div class="vtext" id="vtext">（还没选；点上面的选项，或直接回：Q1=C、Q2=A）</div>
+    <button class="btn primary" id="vcopy" type="button">复制答案</button>
+    <button class="btn" id="vclear" type="button">清空</button>
+  </div>
+</div>
+</section>
+
+<div class="foot">
+<!--__FOOTER__-->
+</div>
+</div>
+<script>/*__THREE_JS__*/</script>
+<script>window.__DESK_DATA__ = /*__DESK_DATA__*/;</script>
+<script>/*__APP_JS__*/</script>
+</body>
+</html>

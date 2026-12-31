@@ -1,0 +1,35 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.unit_operations.emergency_shield"
+  },
+  "effects": {},
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "chest"
+  ],
+  "supported_items": [
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate",
+    "unit_operations:bronze_chestplate",
+    "unit_operations:steel_chestplate",
+    "unit_operations:stainless_steel_chestplate",
+    "unit_operations:titanium_chestplate",
+    "unit_operations:nickel_superalloy_chestplate",
+    "unit_operations:special_steel_chestplate",
+    "unit_operations:bedrock_alloy_chestplate"
+  ],
+  "weight": 2
+}

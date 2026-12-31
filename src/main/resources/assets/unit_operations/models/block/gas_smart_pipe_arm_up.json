@@ -1,0 +1,98 @@
+{
+  "credit": "Unit Operations (recoloured from Create fluid_pipe layout)",
+  "textures": {
+    "2": "unit_operations:block/gas_smart_pipe_arm",
+    "particle": "unit_operations:block/gas_smart_pipe",
+    "1": "unit_operations:block/gas_smart_pipe_window"
+  },
+  "elements": [
+    {
+      "name": "rim_up",
+      "from": [
+        4,
+        12,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          16,
+          0,
+          -16
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            0,
+            8,
+            2
+          ],
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            4,
+            0,
+            8,
+            2
+          ],
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            4,
+            2
+          ],
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            4,
+            2
+          ],
+          "texture": "#2"
+        }
+      }
+    },
+    {
+      "name": "socket_up",
+      "from": [
+        3.0,
+        13.5,
+        3.0
+      ],
+      "to": [
+        13.0,
+        13.51,
+        13.0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "texture_size": [
+    32,
+    32
+  ]
+}

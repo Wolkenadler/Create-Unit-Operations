@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DKD",
+    "BCB",
+    "GRG"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "K": {
+      "item": "unit_operations:chip_1um"
+    },
+    "B": {
+      "item": "unit_operations:bedrock_alloy_block"
+    },
+    "C": {
+      "item": "unit_operations:machine_control_module_1um"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "unit_operations:quantum_control_core",
+    "count": 1
+  }
+}

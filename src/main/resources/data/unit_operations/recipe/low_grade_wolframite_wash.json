@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "unit_operations:low_grade_wolframite"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:crushed_wolframite"
+    }
+  ]
+}

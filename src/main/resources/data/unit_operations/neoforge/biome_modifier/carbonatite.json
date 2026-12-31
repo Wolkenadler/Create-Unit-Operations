@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#unit_operations:province_savanna",
+  "features": "unit_operations:carbonatite",
+  "step": "local_modifications"
+}

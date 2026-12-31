@@ -1,0 +1,1249 @@
+{
+ "meta": {
+  "format_version": "3.2",
+  "model_format": "java_block",
+  "box_uv": false
+ },
+ "name": "chemistry_pool",
+ "parent": "block/block",
+ "ambientocclusion": true,
+ "front_gui_light": false,
+ "resolution": {
+  "width": 64,
+  "height": 64
+ },
+ "elements": [
+  {
+   "name": "池壁·北",
+   "from": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    15.0,
+    2.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    8.5,
+    1.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      16.0,
+      0.0,
+      32.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      32.0,
+      48.0,
+      34.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "fc43eac2-39a7-427b-baeb-503a07ea4da6"
+  },
+  {
+   "name": "池壁·南",
+   "from": [
+    0.0,
+    2.0,
+    14.0
+   ],
+   "to": [
+    16.0,
+    15.0,
+    16.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    8.5,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16.0,
+      0.0,
+      32.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      2.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      34.0,
+      48.0,
+      36.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "3446dd1f-d05f-4c87-832b-ed9dd9dc8bc1"
+  },
+  {
+   "name": "池壁·西",
+   "from": [
+    0.0,
+    2.0,
+    2.0
+   ],
+   "to": [
+    2.0,
+    15.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    1.0,
+    8.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      18.0,
+      0.0,
+      30.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      2.0,
+      0.0,
+      14.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      36.0,
+      34.0,
+      48.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "1ab1dbe8-6b6f-44f6-9ba6-bf71f71af625"
+  },
+  {
+   "name": "池壁·东",
+   "from": [
+    14.0,
+    2.0,
+    2.0
+   ],
+   "to": [
+    16.0,
+    15.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    15.0,
+    8.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      2.0,
+      0.0,
+      14.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      18.0,
+      0.0,
+      30.0,
+      13.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      34.0,
+      36.0,
+      36.0,
+      48.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "dad35d25-a2b4-4acf-a597-295af02ca004"
+  },
+  {
+   "name": "池口沿·北",
+   "from": [
+    0.0,
+    15.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    2.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    8.0,
+    15.5,
+    1.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      2.0,
+      48.0,
+      4.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "277f156a-ce1c-4b74-8fa6-08304676271d"
+  },
+  {
+   "name": "池口沿·南",
+   "from": [
+    0.0,
+    15.0,
+    14.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    8.0,
+    15.5,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      0.0,
+      48.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      34.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      2.0,
+      48.0,
+      4.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "d9a2eaf6-91db-48a7-916b-aabd3d2936b4"
+  },
+  {
+   "name": "池口沿·西",
+   "from": [
+    0.0,
+    15.0,
+    2.0
+   ],
+   "to": [
+    2.0,
+    16.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    1.0,
+    15.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      4.0,
+      34.0,
+      16.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "cba355d3-8fe4-4942-bb12-f20ce6b4b53b"
+  },
+  {
+   "name": "池口沿·东",
+   "from": [
+    14.0,
+    15.0,
+    2.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 1,
+   "locked": false,
+   "origin": [
+    15.0,
+    15.5,
+    8.0
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      0.0,
+      44.0,
+      1.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      4.0,
+      34.0,
+      16.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "cc6d7c96-67a9-4317-816e-5dcc0e639db9"
+  },
+  {
+   "name": "池底",
+   "from": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    4.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    3.0,
+    8.0
+   ],
+   "faces": {
+    "up": {
+     "uv": [
+      48.0,
+      0.0,
+      60.0,
+      12.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "9859cc66-18d6-4796-a1d7-2041a231026c"
+  },
+  {
+   "name": "基座",
+   "from": [
+    2.0,
+    0.0,
+    2.0
+   ],
+   "to": [
+    14.0,
+    2.0,
+    14.0
+   ],
+   "autouv": 0,
+   "color": 0,
+   "locked": false,
+   "origin": [
+    8.0,
+    1.0,
+    8.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      0.0,
+      16.0,
+      12.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      0.0,
+      18.0,
+      12.0,
+      30.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "fac7c79d-a27c-4969-97ef-2c268a61e6e3"
+  },
+  {
+   "name": "加料口·西",
+   "from": [
+    5.0,
+    16.02,
+    0.0
+   ],
+   "to": [
+    6.0,
+    19.0,
+    3.0
+   ],
+   "autouv": 0,
+   "color": 2,
+   "locked": false,
+   "origin": [
+    5.5,
+    17.51,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      36.0,
+      20.0,
+      37.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      32.0,
+      20.0,
+      35.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      20.0,
+      33.0,
+      22.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "0590495c-5133-4fc7-973e-f4b65c942c3f"
+  },
+  {
+   "name": "加料口·东",
+   "from": [
+    10.0,
+    16.02,
+    0.0
+   ],
+   "to": [
+    11.0,
+    19.0,
+    3.0
+   ],
+   "autouv": 0,
+   "color": 2,
+   "locked": false,
+   "origin": [
+    10.5,
+    17.51,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      32.0,
+      20.0,
+      35.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      36.0,
+      20.0,
+      37.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      16.0,
+      33.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      20.0,
+      33.0,
+      22.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "64562b3f-39d5-4cfd-8bde-68288f24fead"
+  },
+  {
+   "name": "加料口·北",
+   "from": [
+    6.0,
+    16.02,
+    0.0
+   ],
+   "to": [
+    10.0,
+    19.0,
+    0.7
+   ],
+   "autouv": 0,
+   "color": 2,
+   "locked": false,
+   "origin": [
+    8.0,
+    17.51,
+    0.35
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      16.0,
+      36.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      20.0,
+      36.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      16.0,
+      36.0,
+      17.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "86c38538-60ed-4952-bda4-f57c6c009dca"
+  },
+  {
+   "name": "加料口·南",
+   "from": [
+    6.0,
+    16.02,
+    2.3
+   ],
+   "to": [
+    10.0,
+    19.0,
+    3.0
+   ],
+   "autouv": 0,
+   "color": 2,
+   "locked": false,
+   "origin": [
+    8.0,
+    17.51,
+    2.65
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      32.0,
+      20.0,
+      36.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      32.0,
+      16.0,
+      36.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      32.0,
+      16.0,
+      36.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      32.0,
+      20.0,
+      36.0,
+      21.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "ce8af05d-ec60-439d-8d22-3326c1fc735e"
+  },
+  {
+   "name": "轴桥",
+   "from": [
+    0.0,
+    16.02,
+    3.0
+   ],
+   "to": [
+    16.0,
+    18.02,
+    6.0
+   ],
+   "autouv": 0,
+   "color": 3,
+   "locked": false,
+   "origin": [
+    8.0,
+    17.02,
+    4.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16.0,
+      16.0,
+      32.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      16.0,
+      20.0,
+      19.0,
+      22.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      16.0,
+      18.0,
+      32.0,
+      20.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      16.0,
+      20.0,
+      19.0,
+      22.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      16.0,
+      22.0,
+      32.0,
+      25.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      16.0,
+      25.0,
+      32.0,
+      28.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "687b62cd-ceaa-4b36-b1c2-4c368155df4c"
+  },
+  {
+   "name": "轴座",
+   "from": [
+    6.5,
+    18.02,
+    3.5
+   ],
+   "to": [
+    9.5,
+    20.0,
+    5.5
+   ],
+   "autouv": 0,
+   "color": 3,
+   "locked": false,
+   "origin": [
+    8.0,
+    19.01,
+    4.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16.0,
+      16.0,
+      19.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      16.0,
+      20.0,
+      18.0,
+      22.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      16.0,
+      18.0,
+      19.0,
+      20.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      16.0,
+      20.0,
+      18.0,
+      22.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      16.0,
+      22.0,
+      19.0,
+      25.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "7acdb0c4-4831-4275-a5a1-8b213ebd5f6d"
+  },
+  {
+   "name": "搅拌轴",
+   "from": [
+    7.5,
+    11.0,
+    4.2
+   ],
+   "to": [
+    8.5,
+    18.06,
+    5.2
+   ],
+   "autouv": 0,
+   "color": 3,
+   "locked": false,
+   "origin": [
+    8.0,
+    14.53,
+    4.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16.0,
+      16.0,
+      17.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      19.0,
+      16.0,
+      20.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      17.0,
+      16.0,
+      18.0,
+      23.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      18.0,
+      16.0,
+      19.0,
+      23.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "25d51b2d-2b63-4315-8f29-bcc72e9fda8b"
+  },
+  {
+   "name": "搅拌桨",
+   "from": [
+    6.0,
+    10.0,
+    3.4
+   ],
+   "to": [
+    10.0,
+    11.0,
+    5.6
+   ],
+   "autouv": 0,
+   "color": 3,
+   "locked": false,
+   "origin": [
+    8.0,
+    10.5,
+    4.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      16.0,
+      16.0,
+      20.0,
+      17.0
+     ],
+     "texture": 0
+    },
+    "east": {
+     "uv": [
+      18.0,
+      18.0,
+      20.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "south": {
+     "uv": [
+      16.0,
+      17.0,
+      20.0,
+      18.0
+     ],
+     "texture": 0
+    },
+    "west": {
+     "uv": [
+      16.0,
+      18.0,
+      18.0,
+      19.0
+     ],
+     "texture": 0
+    },
+    "up": {
+     "uv": [
+      20.0,
+      18.0,
+      24.0,
+      20.0
+     ],
+     "texture": 0
+    },
+    "down": {
+     "uv": [
+      20.0,
+      20.0,
+      24.0,
+      22.0
+     ],
+     "texture": 0
+    }
+   },
+   "uuid": "23804154-fbe2-41a6-8a8a-369d20935fc9"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "池体",
+   "uuid": "8cdf00db-e665-4548-9392-416e58493016",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "fc43eac2-39a7-427b-baeb-503a07ea4da6",
+    "3446dd1f-d05f-4c87-832b-ed9dd9dc8bc1",
+    "1ab1dbe8-6b6f-44f6-9ba6-bf71f71af625",
+    "dad35d25-a2b4-4acf-a597-295af02ca004",
+    "9859cc66-18d6-4796-a1d7-2041a231026c",
+    "fac7c79d-a27c-4969-97ef-2c268a61e6e3"
+   ]
+  },
+  {
+   "name": "池口",
+   "uuid": "25478ac2-2b53-4927-ae24-1f3c3ed7d39a",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "277f156a-ce1c-4b74-8fa6-08304676271d",
+    "d9a2eaf6-91db-48a7-916b-aabd3d2936b4",
+    "cba355d3-8fe4-4942-bb12-f20ce6b4b53b",
+    "cc6d7c96-67a9-4317-816e-5dcc0e639db9"
+   ]
+  },
+  {
+   "name": "加料口",
+   "uuid": "a83f49d7-b8af-49fe-8142-ccd474926683",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "0590495c-5133-4fc7-973e-f4b65c942c3f",
+    "64562b3f-39d5-4cfd-8bde-68288f24fead",
+    "86c38538-60ed-4952-bda4-f57c6c009dca",
+    "ce8af05d-ec60-439d-8d22-3326c1fc735e"
+   ]
+  },
+  {
+   "name": "搅拌轴接口",
+   "uuid": "3edc1f2d-0d2e-4a44-b7eb-9809a0862756",
+   "export": true,
+   "isOpen": false,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "origin": [
+    8,
+    8,
+    8
+   ],
+   "children": [
+    "687b62cd-ceaa-4b36-b1c2-4c368155df4c",
+    "7acdb0c4-4831-4275-a5a1-8b213ebd5f6d",
+    "25d51b2d-2b63-4315-8f29-bcc72e9fda8b",
+    "23804154-fbe2-41a6-8a8a-369d20935fc9"
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "path": "chemistry_pool.png",
+   "name": "chemistry_pool.png",
+   "folder": "block",
+   "namespace": "unit_operations",
+   "id": "0",
+   "particle": true,
+   "mode": "bitmap",
+   "saved": true,
+   "uuid": "30915351-9f65-4154-b287-7453a819d0a1",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC50lEQVR42u1aQWgTQRR9KUEsTWhMq5RoKZT0oiJ7UBHsyYP3giJUPVSEeBApKgYkWFqCWEEQEaQeFDQteFHw4NGLJ09GaXpQ9GAaLNrGaLYYcjCedknSbLIzf9xJm/8uf3/Y2Zn/5u2b2SG+3/lsBQQcPDRKaY7JkQoODATwYcWUiuferJP692Xeva4AwODQCMxiAYFgyFX8mf8BABg7MQEAiA4PofCraD841Btsmq+u5W0CKLj7yYeZqSuu7r0xfWfDb37rwiwWhGI9qotzk1s4djtFI2DsrF1cf18Yq2v5hvHSxYmG7W0CrBmlotXM1+fpdFpJv/194abRCTYBO8I7hTp0IkxUCYZhSJOwmFmqeaWaKcAJXVCEUG9QKFcNsgLq8WXqVE0+PP2s6YNkPUAVZBXgSMDfo2FPPKBtFRA9/kBqILqUQFYAdRVoNQC3A/JcASvfcgCA3HIWu/cMuo5OJIhElXBa51vBVoBVlNvYTmi0w3OLDctgbjkrlG92+BsV1EkkdKHD0fEE+LdtD9TsyVvFcsmsecDLF0+lO0/NL+D72+uISLaPRIFH639o5wFPHt4kfZAfPjJK+piJvH9FKiCZLtEUkJydE2qQiMcci9m/b69QDgDh8as0DaeTNAIAkE5ULFQX5zZfzCzBMAy9HmBd3Lv/WGqnlZpfIA2A2l4ZAbI4c3qc5AH1yhDHcxoBiXgM5ZKJC+dPNr2xXDId33+KB1Da08lTuA+Q8QCVuXYCrBn1OlKhfR9AncnL15LtpQBduTYFfPz8Val3eK0AZcugJWeRqHImtRFQP5MisR32AR3vAf7/sQTKDFrXPsAXGdhV0fkO3pqZRHJ2Dol4TCqa1PMA3QQEerrtYqo/ud3mVAK0H4lVz6hMvulfgUBPN6n9llAAJW4JBbAHsAewB7AHsAewB7AHsAewB7AHeO8Bft0KoBYA/ocIE8AEMAFMABPABDABTAATwAQwAUwAE8AEiOIfBcUBRDjq1/wAAAAASUVORK5CYII="
+  }
+ ]
+}

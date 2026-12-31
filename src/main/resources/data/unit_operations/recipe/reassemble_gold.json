@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "molecular_reassembler",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:deepslate",
+        "count": 32
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:void_star_distillate",
+        "amount": 100
+      },
+      {
+        "fluid": "unit_operations:void_breath_distillate",
+        "amount": 100
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "minecraft:gold_ingot",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 240,
+  "fe": 120000,
+  "stress": 96,
+  "heat": "高温"
+}

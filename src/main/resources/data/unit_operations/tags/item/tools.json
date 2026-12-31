@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "unit_operations:drill_bit",
+    "unit_operations:milling_cutter",
+    "unit_operations:bending_die",
+    "unit_operations:tap",
+    "unit_operations:grinding_wheel",
+    "unit_operations:turning_tool"
+  ]
+}

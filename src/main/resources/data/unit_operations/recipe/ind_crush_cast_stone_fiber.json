@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "unit_operations:cast_stone"
+    }
+  ],
+  "processing_time": 230,
+  "results": [
+    {
+      "id": "unit_operations:basalt_fiber",
+      "count": 2
+    },
+    {
+      "id": "unit_operations:basalt_fiber",
+      "chance": 0.25
+    }
+  ]
+}

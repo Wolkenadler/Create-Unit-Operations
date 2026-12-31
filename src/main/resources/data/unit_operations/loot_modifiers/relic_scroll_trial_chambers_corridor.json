@@ -1,0 +1,10 @@
+{
+  "type": "unit_operations:relic_scroll_ruins",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/trial_chambers/corridor"
+    }
+  ],
+  "chance": 0.12
+}

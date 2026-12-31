@@ -1,0 +1,32 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "roasting_kiln",
+  "inputs": {
+    "items": [
+      {
+        "tag": "c:raw_materials/titanium",
+        "count": 1
+      },
+      {
+        "item": "minecraft:coal",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:titanium_dioxide",
+        "count": 1
+      },
+      {
+        "id": "minecraft:iron_nugget",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 4000,
+  "stress": 32,
+  "heat": "高温"
+}

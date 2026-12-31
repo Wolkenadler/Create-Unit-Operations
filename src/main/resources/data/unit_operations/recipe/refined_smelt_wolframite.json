@@ -1,0 +1,24 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "roasting_kiln",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:refined_wolframite",
+        "count": 1
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:tungsten_concentrate",
+        "count": 2
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 4800,
+  "stress": 32,
+  "heat": "高温"
+}

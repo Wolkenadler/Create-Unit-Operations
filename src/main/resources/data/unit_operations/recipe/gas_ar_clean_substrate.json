@@ -1,0 +1,13 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "etch",
+  "ingredients": [
+    {
+      "item": "unit_operations:fused_silica_substrate"
+    }
+  ],
+  "fluid": "unit_operations:argon",
+  "result": "unit_operations:cleaned_substrate",
+  "tier_op": "COPY",
+  "layer_op": "COPY"
+}

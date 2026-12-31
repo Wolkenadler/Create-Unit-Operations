@@ -1,0 +1,155 @@
+{
+  "arc_furnace": {
+    "pivot": [
+      8,
+      3.45,
+      8
+    ],
+    "axis": "y",
+    "motion": "pulse"
+  },
+  "wafer_saw": {
+    "pivot": [
+      8,
+      5.8,
+      5.2
+    ],
+    "axis": "x",
+    "motion": "rotate"
+  },
+  "polisher": {
+    "pivot": [
+      8,
+      3.9,
+      8
+    ],
+    "axis": "y",
+    "motion": "rotate"
+  },
+  "clean_station": {
+    "pivot": [
+      8,
+      3.95,
+      8
+    ],
+    "axis": "y",
+    "motion": "rotate"
+  },
+  "furnace_station": {
+    "pivot": [
+      8,
+      8.5,
+      1.72
+    ],
+    "axis": "y",
+    "motion": "pulse"
+  },
+  "spin_coater": {
+    "pivot": [
+      8,
+      3.65,
+      8
+    ],
+    "axis": "y",
+    "motion": "rotate"
+  },
+  "develop_station": {
+    "pivot": [
+      8,
+      3.65,
+      8
+    ],
+    "axis": "y",
+    "motion": "rotate"
+  },
+  "etch_station": {
+    "pivot": [
+      8,
+      3.45,
+      8
+    ],
+    "axis": "y",
+    "motion": "pulse"
+  },
+  "strip_station": {
+    "pivot": [
+      8,
+      3.45,
+      8
+    ],
+    "axis": "y",
+    "motion": "pulse"
+  },
+  "inspect_station": {
+    "pivot": [
+      8,
+      6.3,
+      8
+    ],
+    "axis": "x",
+    "motion": "scan"
+  },
+  "mask_writer": {
+    "pivot": [
+      8,
+      3.5,
+      8
+    ],
+    "axis": "y",
+    "motion": "pulse"
+  },
+  "sputter_station": {
+    "pivot": [
+      8,
+      7.7,
+      8
+    ],
+    "axis": "y",
+    "motion": "pulse"
+  },
+  "pellicle_station": {
+    "pivot": [
+      8,
+      5.0,
+      8
+    ],
+    "axis": "x",
+    "motion": "roll"
+  },
+  "die_attacher": {
+    "pivot": [
+      7,
+      5.0,
+      8
+    ],
+    "axis": "y",
+    "motion": "pick"
+  },
+  "wire_bonder": {
+    "pivot": [
+      8,
+      4.6,
+      8
+    ],
+    "axis": "y",
+    "motion": "probe"
+  },
+  "package_station": {
+    "pivot": [
+      8,
+      7.3,
+      8
+    ],
+    "axis": "y",
+    "motion": "press"
+  },
+  "tester": {
+    "pivot": [
+      8,
+      5.3,
+      8
+    ],
+    "axis": "y",
+    "motion": "probe"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "leaching_vat",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:crushed_galena",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:sulfuric_acid",
+        "amount": 500
+      },
+      {
+        "fluid": "minecraft:water",
+        "amount": 500
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:refined_galena",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 100,
+  "fe": 3000,
+  "stress": 24,
+  "heat": "加热"
+}

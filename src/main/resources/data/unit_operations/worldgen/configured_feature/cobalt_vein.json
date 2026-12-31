@@ -1,0 +1,28 @@
+{
+  "type": "unit_operations:large_vein",
+  "config": {
+    "size": 5,
+    "height": 4,
+    "richness": 0.48,
+    "min_y": -28,
+    "max_y": -12,
+    "raw_chance": 0.02,
+    "wall": {
+      "Name": "minecraft:tuff"
+    },
+    "raw": {
+      "Name": "unit_operations:cobalt"
+    },
+    "targets": [
+      {
+        "state": {
+          "Name": "unit_operations:cobalt"
+        },
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "unit_operations:cobalt_replaceables"
+        }
+      }
+    ]
+  }
+}

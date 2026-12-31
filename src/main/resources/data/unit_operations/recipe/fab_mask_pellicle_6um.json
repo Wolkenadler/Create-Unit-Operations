@@ -1,0 +1,15 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "pellicle",
+  "ingredients": [
+    {
+      "item": "unit_operations:inspected_mask"
+    },
+    {
+      "item": "unit_operations:pellicle"
+    }
+  ],
+  "result": "unit_operations:reticle_6um",
+  "tier": 1,
+  "tier_op": "NONE"
+}

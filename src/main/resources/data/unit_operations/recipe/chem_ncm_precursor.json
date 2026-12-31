@@ -1,0 +1,50 @@
+{
+  "type": "unit_operations:chemistry_pool",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "unit_operations:nickel_ingot"
+      },
+      "count": 10
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:cobalt_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "unit_operations:manganese_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "unit_operations:sulfuric_acid",
+      "amount": 4000
+    },
+    {
+      "fluid": "unit_operations:sodium_hydroxide_solution",
+      "amount": 4000
+    }
+  ],
+  "item_outputs": [
+    {
+      "id": "unit_operations:ncm_precursor",
+      "count": 10,
+      "chance": 1.0
+    }
+  ],
+  "gas_outputs": [
+    {
+      "fluid": "unit_operations:hydrogen",
+      "amount": 2000
+    }
+  ],
+  "processing_time": 260,
+  "fe_per_tick": 48,
+  "stress": 0.0,
+  "heat_requirement": "heated"
+}

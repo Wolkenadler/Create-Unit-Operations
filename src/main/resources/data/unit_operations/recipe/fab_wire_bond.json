@@ -1,0 +1,14 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "wire_bond",
+  "ingredients": [
+    {
+      "item": "unit_operations:die_attached"
+    },
+    {
+      "item": "unit_operations:bond_wire"
+    }
+  ],
+  "result": "unit_operations:bonded_die",
+  "tier_op": "COPY"
+}

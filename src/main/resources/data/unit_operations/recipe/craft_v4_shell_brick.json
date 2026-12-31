@@ -1,0 +1,36 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:acid_resistant_brick"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "unit_operations:cast_stone"
+    },
+    {
+      "item": "create:iron_sheet"
+    },
+    {
+      "item": "create:iron_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "unit_operations:v4_shell_brick",
+      "count": 4
+    }
+  ]
+}

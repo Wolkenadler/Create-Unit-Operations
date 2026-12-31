@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "unit_operations:bedrock_alloy_ingot"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_part"
+    }
+  },
+  "pattern": [
+    "BS",
+    "S "
+  ],
+  "result": {
+    "count": 3,
+    "id": "unit_operations:alloy_trim"
+  },
+  "show_notification": false
+}

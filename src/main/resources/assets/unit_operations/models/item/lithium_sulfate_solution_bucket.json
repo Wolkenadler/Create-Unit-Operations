@@ -1,0 +1,9 @@
+{
+  "loader": "neoforge:fluid_container",
+  "parent": "neoforge:item/default",
+  "fluid": "unit_operations:lithium_sulfate_solution",
+  "textures": {
+    "base": "minecraft:item/bucket",
+    "fluid": "neoforge:item/mask/bucket_fluid"
+  }
+}

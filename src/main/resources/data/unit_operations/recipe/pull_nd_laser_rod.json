@@ -1,0 +1,17 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "crystal",
+  "ingredients": [
+    {
+      "item": "unit_operations:neodymium_oxide"
+    },
+    {
+      "item": "unit_operations:fused_silica"
+    },
+    {
+      "item": "unit_operations:fused_silica"
+    }
+  ],
+  "result": "unit_operations:nd_laser_rod",
+  "result_count": 1
+}

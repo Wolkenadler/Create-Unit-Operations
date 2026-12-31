@@ -1,0 +1,35 @@
+{
+  "anvil_cost": 2,
+  "description": {
+    "translate": "enchantment.unit_operations.ballistic_calibration"
+  },
+  "effects": {},
+  "max_cost": {
+    "base": 21,
+    "per_level_above_first": 10
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 8
+  },
+  "slots": [
+    "mainhand",
+    "offhand"
+  ],
+  "supported_items": [
+    "minecraft:bow",
+    "minecraft:crossbow",
+    "unit_operations:steel_compound_bow",
+    "unit_operations:carbon_fiber_compound_bow",
+    "unit_operations:stainless_steel_compound_bow",
+    "unit_operations:titanium_compound_bow",
+    "unit_operations:special_steel_compound_bow",
+    "unit_operations:bronze_repeating_crossbow",
+    "unit_operations:steel_repeating_crossbow",
+    "unit_operations:stainless_steel_repeating_crossbow",
+    "unit_operations:titanium_repeating_crossbow",
+    "unit_operations:special_steel_repeating_crossbow"
+  ],
+  "weight": 5
+}

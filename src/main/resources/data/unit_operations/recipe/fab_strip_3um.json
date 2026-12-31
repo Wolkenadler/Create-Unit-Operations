@@ -1,0 +1,15 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "strip",
+  "ingredients": [
+    {
+      "item": "unit_operations:etched_wafer_3um"
+    }
+  ],
+  "fluid": "unit_operations:oxygen",
+  "result": "unit_operations:patterned_wafer_3um",
+  "chance": 0.94,
+  "fail_result": "unit_operations:defective_wafer",
+  "tier_op": "COPY",
+  "layer_op": "COPY"
+}

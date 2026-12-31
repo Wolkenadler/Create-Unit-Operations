@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "unit_operations:bowstring"
+    },
+    "M": {
+      "item": "unit_operations:carbon_carbon"
+    },
+    "S": {
+      "item": "unit_operations:special_steel_part"
+    },
+    "T": {
+      "item": "unit_operations:titanium_ingot"
+    },
+    "C": {
+      "item": "unit_operations:machine_control_module_1um"
+    }
+  },
+  "pattern": [
+    "BM MB",
+    "S T S",
+    "  C  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "unit_operations:artificial_elytra"
+  },
+  "show_notification": false
+}

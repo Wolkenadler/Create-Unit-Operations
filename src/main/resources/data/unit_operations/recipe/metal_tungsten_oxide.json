@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "roasting_kiln",
+  "inputs": {
+    "items": [
+      {
+        "item": "unit_operations:tungsten_concentrate",
+        "count": 1
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:sodium_hydroxide_solution",
+        "amount": 500
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "unit_operations:tungsten_oxide",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 120,
+  "fe": 3600,
+  "stress": 32,
+  "heat": "加热"
+}

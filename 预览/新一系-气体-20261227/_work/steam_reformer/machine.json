@@ -1,0 +1,19 @@
+{
+ "id": "steam_reformer",
+ "zh": "蒸汽重整炉",
+ "en": "Steam Reformer",
+ "pitch": "1970s 箱式蒸汽重整炉：矮胖橄榄灰炉壳 + 正面 2×2 四格炉膛视窗（转化管段 / 燃烧室）+ 炉顶集气联箱 + 东后短烟囱",
+ "roles": [
+  "ITEM_IN",
+  "ITEM_OUT",
+  "FLUID_IN",
+  "FE",
+  "STRESS",
+  "GAS",
+  "CONTROLLER"
+ ],
+ "signature": "卧式箱式重整炉：正面 2×2 内凹炉膛视窗（上排转化管段、下排燃烧室余烬）＋炉顶前沿卧式集气鼓＋东后短烟囱＋左前角煤斗；整机橄榄灰实心机壳与折板顶，石墨地台 + 钢灰转角立柱",
+ "palette": "主色橄榄灰（dz:olive 实心壳墙 + dg:olive 折板顶）；辅色石墨（dz:graphite 地台）与钢灰（kj 立柱 / ld 料斗 / 专属件炉壳）；点缀仅下格炉膛底焰、炉底余烬与烟囱口低饱和暗橙（<1% 像素）；无黄铜/铜装饰",
+ "notes": "煤炭由正面左前角落料斗（ld）落入 y=0 的 IN 口；正面 2×2 四格炉膛视窗内凹 4px：上排是两根立式转化炉管，下排是管下段与底部烧嘴暗焰；炉顶前沿卧式集气鼓汇集转化气，东后角短烟囱排烟。全部接口嵌在 y=0 底座外圈：FLUID_IN 西缘 (0,0,1) 朝西、STRESS 东缘 (5,0,1) 朝东、FE 北缘 (1,0,0) 朝北、GAS 北缘 (4,0,0) 朝北。去薄板修订：原 bf:olive 包板墙与 ye 百叶、mj 检修盖全部改为 dz:olive 实心壳块（同主色、连纹成厚实炉壳）。整机 6×4×4，底层整片石墨地台，墙内留空，无悬空。",
+ "layout": "y=0\ndz:graphite FE:N dz:graphite dz:graphite GAS:N dz:graphite\nFLUID_IN:W dz:graphite dz:graphite dz:graphite dz:graphite STRESS:E\ndz:graphite dz:graphite dz:graphite dz:graphite dz:graphite dz:graphite\nIN:S dz:graphite K:S dz:graphite dz:graphite OUT:S\ny=1\nkj dz:olive dz:olive dz:olive dz:olive kj\ndz:olive . . . . dz:olive\ndz:olive . . . . dz:olive\nld dz:olive fh fh dz:olive kj\ny=2\nkj dz:olive dz:olive dz:olive dz:olive kj\ndz:olive . . . . dz:olive\ndz:olive . . . . dz:olive\nkj dz:olive fb fb dz:olive kj\ny=3\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S fl\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\ndg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S dg:olive:S\ndg:olive:S dg:olive:S hd dg:olive:S dg:olive:S dg:olive:S"
+}

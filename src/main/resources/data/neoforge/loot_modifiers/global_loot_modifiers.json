@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "entries": [
+    "unit_operations:relic_scroll_ancient_city",
+    "unit_operations:relic_scroll_ancient_city_ice_box",
+    "unit_operations:relic_scroll_trial_chambers_entrance",
+    "unit_operations:relic_scroll_trial_chambers_corridor",
+    "unit_operations:relic_scroll_trial_chambers_intersection",
+    "unit_operations:relic_scroll_trial_chambers_reward",
+    "unit_operations:relic_scroll_trial_chambers_reward_ominous",
+    "unit_operations:relic_scroll_trial_chambers_supply",
+    "unit_operations:relic_scroll_end_city_treasure",
+    "unit_operations:relic_scroll_stronghold_corridor",
+    "unit_operations:relic_scroll_stronghold_crossing",
+    "unit_operations:relic_scroll_stronghold_library",
+    "unit_operations:relic_scroll_simple_dungeon",
+    "unit_operations:relic_scroll_abandoned_mineshaft",
+    "unit_operations:relic_scroll_woodland_mansion",
+    "unit_operations:relic_scroll_desert_pyramid"
+  ]
+}

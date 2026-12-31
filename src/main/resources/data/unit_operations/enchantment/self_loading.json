@@ -1,0 +1,29 @@
+{
+  "anvil_cost": 4,
+  "description": {
+    "translate": "enchantment.unit_operations.self_loading"
+  },
+  "effects": {},
+  "exclusive_set": "minecraft:quick_charge",
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "mainhand",
+    "offhand"
+  ],
+  "supported_items": [
+    "unit_operations:bronze_repeating_crossbow",
+    "unit_operations:steel_repeating_crossbow",
+    "unit_operations:stainless_steel_repeating_crossbow",
+    "unit_operations:titanium_repeating_crossbow",
+    "unit_operations:special_steel_repeating_crossbow"
+  ],
+  "weight": 2
+}

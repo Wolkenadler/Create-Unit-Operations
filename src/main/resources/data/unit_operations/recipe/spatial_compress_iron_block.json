@@ -1,0 +1,30 @@
+{
+  "type": "unit_operations:machine_recipe",
+  "machine": "spatial_compressor",
+  "inputs": {
+    "items": [
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 9
+      }
+    ],
+    "fluids": [
+      {
+        "fluid": "unit_operations:void_breath_distillate",
+        "amount": 25
+      }
+    ]
+  },
+  "outputs": {
+    "items": [
+      {
+        "id": "minecraft:iron_block",
+        "count": 1
+      }
+    ]
+  },
+  "ticks": 60,
+  "fe": 12000,
+  "stress": 32,
+  "heat": "—"
+}

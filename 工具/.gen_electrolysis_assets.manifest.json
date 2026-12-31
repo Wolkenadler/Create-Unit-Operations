@@ -1,0 +1,12 @@
+{
+  "generator": "gen_electrolysis_assets.py",
+  "md5": {
+    "anode_slime": "6227b33b313e17cd63e520360aec95b1",
+    "copper_anode": "9e0cc46f3910e682fe2c9c0064d90b0e",
+    "copper_cathode": "b6967259f511cb82a131534f2836f4ad",
+    "electrolytic_copper": "ad16bd3a2ffd0ba155ee4f796cce541c",
+    "graphite_electrode": "1c823a7c0612d4c370da423675adfe0e",
+    "spent_anode": "512dc2401ed55ffe00470fef3082d079"
+  },
+  "scope": "6 件电解族物品；流体不写（gen_fluids_v2 权威）"
+}

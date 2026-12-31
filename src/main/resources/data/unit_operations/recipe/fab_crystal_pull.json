@@ -1,0 +1,15 @@
+{
+  "type": "unit_operations:process_station",
+  "station": "crystal",
+  "ingredients": [
+    {
+      "item": "unit_operations:purified_silicon_ingot"
+    },
+    {
+      "item": "unit_operations:seed_crystal"
+    }
+  ],
+  "result": "unit_operations:monocrystal_silicon_ingot",
+  "byproduct": "unit_operations:seed_crystal",
+  "fail_result": "unit_operations:purified_silicon_ingot"
+}
